@@ -161,7 +161,7 @@ body:before{
   background:
     radial-gradient(58% 30% at 50% 104%, rgba(255,255,255,.92), transparent 72%),
     linear-gradient(196deg, rgba(255,255,255,0) 52%, rgba(255,255,255,.5) 78%, rgba(255,255,255,0) 100%),
-    repeating-linear-gradient(102deg, rgba(120,130,150,.035) 0 1px, transparent 1px 7px);
+    repeating-linear-gradient(102deg, rgba(120,130,150,.022) 0 1px, transparent 1px 8px);
 }
 .wall.lock{background:#07080a var(--portrait) center 18%/cover no-repeat}
 .wall.lock:after{
@@ -267,7 +267,7 @@ body:before{
 .home-scroll{flex:1;min-height:0;overflow:hidden;padding:0 22px;display:flex;flex-direction:column}
 .widget-row{display:grid;grid-template-columns:190px 1fr;gap:15px;margin-top:6px}
 .widget{border-radius:24px;overflow:hidden;position:relative;box-shadow:0 10px 22px -14px rgba(40,46,60,.4), 0 1px 2px rgba(20,24,32,.08)}
-.w-photo{height:206px;background:#111 center 22%/cover no-repeat;color:#fff;cursor:pointer}
+.w-photo{height:196px;background:#111 center 22%/cover no-repeat;color:#fff;cursor:pointer}
 .w-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.08) 45%,rgba(0,0,0,.78) 100%)}
 .w-photo .wp-top{position:absolute;left:14px;top:13px;z-index:2;font-size:9.5px;letter-spacing:.18em;font-weight:700;opacity:.9;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .w-photo .wp-bot{position:absolute;left:14px;right:14px;bottom:13px;z-index:2}
@@ -289,13 +289,13 @@ body:before{
 @keyframes wv{0%,100%{height:22%}50%{height:100%}}
 
 .appgrid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px;margin-top:26px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;margin-top:24px;
 }
 .app{
   display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;padding:0;cursor:pointer;color:#111;
 }
 .app .ico{
-  width:64px;height:64px;border-radius:16px;position:relative;overflow:hidden;display:grid;place-items:center;
+  width:62px;height:62px;border-radius:15px;position:relative;overflow:hidden;display:grid;place-items:center;
   box-shadow:0 5px 12px -5px rgba(30,34,45,.45), inset 0 0 0 1px rgba(255,255,255,.22);
   transition:transform .12s ease, filter .12s;
 }
@@ -307,12 +307,12 @@ body:before{
   z-index:3;
 }
 .dock{
-  margin:auto 12px 4px;padding:12px 14px 13px;border-radius:34px;display:grid;grid-template-columns:repeat(4,1fr);
+  margin:auto 14px 0;padding:10px 12px 11px;border-radius:32px;display:grid;grid-template-columns:repeat(4,1fr);
   background:rgba(255,255,255,.42);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);
   border:1px solid rgba(255,255,255,.75);
   box-shadow:0 10px 26px -18px rgba(40,46,60,.45), inset 0 1px 0 rgba(255,255,255,.9);
 }
-.dock .app .ico{width:60px;height:60px;border-radius:15px;box-shadow:0 4px 10px -4px rgba(30,34,45,.4), inset 0 0 0 1px rgba(255,255,255,.22)}
+.dock .app .ico{width:56px;height:56px;border-radius:14px;box-shadow:0 4px 10px -4px rgba(30,34,45,.4), inset 0 0 0 1px rgba(255,255,255,.22)}
 .dock .app .lbl{display:none}
 .dock .app{gap:0}
 
@@ -1131,7 +1131,7 @@ const CALLS = [
 ];
 function phoneApp(){
   const rows = CALLS.map(c =>
-    '<div class="callrow">' +
+    '<div class="callrow' + (c.k === "miss" ? " missed" : "") + '">' +
       '<div class="callico ' + (c.k === "miss" ? "miss" : c.k === "out" ? "out" : "") + '">' +
         (c.k === "miss"
           ? '<svg width="17" height="17" viewBox="0 0 24 24"><path d="M6.4 3.2c.6 0 1.1.3 1.3.9l1.4 3c.2.5.1 1.1-.3 1.5l-1.1 1.1c1 2 2.6 3.6 4.6 4.6l1.1-1.1c.4-.4 1-.5 1.5-.3l3 1.4c.6.2.9.7.9 1.3v2.7c0 .9-.8 1.6-1.7 1.5C9.9 19.5 4.5 14.1 3.6 7c-.1-.9.6-1.7 1.5-1.7z" fill="currentColor"/></svg>'
@@ -1160,12 +1160,13 @@ function keypadView(){
 let dialed = "";
 function dialKey(k){ dialed += k; $("dialNum").textContent = dialed; }
 function placeCall(){
-  const name = dialed.includes("4052") || dialed === "" ? "전담 매니저" : "알 수 없는 번호";
-  const num = dialed || MANAGER_NUM;
+  const digits = (dialed || MANAGER_NUM).replace(/[^0-9]/g, "");
+  const name = digits === MANAGER_NUM.replace(/[^0-9]/g, "") || dialed === "" ? "전담 매니저" : "알 수 없는 번호";
+  const num = digits || MANAGER_NUM;
   const el = document.createElement("div");
   el.className = "calling show";
   el.id = "calling";
-  el.innerHTML = '<div class="cphoto" style="background-image:linear-gradient(150deg,#5b6270,#23262e)"></div>' +
+  el.innerHTML = '<div class="cphoto" style="background:linear-gradient(150deg,#5b6270,#23262e);display:grid;place-items:center;font-size:40px;font-weight:700;color:#fff;letter-spacing:-1px">' + (name === "전담 매니저" ? "매" : "?") + '</div>' +
     '<div class="cname">' + name + '</div><div class="cnum">' + num.replace(/(\d{3})(\d{4})(\d{4})/, "$1-$2-$3") + '</div>' +
     '<div class="cstat" id="callStat">연결 중…</div>' +
     '<div class="cbtns"><button class="cbtn end" onclick="endCall()"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 9c-3 0-5.7 1-8 2.8L2.5 9.3C5.4 7 8.6 5.8 12 5.8s6.6 1.2 9.5 3.5L20 11.8C17.7 10 15 9 12 9z" fill="#fff"/></svg></button></div>';
