@@ -6,22 +6,35 @@
 <title>차유찬 아티스트 노트 · FRAMEWORKS</title>
 <style>
   :root {
-    --desk: #161412;
-    --leather: #231c18;
-    --leather-edge: #3a2e26;
-    --paper: #f6f1e6;
-    --paper-line: rgba(145, 130, 108, 0.22);
-    --ink: #221f1c;
-    --muted: #6f665a;
-    --gold: #a88446;
-    --red: #b83232;
-    --postit: #fff3b8;
+    color-scheme: light;
+    --desk-1: #fbfcfe;
+    --desk-2: #eef1f6;
+    --desk-3: #e3e8f0;
+    --cover: #ffffff;
+    --cover-edge: #e3e9f1;
+    --paper: #ffffff;
+    --paper-line: rgba(116, 143, 176, 0.16);
+    --ink: #1b2230;
+    --ink-soft: #38445a;
+    --muted: #6c7a90;
+    --hairline: #e4e9f1;
+    --tint: #f6f8fc;
+    --tint-2: #eef2f8;
+    --gold: #9a7b3f;
+    --gold-2: #b08d4e;
+    --red: #b03a3a;
+    --postit: #fff4bd;
+    --ring-step: 34px;
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
-    background: radial-gradient(circle at top, #25201c 0%, #12100e 100%);
+    background:
+      radial-gradient(90% 55% at 50% -8%, #ffffff 0%, rgba(255,255,255,0) 62%),
+      radial-gradient(120% 80% at 50% 112%, #e7ecf4 0%, rgba(231,236,244,0) 58%),
+      linear-gradient(180deg, var(--desk-1) 0%, var(--desk-2) 52%, var(--desk-3) 100%);
+    background-attachment: fixed;
     color: var(--ink);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
     min-height: 100%;
@@ -38,51 +51,59 @@
     gap: 10px;
   }
 
-  /* Leather Notebook Cover Frame */
+  /* White hard-cover ring binder */
   .notebook-cover {
     flex: 1;
     display: flex;
-    background: var(--leather);
-    border-radius: 10px 18px 18px 10px;
-    padding: 10px 10px 10px 18px;
+    background:
+      linear-gradient(90deg, #e9eef5 0%, #f6f8fb 9%, #ffffff 15%, #ffffff 100%);
+    border-radius: 6px 16px 16px 6px;
+    padding: 12px 12px 12px 22px;
     box-shadow:
-      inset 0 0 0 1px rgba(255,255,255,0.06),
-      0 22px 50px rgba(0,0,0,0.75);
+      inset 0 0 0 1px var(--cover-edge),
+      inset 0 1px 0 #ffffff,
+      0 20px 44px -20px rgba(23, 37, 60, 0.30),
+      0 8px 18px -12px rgba(23, 37, 60, 0.20);
     position: relative;
-    border-left: 8px solid #181310;
   }
-  /* Leather stitch line */
+  /* Soft crease where the spine meets the front board */
   .notebook-cover::before {
     content: "";
     position: absolute;
-    inset: 5px;
-    border: 1px dashed rgba(218, 188, 130, 0.28);
-    border-radius: 8px 14px 14px 8px;
+    top: 10px; bottom: 10px; left: 17px;
+    width: 1px;
+    background: linear-gradient(180deg,
+      rgba(23,37,60,0) 0%,
+      rgba(23,37,60,0.10) 12%,
+      rgba(23,37,60,0.10) 88%,
+      rgba(23,37,60,0) 100%);
     pointer-events: none;
   }
 
-  /* Binder rings on the spine */
+  /* Silver twin rings along the spine (repeats for any page height) */
   .rings {
     position: absolute;
-    left: 4px;
-    top: 38px;
-    bottom: 38px;
-    width: 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 44px;
     z-index: 10;
     pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 16px 7px at 24px 19px, rgba(23, 37, 60, 0.20) 0 66%, rgba(23, 37, 60, 0) 74%),
+      radial-gradient(ellipse 15px 6.5px at 23px 17px,
+        #ffffff 0 42%,
+        #f5f8fb 52%,
+        #c6d0dc 68%,
+        #93a0b0 80%,
+        #cfd8e3 91%,
+        rgba(255, 255, 255, 0) 96%);
+    background-size: 100% var(--ring-step);
+    background-repeat: repeat-y;
   }
-  .ring {
-    width: 22px;
-    height: 10px;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #e5d2aa, #8c6d3b 60%, #4d3a1c);
-    box-shadow: 0 2px 4px rgba(0,0,0,0.6);
-  }
+  .rings .ring { display: none; }
 
-  /* Paper Sheet */
+  /* Stacked white pages */
   .paper-area {
     flex: 1;
     display: flex;
@@ -92,22 +113,43 @@
   .paper-sheet {
     flex: 1;
     background-color: var(--paper);
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 31px,
-      var(--paper-line) 31px,
-      var(--paper-line) 32px
-    );
-    border-radius: 4px 12px 12px 4px;
+    background-image:
+      linear-gradient(90deg, rgba(23, 37, 60, 0.055) 0px, rgba(23, 37, 60, 0.012) 16px, rgba(23, 37, 60, 0) 34px),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        var(--paper-line) 31px,
+        var(--paper-line) 32px
+      );
+    border-radius: 2px 9px 9px 2px;
     box-shadow:
-      inset 14px 0 22px -12px rgba(60, 45, 25, 0.32),
-      4px 0 0 #e5decb,
-      7px 0 0 #d5ccb6;
+      3px 0 0 -1px #f1f4f9,
+      6px 0 0 -1px #e5eaf1,
+      inset 0 1px 0 #ffffff,
+      inset 0 0 0 1px rgba(226, 232, 240, 0.85);
     overflow: hidden;
     position: relative;
     min-height: 550px;
     touch-action: pan-y;
+  }
+  /* Punched binder holes down the left edge, aligned to the rings */
+  .paper-sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 11px 18px, rgba(23, 37, 60, 0.18) 0 2px, rgba(23, 37, 60, 0.10) 2px 4.6px, rgba(23, 37, 60, 0) 5.4px),
+      radial-gradient(circle at 11px 17px,
+        #8e9baa 0 4.2px,
+        #aab5c2 4.2px 5.2px,
+        #ffffff 5.3px 6.4px,
+        #eef1f6 6.5px 7.4px,
+        rgba(255, 255, 255, 0) 7.6px);
+    background-size: 100% var(--ring-step);
+    background-repeat: repeat-y;
   }
 
   /* Side Index Tabs sticking out */
@@ -122,29 +164,32 @@
   .stab {
     writing-mode: vertical-rl;
     text-orientation: upright;
-    background: #3b3129;
-    color: #cfc3ae;
-    border: none;
+    background: linear-gradient(180deg, #ffffff 0%, #f2f5fa 100%);
+    color: #5c6b80;
+    border: 1px solid var(--hairline);
+    border-left: none;
     border-radius: 0 8px 8px 0;
     padding: 10px 5px;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
     cursor: pointer;
-    box-shadow: 2px 2px 6px rgba(0,0,0,0.35);
-    transition: transform 0.15s;
+    box-shadow: 2px 2px 5px rgba(23, 37, 60, 0.07);
+    transition: transform 0.15s, background 0.15s, color 0.15s;
   }
   .stab.active {
-    background: #daba82;
-    color: #1f1a16;
+    background: linear-gradient(180deg, var(--gold-2) 0%, #96763f 100%);
+    color: #ffffff;
+    border-color: #96763f;
     transform: translateX(3px);
+    box-shadow: 2px 3px 8px rgba(150, 118, 63, 0.32);
   }
 
   .book-page {
     display: none;
     flex-direction: column;
     gap: 13px;
-    padding: 18px 16px 20px 22px;
+    padding: 18px 16px 20px 26px;
     min-height: 550px;
   }
   .book-page.active {
@@ -163,15 +208,30 @@
     100% { opacity: 1; transform: rotateY(0) translateX(0); }
   }
 
+  /* Cover page: clean front board, not a ruled sheet */
+  .book-page[data-page="0"] {
+    background:
+      radial-gradient(120% 60% at 50% 0%, #ffffff 0%, rgba(255,255,255,0) 60%),
+      linear-gradient(165deg, #fdfeff 0%, #f4f8fc 58%, #edf2f9 100%);
+    box-shadow:
+      inset 0 0 0 1px #e7edf5,
+      inset 0 0 0 7px #ffffff,
+      inset 0 0 0 8px #edf2f8;
+    margin: 10px 8px 10px 22px;
+    padding: 22px 20px 24px 22px;
+    border-radius: 3px 8px 8px 3px;
+  }
+
   .note-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
     padding-bottom: 6px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     color: var(--muted);
+    letter-spacing: 0.04em;
   }
   .note-title {
     font-family: 'Hahmlet', serif;
@@ -179,24 +239,27 @@
     font-weight: 800;
     color: var(--ink);
     margin: 0;
+    letter-spacing: -0.01em;
   }
   .handwriting {
     font-family: 'Nanum Pen', 'Gaegu', cursive, sans-serif;
     font-size: 18px;
-    color: #2f2a24;
+    color: #2f3a4c;
   }
 
   /* Polaroid photo with masking tape */
   .polaroid {
     align-self: center;
-    background: #fffdf8;
+    background: #ffffff;
     padding: 10px 10px 24px;
-    box-shadow: 0 8px 20px rgba(45, 35, 20, 0.22);
+    box-shadow:
+      0 12px 24px -12px rgba(23, 37, 60, 0.35),
+      0 3px 8px rgba(23, 37, 60, 0.08);
     transform: rotate(-1.5deg);
     position: relative;
     width: 210px;
     text-align: center;
-    border: 1px solid #e6dfd0;
+    border: 1px solid #e6ebf2;
   }
   .polaroid::before {
     content: "";
@@ -204,20 +267,21 @@
     top: -10px; left: 50%;
     transform: translateX(-50%) rotate(2deg);
     width: 68px; height: 20px;
-    background: rgba(218, 188, 130, 0.55);
-    border-left: 1px dashed rgba(150,120,70,0.4);
-    border-right: 1px dashed rgba(150,120,70,0.4);
+    background: rgba(198, 210, 226, 0.55);
+    border-left: 1px dashed rgba(120, 140, 165, 0.45);
+    border-right: 1px dashed rgba(120, 140, 165, 0.45);
+    box-shadow: 0 1px 2px rgba(23, 37, 60, 0.08);
   }
   .polaroid img {
     width: 100%; height: 190px;
     object-fit: cover; display: block;
-    border: 1px solid #ddd4c3;
+    border: 1px solid #e9eef5;
   }
   .polaroid-cap {
     margin-top: 8px;
     font-family: 'Nanum Pen', cursive, sans-serif;
     font-size: 17px;
-    color: #3a332b;
+    color: #33405a;
   }
 
   /* Cover TOC */
@@ -231,18 +295,20 @@
     font-weight: 800;
     transform: rotate(-4deg);
     border-radius: 4px;
+    background: rgba(255, 255, 255, 0.55);
   }
   .toc-list {
     display: flex; flex-direction: column; gap: 6px;
-    background: rgba(255,255,255,0.45);
-    border: 1px solid rgba(120, 105, 85, 0.25);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--hairline);
     border-radius: 8px;
     padding: 10px 12px;
+    box-shadow: 0 1px 0 #ffffff inset, 0 6px 14px -12px rgba(23, 37, 60, 0.35);
   }
   .toc-row {
     display: flex; justify-content: space-between; align-items: center;
     padding: 5px 2px;
-    border-bottom: 1px dashed rgba(120,105,85,0.25);
+    border-bottom: 1px dashed #dde4ee;
     font-size: 13px; font-weight: 600; cursor: pointer;
   }
   .toc-row:last-child { border-bottom: none; }
@@ -253,22 +319,22 @@
   }
   .mini-prof img {
     width: 74px; height: 84px; object-fit: cover;
-    border: 4px solid #fffdf8;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    border: 4px solid #ffffff;
+    box-shadow: 0 6px 14px -6px rgba(23, 37, 60, 0.40), 0 0 0 1px #e6ebf2;
     transform: rotate(-2deg);
     cursor: zoom-in;
   }
   .kv-paper {
     display: flex; flex-direction: column; gap: 7px;
-    background: rgba(255,255,255,0.5);
+    background: var(--tint);
     padding: 10px 12px;
     border-radius: 8px;
-    border: 1px solid rgba(120,105,85,0.22);
+    border: 1px solid var(--hairline);
   }
   .kv {
     display: flex; justify-content: space-between; gap: 8px;
     font-size: 12.8px;
-    border-bottom: 1px dashed rgba(120,105,85,0.22);
+    border-bottom: 1px dashed #dde4ee;
     padding-bottom: 6px;
   }
   .kv:last-child { border-bottom: none; padding-bottom: 0; }
@@ -279,19 +345,20 @@
   .postit {
     background: var(--postit);
     padding: 12px 14px;
-    box-shadow: 2px 4px 10px rgba(0,0,0,0.15);
+    box-shadow: 0 8px 16px -10px rgba(23, 37, 60, 0.35), 0 1px 2px rgba(23, 37, 60, 0.10);
     transform: rotate(0.7deg);
     font-size: 12.8px;
     line-height: 1.55;
-    border-top: 8px solid rgba(224, 198, 90, 0.55);
+    border-top: 8px solid rgba(228, 202, 92, 0.45);
+    color: #3a3418;
   }
 
   /* Schedule & Notes */
   .list-col { display: flex; flex-direction: column; gap: 8px; }
   .sched-item {
     display: flex; align-items: flex-start; gap: 9px;
-    background: rgba(255,255,255,0.62);
-    border: 1px solid rgba(120,105,85,0.25);
+    background: var(--tint);
+    border: 1px solid var(--hairline);
     padding: 9px 10px;
     border-radius: 8px;
     cursor: pointer;
@@ -303,43 +370,53 @@
     border: 2px solid var(--ink); flex-shrink: 0; margin-top: 2px;
     display: flex; align-items: center; justify-content: center;
     font-size: 11px; font-weight: 800;
+    background: #ffffff;
   }
-  .sched-item.done .sched-check { background: var(--ink); color: var(--paper); }
+  .sched-item.done .sched-check { background: var(--ink); color: #ffffff; }
   .sched-time { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 700; color: var(--gold); }
   .sched-tag {
     font-size: 10px; padding: 1px 6px; border-radius: 4px;
-    background: rgba(0,0,0,0.08); color: var(--muted); font-weight: 700;
+    background: #e8edf4; color: #5a6a80; font-weight: 700;
   }
-  .sched-tag.secret { background: rgba(184,50,50,0.14); color: var(--red); }
+  .sched-tag.secret { background: rgba(176, 58, 58, 0.10); color: var(--red); }
   .sched-title { font-size: 13px; font-weight: 700; margin-top: 2px; }
   .sched-loc { font-size: 11.5px; color: var(--muted); }
   .del-mini { background: none; border: none; color: var(--muted); font-size: 13px; cursor: pointer; }
 
   .add-row {
     display: flex; flex-direction: column; gap: 6px;
-    padding-top: 8px; border-top: 1px dashed rgba(120,105,85,0.3);
+    padding-top: 8px; border-top: 1px dashed #d7dfea;
   }
   .add-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   input, select, textarea {
-    width: 100%; background: rgba(255,255,255,0.78);
-    border: 1px solid rgba(120,105,85,0.35);
+    width: 100%; background: #ffffff;
+    border: 1px solid #dbe3ee;
     border-radius: 7px; color: var(--ink);
     padding: 8px 9px; font-size: 12.5px; font-family: inherit;
   }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #b9c6d8;
+    box-shadow: 0 0 0 3px rgba(154, 123, 63, 0.12);
+  }
   .btn-ink {
-    background: var(--ink); color: var(--paper); border: none;
+    background: var(--ink); color: #ffffff; border: none;
     border-radius: 7px; padding: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 14px -10px rgba(23, 37, 60, 0.8);
   }
 
   /* Contract & ID */
   .doc-img {
     width: 100%; border-radius: 6px;
-    border: 1px solid rgba(120,105,85,0.35);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    border: 1px solid #dfe6ef;
+    box-shadow:
+      0 12px 24px -14px rgba(23, 37, 60, 0.45),
+      0 0 0 6px #ffffff;
     cursor: zoom-in;
+    background: #ffffff;
   }
   .penalty-note {
-    background: rgba(184, 50, 50, 0.09);
+    background: rgba(176, 58, 58, 0.06);
     border-left: 3px solid var(--red);
     padding: 10px 12px;
     font-size: 12.5px;
@@ -349,52 +426,54 @@
   /* Notes */
   .note-item {
     display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
-    background: rgba(255,255,255,0.62);
+    background: var(--tint);
     padding: 9px 11px; border-radius: 6px;
     font-size: 12.5px; line-height: 1.5;
     border-left: 3px solid var(--gold);
+    border-top: 1px solid #ffffff;
+    border-right: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
   }
   .note-item.warn {
-    background: rgba(184, 50, 50, 0.08);
+    background: rgba(176, 58, 58, 0.055);
     border-left-color: var(--red);
   }
 
   /* Bottom Bar */
   .book-nav {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    background: #221c18;
-    border: 1px solid rgba(218, 188, 130, 0.28);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--hairline);
     border-radius: 12px;
     padding: 8px 12px;
-    color: #e6dcc8;
+    color: var(--ink-soft);
+    box-shadow: 0 10px 22px -18px rgba(23, 37, 60, 0.55);
   }
   .nav-btn {
-    background: rgba(218,188,130,0.16);
-    color: #e8cfa0;
-    border: 1px solid rgba(218,188,130,0.3);
+    background: #f2f5fa;
+    color: #33415a;
+    border: 1px solid #dde4ee;
     border-radius: 8px;
     padding: 8px 13px;
     font-size: 12.5px; font-weight: 700; cursor: pointer;
   }
-  .nav-btn:disabled { opacity: 0.3; cursor: default; }
-  .page-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #e8cfa0; font-weight: 700; }
+  .nav-btn:disabled { opacity: 0.35; cursor: default; }
+  .page-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--gold); font-weight: 700; }
 
   .lightbox {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+    position: fixed; inset: 0; background: rgba(18, 26, 40, 0.86);
+    backdrop-filter: blur(3px);
     display: none; align-items: center; justify-content: center;
     padding: 16px; z-index: 99;
   }
   .lightbox.open { display: flex; }
-  .lightbox img { max-width: 100%; max-height: 92vh; border-radius: 8px; }
+  .lightbox img { max-width: 100%; max-height: 92vh; border-radius: 8px; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="notebook-cover">
-    <div class="rings">
-      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-    </div>
+    <div class="rings" aria-hidden="true"></div>
 
     <div class="paper-area">
       <div id="bookViewport" class="paper-sheet">
