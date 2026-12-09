@@ -208,7 +208,7 @@ body:before{
 
 /* ============ LOCK ============ */
 #lock{z-index:22;color:#fff;justify-content:flex-start}
-.lock-inner{display:flex;flex-direction:column;height:100%;padding:80px 0 26px;will-change:transform,opacity}
+.lock-inner{display:flex;flex-direction:column;height:100%;padding:80px 0 30px;will-change:transform,opacity}
 #lock.dragging .lock-inner{transition:none}
 #lock.spring .lock-inner{transition:transform .42s cubic-bezier(.3,.75,0,1),opacity .3s}
 #lock.gone{opacity:0;pointer-events:none}
@@ -308,8 +308,9 @@ body:before{
 }
 .dock{
   margin:auto 14px 0;padding:11px 12px;border-radius:32px;display:grid;grid-template-columns:repeat(4,1fr);
-  background:rgba(255,255,255,.45);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);
-  border:1px solid rgba(255,255,255,.6);
+  background:rgba(255,255,255,.42);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 10px 26px -18px rgba(40,46,60,.45), inset 0 1px 0 rgba(255,255,255,.9);
 }
 .dock .app .ico{box-shadow:0 4px 10px -4px rgba(30,34,45,.4), inset 0 0 0 1px rgba(255,255,255,.22)}
 .dock .app .lbl{display:none}
@@ -426,7 +427,7 @@ body:before{
 .photos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px}
 .ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:#ddd;cursor:pointer}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.ph .sh{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:8px;font-size:6.4px;line-height:1.3;letter-spacing:-.1px}
+.ph .sh{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:8px;font-size:6.4px;line-height:1.3;letter-spacing:-.1px;overflow:hidden}
 .ph.section{grid-column:span 3;aspect-ratio:auto;padding:16px 6px 6px;font-size:12px;color:#8a8f99;font-weight:600}
 .viewer{position:absolute;inset:0;z-index:58;background:#000;display:none;flex-direction:column;color:#fff}
 .viewer.show{display:flex;animation:appIn .22s ease both}
@@ -923,6 +924,11 @@ function lockPhone(){
   };
   lockEl.addEventListener("pointerup", end);
   lockEl.addEventListener("pointercancel", end);
+  lockEl.addEventListener("click", (e) => {
+    if (unlocked) return;
+    if (e.target.closest(".notif") || e.target.closest(".lbtn")) return;
+    unlock();
+  });
 })();
 
 /* ---------------- app open / close ---------------- */
@@ -1190,20 +1196,27 @@ const PHOTOS = [
   {shot:"memo", cap:"메모 캡처 · 대기실"}
 ];
 function shotHTML(kind, big){
-  const F = big ? "" : "font-size:5.6px;padding:5px;";
-  if (kind === "map") return '<div class="sh" style="background:#eef2e9;' + F + 'color:#33403a">' +
-    '<div style="position:absolute;inset:0;background:repeating-linear-gradient(48deg,transparent 0 9px,#dfe6da 9px 10px),repeating-linear-gradient(-18deg,transparent 0 14px,#e6ece2 14px 15px)"></div>' +
-    '<div style="position:relative;align-self:center;margin-top:auto;margin-bottom:auto;background:#fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);width:14px;height:14px;box-shadow:0 2px 4px rgba(0,0,0,.25)"></div>' +
-    '<div style="position:relative;margin-top:auto;background:#fff;border-radius:3px;padding:3px 4px;font-weight:700;font-size:' + (big ? "11px" : "5.6px") + '">연남 · 골목 안 22시 이후</div></div>';
-  if (kind === "shop") return '<div class="sh" style="background:#fff;' + F + 'color:#222">' +
-    '<div style="font-size:' + (big ? "11px" : "5.8px") + ';font-weight:700;margin-bottom:4px">생일 선물 후보</div>' +
-    ['손편지 + 향수 (우드)','만년필 · 이니셜 각인','찻집 다과 세트','카페라떼 머그'].map((t, i) =>
-      '<div style="display:flex;justify-content:space-between;border-top:1px solid #eee;padding:' + (big ? "7px" : "2px") + ' 0;font-size:' + (big ? "12px" : "5.6px") + '">' + t + '<span style="color:#888">' + ["₩128,000","₩89,000","₩46,000","₩18,000"][i] + '</span></div>').join("") +
-    '</div>';
-  return '<div class="sh" style="background:#fffdf3;' + F + 'color:#3a352a;font-family:Nanum Pen,Gaegu,sans-serif">' +
-    '<div style="font-weight:700;font-size:' + (big ? "12px" : "6px") + ';margin-bottom:4px">메모 · 지우지 말 것</div>' +
-    '· 3조 다시 읽지 않기<br>· 대기실 문 잠그기<br>· 이름 부르지 않기<br>· …늦으면 안 됨<br>· 웃지 않기 (못 참음)' +
-    '</div>';
+  const S = big ? 1 : 0.36;
+  const px = (n) => (n * (big ? 1 : 0.36)).toFixed(1) + "px";
+  const chrome = '<div style="height:' + (big ? 26 : 11) + 'px;background:#f4f4f6;display:flex;align-items:center;padding:0 ' + (big ? 12 : 5) + 'px;font-size:' + (big ? 10 : 4.6) + 'px;color:#6b7280;font-weight:600;border-bottom:1px solid #e6e6ea">9:41<span style="margin-left:auto">5G ▮</span></div>';
+  if (kind === "map") return '<div class="sh" style="background:#fff;padding:0;display:flex;flex-direction:column">' + chrome +
+    '<div style="flex:1;position:relative;background:#e9efe4;overflow:hidden">' +
+      '<div style="position:absolute;left:-10%;right:-10%;top:34%;height:' + (big ? 8 : 3) + 'px;background:#fff"></div>' +
+      '<div style="position:absolute;top:-10%;bottom:-10%;left:38%;width:' + (big ? 8 : 3) + 'px;background:#fff"></div>' +
+      '<div style="position:absolute;left:50%;top:46%;width:' + (big ? 16 : 6) + 'px;height:' + (big ? 16 : 6) + 'px;border-radius:50%;background:#ff3b30;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,59,48,.2)"></div>' +
+      '<div style="position:absolute;left:6%;right:6%;bottom:6%;background:rgba(255,255,255,.96);border-radius:' + (big ? 10 : 4) + 'px;padding:' + (big ? 10 : 4) + 'px ' + (big ? 12 : 5) + 'px;font-size:' + (big ? 13 : 5.4) + 'px;color:#222;font-weight:600;line-height:1.35">연남 · 골목 안<br><span style="color:#8a8f99;font-weight:400">22시 이후 손님 없음</span></div>' +
+    '</div></div>';
+  if (kind === "shop") return '<div class="sh" style="background:#fff;padding:0;display:flex;flex-direction:column">' + chrome +
+    '<div style="flex:1;padding:' + (big ? 14 : 5) + 'px ' + (big ? 16 : 6) + 'px;overflow:hidden">' +
+      '<div style="font-size:' + (big ? 13 : 5.6) + 'px;font-weight:700;margin-bottom:' + (big ? 8 : 3) + 'px">생일 선물 후보</div>' +
+      [["손편지 + 향수 (우드)","₩128,000"],["만년필 · 각인","₩89,000"],["찻집 다과 세트","₩46,000"],["카페라떼 머그","₩18,000"]].map(x =>
+        '<div style="display:flex;justify-content:space-between;border-top:1px solid #eee;padding:' + (big ? 8 : 2.6) + 'px 0;font-size:' + (big ? 12 : 5.2) + 'px">' + x[0] + '<span style="color:#8a8f99">' + x[1] + '</span></div>').join("") +
+    '</div></div>';
+  return '<div class="sh" style="background:#fff;padding:0;display:flex;flex-direction:column">' + chrome +
+    '<div style="flex:1;background:#fffdf3;padding:' + (big ? 16 : 6) + 'px ' + (big ? 18 : 7) + 'px;font-family:Nanum Pen,Gaegu,sans-serif;color:#3a352a;font-size:' + (big ? 14 : 6) + 'px;line-height:1.75">' +
+      '<div style="font-weight:700;margin-bottom:' + (big ? 8 : 3) + 'px">메모 · 지우지 말 것</div>' +
+      '· 3조 다시 읽지 않기<br>· 대기실 문 잠그기<br>· 이름 부르지 않기<br>· 늦으면 안 됨<br>· 웃지 않기 (못 참음)' +
+    '</div></div>';
 }
 function photosApp(){
   const cells = PHOTOS.map((p, i) =>
@@ -1540,24 +1553,25 @@ function settingsRoot(){ settingsPage = "root"; rerender(); }
 
 /* ---------------- weather ---------------- */
 function weatherApp(){
-  const hours = [["지금","2°","☀"],["19시","1°","☀"],["20시","0°","☾"],["21시","0°","☾"],["22시","−1°","☾"],["23시","−2°","☾"]];
-  const days = [["오늘","☀","3°","−6°"],["목","☀","4°","−3°"],["금","⛅","2°","−4°"],["토","☃","−1°","−8°"],["일","☀","0°","−7°"],["월","⛅","1°","−5°"],["화","☀","3°","−4°"]];
+  const hours = [["지금","2°","맑음"],["19시","1°","맑음"],["20시","0°","맑음"],["21시","0°","구름"],["22시","−1°","구름"],["23시","−2°","맑음"]];
+  const days = [["오늘","3°","−6°","맑음"],["목","4°","−3°","맑음"],["금","2°","−4°","구름"],["토","−1°","−8°","눈"],["일","0°","−7°","맑음"],["월","1°","−5°","구름"],["화","3°","−4°","맑음"]];
   return '<div class="appbar dark" style="background:transparent;border:0"><div class="appbar-title" style="opacity:0">날씨</div></div>' +
     '<div class="app-body weather" style="margin-top:-58px;padding-top:58px">' +
       '<div class="wcity">서울</div>' +
       '<div class="wtemp">2°</div>' +
       '<div class="wdesc">맑음</div>' +
       '<div class="whilo">최고 3° · 최저 −6°</div>' +
-      '<div class="wcard"><div style="font-size:11px;opacity:.7">맑은 하늘 · 바람 2m/s · 습도 38%</div>' +
-        '<div class="whours">' + hours.map(h => '<div>' + h[0] + '<b>' + h[1] + '</b><span style="display:block;font-size:11px;margin-top:3px;opacity:.8">' + h[2] + '</span></div>').join("") + '</div></div>' +
-      '<div class="wcard"><div style="font-size:11px;opacity:.7;margin-bottom:2px">10일 예보</div>' +
-        days.map(d => '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid rgba(255,255,255,.08);font-size:13px">' +
-          '<span style="width:36px;opacity:.85">' + d[0] + '</span><span style="width:22px">' + d[1] + '</span>' +
-          '<span style="margin-left:auto;opacity:.55;font-variant-numeric:tabular-nums">' + d[3] + '</span>' +
-          '<span style="width:74px;height:4px;border-radius:2px;background:linear-gradient(90deg,#7fb6ff,#ffd60a);opacity:.65;margin:0 8px"></span>' +
-          '<span style="font-variant-numeric:tabular-nums">' + d[2] + '</span></div>').join("") + '</div>' +
-      '<div class="wcard" style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11px;opacity:.7">미세먼지</div><div style="font-size:17px;font-weight:600;margin-top:3px">보통 · 32㎍</div></div><div style="font-size:11px;opacity:.7;text-align:right">대기실 창문 닫기<br>권장</div></div>' +
-      '<div class="wcard" style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11px;opacity:.7">일몰</div><div style="font-size:17px;font-weight:600;margin-top:3px">17:12</div></div><div style="font-size:11px;opacity:.7;text-align:right">대기실 조명<br>17:30 점등</div></div>' +
+      '<div class="wcard"><div style="font-size:11px;opacity:.72">맑은 하늘 · 바람 2m/s · 습도 38%</div>' +
+        '<div class="whours">' + hours.map(h => '<div>' + h[0] + '<b>' + h[1] + '</b><span style="display:block;font-size:9.5px;margin-top:3px;opacity:.7">' + h[2] + '</span></div>').join("") + '</div></div>' +
+      '<div class="wcard"><div style="font-size:11px;opacity:.72;margin-bottom:2px">10일 예보</div>' +
+        days.map(d => '<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13px">' +
+          '<span style="width:34px;opacity:.85">' + d[0] + '</span>' +
+          '<span style="width:30px;font-size:11px;opacity:.72">' + d[3] + '</span>' +
+          '<span style="margin-left:auto;opacity:.6;font-variant-numeric:tabular-nums">' + d[2] + '</span>' +
+          '<span style="width:80px;height:5px;border-radius:3px;background:linear-gradient(90deg,#7fb6ff,#ffd60a);opacity:.75;margin:0 8px"></span>' +
+          '<span style="font-variant-numeric:tabular-nums">' + d[1] + '</span></div>').join("") + '</div>' +
+      '<div class="wcard" style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11px;opacity:.72">미세먼지</div><div style="font-size:17px;font-weight:600;margin-top:3px">보통 · 32㎍</div></div><div style="font-size:11px;opacity:.72;text-align:right">대기실 창문 닫기<br>권장</div></div>' +
+      '<div class="wcard" style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:11px;opacity:.72">일몰</div><div style="font-size:17px;font-weight:600;margin-top:3px">17:12</div></div><div style="font-size:11px;opacity:.72;text-align:right">대기실 조명<br>17:30 점등</div></div>' +
     '</div>';
 }
 
@@ -1600,15 +1614,15 @@ function cameraApp(){
       '<div style="position:absolute;inset:0;background:radial-gradient(60% 45% at 26% 18%,#3c424e 0%,#181c24 46%,#0a0c10 100%)"></div>' +
       '<div style="position:absolute;left:8%;top:0;width:34%;height:100%;background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,0) 72%);filter:blur(6px)"></div>' +
       '<div style="position:absolute;right:-10%;bottom:8%;width:70%;height:38%;background:radial-gradient(50% 60% at 50% 50%,rgba(255,214,150,.18),transparent 70%);filter:blur(10px)"></div>' +
-      '<div style="position:absolute;left:34%;top:52%;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,240,210,.55),rgba(255,200,140,.12) 60%,transparent 72%);filter:blur(2px)"></div>' +
+      '<div style="position:absolute;left:30%;top:58%;width:150px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,225,180,.22),transparent 72%);filter:blur(8px)"></div>' +
       '<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:33.33% 33.33%"></div>' +
       '<div style="position:absolute;left:0;right:0;top:64px;text-align:center;font-size:11px;color:rgba(255,255,255,.65);letter-spacing:.2em">PHOTO · 1x</div>' +
-      '<div style="position:absolute;left:0;right:0;bottom:52px;display:flex;justify-content:center;align-items:center;gap:40px">' +
+      '<div style="position:absolute;left:0;right:0;bottom:66px;display:flex;justify-content:center;align-items:center;gap:40px">' +
         '<div style="width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.16);display:grid;place-items:center;color:#fff;font-size:16px" onclick="toast(\'사진 앱으로\')">🖼</div>' +
         '<button onclick="shutter()" style="width:78px;height:78px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.22);cursor:pointer"></button>' +
         '<div style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;color:#fff;font-size:15px" onclick="toast(\'전면 카메라\')">⟳</div>' +
       '</div>' +
-      '<div style="position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:26px;font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.12em">' +
+      '<div style="position:absolute;left:0;right:0;bottom:34px;display:flex;justify-content:center;gap:26px;font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.12em">' +
         '<span>비디오</span><span style="color:#ffd60a;font-weight:700">사진</span><span>인물사진</span></div>' +
     '</div>';
 }
@@ -1684,6 +1698,7 @@ function healthApp(){
       '</div>' +
       bar("수면","4시간 12분","어젯밤") +
       '<div style="margin:0 16px 12px;background:#fff;border-radius:16px;padding:14px 16px">' +
+        '<div style="font-size:12px;color:#8a8f99;font-weight:600;margin-bottom:8px">수면 시간 · 이번 주</div>' +
         '<div style="display:flex;gap:4px;align-items:flex-end;height:54px">' + [30,52,44,66,38,22,58].map(h => '<i style="flex:1;height:' + h + '%;background:linear-gradient(180deg,#7d7aff,#5e5ce6);border-radius:3px"></i>').join("") + '</div>' +
         '<div style="display:flex;justify-content:space-between;font-size:9px;color:#a3a8b1;margin-top:6px">' + ["월","화","수","목","금","토","일"].map(d => '<span>' + d + '</span>').join("") + '</div>' +
       '</div>' +
