@@ -948,8 +948,8 @@ function goHomePage(p, animate){
     if (!down) return;
     const dx = e.clientX - sx, dy = e.clientY - sy;
     if (!axis) {
-      if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
-      axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      axis = Math.abs(dy) > Math.abs(dx) * 2.2 ? "y" : "x";
       if (axis === "y") { down = false; goHomePage(homePage, true); return; }
       pages.classList.add("dragging");
     }
@@ -1450,8 +1450,8 @@ function closeViewer(){ $("viewer").classList.remove("show"); screenEl.dataset.s
     if (!st) { down = false; return; }
     const ax = e.clientX - sx, ay = e.clientY - sy;
     if (!axis) {
-      if (Math.abs(ax) < 7 && Math.abs(ay) < 7) return;
-      axis = Math.abs(ax) > Math.abs(ay) ? "x" : "y";
+      if (Math.abs(ax) < 8 && Math.abs(ay) < 8) return;
+      axis = Math.abs(ay) > Math.abs(ax) * 2.2 ? "y" : "x";
       if (axis === "y") { down = false; st.style.transition = ""; st.style.transform = ""; st.style.opacity = ""; return; }
     }
     if (axis !== "x") return;
