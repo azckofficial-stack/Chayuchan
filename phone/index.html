@@ -207,7 +207,8 @@ body:before{
 .layer.off{display:none}
 
 /* ============ LOCK ============ */
-#lock{z-index:22;color:#fff;justify-content:flex-start}
+#lock{z-index:22;color:#fff;justify-content:flex-start;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+#lock.dragging{cursor:grabbing}
 .lock-inner{display:flex;flex-direction:column;height:100%;padding:72px 0 42px;will-change:transform,opacity}
 #lock.dragging .lock-inner{transition:none}
 #lock.spring .lock-inner{transition:transform .42s cubic-bezier(.3,.75,0,1),opacity .3s}
@@ -249,11 +250,13 @@ body:before{
 .lbtn:active{transform:scale(.94);background:rgba(255,255,255,.3)}
 .lbtn.on{background:#fff;color:#111}
 .hint{
-  position:relative;left:0;right:0;margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:7px;
-  font-size:12px;font-weight:600;letter-spacing:.02em;opacity:.85;pointer-events:auto;cursor:pointer;
-  animation:hintPulse 2.6s ease-in-out infinite;flex:0 0 auto;
+  position:relative;left:0;right:0;margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;letter-spacing:.02em;pointer-events:none;flex:0 0 auto;
 }
-@keyframes hintPulse{0%,100%{opacity:.5;transform:translateY(3px)}45%{opacity:.95;transform:translateY(-2px)}}
+.hint svg{animation:hintArrow 1.9s cubic-bezier(.45,0,.55,1) infinite}
+.hint span{opacity:.85;animation:hintPulse 2.6s ease-in-out infinite}
+@keyframes hintArrow{0%,100%{transform:translateY(2px);opacity:.5}50%{transform:translateY(-5px);opacity:1}}
+@keyframes hintPulse{0%,100%{opacity:.55;transform:translateY(1px)}45%{opacity:.95;transform:translateY(-1px)}}
 
 /* face id */
 .faceid{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(6,7,10,.42);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .22s}
@@ -750,13 +753,13 @@ body:before{
               <button class="lbtn" id="btnTorch" aria-label="손전등" onclick="toggleTorch()">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2h6v3H9zM8 6h8l-2 5v11h-4V11z"/></svg>
               </button>
-              <button class="lbtn" id="btnCam" aria-label="카메라" onclick="openApp('photos')">
+              <button class="lbtn" id="btnCam" aria-label="카메라" onclick="lockCamera()">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M9 4l-1.4 2H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-3.6L15 4z"/><circle cx="12" cy="13" r="3.6" fill="#1a1a1a"/></svg>
               </button>
             </div>
-            <div class="hint" onclick="unlock()">
+            <div class="hint">
               <svg width="15" height="9" viewBox="0 0 16 10" fill="none"><path d="M1 8l7-6 7 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <span>밀어서 잠금 해제</span>
+              <span>위로 밀어서 잠금 해제</span>
             </div>
           </div>
         </section>
@@ -1066,37 +1069,51 @@ function lockPhone(){
   $("lockInner").style.transform = "";
 }
 
-/* drag up to unlock */
+function lockCamera(){
+  if (unlocked) { openApp("photos"); return; }
+  toast("위로 밀어서 잠금 해제한 뒤 카메라를 열 수 있어요");
+}
+
+/* drag up to unlock — a tap alone never unlocks */
 (function(){
-  let sy = 0, dy = 0, dragging = false;
+  const THRESH = 55;        // px of upward travel needed
+  const FLICK_V = -0.5;     // px/ms upward speed that counts as a flick
   const inner = $("lockInner");
+  let sy = 0, dy = 0, dragging = false, t0 = 0;
+
+  const isLocked = () => !unlocked && !lockEl.classList.contains("off") && !lockEl.classList.contains("gone");
+
   lockEl.addEventListener("pointerdown", (e) => {
-    if (!lockEl.classList.contains("off") && !unlocked) {
-      dragging = true; sy = e.clientY; dy = 0;
-      lockEl.classList.add("dragging");
-      lockEl.classList.remove("spring");
-    }
+    if (!isLocked()) return;
+    /* notifications and the two bottom buttons keep their own tap */
+    if (e.target.closest(".notif, .lbtn")) return;
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+    dragging = true; sy = e.clientY; dy = 0; t0 = performance.now();
+    lockEl.classList.add("dragging");
+    lockEl.classList.remove("spring");
+    try { lockEl.setPointerCapture(e.pointerId); } catch(_) {}
   });
+
   lockEl.addEventListener("pointermove", (e) => {
     if (!dragging) return;
     dy = e.clientY - sy;
-    if (dy < 0) inner.style.transform = "translateY(" + dy * 0.72 + "px)";
-  });
+    if (dy < 0) inner.style.transform = "translateY(" + Math.max(-170, dy * 0.72) + "px)";
+    else inner.style.transform = "translateY(" + Math.min(18, dy * 0.18) + "px)";
+    if (e.cancelable) e.preventDefault();
+  }, { passive: false });
+
   const end = () => {
     if (!dragging) return;
     dragging = false;
     lockEl.classList.remove("dragging");
     lockEl.classList.add("spring");
-    if (dy < -68) unlock();
-    else inner.style.transform = "";
+    const dt = Math.max(1, performance.now() - t0);
+    const flick = (dy / dt) < FLICK_V && dy < -16;
+    if (dy <= -THRESH || flick) { inner.style.transform = ""; unlock(); }
+    else { inner.style.transform = ""; }   // spring back
   };
   lockEl.addEventListener("pointerup", end);
   lockEl.addEventListener("pointercancel", end);
-  lockEl.addEventListener("click", (e) => {
-    if (unlocked) return;
-    if (e.target.closest(".notif") || e.target.closest(".lbtn")) return;
-    unlock();
-  });
 })();
 
 /* ---------------- app open / close ---------------- */
@@ -1121,7 +1138,7 @@ function rerender(){
   afterApp(keep);
 }
 $("homebar").addEventListener("click", () => { if (currentApp) closeApp(); });
-$("power").addEventListener("click", () => { if (unlocked) lockPhone(); else unlock(); });
+$("power").addEventListener("click", () => { if (unlocked) lockPhone(); });   /* side button locks; only a swipe unlocks */
 
 /* swipe up from bottom edge to go home */
 (function(){
@@ -2109,7 +2126,7 @@ const RENDER = {
 };
 /* idcard / contract are opened from wallet; make them behave like apps */
 function openApp(id){
-  if (!unlocked) { unlock(); return; }
+  if (!unlocked) { toast("위로 밀어서 잠금 해제해야 열 수 있어요"); return; }
   if (currentApp === id) return;
   currentApp = id;
   screenEl.dataset.sb = APP_SB[id] || "dark";
