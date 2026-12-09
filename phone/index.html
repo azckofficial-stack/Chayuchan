@@ -264,7 +264,14 @@ body:before{
 /* ============ HOME ============ */
 #home{z-index:12;padding:64px 0 30px;transform:scale(.94);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.3,.8,0,1),opacity .32s}
 #home.show{transform:none;opacity:1;pointer-events:auto}
-.home-scroll{flex:1;min-height:0;overflow:hidden;padding:0 22px;display:flex;flex-direction:column}
+.home-scroll{flex:1;min-height:0;display:flex;flex-direction:column}
+.home-pages{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;overscroll-behavior:contain}
+.home-pages.dragging{cursor:grabbing}
+.home-track{display:flex;width:200%;height:100%;will-change:transform}
+.home-page{width:50%;flex:0 0 50%;min-width:0;box-sizing:border-box;padding:0 22px;display:flex;flex-direction:column}
+.page-dots{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:7px;height:22px;margin:6px 0 9px}
+.page-dots i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(22,26,36,.20);box-shadow:0 1px 1px rgba(255,255,255,.6);cursor:pointer;transition:background .22s ease,transform .22s ease}
+.page-dots i.on{background:rgba(22,26,36,.62);transform:scale(1.08)}
 .widget-row{display:grid;grid-template-columns:190px 1fr;gap:15px;margin-top:6px}
 .widget{border-radius:24px;overflow:hidden;position:relative;box-shadow:0 10px 22px -14px rgba(40,46,60,.4), 0 1px 2px rgba(20,24,32,.08)}
 .w-photo{height:200px;background:#111 center 22%/cover no-repeat;color:#fff;cursor:pointer}
@@ -288,6 +295,21 @@ body:before{
 .wave i{width:3px;flex:0 0 3px;background:linear-gradient(180deg,#fff,#b9b9be);border-radius:1px;animation:wv 1.1s ease-in-out infinite}
 @keyframes wv{0%,100%{height:22%}50%{height:100%}}
 
+.w-fw{height:200px;background:linear-gradient(158deg,#1e2128,#08090c);color:#fff;padding:14px 14px 13px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.w-fw .fw-top{font-size:8.4px;letter-spacing:.24em;font-weight:800;color:#c2a86e}
+.w-fw .fw-num{font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1;letter-spacing:-1.2px}
+.w-fw .fw-sub{font-size:8.6px;letter-spacing:.14em;opacity:.5;margin-top:5px}
+.w-fw .fw-bot{display:flex;align-items:center;justify-content:space-between;font-size:8.6px;letter-spacing:.1em;opacity:.74}
+.w-fw .fw-chip{padding:3px 7px;border-radius:8px;background:rgba(255,255,255,.14);font-size:8.2px;font-weight:700;letter-spacing:.04em}
+.w-mgr{flex:1.05;min-height:0;background:rgba(255,255,255,.82);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.9);padding:11px 13px;color:#111;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.w-mgr .wm-t{font-size:8.6px;letter-spacing:.16em;font-weight:800;color:#8a8f99}
+.w-mgr .wm-num{font-size:15px;font-weight:700;letter-spacing:-.3px;margin-top:3px}
+.w-mgr .wm-sub{font-size:8.6px;color:#5b606b;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-dday{flex:.95;min-height:0;background:linear-gradient(150deg,#1c1c1e,#2c2c2e);color:#fff;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
+.w-dday .wd-t{font-size:8.4px;letter-spacing:.16em;opacity:.55;font-weight:700}
+.w-dday .wd-n{font-size:17px;font-weight:800;letter-spacing:-.4px;margin-top:2px}
+.w-dday .wd-a{font-size:8.6px;opacity:.55;margin-top:1px}
+
 .appgrid{
   display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px;margin-top:24px;
 }
@@ -307,7 +329,7 @@ body:before{
   z-index:3;
 }
 .dock{
-  margin:auto 14px 0;padding:10px 12px 11px;border-radius:32px;display:grid;grid-template-columns:repeat(4,1fr);
+  flex:0 0 auto;margin:0 36px 4px;padding:10px 12px 11px;border-radius:32px;display:grid;grid-template-columns:repeat(4,1fr);
   background:rgba(255,255,255,.55);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);
   border:1px solid rgba(255,255,255,.75);
   box-shadow:0 10px 26px -18px rgba(40,46,60,.45), inset 0 1px 0 rgba(255,255,255,.9);
@@ -432,8 +454,8 @@ body:before{
 .viewer{position:absolute;inset:0;z-index:58;background:#000;display:none;flex-direction:column;color:#fff}
 .viewer.show{display:flex;animation:appIn .22s ease both}
 .viewer-top{display:flex;justify-content:space-between;align-items:center;padding:58px 18px 6px;font-size:13px;opacity:.85}
-.viewer-stage{flex:1;min-height:0;display:grid;place-items:center;padding:4px 0}
-.viewer-stage img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer-stage{flex:1;min-height:0;display:grid;place-items:center;padding:4px 0;touch-action:pan-y;transition:transform .2s cubic-bezier(.3,.7,.2,1),opacity .2s;will-change:transform}
+.viewer-stage img{max-width:100%;max-height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
 .viewer-cap{padding:12px 22px 40px;text-align:center;font-size:13px;opacity:.85;line-height:1.5}
 .viewer-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer}
 .xbtn{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -642,6 +664,9 @@ body:before{
         <!-- HOME -->
         <section class="layer" id="home">
           <div class="home-scroll">
+           <div class="home-pages" id="homePages">
+            <div class="home-track" id="homeTrack">
+            <div class="home-page">
             <div class="widget-row">
               <div class="widget w-photo" id="wPhoto" style="background-image:var(--portrait)" onclick="openApp('photos')">
                 <div class="wp-top">CHA YU CHAN</div>
@@ -670,6 +695,40 @@ body:before{
             </div>
 
             <div class="appgrid" id="appgrid1"></div>
+            </div>
+            <div class="home-page">
+            <div class="widget-row">
+              <div class="widget w-fw" onclick="openApp('framework')">
+                <div class="fw-top">FRAMEWORKS MGMT</div>
+                <div>
+                  <div class="fw-num">FW</div>
+                  <div class="fw-sub">FW-2026-01 · CONFIDENTIAL</div>
+                </div>
+                <div class="fw-bot"><span>CHA YU CHAN</span><span class="fw-chip">ARTIST</span></div>
+              </div>
+              <div class="wcol">
+                <div class="widget w-mgr" onclick="openApp('phone')">
+                  <div>
+                    <div class="wm-t">전담 매니저</div>
+                    <div class="wm-num">010-***-****</div>
+                  </div>
+                  <div class="wm-sub">◷ 오늘 21:30 · 단독 점검</div>
+                </div>
+                <div class="widget w-dday" onclick="openApp('calendar')">
+                  <div>
+                    <div class="wd-t">ACTING AWARDS</div>
+                    <div class="wd-n" id="dday2">D-22</div>
+                  </div>
+                  <div class="wd-a">12월 31일 · 시상식</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="appgrid" id="appgrid2"></div>
+            </div>
+            </div>
+           </div>
+            <div class="page-dots" id="pageDots"><i class="on" data-p="0"></i><i data-p="1"></i></div>
             <div class="dock" id="dock"></div>
           </div>
         </section>
@@ -777,13 +836,14 @@ function tick(){
   $("clockBig").textContent = t;
   $("ampm").textContent = ampm;
   $("lockDate").textContent = kDate(d);
+  const ddayTarget = new Date(2026, 11, 31);
+  const ddayToday = new Date(2026, 11, d.getDate());
+  const ddayDiff = Math.round((ddayTarget - ddayToday) / 86400000);
+  const ddayText = ddayDiff > 0 ? "D-" + ddayDiff : "오늘";
   const dd = $("dday");
-  if (dd) {
-    const target = new Date(2026, 11, 31);
-    const today = new Date(2026, 11, d.getDate());
-    const diff = Math.round((target - today) / 86400000);
-    dd.textContent = diff > 0 ? "D-" + diff : "오늘";
-  }
+  if (dd) dd.textContent = ddayText;
+  const dd2 = $("dday2");
+  if (dd2) dd2.textContent = ddayText;
   const cd = $("lockCountdown");
   if (cd) {
     const show = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 21, 30);
@@ -841,15 +901,100 @@ function appBtn(id, withLabel){
   return '<button class="app" onclick="openApp(\'' + id + '\')">' + iconHTML(id, true) +
     (withLabel ? '<span class="lbl">' + ICON[id].n + '</span>' : '') + '</button>';
 }
+const HOME_PAGE_APPS = [
+  ["photos","wallet","notes","calendar","settings","clock","weather","calculator"],
+  ["camera","maps","health","framework","contacts","facetime","reminders","files"]
+];
 function renderHome(){
-  $("appgrid1").innerHTML = ["photos","wallet","notes","calendar","settings","clock","weather","calculator","camera","maps","health","framework","contacts","facetime","reminders","files"]
-    .map(id => appBtn(id, true)).join("");
+  $("appgrid1").innerHTML = HOME_PAGE_APPS[0].map(id => appBtn(id, true)).join("");
+  $("appgrid2").innerHTML = HOME_PAGE_APPS[1].map(id => appBtn(id, true)).join("");
   $("dock").innerHTML = ["phone","messages","safari","music"].map(id => appBtn(id, false)).join("");
   const w = $("wave");
   const hs = [38,66,52,84,44,72,58,92,48,64,36];
   w.innerHTML = hs.map((hh,i) =>
     '<i style="height:' + hh + '%;animation-delay:' + (i * 0.09).toFixed(2) + 's;animation-duration:' + (0.9 + (i % 4) * 0.22).toFixed(2) + 's"></i>').join("");
 }
+
+/* ---------------- home pages · 좌우 스와이프 ---------------- */
+const HOME_PAGE_COUNT = 2;
+let homePage = 0;
+let homeSuppressClick = false;
+
+function goHomePage(p, animate){
+  homePage = Math.max(0, Math.min(HOME_PAGE_COUNT - 1, p));
+  const track = $("homeTrack");
+  if (!track) return;
+  track.style.transition = animate === false ? "none" : "transform .42s cubic-bezier(.22,.7,.12,1)";
+  track.style.transform = "translate3d(" + (-homePage * 50) + "%,0,0)";
+  const dots = document.querySelectorAll("#pageDots i");
+  for (let i = 0; i < dots.length; i++) dots[i].classList.toggle("on", i === homePage);
+}
+
+(function bindHomeSwipe(){
+  const pages = $("homePages");
+  const track = $("homeTrack");
+  if (!pages || !track) return;
+  let sx = 0, sy = 0, frac = 0, axis = null, down = false, t0 = 0;
+
+  pages.addEventListener("pointerdown", (e) => {
+    if (!unlocked || currentApp) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    down = true; axis = null; frac = 0; sx = e.clientX; sy = e.clientY; t0 = performance.now();
+    track.style.transition = "none";
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!axis) {
+      if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+      axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (axis === "y") { down = false; goHomePage(homePage, true); return; }
+      pages.classList.add("dragging");
+    }
+    if (axis !== "x") return;
+    const w = pages.getBoundingClientRect().width || 1;
+    let f = dx / w;
+    if ((homePage === 0 && f > 0) || (homePage === HOME_PAGE_COUNT - 1 && f < 0)) f *= 0.34;
+    frac = f;
+    if (Math.abs(dx) > 8) homeSuppressClick = true;
+    track.style.transform = "translate3d(" + (-homePage * 50 + frac * 50) + "%,0,0)";
+  });
+
+  const endDrag = () => {
+    pages.classList.remove("dragging");
+    if (!down) return;
+    down = false;
+    const dt = Math.max(1, performance.now() - t0);
+    let next = homePage;
+    if (axis === "x") {
+      const flick = dt < 620 && Math.abs(frac) > 0.04 && Math.abs(frac) / dt > 0.00085;
+      if (frac <= -0.2 || (flick && frac < 0)) next = homePage + 1;
+      else if (frac >= 0.2 || (flick && frac > 0)) next = homePage - 1;
+      if (next !== homePage) homeSuppressClick = true;
+    }
+    goHomePage(next, true);
+    if (homeSuppressClick) setTimeout(() => { homeSuppressClick = false; }, 80);
+    frac = 0; axis = null;
+  };
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+
+  /* a swipe that ends on an icon must not open the app */
+  pages.addEventListener("click", (e) => {
+    if (!homeSuppressClick) return;
+    e.preventDefault();
+    e.stopPropagation();
+    homeSuppressClick = false;
+  }, true);
+
+  const dots = $("pageDots");
+  if (dots) dots.addEventListener("click", (e) => {
+    const d = e.target.closest("i");
+    if (!d) return;
+    goHomePage(Number(d.dataset.p), true);
+  });
+})();
 
 /* ---------------- lock screen ---------------- */
 const NOTIFS = [
@@ -1265,7 +1410,7 @@ function viewPhoto(i){
   const p = PHOTOS[i];
   const st = $("vStage");
   st.innerHTML = p.shot ? '<div style="width:80%;aspect-ratio:1/1;border-radius:10px;overflow:hidden;position:relative;background:#fff">' + shotHTML(p.shot, true) + '</div>'
-    : '<img src="' + p.src + '" style="' + (p.style || "") + ';max-height:100%;object-fit:' + (p.fit || "contain") + '" alt="">';
+    : '<img src="' + p.src + '" style="' + (p.style || "") + ';max-height:100%;object-fit:' + (p.fit || "contain") + '" alt="' + (p.cap || "사진") + '">';
   $("vCap").textContent = p.cap;
   $("vIdx").textContent = (i + 1) + " / " + PHOTOS.length;
   $("viewer").classList.add("show");
@@ -1276,6 +1421,67 @@ function stepPhoto(d){
   viewPhoto(photoIdx);
 }
 function closeViewer(){ $("viewer").classList.remove("show"); screenEl.dataset.sb = "dark"; }
+
+/* ---------------- photo viewer · 좌우 스와이프 ---------------- */
+(function bindViewerSwipe(){
+  if (window.__cycViewerSwipe) return;
+  window.__cycViewerSwipe = true;
+  let sx = 0, sy = 0, dx = 0, axis = null, down = false, busy = false;
+  const width = () => { const v = $("viewer"); return v ? (v.getBoundingClientRect().width || 440) : 440; };
+
+  document.addEventListener("pointerdown", (e) => {
+    const v = $("viewer");
+    if (!v || !v.classList.contains("show") || busy) return;
+    if (e.target.closest("button")) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    down = true; axis = null; dx = 0; sx = e.clientX; sy = e.clientY;
+    const st = $("vStage"); if (st) st.style.transition = "none";
+  }, true);
+
+  document.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const st = $("vStage");
+    if (!st) { down = false; return; }
+    const ax = e.clientX - sx, ay = e.clientY - sy;
+    if (!axis) {
+      if (Math.abs(ax) < 7 && Math.abs(ay) < 7) return;
+      axis = Math.abs(ax) > Math.abs(ay) ? "x" : "y";
+      if (axis === "y") { down = false; st.style.transition = ""; st.style.transform = ""; st.style.opacity = ""; return; }
+    }
+    if (axis !== "x") return;
+    dx = ax;
+    st.style.transform = "translate3d(" + dx + "px,0,0)";
+    st.style.opacity = String(Math.max(.35, 1 - Math.abs(dx) / (width() * 1.7)));
+  });
+
+  const endDrag = () => {
+    if (!down) return;
+    down = false;
+    const st = $("vStage");
+    if (!st) return;
+    st.style.transition = "transform .2s cubic-bezier(.3,.7,.2,1),opacity .2s";
+    if (axis === "x" && Math.abs(dx) > width() * 0.16) {
+      const dir = dx < 0 ? 1 : -1;
+      busy = true;
+      st.style.transform = "translate3d(" + (dir * -width()) + "px,0,0)";
+      st.style.opacity = "0";
+      setTimeout(() => {
+        st.style.transition = "none";
+        st.style.transform = "";
+        st.style.opacity = "";
+        stepPhoto(dir);
+        requestAnimationFrame(() => { const s2 = $("vStage"); if (s2) s2.style.transition = ""; });
+        busy = false;
+      }, 170);
+    } else {
+      st.style.transform = "";
+      st.style.opacity = "";
+    }
+    dx = 0; axis = null;
+  };
+  document.addEventListener("pointerup", endDrag);
+  document.addEventListener("pointercancel", endDrag);
+})();
 
 /* ---------------- wallet ---------------- */
 function walletApp(){
@@ -1921,6 +2127,7 @@ function toggleTorch(){
 
 /* ---------------- boot ---------------- */
 renderHome();
+goHomePage(0, false);
 renderNotifs();
 $("homebar").classList.add("light");
 tick();
