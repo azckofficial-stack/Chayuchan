@@ -208,7 +208,7 @@ body:before{
 
 /* ============ LOCK ============ */
 #lock{z-index:22;color:#fff;justify-content:flex-start}
-.lock-inner{display:flex;flex-direction:column;height:100%;padding:80px 0 44px;will-change:transform,opacity}
+.lock-inner{display:flex;flex-direction:column;height:100%;padding:72px 0 42px;will-change:transform,opacity}
 #lock.dragging .lock-inner{transition:none}
 #lock.spring .lock-inner{transition:transform .42s cubic-bezier(.3,.75,0,1),opacity .3s}
 #lock.gone{opacity:0;pointer-events:none}
@@ -216,7 +216,7 @@ body:before{
 .lock-glyph{display:flex;justify-content:center;margin-bottom:8px;opacity:.9}
 .lock-clock{display:flex;align-items:flex-start;justify-content:center;gap:7px;letter-spacing:-4px}
 .lock-clock .ap{font-size:21px;font-weight:600;letter-spacing:0;margin-top:19px;opacity:.92}
-.lock-clock .t{font-size:98px;line-height:.96;font-weight:600;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.lock-clock .t{font-size:94px;line-height:.96;font-weight:600;text-shadow:0 4px 30px rgba(0,0,0,.35)}
 .lock-date{text-align:center;font-size:15.5px;font-weight:600;margin-top:6px;letter-spacing:.1px;opacity:.92;text-shadow:0 1px 14px rgba(0,0,0,.4)}
 .lock-widgets{display:flex;gap:8px;justify-content:center;margin-top:14px}
 .lw{
@@ -226,9 +226,9 @@ body:before{
   font-size:12px;font-weight:600;letter-spacing:-.1px;white-space:nowrap;
 }
 .lw b{font-weight:700}
-.lock-notifs{margin-top:auto;padding:0 12px 6px;display:flex;flex-direction:column;gap:9px}
+.lock-notifs{margin-top:auto;padding:0 12px 6px;display:flex;flex-direction:column;gap:8px;min-height:0}
 .notif{
-  display:flex;gap:11px;padding:12px 13px;border-radius:22px;text-align:left;
+  display:flex;gap:11px;padding:10px 12px;border-radius:22px;text-align:left;
   background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.13);
   backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);
   box-shadow:0 8px 24px rgba(0,0,0,.18);
@@ -240,7 +240,7 @@ body:before{
 .notif-top{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:600;opacity:.82;letter-spacing:.02em}
 .notif-t{font-size:13.5px;font-weight:700;margin-top:2px;letter-spacing:-.2px}
 .notif-s{font-size:12.5px;opacity:.86;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lock-bottom{display:flex;justify-content:space-between;padding:16px 46px 0}
+.lock-bottom{display:flex;justify-content:space-between;padding:12px 46px 0;flex:0 0 auto}
 .lbtn{
   width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;
   background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -251,7 +251,7 @@ body:before{
 .hint{
   position:relative;left:0;right:0;margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:7px;
   font-size:12px;font-weight:600;letter-spacing:.02em;opacity:.85;pointer-events:auto;cursor:pointer;
-  animation:hintPulse 2.6s ease-in-out infinite;
+  animation:hintPulse 2.6s ease-in-out infinite;flex:0 0 auto;
 }
 @keyframes hintPulse{0%,100%{opacity:.5;transform:translateY(3px)}45%{opacity:.95;transform:translateY(-2px)}}
 
