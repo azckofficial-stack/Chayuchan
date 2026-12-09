@@ -162,7 +162,7 @@
 
   /* ---------- layout ---------- */
   .layout {
-    max-width: 1060px; margin: 0 auto;
+    max-width: 1180px; margin: 0 auto;
     padding: calc(66px + env(safe-area-inset-top)) 18px calc(60px + env(safe-area-inset-bottom));
     display: grid; grid-template-columns: minmax(0, 1fr) 240px;
     gap: 34px; align-items: start;
@@ -471,6 +471,7 @@
     .toc a { padding: 6px 12px; font-size: 13px; }
     .doc-title { font-size: 25px; }
     .infobox { float: none; width: 100%; margin: 0 0 16px; }
+    .ib-img img { max-height: 360px; object-fit: cover; object-position: 50% 18%; }
     .infobox th { width: 76px; }
     h2 { font-size: 20px; margin-top: 28px; }
     h3 { font-size: 16.5px; }
@@ -623,7 +624,7 @@
       <div>
         <strong>이 문서는 준보호 상태입니다.</strong>
         보호 사유: 문서 훼손 반복(‘대기실 문’ 서술 관련) · 보호 기간: 2026-12-09 ~ 별도 해제 시까지<br>
-        <a href="#" class="redlink dotted" data-toast="문서 보호 정책 문서는 아직 작성되지 않았습니다.">문서 보호 정책</a> · <a href="#" data-toast="토론 47건 중 44건이 같은 주제입니다.">보호 해제 토론</a>
+        <a href="#" data-toast="문서 보호 정책 문서는 아직 작성되지 않았습니다.">문서 보호 정책</a> · <a href="#" data-toast="토론 47건 중 44건이 같은 주제입니다.">보호 해제 토론</a>
       </div>
     </div>
 
@@ -1064,9 +1065,14 @@
 
   /* ---------- toc ---------- */
   var toc = document.getElementById("toc");
-  document.getElementById("tocFold").addEventListener("click", function () {
-    var c = toc.classList.toggle("collapsed");
-    this.textContent = c ? "펼치기" : "숨기기";
+  var tocFoldBtn = document.getElementById("tocFold");
+  function setTocCollapsed(c) {
+    toc.classList.toggle("collapsed", c);
+    tocFoldBtn.textContent = c ? "펼치기" : "숨기기";
+  }
+  if (window.innerWidth <= 900) setTocCollapsed(true);
+  tocFoldBtn.addEventListener("click", function () {
+    setTocCollapsed(!toc.classList.contains("collapsed"));
   });
   var tocLinks = $$(".toc a[data-t]");
   tocLinks.forEach(function (a) {
@@ -1093,18 +1099,20 @@
   function setActive(id) {
     tocLinks.forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-t") === id); });
   }
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      var best = null;
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          if (!best || en.boundingClientRect.top < best.boundingClientRect.top) best = en;
-        }
-      });
-      if (best) setActive(best.target.id);
-    }, { rootMargin: "-76px 0px -62% 0px", threshold: [0, 1] });
-    watchList.forEach(function (s) { io.observe(s); });
+  function currentSection() {
+    var best = watchList[0];
+    watchList.forEach(function (s) {
+      if (s.getBoundingClientRect().top - 90 <= 0) best = s;
+    });
+    setActive(best ? best.id : "s1");
   }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () { currentSection(); ticking = false; });
+  }, { passive: true });
+  currentSection();
 
   /* ---------- back to top ---------- */
   var totop = document.getElementById("totop");
