@@ -936,6 +936,7 @@ function goHomePage(p, animate){
   if (!pages || !track) return;
   let sx = 0, sy = 0, frac = 0, axis = null, down = false, t0 = 0;
 
+  pages.addEventListener("dragstart", (e) => e.preventDefault());
   pages.addEventListener("pointerdown", (e) => {
     if (!unlocked || currentApp) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -1428,6 +1429,11 @@ function closeViewer(){ $("viewer").classList.remove("show"); screenEl.dataset.s
   window.__cycViewerSwipe = true;
   let sx = 0, sy = 0, dx = 0, axis = null, down = false, busy = false;
   const width = () => { const v = $("viewer"); return v ? (v.getBoundingClientRect().width || 440) : 440; };
+
+  document.addEventListener("dragstart", (e) => {
+    const v = $("viewer");
+    if (v && v.classList.contains("show")) e.preventDefault();
+  });
 
   document.addEventListener("pointerdown", (e) => {
     const v = $("viewer");
