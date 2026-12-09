@@ -128,6 +128,9 @@
     border: 0; background: transparent; color: #6b6b6b; cursor: pointer;
     width: 24px; height: 24px; display: grid; place-items: center; border-radius: 4px;
   }
+  .searchbox .sbtn[hidden] { display: none; }
+  .searchbox input[type="search"]::-webkit-search-cancel-button,
+  .searchbox input[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
   .searchbox .sbtn:hover { background: rgba(0,0,0,0.06); }
   .suggest {
     position: absolute; top: 38px; left: 0; right: 0;
