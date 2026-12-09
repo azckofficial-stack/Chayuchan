@@ -683,8 +683,8 @@ body:before{
             <div class="lock-date" id="lockDate">12월 9일 수요일</div>
             <div class="lock-clock"><span class="ap" id="ampm">오후</span><span class="t" id="clockBig">8:41</span></div>
             <div class="lock-widgets">
-              <div class="lw"><span>🎬</span><span>연기대상 <b>D-22</b></span></div>
-              <div class="lw"><span>◷</span><span>대기실까지 <b>2시간 49분</b></span></div>
+              <div class="lw"><span>🎬</span><span>연기대상 <b id="dday">D-22</b></span></div>
+              <div class="lw"><span>◷</span><span id="lockCountdown">대기실까지 <b>2시간 49분</b></span></div>
             </div>
             <div class="lock-notifs" id="lockNotifs"></div>
             <div class="lock-bottom">
@@ -777,6 +777,21 @@ function tick(){
   $("clockBig").textContent = t;
   $("ampm").textContent = ampm;
   $("lockDate").textContent = kDate(d);
+  const dd = $("dday");
+  if (dd) {
+    const target = new Date(2026, 11, 31);
+    const today = new Date(2026, 11, d.getDate());
+    const diff = Math.round((target - today) / 86400000);
+    dd.textContent = diff > 0 ? "D-" + diff : "오늘";
+  }
+  const cd = $("lockCountdown");
+  if (cd) {
+    const show = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 21, 30);
+    const mins = Math.round((show - d) / 60000);
+    if (mins > 0 && mins < 24 * 60) cd.innerHTML = "대기실까지 <b>" + Math.floor(mins / 60) + "시간 " + (mins % 60) + "분</b>";
+    else if (mins <= 0) cd.innerHTML = "대기실 · <b>오늘 21:30</b>";
+    else cd.innerHTML = "대기실 · <b>21:30</b>";
+  }
   if (currentApp === "clock") {
     const c = $("clockDigits"); if (c) c.textContent = two(d.getHours()) + ":" + two(d.getMinutes());
     const cs = $("clockSecs"); if (cs) cs.textContent = two(d.getSeconds());
