@@ -7,9 +7,9 @@
 <style>
   :root {
     color-scheme: light;
-    --desk-1: #fbfcfe;
-    --desk-2: #eef1f6;
-    --desk-3: #e3e8f0;
+    --desk-1: #eff3f9;
+    --desk-2: #e5eaf2;
+    --desk-3: #d9e0ea;
     --cover: #ffffff;
     --cover-edge: #e3e9f1;
     --paper: #ffffff;
@@ -31,8 +31,8 @@
   html, body {
     margin: 0; padding: 0;
     background:
-      radial-gradient(90% 55% at 50% -8%, #ffffff 0%, rgba(255,255,255,0) 62%),
-      radial-gradient(120% 80% at 50% 112%, #e7ecf4 0%, rgba(231,236,244,0) 58%),
+      radial-gradient(78% 42% at 50% -6%, #ffffff 0%, rgba(255,255,255,0) 58%),
+      radial-gradient(120% 80% at 50% 112%, #d3dbe6 0%, rgba(211,219,230,0) 55%),
       linear-gradient(180deg, var(--desk-1) 0%, var(--desk-2) 52%, var(--desk-3) 100%);
     background-attachment: fixed;
     color: var(--ink);
@@ -90,14 +90,18 @@
     z-index: 10;
     pointer-events: none;
     background-image:
-      radial-gradient(ellipse 16px 7px at 24px 19px, rgba(23, 37, 60, 0.20) 0 66%, rgba(23, 37, 60, 0) 74%),
-      radial-gradient(ellipse 15px 6.5px at 23px 17px,
-        #ffffff 0 42%,
-        #f5f8fb 52%,
-        #c6d0dc 68%,
-        #93a0b0 80%,
-        #cfd8e3 91%,
-        rgba(255, 255, 255, 0) 96%);
+      radial-gradient(ellipse 12px 3px at 23px 18.4px, rgba(23, 37, 60, 0.22) 0 40%, rgba(23, 37, 60, 0) 68%),
+      radial-gradient(ellipse 11px 3px at 23px 13.6px, rgba(255, 255, 255, 0.95) 0 40%, rgba(255, 255, 255, 0) 66%),
+      radial-gradient(ellipse 16px 6.1px at 23px 16px,
+        rgba(255, 255, 255, 0) 0 43%,
+        #ffffff 47%,
+        #e4eaf2 55%,
+        #b5c0ce 66%,
+        #94a1b1 74%,
+        #c9d3df 86%,
+        #f4f7fb 93%,
+        rgba(255, 255, 255, 0) 97%),
+      radial-gradient(ellipse 16px 6.4px at 24px 18.6px, rgba(23, 37, 60, 0.20) 0 62%, rgba(23, 37, 60, 0) 74%);
     background-size: 100% var(--ring-step);
     background-repeat: repeat-y;
   }
@@ -132,6 +136,8 @@
     position: relative;
     min-height: 550px;
     touch-action: pan-y;
+    display: flex;
+    flex-direction: column;
   }
   /* Punched binder holes down the left edge, aligned to the rings */
   .paper-sheet::before {
@@ -141,13 +147,13 @@
     z-index: 3;
     pointer-events: none;
     background-image:
-      radial-gradient(circle at 11px 18px, rgba(23, 37, 60, 0.18) 0 2px, rgba(23, 37, 60, 0.10) 2px 4.6px, rgba(23, 37, 60, 0) 5.4px),
+      radial-gradient(circle at 11px 18.2px, rgba(23, 37, 60, 0.16) 0 4.4px, rgba(23, 37, 60, 0) 7.4px),
       radial-gradient(circle at 11px 17px,
-        #8e9baa 0 4.2px,
-        #aab5c2 4.2px 5.2px,
-        #ffffff 5.3px 6.4px,
-        #eef1f6 6.5px 7.4px,
-        rgba(255, 255, 255, 0) 7.6px);
+        #aab5c3 0 5.4px,
+        #c3cdd8 5.5px 6.6px,
+        #ffffff 6.7px 7.6px,
+        #eef1f6 7.7px 8.3px,
+        rgba(255, 255, 255, 0) 8.5px);
     background-size: 100% var(--ring-step);
     background-repeat: repeat-y;
   }
@@ -194,6 +200,7 @@
   }
   .book-page.active {
     display: flex;
+    flex: 1 0 auto;
     animation: flipNext 0.36s cubic-bezier(0.22, 0.8, 0.25, 1);
   }
   .book-page.active.prev-anim {
