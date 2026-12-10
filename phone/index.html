@@ -250,19 +250,68 @@ body:before{
 .lbtn:active{transform:scale(.94);background:rgba(255,255,255,.3)}
 .lbtn.on{background:#fff;color:#111}
 .hint{
-  position:relative;left:0;right:0;margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:6px;
+  position:relative;left:0;right:0;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:7px;
   font-size:12px;font-weight:600;letter-spacing:.02em;pointer-events:none;flex:0 0 auto;
+  min-height:18px;
 }
-.hint svg{animation:hintArrow 1.9s cubic-bezier(.45,0,.55,1) infinite}
-.hint span{opacity:.85;animation:hintPulse 2.6s ease-in-out infinite}
-@keyframes hintArrow{0%,100%{transform:translateY(2px);opacity:.5}50%{transform:translateY(-5px);opacity:1}}
-@keyframes hintPulse{0%,100%{opacity:.55;transform:translateY(1px)}45%{opacity:.95;transform:translateY(-1px)}}
+.hint .hint-ico{display:grid;place-items:center;width:16px;height:16px;opacity:.85}
+.hint span{opacity:.88;animation:hintPulse 2.6s ease-in-out infinite}
+.hint.err span{opacity:1;animation:none}
+@keyframes hintPulse{0%,100%{opacity:.55}45%{opacity:.98}}
 
-/* face id */
-.faceid{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(6,7,10,.42);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .22s}
-.faceid.show{opacity:1}
-.faceid .ring{width:104px;height:104px;border-radius:26px;border:2px solid rgba(255,255,255,.75);display:grid;place-items:center;color:#fff;font-size:34px;animation:scan .6s ease-out}
-@keyframes scan{0%{transform:scale(.9);opacity:.2}55%{transform:scale(1.03);opacity:1}100%{transform:scale(1);opacity:1}}
+/* ---- lock glyph · face id states ---- */
+.lock-glyph{position:relative;display:flex;justify-content:center;margin-bottom:6px;opacity:1;transition:color .2s,filter .25s}
+.lock-glyph svg{display:block}
+.lock-glyph .glyph-open{display:none}
+.lock-glyph.scanning{color:#fff;animation:glyphPulse 1.2s ease-in-out infinite}
+.lock-glyph.err{color:#ff6b5e;animation:lockShake .62s cubic-bezier(.36,.07,.19,.97) both}
+.lock-glyph.ok{color:#fff;animation:glyphPop .46s cubic-bezier(.3,1.4,.5,1) both}
+.lock-glyph.ok .glyph-lock{display:none}
+.lock-glyph.ok .glyph-open{display:block}
+@keyframes glyphPulse{0%,100%{opacity:.62;filter:drop-shadow(0 0 0 rgba(255,255,255,0))}50%{opacity:1;filter:drop-shadow(0 0 11px rgba(255,255,255,.6))}}
+@keyframes glyphPop{0%{transform:scale(.84)}60%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes lockShake{0%,100%{transform:translateX(0)}12%{transform:translateX(-10px)}26%{transform:translateX(9px)}40%{transform:translateX(-8px)}54%{transform:translateX(6px)}68%{transform:translateX(-4px)}82%{transform:translateX(2px)}}
+
+.lock-msg{
+  text-align:center;font-size:13px;font-weight:600;letter-spacing:-.1px;margin:0 0 6px;
+  min-height:17px;opacity:0;transform:translateY(-2px);
+  transition:opacity .2s,transform .2s,color .2s;text-shadow:0 1px 12px rgba(0,0,0,.45);
+}
+.lock-msg.show{opacity:1;transform:none}
+.lock-msg.err{color:#ff8177}
+.lock-msg.ok{color:#7cf7a0}
+
+/* red / green wash while Face ID works */
+.fid-tint{
+  position:absolute;inset:0;z-index:23;pointer-events:none;opacity:0;transition:opacity .28s ease;
+  background:radial-gradient(120% 58% at 50% 0%,rgba(255,69,58,.30),rgba(255,69,58,0) 62%);
+}
+.fid-tint.err{opacity:1}
+.fid-tint.ok{opacity:1;background:radial-gradient(120% 58% at 50% 0%,rgba(48,209,88,.22),rgba(48,209,88,0) 62%)}
+
+/* dynamic island · face id pill */
+.island{overflow:hidden;transition:width .34s cubic-bezier(.3,.7,0,1),background .3s}
+.island.faceid{width:178px;border-radius:22px;justify-content:center;padding:0 12px;background:#000}
+.island.faceid:after{display:none}
+.isl-face{display:none;align-items:center;gap:8px;width:100%;justify-content:center;color:#fff}
+.island.faceid .isl-face{display:flex}
+.isl-face .isl-ico{display:grid;place-items:center;width:17px;height:17px;flex:0 0 17px;color:#fff;animation:islPulse 1.1s ease-in-out infinite}
+.isl-face .isl-ico.isl-ok{display:none}
+.island.faceid.ok .isl-face .isl-ico{display:none}
+.island.faceid.ok .isl-face .isl-ico.isl-ok{display:grid;animation:glyphPop .4s both}
+.isl-face .isl-txt{font-size:11.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.isl-face .isl-bar{width:26px;height:2px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden;flex:0 0 26px}
+.isl-face .isl-bar i{display:block;width:40%;height:100%;border-radius:2px;background:#fff;animation:islBar 1s ease-in-out infinite}
+.island.faceid.err{background:#1c0d0b}
+.island.faceid.err .isl-ico{color:#ff6b5e;animation:lockShake .55s both}
+.island.faceid.err .isl-txt{color:#ff8b81}
+.island.faceid.err .isl-bar i{background:#ff6b5e}
+.island.faceid.ok{background:#04170b}
+.island.faceid.ok .isl-txt{color:#7cf7a0}
+.island.faceid.ok .isl-bar{background:rgba(48,209,88,.25)}
+.island.faceid.ok .isl-bar i{width:100%;background:#30d158;animation:none}
+@keyframes islPulse{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes islBar{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
 
 /* ============ HOME ============ */
 #home{z-index:12;padding:64px 0 30px;transform:scale(.94);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.3,.8,0,1),opacity .32s}
@@ -739,9 +788,11 @@ body:before{
         <!-- LOCK -->
         <section class="layer" id="lock">
           <div class="lock-inner" id="lockInner">
-            <div class="lock-glyph">
-              <svg width="17" height="19" viewBox="0 0 24 26" fill="none"><path d="M6 10V8a6 6 0 0112 0v2" stroke="#fff" stroke-width="1.8"/><rect x="3.6" y="10" width="16.8" height="13" rx="3.4" fill="#fff"/></svg>
+            <div class="lock-glyph" id="lockGlyph">
+              <svg class="glyph-lock" width="19" height="21" viewBox="0 0 24 26" fill="none"><path d="M6 10V8a6 6 0 0112 0v2" stroke="currentColor" stroke-width="1.8"/><rect x="3.6" y="10" width="16.8" height="13" rx="3.4" fill="currentColor"/></svg>
+              <svg class="glyph-open" width="19" height="21" viewBox="0 0 24 26" fill="none"><path d="M8 6.4V8h10V5.6a5 5 0 00-9.6-1.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="3.6" y="10" width="16.8" height="13" rx="3.4" fill="currentColor"/><path d="M9.5 16.4l1.9 1.9 3.5-3.7" stroke="#07080a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
+            <div class="lock-msg" id="lockMsg"></div>
             <div class="lock-date" id="lockDate">12월 9일 수요일</div>
             <div class="lock-clock"><span class="ap" id="ampm">오후</span><span class="t" id="clockBig">8:41</span></div>
             <div class="lock-widgets">
@@ -757,18 +808,23 @@ body:before{
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M9 4l-1.4 2H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2h-3.6L15 4z"/><circle cx="12" cy="13" r="3.6" fill="#1a1a1a"/></svg>
               </button>
             </div>
-            <div class="hint">
-              <svg width="15" height="9" viewBox="0 0 16 10" fill="none"><path d="M1 8l7-6 7 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <span>위로 밀어서 잠금 해제</span>
+            <div class="hint" id="lockHint">
+              <span class="hint-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.6A1.6 1.6 0 015.6 4H8M16 4h2.4A1.6 1.6 0 0120 5.6V8M20 16v2.4a1.6 1.6 0 01-1.6 1.6H16M8 20H5.6A1.6 1.6 0 014 18.4V16"/><path d="M9 10.4v1.4M15 10.4v1.4M12 10v3.2h-.9M9.7 15.6c1.4.9 3.2.9 4.6 0"/></svg></span>
+              <span id="hintText">Face ID로 잠금 해제 중...</span>
             </div>
           </div>
         </section>
 
-        <div class="faceid" id="faceid"><div class="ring">
-          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16"/><path d="M9 10v2M15 10v2M12 10v3.5h-1M9.5 16c1.6 1 3.4 1 5 0"/></svg>
-        </div></div>
+        <div class="fid-tint" id="fidTint"></div>
 
-        <div class="island" id="island"></div>
+        <div class="island" id="island">
+          <div class="isl-face">
+            <span class="isl-ico" id="islIco"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.6A1.6 1.6 0 015.6 4H8M16 4h2.4A1.6 1.6 0 0120 5.6V8M20 16v2.4a1.6 1.6 0 01-1.6 1.6H16M8 20H5.6A1.6 1.6 0 014 18.4V16"/><path d="M9 10.4v1.4M15 10.4v1.4M12 10v3.2h-.9M9.7 15.6c1.4.9 3.2.9 4.6 0"/></svg></span>
+            <span class="isl-ico isl-ok" id="islOk"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 12.6l5 5L19.4 7"/></svg></span>
+            <span class="isl-txt" id="islTxt">Face ID</span>
+            <span class="isl-bar"><i></i></span>
+          </div>
+        </div>
 
         <div class="statusbar">
           <div id="sbTime">8:41</div>
@@ -1028,7 +1084,7 @@ function renderNotifs(){
 }
 function openNotif(i){
   const n = NOTIFS[i];
-  if (!unlocked) unlock(true);
+  if (!unlocked) unlockInstant();
   setTimeout(() => {
     if (n.app === "messages") { openApp("messages"); if (n.thread) setTimeout(() => openThread(n.thread), 240); }
     else if (n.app === "phone") { openApp("phone"); }
@@ -1036,29 +1092,112 @@ function openNotif(i){
   }, 520);
 }
 
-/* ---------------- unlock / lock ---------------- */
-function unlock(silent){
+/* ---------------- Face ID ---------------- */
+const lockGlyphEl = $("lockGlyph"), lockMsgEl = $("lockMsg"), hintEl = $("lockHint"),
+      hintTextEl = $("hintText"), islandEl = $("island"), islTxtEl = $("islTxt"), fidTintEl = $("fidTint");
+const FID_SCAN = [720, 900], FID_ERR = 900, FID_RETRY = [720, 880], FID_OK = 380;
+let fidTimers = [], fidState = "idle";
+
+function fidClear(){ fidTimers.forEach(clearTimeout); fidTimers = []; }
+function fidLater(fn, ms){ const t = setTimeout(fn, ms); fidTimers.push(t); return t; }
+function fidRand(a, b){ return a + Math.random() * (b - a); }
+
+/* 잠금화면에 들어오면 자동으로 Face ID. ?faceid=error / ?faceid=success 로 테스트 고정 */
+function fidFirstFails(){
+  const mode = window.__faceIdMode || new URLSearchParams(location.search).get("faceid") || "auto";
+  if (mode === "error") return true;
+  if (mode === "success") return false;
+  return Math.random() < 0.3;
+}
+
+function fidUI(kind, msg, hint){
+  fidState = kind;
+  lockGlyphEl.classList.remove("scanning", "err", "ok");
+  islandEl.classList.remove("faceid", "err", "ok");
+  fidTintEl.classList.remove("err", "ok");
+  hintEl.classList.remove("err");
+  lockMsgEl.classList.remove("show", "err", "ok");
+  if (kind === "idle") { lockMsgEl.textContent = ""; return; }
+  islandEl.classList.add("faceid");
+  islTxtEl.textContent = kind === "ok" ? "잠금 해제됨" : "Face ID";
+  if (kind === "scanning") {
+    lockGlyphEl.classList.add("scanning");
+  } else if (kind === "error") {
+    lockGlyphEl.classList.add("err");
+    islandEl.classList.add("err");
+    fidTintEl.classList.add("err");
+    hintEl.classList.add("err");
+    lockMsgEl.classList.add("show", "err");
+  } else if (kind === "ok") {
+    lockGlyphEl.classList.add("ok");
+    islandEl.classList.add("ok");
+    fidTintEl.classList.add("ok");
+    lockMsgEl.classList.add("show", "ok");
+  }
+  lockMsgEl.textContent = msg || "";
+  if (hint) hintTextEl.textContent = hint;
+}
+
+function fidStart(opts){
+  opts = opts || {};
   if (unlocked) return;
-  const face = $("faceid");
-  face.classList.add("show");
-  setTimeout(() => {
-    face.classList.remove("show");
-    unlocked = true;
-    lockEl.classList.add("gone");
-    wallEl.classList.remove("lock");
-    wallEl.classList.add("home");
-    homeEl.classList.add("show");
-    screenEl.dataset.sb = "dark";
-    $("homebar").classList.remove("light");
-    setTimeout(() => { if (lockEl.classList.contains("gone")) lockEl.classList.add("off"); }, 420);
-    lockEl.classList.remove("spring");
-    $("lockInner").style.transform = "";
-  }, silent ? 420 : 620);
+  fidClear();
+  const failFirst = opts.force === "error" ? true : (opts.force === "success" ? false : fidFirstFails());
+  const scan = opts.fast ? 320 : fidRand(FID_SCAN[0], FID_SCAN[1]);
+  fidUI("scanning", "", "Face ID로 잠금 해제 중...");
+  fidLater(() => { if (!unlocked) { if (failFirst) fidFail(); else fidPass(); } }, scan);
+}
+function fidFail(){
+  if (unlocked) return;
+  fidClear();
+  fidUI("error", "얼굴을 인식할 수 없음", "다시 시도하려면 탭");
+  fidLater(() => { if (!unlocked) fidRetry(); }, FID_ERR);
+}
+function fidRetry(){
+  if (unlocked) return;
+  fidClear();
+  fidUI("scanning", "", "다시 시도 중...");
+  fidLater(() => { if (!unlocked) fidPass(); }, fidRand(FID_RETRY[0], FID_RETRY[1]));
+}
+function fidPass(){
+  if (unlocked) return;
+  fidClear();
+  fidUI("ok", "잠금 해제됨", "잠금 해제됨");
+  fidLater(() => { if (!unlocked) doUnlock(); }, FID_OK);
+}
+/* Face ID 영역을 누르면: 오류 중엔 바로 재시도, 스캔 중엔 즉시 통과 */
+function fidTap(){
+  if (unlocked) return;
+  if (fidState === "error") fidRetry();
+  else if (fidState === "scanning") fidPass();
+  else if (fidState === "idle") fidStart({ fast: true, force: "success" });
+}
+
+function doUnlock(){
+  if (unlocked) return;
+  fidClear();
+  unlocked = true;
+  lockEl.classList.add("gone");
+  wallEl.classList.remove("lock");
+  wallEl.classList.add("home");
+  homeEl.classList.add("show");
+  screenEl.dataset.sb = "dark";
+  $("homebar").classList.remove("light");
+  setTimeout(() => { if (lockEl.classList.contains("gone")) lockEl.classList.add("off"); }, 420);
+  lockEl.classList.remove("spring");
+  $("lockInner").style.transform = "";
+  setTimeout(() => { if (unlocked) fidUI("idle"); }, 560);
+}
+function unlockInstant(){
+  if (unlocked) return;
+  fidClear();
+  doUnlock();
 }
 function lockPhone(){
   closeApp(true);
+  fidClear();
   unlocked = false;
-  $("faceid").classList.remove("show");
+  fidUI("idle");
   lockEl.classList.remove("off", "gone", "dragging", "spring");
   lockEl.classList.add("spring");
   homeEl.classList.remove("show");
@@ -1067,11 +1206,14 @@ function lockPhone(){
   screenEl.dataset.sb = "light";
   $("homebar").classList.add("light");
   $("lockInner").style.transform = "";
+  hintTextEl.textContent = "Face ID로 잠금 해제 중...";
+  fidLater(() => { if (!unlocked) fidStart(); }, 420);
 }
+islandEl.addEventListener("click", fidTap);
 
 function lockCamera(){
   if (unlocked) { openApp("photos"); return; }
-  toast("위로 밀어서 잠금 해제한 뒤 카메라를 열 수 있어요");
+  toast("Face ID로 잠금을 해제한 뒤 카메라를 열 수 있어요");
 }
 
 /* drag up to unlock — a tap alone never unlocks */
@@ -1079,7 +1221,7 @@ function lockCamera(){
   const THRESH = 55;        // px of upward travel needed
   const FLICK_V = -0.5;     // px/ms upward speed that counts as a flick
   const inner = $("lockInner");
-  let sy = 0, dy = 0, dragging = false, t0 = 0;
+  let sy = 0, dy = 0, dragging = false, t0 = 0, downT = null;
 
   const isLocked = () => !unlocked && !lockEl.classList.contains("off") && !lockEl.classList.contains("gone");
 
@@ -1088,7 +1230,7 @@ function lockCamera(){
     /* notifications and the two bottom buttons keep their own tap */
     if (e.target.closest(".notif, .lbtn")) return;
     if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
-    dragging = true; sy = e.clientY; dy = 0; t0 = performance.now();
+    dragging = true; downT = e.target; sy = e.clientY; dy = 0; t0 = performance.now();
     lockEl.classList.add("dragging");
     lockEl.classList.remove("spring");
     try { lockEl.setPointerCapture(e.pointerId); } catch(_) {}
@@ -1102,15 +1244,20 @@ function lockCamera(){
     if (e.cancelable) e.preventDefault();
   }, { passive: false });
 
-  const end = () => {
+  const end = (e) => {
     if (!dragging) return;
     dragging = false;
     lockEl.classList.remove("dragging");
     lockEl.classList.add("spring");
     const dt = Math.max(1, performance.now() - t0);
     const flick = (dy / dt) < FLICK_V && dy < -16;
-    if (dy <= -THRESH || flick) { inner.style.transform = ""; unlock(); }
-    else { inner.style.transform = ""; }   // spring back
+    if (dy <= -THRESH || flick) { inner.style.transform = ""; fidStart({ fast: true, force: "success" }); return; }
+    inner.style.transform = "";   // spring back
+    /* 탭만으로는 잠금이 풀리지 않는다 — 대신 Face ID를 바로 다시 시도한다 */
+    if (Math.abs(dy) < 10 && dt < 520) {
+      const onFace = downT && downT.closest && downT.closest(".lock-glyph, .lock-msg, .hint");
+      if (fidState === "error" || onFace) fidTap();
+    }
   };
   lockEl.addEventListener("pointerup", end);
   lockEl.addEventListener("pointercancel", end);
@@ -1138,7 +1285,7 @@ function rerender(){
   afterApp(keep);
 }
 $("homebar").addEventListener("click", () => { if (currentApp) closeApp(); });
-$("power").addEventListener("click", () => { if (unlocked) lockPhone(); });   /* side button locks; only a swipe unlocks */
+$("power").addEventListener("click", () => { if (unlocked) lockPhone(); });   /* side button locks; Face ID unlocks automatically */
 
 /* swipe up from bottom edge to go home */
 (function(){
@@ -2126,7 +2273,7 @@ const RENDER = {
 };
 /* idcard / contract are opened from wallet; make them behave like apps */
 function openApp(id){
-  if (!unlocked) { toast("위로 밀어서 잠금 해제해야 열 수 있어요"); return; }
+  if (!unlocked) { toast("Face ID로 잠금을 해제해야 열 수 있어요"); return; }
   if (currentApp === id) return;
   currentApp = id;
   screenEl.dataset.sb = APP_SB[id] || "dark";
@@ -2158,6 +2305,9 @@ $("homebar").classList.add("light");
 tick();
 fit();
 requestAnimationFrame(() => { $("studio").classList.add("ready"); fit(); });
+/* 켜자마자 Face ID — 잠금화면이 뜨면 스스로 스캔을 시작한다 */
+hintTextEl.textContent = "Face ID로 잠금 해제 중...";
+setTimeout(() => { if (!unlocked) fidStart(); }, 620);
 </script>
 </body>
 </html>
