@@ -598,6 +598,38 @@ body:before{
 .bb-typing i:nth-child(2){animation-delay:.16s}
 .bb-typing i:nth-child(3){animation-delay:.32s}
 
+/* ---- bubble · 아티스트 시점 ---- */
+.bb-fav{width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:#b9aee0;text-shadow:0 1px 1px rgba(60,40,120,.25)}
+.bb-voice{border:0;background:none;font:inherit;padding:0;margin:0;display:flex;align-items:center;gap:9px;cursor:pointer;color:inherit;width:100%;text-align:left}
+.bb-voice .dur{font-size:11px;font-weight:700;color:#7d5bf0;margin-left:2px}
+.bb-item.me .bb-voice .sig{background:rgba(255,255,255,.92);color:#6a4ce0}
+.bb-item.me .bb-voice .bar i{background:rgba(255,255,255,.78)}
+.bb-item.me .bb-voice .dur{color:#fff}
+.bb-voice.playing .bar i{animation:vbar .82s ease-in-out infinite alternate}
+.bb-voice.playing .bar i:nth-child(2n){animation-delay:.11s}
+.bb-voice.playing .bar i:nth-child(3n){animation-delay:.24s}
+@keyframes vbar{from{transform:scaleY(.45)}to{transform:scaleY(1.2)}}
+.bb-voice.playing .sig{animation:islPulse 1.2s infinite}
+.bl-wrap{flex:1;min-height:0;display:flex;flex-direction:column;background:#f7f4ff}
+.bl-top{flex:0 0 auto;display:flex;align-items:flex-end;gap:10px;padding:58px 18px 10px;background:rgba(255,255,255,.9);border-bottom:1px solid rgba(90,70,150,.08)}
+.bl-title{font-size:27px;font-weight:800;letter-spacing:-.9px;color:#241a3c;line-height:1}
+.bl-icons{margin-left:auto;display:flex;gap:6px;padding-bottom:1px}
+.bl-icons button{width:30px;height:30px;border-radius:50%;border:0;background:#efeaff;color:#6a4ce0;font-size:14px;font-weight:800;cursor:pointer;line-height:1}
+.bl-scroll{flex:1;min-height:0;overflow-y:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.bl-sec{font-size:11px;font-weight:800;color:#8b82a8;padding:16px 18px 7px;letter-spacing:.02em}
+.bl-row{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid rgba(90,70,150,.07);cursor:pointer}
+.bl-row:active{background:#f3eefd}
+.bl-av{width:46px;height:46px;flex:0 0 46px;border-radius:15px;overflow:hidden;background:#ddd0ff;box-shadow:0 3px 10px -5px rgba(70,50,120,.55);display:grid;place-items:center;font-size:17px;font-weight:800;color:#fff}
+.bl-av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.bl-mid{min-width:0;flex:1}
+.bl-nm{font-size:14.5px;font-weight:700;color:#241a3c;letter-spacing:-.2px;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl-tag{font-size:9.5px;font-weight:800;color:#6a4ce0;background:#efe8ff;border-radius:7px;padding:1px 5px;letter-spacing:.02em;flex:0 0 auto}
+.bl-sub{font-size:11.5px;color:#7a7391;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl-right{margin-left:auto;text-align:right;flex:0 0 auto}
+.bl-time{font-size:10px;color:#a39bba;font-weight:600}
+.bl-dot{display:none}
+.bb-back{border:0;background:none;font-size:22px;line-height:1;color:#5a4a86;padding:0 4px 0 0;cursor:pointer}
+
 /* ---- phone ---- */
 .seg{display:flex;gap:4px;padding:10px 14px;background:#f4f4f6;border-bottom:1px solid rgba(0,0,0,.06);overflow-x:auto}
 .seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:#7d828c;padding:6px 12px;border-radius:14px;white-space:nowrap;cursor:pointer}
@@ -917,9 +949,9 @@ body:before{
             <div class="home-page">
             <div class="widget-row" style="grid-template-columns:1fr">
               <div class="widget w-bubble" onclick="openApp('bubble')">
-                <div class="wb-top">BUBBLE · ARTIST 1:1</div>
-                <div class="wb-msg">"촬영 끝. 오늘은 …네 생각이 났어."</div>
-                <div class="wb-bot"><span>차유찬 · FRAMEWORKS · 구독 D+365</span><span class="wb-live">LIVE</span></div>
+                <div class="wb-top">BUBBLE · [ARTIST] 차유찬</div>
+                <div class="wb-msg">"한 가지 물어볼 게 있어. 나 오늘 무대, 어땠어?"</div>
+                <div class="wb-bot"><span>팬 12,408명 · 답장 기다리는 중</span></div>
               </div>
             </div>
             <div class="appgrid" id="appgrid3"></div>
@@ -3145,22 +3177,43 @@ function filesApp(){
       '<div style="padding:22px 18px;font-size:11px;color:#a3a8b1;line-height:1.7">FRAMEWORKS 공유 폴더 · 읽기 전용<br>최근 동기화: 오늘 오후 8:40</div>' +
     '</div>';
 }
-/* ---------------- bubble · 아티스트 1:1 메신저 ---------------- */
-const LS_BUBBLE = 'chayuchan_bubble_msgs';
-const LS_BUBBLE_PLAN = 'chayuchan_bubble_plan';
+/* ---------------- bubble · 아티스트(차유찬) 시점 ---------------- */
+const LS_BUBBLE_ROOM = 'chayuchan_bubble_artist_v2';   /* 유찬이 팬들에게 보낸 말 + 팬들 답장 */
+let bubbleView = 'list';      /* list | artist */
+let bubbleFans = 12408;       /* 방에 들어와 있는 팬 수 (표시용) */
 const BUBBLE_SEED = [
   {t:'오후 8:12', from:'artist', kind:'text', x:'촬영 끝. 오늘 소파에서 세 번 잤어. …이런 얘기 팬들한테 하는 거 맞나 싶지만, 여기엔 쓰고 싶었어.'},
-  {t:'오후 8:14', from:'artist', kind:'selfie', x:'대기실 거울. 머리 망했는데 그냥 올림.', cap:'대기실 · 21:12', hearts:4128},
-  {t:'오후 8:16', from:'artist', kind:'voice', x:'오늘 하루도 고생했어. …진짜야.', dur:'0:12', hearts:2870},
-  {t:'오후 8:31', from:'artist', kind:'text', x:'한 가지 물어볼 게 있어. 나 오늘 무대, 어땠어?'}
+  {t:'오후 8:13', from:'fan', who:'유찬앓이', x:'오빠 우리한테는 다 말해도 돼요ㅠㅠ'},
+  {t:'오후 8:13', from:'fan', who:'차유찬의왼쪽볼', x:'소파에서 자면 허리 나빠요…'},
+  {t:'오후 8:14', from:'artist', kind:'selfie', x:'대기실 거울. 머리 망했는데 그냥 올림.', cap:'대기실 · 21:12'},
+  {t:'오후 8:15', from:'fan', who:'프레임웍스1팀', x:'머리 망한 게 아니라 덜 꾸민 거죠ㅋㅋ 예쁘다'},
+  {t:'오후 8:16', from:'artist', kind:'voice', x:'오늘 하루도 고생했어. …진짜야.', dur:'0:10'},
+  {t:'오후 8:17', from:'fan', who:'별빛유찬', x:'이 목소리로 오늘 잠들게요 진짜'},
+  {t:'오후 8:31', from:'artist', kind:'text', x:'한 가지 물어볼 게 있어. 나 오늘 무대, 어땠어?'},
+  {t:'오후 8:31', from:'fan', who:'오늘도유찬', x:'세 번 봤는데 세 번 다 울었어요'},
+  {t:'오후 8:32', from:'fan', who:'무대체크', x:'두 번째 신에서 손 떨리는 거 봤어요. 진짜였어요?'}
 ];
+const BUBBLE_FAN_NICKS = ['유찬앓이', '차유찬의왼쪽볼', '프레임웍스1팀', '별빛유찬', '오늘도유찬', '무대체크', '유찬이만보는나', '대기실앞1열', '심장어택', '찬란한밤', '유찬목소리', '막내팬', '하루세번유찬'];
+const BUBBLE_FAN_LINES = {
+  praise: ['이거 몇 번을 다시 봤는지 몰라요ㅠㅠ', '오늘 진짜 소름 돋았어요', '말이 안 나와요… 그냥 최고'],
+  love: ['나도 오빠 생각했어요ㅋㅋ', '이런 말 하면 제 심장은요'],
+  jealous: ['누구랑 비교당한 거예요? 말해 주세요', '질투하는 거 다 보여요ㅋㅋ'],
+  tired: ['푹 쉬세요, 우리는 기다릴 수 있어요', '소파 말고 침대에서 자요!'],
+  sick: ['어디 아파요? 걱정돼요ㅠㅠ', '약 챙겨 드세요 제발'],
+  food: ['밥은 꼭 챙겨 먹어요!', '라떼는 단 거 말고 드세요ㅋㅋ'],
+  work: ['무대 세 번 봤어요, 세 번 다 울었어요', '그 장면 진짜 최고였어요'],
+  award: ['시상식 31일, 저는 무조건 봐요', '소감 미리 들어도 되나요ㅋㅋ'],
+  night: ['이 시간에 안 자요? 우리도 안 자요ㅋㅋ', '자요! 내일 얼굴 부어요'],
+  question: ['네! 저요! 저 봤어요!', '두 번째 신에서 손 떨리는 거 봤어요'],
+  other: ['ㅋㅋㅋㅋ 오빠 답장 왔다', '오늘도 버블 켜 둔 보람 있네요', '읽자마자 소리 질렀어요', '이 말 저장했어요 진짜']
+};
 function todayKey(){
   const d = new Date();
   return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
 }
 function bubbleSaved(){
   try {
-    const a = JSON.parse(lsRead(LS_BUBBLE, '[]'));
+    const a = JSON.parse(lsRead(LS_BUBBLE_ROOM, '[]'));
     return Array.isArray(a) ? a.filter(m => m && typeof m.x === 'string') : [];
   } catch(e){ return []; }
 }
@@ -3168,18 +3221,22 @@ function bubbleAppend(m){
   const a = bubbleSaved();
   a.push(m);
   if (a.length > 400) a.splice(0, a.length - 400);
-  lsWrite(LS_BUBBLE, JSON.stringify(a));
+  lsWrite(LS_BUBBLE_ROOM, JSON.stringify(a));
 }
-function bubblePlan(){ return lsRead(LS_BUBBLE_PLAN, 'free') === 'unlimited' ? 'unlimited' : 'free'; }
-function bubbleUsed(){ return bubbleSaved().filter(m => m.from === 'fan' && m.d === todayKey()).length; }
 function scrollBubble(){
   const f = $('bbFeed');
   if (f) f.scrollTop = f.scrollHeight;
 }
+function bbFanAv(who){
+  let h = 0;
+  for (let i = 0; i < who.length; i++) h = (h * 31 + who.charCodeAt(i)) % 360;
+  return 'hsl(' + h + ',55%,55%)';
+}
 function bbItem(m){
-  if (m.from === 'sys') return '<div class="bb-sys">' + esc(m.x) + '</div>';
-  if (m.from === 'fan') {
-    return '<div class="bb-item me"><div class="bb-col"><div class="bb-meta">나 · ' + esc(m.t || '') + '</div>' +
+  if (m.from === 'fan'){
+    const who = m.who || '팬';
+    return '<div class="bb-item fan"><div class="bb-fav" style="background:' + bbFanAv(who) + '">' + esc(who.slice(0, 1)) + '</div>' +
+      '<div class="bb-col"><div class="bb-meta">' + esc(who) + ' · ' + esc(m.t || '') + '</div>' +
       '<div class="bb-b">' + esc(m.x) + '</div></div></div>';
   }
   let inner;
@@ -3188,121 +3245,209 @@ function bbItem(m){
       '<div class="cap">' + esc(m.cap || '') + '</div></div>';
   } else if (m.kind === 'voice'){
     const hs = [8, 13, 19, 11, 16, 23, 13, 9, 18, 14, 10, 20];
-    inner = '<div class="bb-b"><div class="bb-voice"><span class="sig">▶</span><span class="bar">' +
-      hs.map(h => '<i style="height:' + h + 'px"></i>').join('') + '</span>' +
-      '<span style="font-size:11px;font-weight:700;color:#7d5bf0;margin-left:2px">' + esc(m.dur || '0:12') + '</span></div></div>';
+    inner = '<div class="bb-b"><button class="bb-voice" onclick="bubbleVoice(this)">' +
+      '<span class="sig">▶</span><span class="bar">' + hs.map(h => '<i style="height:' + h + 'px"></i>').join('') + '</span>' +
+      '<span class="dur">' + esc(m.dur || '0:10') + '</span></button></div>';
   } else {
     inner = '<div class="bb-b">' + esc(m.x) + '</div>';
   }
-  const hearts = m.hearts ? '<div class="bb-foot"><span class="h">♥</span> 팬 ' + Number(m.hearts).toLocaleString() + '명이 하트를 눌렀어요</div>' : '';
-  return '<div class="bb-item"><div class="bb-mini"><img src="' + PORTRAIT + '" alt=""></div>' +
-    '<div class="bb-col"><div class="bb-meta">차유찬 · ' + esc(m.t || '') + '</div>' + inner + hearts + '</div></div>';
+  return '<div class="bb-item me"><div class="bb-col"><div class="bb-meta">차유찬 · ' + esc(m.t || '') + '</div>' + inner + '</div></div>';
+}
+/* ---- 보이스 실제 재생 (voice.mp3) ---- */
+let bubbleVoiceBtn = null;
+function bubbleVoice(btn){
+  const a = $('bbAudio');
+  if (!a){ toast('음성 파일을 찾을 수 없어요'); return; }
+  if (!a.paused){
+    a.pause();
+    bubbleVoiceReset();
+    return;
+  }
+  if (bubbleVoiceBtn && bubbleVoiceBtn !== btn) bubbleVoiceReset();
+  bubbleVoiceBtn = btn;
+  btn.classList.add('playing');
+  btn.querySelector('.sig').textContent = '❚❚';
+  const p = a.play();
+  if (p && p.catch) p.catch(() => { bubbleVoiceReset(); toast('음성을 재생할 수 없어요'); });
+}
+function bubbleVoiceReset(){
+  const a = $('bbAudio');
+  if (a){ try { a.pause(); a.currentTime = 0; } catch(e){} }
+  if (bubbleVoiceBtn){
+    bubbleVoiceBtn.classList.remove('playing');
+    const s = bubbleVoiceBtn.querySelector('.sig');
+    if (s) s.textContent = '▶';
+    bubbleVoiceBtn = null;
+  }
+}
+function bubbleWireAudio(){
+  const a = $('bbAudio');
+  if (!a) return;
+  a.onended = bubbleVoiceReset;
+  a.onerror = function(){ /* 파일이 없으면 조용히 둔다 */ };
+}
+/* ---- 목록 화면 ---- */
+function bubbleListScreen(){
+  const last = bubbleSaved().slice(-1)[0];
+  const preview = last ? (last.from === 'fan' ? last.who + ': ' + last.x : last.x) : '팬들이 메시지를 기다리고 있어요';
+  return '<div class="bl-wrap">' +
+    '<div class="bl-top"><div class="bl-title">bubble</div>' +
+      '<div class="bl-icons">' +
+        '<button onclick="toast(\'bubble 알림 설정\')">◔</button>' +
+        '<button onclick="toast(\'새 채팅방은 준비 중이에요\')">＋</button>' +
+      '</div></div>' +
+    '<div class="bl-scroll">' +
+      '<div class="bl-sec">bubble 채팅방</div>' +
+      '<div class="bl-row" onclick="bubbleOpenArtist()">' +
+        '<div class="bl-av"><img src="' + PORTRAIT + '" alt="차유찬"></div>' +
+        '<div class="bl-mid">' +
+          '<div class="bl-nm"><span class="bl-tag">[ARTIST]</span> 차유찬</div>' +
+          '<div class="bl-sub">' + esc(preview) + '</div>' +
+        '</div>' +
+        '<div class="bl-right"><div class="bl-time">지금</div></div>' +
+      '</div>' +
+      '<div class="bl-sec">최근 채팅방</div>' +
+      '<div class="bl-row" onclick="toast(\'찬란 공식 팬클럽 채팅은 준비 중이에요\')">' +
+        '<div class="bl-av" style="background:linear-gradient(150deg,#8b6cf0,#4a2fa8)">찬</div>' +
+        '<div class="bl-mid"><div class="bl-nm">찬란 (공식 팬클럽)</div>' +
+          '<div class="bl-sub">공식 팬클럽 · 멤버 12,408명</div></div>' +
+        '<div class="bl-right"><div class="bl-time">어제</div></div>' +
+      '</div>' +
+      '<div class="bl-row" onclick="toast(\'12월 31일 시상식 버블 오픈 안내\')">' +
+        '<div class="bl-av" style="background:linear-gradient(150deg,#241a3c,#5a4a86)">D</div>' +
+        '<div class="bl-mid"><div class="bl-nm">Dear U. bubble 공지</div>' +
+          '<div class="bl-sub">12월 31일 시상식 버블 오픈 안내</div></div>' +
+        '<div class="bl-right"><div class="bl-time">12.09</div></div>' +
+      '</div>' +
+      '<div style="padding:20px 18px;font-size:10.5px;color:#a39bba;line-height:1.7">' +
+        '이 화면은 차유찬 본인 시점이에요. 보낸 메시지·사진·보이스는 팬들에게 그대로 올라가고, 팬들 답장이 왼쪽에 쌓여요.' +
+      '</div>' +
+    '</div></div>';
+}
+/* ---- 아티스트 채팅방 화면 ---- */
+function bubbleArtistScreen(){
+  const feed = BUBBLE_SEED.map(bbItem).join('') + bubbleSaved().map(bbItem).join('');
+  return '<div class="bb-wrap">' +
+    '<div class="bb-head">' +
+      '<button class="bb-back" onclick="bubbleBack()">‹</button>' +
+      '<div class="bb-av"><img src="' + PORTRAIT + '" alt="차유찬"></div>' +
+      '<div style="min-width:0">' +
+        '<div class="bb-name">차유찬 <span class="bb-verify">ARTIST</span></div>' +
+        '<div class="bb-sub">팬 ' + Number(bubbleFans).toLocaleString() + '명 · 내가 보내는 버블</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="bb-feed" id="bbFeed"><div class="bb-day">오늘 · 차유찬의 버블</div>' + feed + '</div>' +
+    '<div class="bb-input">' +
+      '<input id="bbInput" placeholder="차유찬으로 메시지 보내기" enterkeyhint="send" autocomplete="off" ' +
+        'onkeydown="if(event.key===\'Enter\')bubbleSend()">' +
+      '<button class="send" onclick="bubbleSend()"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 3.5l8.5 8.5h-5v8h-7v-8h-5z" fill="#fff"/></svg></button>' +
+    '</div>' +
+    '<audio id="bbAudio" src="voice.mp3" preload="auto"></audio>' +
+  '</div>';
 }
 function bubbleApp(){
   markRead('bubble');
   if (ICON.bubble) ICON.bubble.badge = 0;
-  const plan = bubblePlan();
-  const used = bubbleUsed();
-  const left = Math.max(0, 3 - used);
-  const feed = BUBBLE_SEED.map(bbItem).join('') + bubbleSaved().map(bbItem).join('');
-  const canSend = plan === 'unlimited' || left > 0;
-  const tail = canSend
-    ? '<div class="bb-input"><input id="bbInput" placeholder="1:1 버블 보내기" enterkeyhint="send" autocomplete="off" ' +
-        'onkeydown="if(event.key===\'Enter\')bubbleSend()">' +
-        '<button class="send" onclick="bubbleSend()"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 3.5l8.5 8.5h-5v8h-7v-8h-5z" fill="#fff"/></svg></button></div>'
-    : '<div class="bb-lock">오늘 1:1 답장 <b>3회</b>를 다 썼어요.<br><b>무제한</b>으로 바꾸면 계속 보낼 수 있어요.</div>';
-  return '<div class="bb-wrap">' +
-    '<div class="bb-head">' +
-      '<button style="border:0;background:none;font-size:22px;line-height:1;color:#5a4a86;padding:0 4px 0 0;cursor:pointer" onclick="closeApp()">‹</button>' +
-      '<div class="bb-av"><img src="' + PORTRAIT + '" alt="차유찬"></div>' +
-      '<div style="min-width:0"><div class="bb-name">차유찬 <span class="bb-verify">ARTIST</span></div>' +
-        '<div class="bb-sub">FRAMEWORKS · 구독 D+365</div></div>' +
-      '<div class="bb-live"><i></i>LIVE</div>' +
-    '</div>' +
-    '<div class="bb-plan"><span>1:1 버블 · ' + (plan === 'unlimited' ? '무제한' : (left ? '오늘 ' + left + '회 남음' : '오늘 3회 모두 사용')) + '</span>' +
-      '<div class="bb-toggle">' +
-        '<button class="' + (plan === 'free' ? 'on' : '') + '" onclick="setBubblePlan(\'free\')">3회 제한</button>' +
-        '<button class="' + (plan === 'unlimited' ? 'on' : '') + '" onclick="setBubblePlan(\'unlimited\')">무제한</button>' +
-      '</div></div>' +
-    '<div class="bb-feed" id="bbFeed"><div class="bb-day">오늘 · 차유찬의 버블</div>' + feed + '</div>' +
-    tail +
-  '</div>';
+  return bubbleView === 'artist' ? bubbleArtistScreen() : bubbleListScreen();
 }
-function setBubblePlan(plan){
-  lsWrite(LS_BUBBLE_PLAN, plan === 'unlimited' ? 'unlimited' : 'free');
+function bubbleOpenArtist(){
+  bubbleView = 'artist';
   rerender();
-  setTimeout(scrollBubble, 40);
-  toast(plan === 'unlimited' ? '무제한 모드 · 1:1 버블 계속 보내기' : '3회 제한 모드');
+  setTimeout(function(){ scrollBubble(); bubbleWireAudio(); }, 50);
 }
-function refreshBubblePlanBar(){
-  const el = document.querySelector('.bb-plan');
-  if (!el) return;
-  const plan = bubblePlan();
-  const left = Math.max(0, 3 - bubbleUsed());
-  const span = el.querySelector('span');
-  if (span) span.textContent = '1:1 버블 · ' + (plan === 'unlimited' ? '무제한' : (left ? '오늘 ' + left + '회 남음' : '오늘 3회 모두 사용'));
+function bubbleBack(){
+  bubbleVoiceReset();
+  bubbleView = 'list';
+  rerender();
 }
 function bubbleSend(){
   const inp = $('bbInput');
-  if (!inp) { toast('오늘 3회를 다 썼어요'); return; }
-  const plan = bubblePlan();
-  if (plan === 'free' && bubbleUsed() >= 3){ toast('오늘 3회를 다 썼어요 · 무제한으로 바꿔 보세요'); return; }
+  if (!inp) return;
   const txt = (inp.value || '').trim();
   if (!txt) return;
   inp.value = '';
-  const m = {t: clockLabel(new Date()), from: 'fan', kind: 'text', x: txt, d: todayKey()};
+  const m = {t: clockLabel(new Date()), from: 'artist', kind: 'text', x: txt, d: todayKey()};
   bubbleAppend(m);
-  const feed = $('bbFeed');
-  if (feed) { feed.insertAdjacentHTML('beforeend', bbItem(m)); scrollBubble(); }
-  refreshBubblePlanBar();
-  bubbleReplyTo(txt);
+  const f = $('bbFeed');
+  if (f){ f.insertAdjacentHTML('beforeend', bbItem(m)); scrollBubble(); }
+  bubbleFans = 12408 + Math.floor(Math.random() * 60);
+  bubbleFanTurn(txt);
 }
-async function bubbleReplyTo(userText){
+async function bubbleFanTurn(artistText){
   const t0 = Date.now();
   const ty = document.createElement('div');
-  ty.className = 'bb-item';
-  ty.innerHTML = '<div class="bb-mini"><img src="' + PORTRAIT + '" alt=""></div>' +
-    '<div class="bb-col"><div class="bb-typing"><i></i><i></i><i></i></div></div>';
-  setTimeout(() => {
-    if (currentApp === 'bubble') { const f = $('bbFeed'); if (f) { f.appendChild(ty); scrollBubble(); } }
-  }, 250);
-  const hold = 700 + Math.random() * 600;
-  let text = '';
-  try { text = await bubbleGen(userText); }
-  catch(e){ text = bubbleLocal(userText); }
+  ty.className = 'bb-item fan';
+  ty.innerHTML = '<div class="bb-fav" style="background:#c9bdf0">팬</div><div class="bb-col"><div class="bb-typing"><i></i><i></i><i></i></div></div>';
+  setTimeout(function(){
+    if (currentApp === 'bubble' && bubbleView === 'artist'){
+      const f = $('bbFeed');
+      if (f){ f.appendChild(ty); scrollBubble(); }
+    }
+  }, 260);
+  /* AI가 늦으면 스마트 답장으로 먼저 채운다 (팬 답장은 항상 1~2개 뜬다) */
+  let reps = null;
+  try {
+    reps = await Promise.race([
+      bubbleFanReplies(artistText),
+      sleep(6000).then(() => null)
+    ]);
+  } catch(e){ reps = null; }
+  if (!reps || !reps.length) reps = bubbleFanLocal(artistText);
+  reps = reps.slice(0, 2);
+  const hold = 800 + Math.random() * 500;
   const rest = hold - (Date.now() - t0);
   if (rest > 0) await sleep(rest);
   if (ty.parentNode) ty.remove();
-  const m = {t: clockLabel(new Date()), from: 'artist', kind: 'text', x: text, d: todayKey()};
-  bubbleAppend(m);
-  if (currentApp === 'bubble'){
-    const f = $('bbFeed');
-    if (f) { f.insertAdjacentHTML('beforeend', bbItem(m)); scrollBubble(); }
-    if (Math.random() < 0.55){
-      await sleep(430);
-      const n = 40 + Math.floor(Math.random() * 460);
-      const sys = {t: clockLabel(new Date()), from: 'sys', kind: 'sys', x: '팬 ' + n + '명이 방금 하트를 눌렀어요', d: todayKey()};
-      bubbleAppend(sys);
-      const f2 = $('bbFeed');
-      if (f2) { f2.insertAdjacentHTML('beforeend', bbItem(sys)); scrollBubble(); }
+  for (let i = 0; i < reps.length; i++){
+    const m = {t: clockLabel(new Date()), from: 'fan', who: reps[i].who, x: reps[i].x, d: todayKey()};
+    bubbleAppend(m);
+    if (currentApp === 'bubble' && bubbleView === 'artist'){
+      const f = $('bbFeed');
+      if (f){ f.insertAdjacentHTML('beforeend', bbItem(m)); scrollBubble(); }
     }
+    if (i < reps.length - 1) await sleep(620 + Math.random() * 380);
   }
 }
-function bubbleLocal(text){
-  const bank = PERSONAS.artist.lines;
-  const key = detectIntent(text);
-  const pool = (bank[key] && bank[key].length) ? bank[key] : bank.other;
-  return pickLine('bubble', pool) || bank.other[0];
+async function bubbleFanReplies(artistText){
+  let out = [];
+  if (groqKey){
+    try { out = await bubbleFanGen(artistText); } catch(e){ out = []; }
+  }
+  if (!out || !out.length) out = bubbleFanLocal(artistText);
+  return out;
 }
-const BUBBLE_TONE_RULE = '지금은 버블 1:1 메시지다. 상대는 팬이고, 너는 그 팬에게 직접 답장하는 톱배우 차유찬이다. 까칠하지만 다정한 반말로, 무뚝뚝한 말투 뒤에 속마음이 살짝 비치는 식으로 1~2문장만 쓴다. 말투 예시: "뭐야, 칭찬은 고마운데… 그렇게 빤히 보진 마." / "또 안 자고 있었어? 이 시간엔 자야지. 나는 이제 대기실이야." 팬을 무시하거나 딱딱한 존댓말로 답하지 마.';
-async function bubbleGen(userText){
-  if (!groqKey) return bubbleLocal(userText);
-  const hist = bubbleSaved().slice(0, -1).slice(-10).map(m => ({role: m.from === 'fan' ? 'user' : 'assistant', content: m.x}));
-  const sys = PERSONAS.artist.sys + ' ' + KO_REPLY_RULE + ' ' + BUBBLE_TONE_RULE;
-  const r = await groqChat([{role: 'system', content: sys}].concat(hist, [{role: 'user', content: userText}]), 170);
-  if (r.text) return r.text;
-  announceGroqFail(groqErr);
-  return bubbleLocal(userText);
+const BUBBLE_FAN_RULE = '너는 톱배우 차유찬의 버블 팬 두 명이다. 차유찬이 방금 버블에 올린 말에 팬들이 각각 다른 말투로 짧게 답장한다. 팬 말투는 한국어 구어체로, 반말과 존댓말이 섞여 있고 ㅋㅋ·ㅠㅠ를 자연스럽게 쓴다. 이모지와 지문은 쓰지 않는다. 다른 설명 없이 아래 형식 두 줄만 출력한다.\n닉네임 | 답장';
+async function bubbleFanGen(artistText){
+  if (!groqKey) return [];
+  const hist = bubbleSaved().slice(-6).map(m => ({
+    role: m.from === 'artist' ? 'assistant' : 'user',
+    content: (m.from === 'fan' && m.who) ? (m.who + ': ' + m.x) : m.x
+  }));
+  const r = await groqChat([{role: 'system', content: BUBBLE_FAN_RULE}]
+    .concat(hist, [{role: 'user', content: '차유찬: ' + artistText}]), 170);
+  const txt = r.text || '';
+  const out = [];
+  txt.split('\n').forEach(function(line){
+    const parts = line.split('|');
+    if (parts.length < 2) return;
+    const who = parts[0].replace(/^\s*[[(<（【]?\s*/, '').replace(/\s*[\])>）】]?\s*$/, '').slice(0, 10).trim();
+    const body = parts.slice(1).join('|').trim();
+    if (who && body && out.length < 3) out.push({who: who, x: body});
+  });
+  return out.slice(0, 2);
+}
+function bubbleFanLocal(text){
+  const key = detectIntent(text);
+  const pool = (BUBBLE_FAN_LINES[key] && BUBBLE_FAN_LINES[key].length) ? BUBBLE_FAN_LINES[key] : BUBBLE_FAN_LINES.other;
+  const nicks = BUBBLE_FAN_NICKS.slice();
+  const n = Math.random() < 0.32 ? 1 : 2;
+  const out = [];
+  for (let i = 0; i < n; i++){
+    const idx = Math.floor(Math.random() * nicks.length);
+    const who = nicks.splice(idx, 1)[0] || '찬란한밤';
+    out.push({who: who, x: pool[Math.floor(Math.random() * pool.length)]});
+  }
+  return out;
 }
 
 /* ---------------- 카카오톡 · 노란 톡 ---------------- */
@@ -3628,6 +3773,7 @@ const RENDER = {
 function openApp(id){
   if (!unlocked) { toast("Face ID로 잠금을 해제해야 열 수 있어요"); return; }
   if (currentApp === id) return;
+  if (id === 'bubble'){ bubbleView = 'list'; bubbleVoiceReset(); }   /* 버블은 항상 목록부터 */
   currentApp = id;
   screenEl.dataset.sb = APP_SB[id] || "dark";
   appEl.className = "app-view open";
