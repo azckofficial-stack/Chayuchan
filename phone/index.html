@@ -1570,6 +1570,8 @@ const GROQ_PREFERRED_MODELS = [
 ];
 /* /models 조회가 실패했을 때만 쓰는 기본 후보 */
 const GROQ_FALLBACK_MODELS = ['llama-3.3-70b-versatile', 'meta-llama/llama-4-maverick-17b-128e-instruct', 'meta-llama/llama-4-scout-17b-16e-instruct', 'qwen/qwen3-32b', 'llama-3.1-8b-instant', 'openai/gpt-oss-20b'];
+/* 기억해 둔 성공 모델을 1순위로 써도 되는 상위권 모델 */
+const GROQ_GOOD_MODELS = ['llama-3.3-70b-versatile', 'meta-llama/llama-4-maverick-17b-128e-instruct', 'meta-llama/llama-4-scout-17b-16e-instruct', 'qwen/qwen3-32b'];
 /* 모든 AI 답장에 공통으로 붙는 한국어 말투 규칙 */
 const KO_REPLY_RULE = '반드시 자연스러운 한국어 구어체로만 1~2문장 짧게 답장해. 번역투, 어색한 한자어, 엉뚱한 문장, 이름 접두사(예: \'김도현 팀장:\')는 절대 쓰지 마. 상대가 방금 한 말에 바로 이어서 대답해.';
 /* 답장 앞에 붙는 이름표(예: '김도현 팀장:', '**하늘**:', '[어머니] ') */
@@ -1954,7 +1956,9 @@ async function fetchGroqModels(force){
 async function modelCandidates(fresh){
   const list = await fetchGroqModels(!!fresh);
   const out = [];
-  if (workingModel) out.push(workingModel);   /* 지난번 성공한 모델 먼저 */
+  /* 지난번 성공한 모델을 먼저 쓰되, 예전에 성공했던 약한 모델(llama-3.1-8b-instant 등)이
+     선호 순서를 앞지르지 않게 상위권 모델일 때만 기억을 믿는다 */
+  if (workingModel && GROQ_GOOD_MODELS.indexOf(workingModel) !== -1) out.push(workingModel);
   list.forEach(m => { if (out.indexOf(m) === -1) out.push(m); });
   return out;
 }
