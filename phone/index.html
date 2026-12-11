@@ -140,6 +140,7 @@ img{display:block}
 .pc-cancel{margin-top:16px;font-size:13.5px;color:rgba(255,255,255,.7);padding:8px 16px}
 .wall{position:absolute;inset:0;overflow:hidden;background:#08090c;z-index:0;pointer-events:none}
 .lock>*:not(.wall){position:relative;z-index:1}
+.lock>.lockglyph{position:absolute;z-index:3}
 .wall img{position:absolute;left:50%;top:2%;width:114%;height:auto;max-width:none;transform:translateX(-50%);
   filter:saturate(.88) contrast(1.02) brightness(.92);
   mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.5) 84%,transparent 98%);
@@ -2849,7 +2850,7 @@ function pushShow(roomId, text){
   el.style.opacity = '';
   el.classList.add('on');
   clearTimeout(pushTimer);
-  pushTimer = setTimeout(pushHide, 5200);
+  pushTimer = setTimeout(pushHide, 7000);
 }
 function pushHide(){
   const el = $('#push');
