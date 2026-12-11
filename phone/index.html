@@ -262,7 +262,7 @@ img{display:block}
 /* ============================================================
    HOME SCREEN
    ============================================================ */
-.home{z-index:20;color:#fff;display:flex;flex-direction:column;padding:56px 20px 0;
+.home{z-index:20;color:#fff;display:flex;flex-direction:column;padding:56px 20px calc(34px + env(safe-area-inset-bottom));
   opacity:0;transform:scale(1.035);pointer-events:none;
   transition:opacity .34s ease .1s,transform .8s cubic-bezier(.25,.8,.3,1)}
 .home.on{opacity:1;transform:none;pointer-events:auto}
