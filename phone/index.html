@@ -1385,10 +1385,13 @@ const MSG_THREADS = {
   manager: {
     name: '전담 매니저 (프레임웍스)',
     msgs: [
+      { who: 'in', t: '19:48', x: '유찬아, 저녁은 먹었냐. 대기실에 두고 온 도시락 아직 있을 거다.' },
+      { who: 'out', t: '19:52', x: '먹었습니다.' },
       { who: 'in', t: '20:15', x: '유찬아, 오늘 21:30 전용 대기실 단독 점검 일정 10분 당겨졌다. 스태프들 다 빠지고 너 혼자 있을 거니까 문 잠그고 있어.' },
       { who: 'out', t: '20:17', x: '알겠습니다.' },
       { who: 'in', t: '20:18', x: '아까 대기실 복도에서 또 그쪽이랑 마주쳤다며. 연기대상 D-22 코앞인데 불필요한 구설수 만들지 마. 신경 쓰지 말라고 몇 번을 말해.' },
-      { who: 'out', t: '20:20', x: '신경 안 씁니다.' }
+      { who: 'out', t: '20:20', x: '신경 안 씁니다.' },
+      { who: 'in', t: '20:26', x: '차는 21:15에 지하에 대기시켜 둘게. 내려올 때 사람 없는 쪽 계단으로.' }
     ],
     draft: '21:30 대기실, 그 사람한테도 전달됐나.'
   },
@@ -1397,6 +1400,8 @@ const MSG_THREADS = {
     msgs: [
       { who: 'in', t: '어제 23:54', x: '내일 현장에서 아는 척하지 마세요. 서로 피곤해지니까.' },
       { who: 'out', t: '어제 23:59', x: '누가 먼저 시선 피하는지 보죠.' },
+      { who: 'in', t: '오늘 20:31', x: '오늘 21:30 점검 있잖아요. 스태프는 다 빠진다면서요.' },
+      { who: 'in', t: '오늘 20:33', x: '그 시간에 대기실 복도, 카메라 꺼져 있어요.' },
       { who: 'out', t: '오늘 20:38', x: '21:30 대기실로 와. 할 말 있어.', fail: true }
     ]
   }
@@ -2274,9 +2279,13 @@ const KAKAO_ROOMS = [
       { n: '하늘', ini: '하', av: 'linear-gradient(150deg,#f7a8c0,#e0658c)', bank: 'stylist' }
     ],
     msgs: [
-      { t: '오후 3:58', by: '김도현 팀장', x: '유찬 씨, 내일 대본 리딩 14시입니다. 차량 13:20 출발이요.' },
-      { t: '오후 4:03', by: '하늘', x: '수트는 오늘 밤에 다시 잡아 둘게요ㅋㅋ' },
-      { t: '오후 4:11', by: '김도현 팀장', x: '포토월 20분 당겼습니다. 매니저님 동행 부탁드립니다.' }
+      { t: '오후 2:12', by: '김도현 팀장', x: '유찬 씨, 내일 대본 리딩 14시입니다. 차량 13:20 출발이요.' },
+      { t: '오후 2:15', by: '하늘', x: '수트는 오늘 밤에 다시 잡아 둘게요ㅋㅋ' },
+      { t: '오후 2:16', me: true, x: '블랙으로.' },
+      { t: '오후 3:58', by: '김도현 팀장', x: '포토월 20분 당겼습니다. 매니저님 동행 부탁드립니다.' },
+      { t: '오후 4:02', by: '하늘', x: '네, 제가 같이 들어갈게요.' },
+      { t: '오후 4:11', by: '김도현 팀장', x: '대기실 출입카드는 매니저님 이름으로만 등록했습니다.' },
+      { t: '오후 4:12', me: true, x: '확인.' }
     ]
   },
   {
@@ -2284,7 +2293,11 @@ const KAKAO_ROOMS = [
     ini: '매', av: 'linear-gradient(150deg,#4b6a8f,#22344a)', unread: 1,
     sp: [{ n: '전담 매니저', ini: '매', av: 'linear-gradient(150deg,#4b6a8f,#22344a)', bank: 'manager' }],
     msgs: [
+      { t: '오후 1:58', x: '점심은 드셨어요?' },
+      { t: '오후 2:02', me: true, x: '먹었어.' },
       { t: '오후 2:40', x: '대기실에 김밥 말아 놨어요. 오셔서 드세요.' },
+      { t: '오후 6:30', x: '오늘 리허설 세 번이었죠. 30분만 눈 붙이세요.' },
+      { t: '오후 7:55', me: true, x: '대본 다시 볼게.' },
       { t: '오후 8:39', x: '대기실 문 잠그지 마세요. 제가 이따 올라갈게요.' }
     ]
   },
@@ -2292,7 +2305,12 @@ const KAKAO_ROOMS = [
     id: 'kk-haneul', name: '하늘', kind: 'direct', sub: '스타일리스트 · 카카오톡',
     ini: '하', av: 'linear-gradient(150deg,#f7a8c0,#e0658c)', unread: 2,
     sp: [{ n: '하늘', ini: '하', av: 'linear-gradient(150deg,#f7a8c0,#e0658c)', bank: 'stylist' }],
-    msgs: [{ t: '오후 4:20', x: '화보 수트 화이트로 갈까요? 티타늄이랑 잘 어울려요ㅋㅋ' }]
+    msgs: [
+      { t: '오후 2:20', x: '화보 수트 화이트로 갈까요? 티타늄이랑 잘 어울려요ㅋㅋ' },
+      { t: '오후 2:24', me: true, x: '화이트는 좀 세.' },
+      { t: '오후 2:25', x: '그럼 블랙에 실버 체인으로 가요.' },
+      { t: '오후 4:40', x: '블랙 수트 피팅 끝났어요. 목선 살아났어요ㅋㅋ' }
+    ]
   },
   {
     id: 'kk-actors', name: '배우 동료들', kind: 'group', members: '윤세라 · 강도훈 · 나',
@@ -2303,14 +2321,23 @@ const KAKAO_ROOMS = [
     ],
     msgs: [
       { t: '오후 1:12', by: '윤세라', x: '유찬아 시상식 끝나고 다 같이 한잔하자ㅋㅋ' },
-      { t: '오후 1:18', by: '강도훈', x: '이번엔 술 빼고 말자. 나 내일 새벽 촬영이야.' }
+      { t: '오후 1:18', by: '강도훈', x: '이번엔 술 빼고 말자. 나 내일 새벽 촬영이야.' },
+      { t: '오후 1:20', me: true, x: '나는 21:30에 점검 있어.' },
+      { t: '오후 1:21', by: '윤세라', x: '점검 끝나고 와ㅋㅋ 한잔만.' },
+      { t: '오후 1:22', by: '강도훈', x: '한잔만이 세 잔 되는 거 우리 다 안다.' }
     ]
   },
   {
     id: 'kk-mom', name: '어머니', kind: 'direct', sub: '가족 · 카카오톡',
     ini: '엄', av: 'linear-gradient(150deg,#d9a38a,#a8664a)', unread: 1,
     sp: [{ n: '어머니', ini: '엄', av: 'linear-gradient(150deg,#d9a38a,#a8664a)', bank: 'mother' }],
-    msgs: [{ t: '오전 11:02', x: '유찬아 밥은 먹었니. 집에는 언제 오니.' }]
+    msgs: [
+      { t: '오전 11:02', x: '유찬아 밥은 먹었니. 집에는 언제 오니.' },
+      { t: '오후 1:30', x: '드라마는 봤다. 네가 나오는 장면만 봤다.' },
+      { t: '오후 6:10', x: '상 받으면 엄마가 제일 앞에 앉는다.' },
+      { t: '오후 6:42', me: true, x: '엄마, 오늘 늦어.' },
+      { t: '오후 8:35', x: '밖에 추우니까 코트 챙겨라.' }
+    ]
   }
 ];
 let kkRoom = null, kkTab = 'friends';
@@ -2804,7 +2831,7 @@ const PUSH_LINES = {
   'kk-mom': ['유찬아 저녁은 먹었니.', '주말에 집에 오니. 된장찌개 끓여 놨어라.']
 };
 const PUSH_ORDER = ['kk-mgr', 'fw-team', 'kk-haneul', 'kk-actors', 'kk-mom'];
-let pushTimer = null, pushArmT = null, pushCur = null, pushIdx = 0, pushMoved = false;
+let pushTimer = null, pushArmT = null, pushCur = null, pushIdx = 0, pushMoved = false, pushCount = 0;
 const PUSH_ICON = '<span class="pic kak"><svg viewBox="0 0 24 24"><path d="M12 3.6c-4.9 0-8.8 3.1-8.8 6.9 0 2.5 1.6 4.6 4.1 5.9-.2 1.5-.9 2.6-1.6 3.6 1.9-.2 3.5-1 4.8-2 .5.1 1 .1 1.5.1 4.9 0 8.8-3.1 8.8-6.9S16.9 3.6 12 3.6Z" fill="#3C1E1E"/><circle cx="8.3" cy="10.4" r="1.05" fill="#FEE500"/><circle cx="12" cy="10.4" r="1.05" fill="#FEE500"/><circle cx="15.7" cy="10.4" r="1.05" fill="#FEE500"/></svg></span>';
 
 function pushShow(roomId, text){
@@ -2845,7 +2872,9 @@ function pushOpen(){
   else { openApp('kakao'); renderKkBadges(); }
 }
 function pushIncoming(roomId){
+  if (pushCount >= 2) return;
   const id = roomId || PUSH_ORDER[pushIdx++ % PUSH_ORDER.length];
+  pushCount++;
   const r = kkRoomDef(id);
   if (!r) return;
   const pool = PUSH_LINES[id] || ['확인 부탁드립니다.'];
@@ -2866,6 +2895,7 @@ function pushIncoming(roomId){
 }
 function armPush(ms, roomId){
   clearTimeout(pushArmT);
+  if (pushCount >= 2) return;   /* 세션당 두 번만 — 너무 시끄럽지 않게 */
   pushArmT = setTimeout(function(){ pushIncoming(roomId); }, ms);
 }
 (function pushWire(){
