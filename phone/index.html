@@ -651,9 +651,9 @@ img{display:block}
 .kbtn{font-size:14.5px;line-height:1;letter-spacing:0}
 .pv{position:relative;overflow:hidden;padding-top:8px;touch-action:pan-y}
 .track{display:flex;transition:transform .42s cubic-bezier(.22,.72,.2,1)}
-.page{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;padding-bottom:4px}
+.page{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;padding-bottom:0}
 .appb .badge{left:calc(50% + 19px);right:auto;top:-5px}
-.pdots{position:relative;z-index:1;display:flex;justify-content:center;gap:8px;margin:12px 0 26px}
+.pdots{position:relative;z-index:1;display:flex;justify-content:center;gap:8px;margin:6px 0 0;padding:4px 0}
 .pdot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.34);border:0;transition:background .22s ease,transform .22s ease}
 .pdot.on{background:rgba(255,255,255,.95);transform:scale(1.12)}
 .ico-kakao{background:#FEE500}
@@ -666,7 +666,7 @@ img{display:block}
 .ico-cal .ct{position:absolute;top:0;left:0;right:0;height:15px;background:#FF3B30}
 .ico-cal b{font-size:24px;font-weight:400;color:#1a1a1e;margin-top:9px;letter-spacing:-.02em}
 .ico-mus{background:linear-gradient(178deg,#fb5c74,#e5233f);color:#fff}
-@media (max-height:700px){ .page{gap:16px 8px} .pdots{margin:10px 0 18px} }
+@media (max-height:700px){ .page{gap:16px 8px} .pdots{margin:4px 0 0} }
 
 /* ============================================================
    KAKAO TALK
