@@ -164,6 +164,38 @@ img{display:block}
 .fidbtn:active{transform:scale(.985);background:rgba(255,255,255,.2)}
 .fidbtn svg{width:19px;height:19px;opacity:.95}
 
+/* face id · live state inside the bottom pill */
+.fidbtn .fid-scan,.fidbtn .fid-ok{display:grid;place-items:center;flex:0 0 auto}
+.fidbtn .fid-ok{display:none}
+.fidbtn .fid-ok svg{width:17px;height:17px}
+.fidbtn .fid-bars{position:absolute;left:26px;right:26px;bottom:9px;height:2px;border-radius:2px;
+  background:rgba(255,255,255,.15);overflow:hidden;opacity:0;transition:opacity .22s ease}
+.fidbtn .fid-bars i{display:block;width:34%;height:100%;border-radius:2px;background:#fff;
+  animation:fidBar 1.15s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes fidBar{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+.fidbtn.scanning{background:rgba(255,255,255,.2)}
+.fidbtn.scanning .fid-scan{animation:fidBreathe 1.05s ease-in-out infinite}
+.fidbtn.scanning .fid-bars{opacity:1}
+@keyframes fidBreathe{0%,100%{opacity:.5;transform:scale(.93)}50%{opacity:1;transform:scale(1)}}
+.fidbtn.err{background:rgba(255,69,58,.15);border-color:rgba(255,96,84,.55);color:#ffa099}
+.fidbtn.err .fid-scan{animation:fidShake .52s both}
+.fidbtn.err .fid-bars{opacity:1;background:rgba(255,107,94,.22)}
+.fidbtn.err .fid-bars i{width:100%;background:#ff6b5e;animation:none;opacity:.85}
+.fidbtn.ok{background:rgba(48,209,88,.15);border-color:rgba(48,209,88,.5);color:#b6ffca}
+.fidbtn.ok .fid-scan{display:none}
+.fidbtn.ok .fid-ok{display:grid;animation:fidPop .34s both}
+.fidbtn.ok .fid-bars{opacity:1}
+.fidbtn.ok .fid-bars i{width:100%;background:#30d158;animation:none}
+@keyframes fidShake{0%,100%{transform:translateX(0)}18%{transform:translateX(-4px)}38%{transform:translateX(4px)}58%{transform:translateX(-3px)}78%{transform:translateX(2px)}}
+@keyframes fidPop{0%{transform:scale(.35);opacity:0}60%{transform:scale(1.14);opacity:1}100%{transform:scale(1)}}
+
+/* face id · mistake notice */
+.fidnotice{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:0;overflow:hidden;
+  font-size:11.5px;font-weight:600;letter-spacing:.005em;color:#ffa099;
+  max-height:0;opacity:0;transition:max-height .3s ease,opacity .24s ease,margin-top .3s ease}
+.fidnotice.on{max-height:44px;opacity:1;margin-top:10px}
+.fidnotice svg{width:14px;height:14px;flex:0 0 14px;opacity:.9}
+
 /* face id scan */
 #fidScan{position:absolute;inset:0;z-index:80;display:none;place-items:center;background:rgba(4,4,6,.9);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .2s ease}
@@ -177,6 +209,13 @@ img{display:block}
 @keyframes fidRing{0%{transform:scale(.94);opacity:.7}100%{transform:scale(1.14);opacity:0}}
 .fidlabel{font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.72);font-weight:500}
 .fidlabel b{color:#fff;font-weight:650}
+.fidface .fidcheck{display:none;width:54px;height:54px;color:#30d158}
+.fidface .fidcheck svg{width:54px;height:54px}
+#fidScan.ok .fidface{border-color:rgba(48,209,88,.7);animation:none;box-shadow:0 0 46px 6px rgba(48,209,88,.22)}
+#fidScan.ok .fidface > svg{display:none}
+#fidScan.ok .fidface .fidcheck{display:grid;place-items:center;animation:fidPop .36s both}
+#fidScan.ok .fidring{border-color:rgba(48,209,88,.3)}
+#fidScan.ok .fidlabel b{color:#7cf7a0}
 @media (max-height:700px){
   .lock{padding-top:50px}
   .lock-date{margin-top:14px;font-size:13px}
@@ -659,12 +698,26 @@ img{display:block}
         </button>
       </div>
 
-      <button class="fidbtn" id="fidBtn" onclick="doUnlock()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <div class="fidnotice" id="fidNotice" role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="M4 8V6.2A2.2 2.2 0 0 1 6.2 4H8M16 4h1.8A2.2 2.2 0 0 1 20 6.2V8M20 16v1.8a2.2 2.2 0 0 1-2.2 2.2H16M8 20H6.2A2.2 2.2 0 0 1 4 17.8V16"/>
-          <path d="M9 9.4v1.3M15 9.4v1.3M12 9.6v3.1l-.9.7M9.3 15.4c.8.8 1.7 1.2 2.7 1.2s1.9-.4 2.7-1.2"/>
+          <path d="M5.4 5.2 18.8 19"/>
         </svg>
-        <span>Face ID로 잠금 해제</span>
+        <span>얼굴을 인식할 수 없습니다</span>
+      </div>
+
+      <button class="fidbtn" id="fidBtn" onclick="fidTap()" aria-busy="false">
+        <span class="fid-scan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M4 8V6.2A2.2 2.2 0 0 1 6.2 4H8M16 4h1.8A2.2 2.2 0 0 1 20 6.2V8M20 16v1.8a2.2 2.2 0 0 1-2.2 2.2H16M8 20H6.2A2.2 2.2 0 0 1 4 17.8V16"/>
+            <path d="M9 9.4v1.3M15 9.4v1.3M12 9.6v3.1l-.9.7M9.3 15.4c.8.8 1.7 1.2 2.7 1.2s1.9-.4 2.7-1.2"/>
+          </svg>
+        </span>
+        <span class="fid-ok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 12.6l5 5L19.4 7"/></svg>
+        </span>
+        <span id="fidBtnLabel">Face ID로 잠금 해제</span>
+        <span class="fid-bars"><i></i></span>
       </button>
     </section>
 
@@ -716,6 +769,7 @@ img{display:block}
             <path d="M4 8V6.2A2.2 2.2 0 0 1 6.2 4H8M16 4h1.8A2.2 2.2 0 0 1 20 6.2V8M20 16v1.8a2.2 2.2 0 0 1-2.2 2.2H16M8 20H6.2A2.2 2.2 0 0 1 4 17.8V16"/>
             <path d="M9 9.4v1.3M15 9.4v1.3M12 9.6v3.1l-.9.7M9.3 15.4c.8.8 1.7 1.2 2.7 1.2s1.9-.4 2.7-1.2"/>
           </svg>
+          <span class="fidcheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 12.6l5 5L19.4 7"/></svg></span>
         </div>
         <div class="fidlabel" id="fidLabel">Face ID</div>
       </div>
@@ -794,35 +848,118 @@ function renderHome(){
   }).join('');
 }
 
-/* ---------- unlock ---------- */
-let pendingApp = null;
-function doUnlock(){
-  if ($('#fidScan').classList.contains('on')) return;
+/* ---------- Face ID · 잠금 해제 ---------- */
+const FID = { scan: [760, 1060], retry: [700, 900], ok: 440, boot: 560, relock: 560 };
+let fidTimers = [], fidState = 'idle', locked = true, pendingApp = null;
+
+function fidClear(){ fidTimers.forEach(clearTimeout); fidTimers = []; }
+function fidLater(fn, ms){ const t = setTimeout(fn, ms); fidTimers.push(t); return t; }
+function fidRand(a, b){ return a + Math.random() * (b - a); }
+
+/* 잠금화면이 뜨면 알아서 스캔한다 · 가끔(30%) 한 번 놓친다.
+   ?faceid=error / ?faceid=success 로 결과를 고정할 수 있어요 */
+function fidFailFirst(){
+  const mode = window.__faceIdMode || new URLSearchParams(location.search).get('faceid') || 'auto';
+  if (mode === 'error') return true;
+  if (mode === 'success') return false;
+  return Math.random() < 0.3;
+}
+
+function fidRender(kind, label){
+  fidState = kind;
+  const btn = $('#fidBtn'), notice = $('#fidNotice');
+  btn.classList.toggle('scanning', kind === 'scanning');
+  btn.classList.toggle('err', kind === 'error');
+  btn.classList.toggle('ok', kind === 'ok');
+  btn.setAttribute('aria-busy', kind === 'scanning' ? 'true' : 'false');
+  notice.classList.toggle('on', kind === 'error');
+  $('#fidBtnLabel').textContent = label || 'Face ID로 잠금 해제';
+}
+
+function fidStart(opts){
+  opts = opts || {};
+  if (!locked) return;
+  fidClear();
+  const fail = opts.force === 'error' ? true : (opts.force === 'success' ? false : fidFailFirst());
+  const scan = opts.fast ? 440 : fidRand(FID.scan[0], FID.scan[1]);
+  fidRender('scanning', 'Face ID 확인 중…');
+  fidLater(function(){ if (!locked) return; if (fail) fidFail(); else fidPass(); }, scan);
+}
+function fidFail(){
+  if (!locked) return;
+  fidClear();
+  fidRender('error', '다시 시도');
+}
+function fidRetry(){
+  if (!locked) return;
+  fidClear();
+  fidRender('scanning', '다시 시도하는 중…');
+  fidLater(function(){ if (locked) fidPass(); }, fidRand(FID.retry[0], FID.retry[1]));
+}
+function fidPass(){
+  if (!locked) return;
+  fidClear();
+  fidRender('ok', '확인됨');
   const scan = $('#fidScan');
-  scan.classList.add('on');
-  $('#fidLabel').innerHTML = 'Face ID';
-  setTimeout(function(){ $('#fidLabel').innerHTML = '<b>확인됨</b>'; }, 640);
-  setTimeout(function(){
-    scan.classList.remove('on');
-    $('#lock').classList.add('off');
-    phone.dataset.sb = 'dark';
-    $('#home').classList.add('on');
-    const apps = $('#apps');
-    apps.style.opacity = '0';
-    apps.style.transform = 'translateY(10px)';
-    apps.style.transition = 'none';
-    requestAnimationFrame(function(){
-      apps.style.transition = 'opacity .45s ease .12s, transform .55s cubic-bezier(.2,.7,.2,1) .12s';
-      apps.style.opacity = '1';
-      apps.style.transform = 'none';
-    });
-    const to = pendingApp; pendingApp = null;
-    if (to) setTimeout(function(){ openApp(to); }, 460);
-  }, 980);
+  $('#fidLabel').innerHTML = '<b>확인됨</b>';
+  scan.classList.add('on', 'ok');
+  fidLater(function(){ scan.classList.remove('on', 'ok'); revealHome(); }, FID.ok);
+}
+/* 버튼을 누르면: 오류 중엔 다시 시도, 스캔 중엔 바로 통과 */
+function fidTap(){
+  if (!locked) return;
+  if (fidState === 'error') fidRetry();
+  else if (fidState === 'scanning') fidPass();
+  else if (fidState !== 'ok') fidStart({ fast: true });
+}
+
+function revealHome(){
+  fidClear();
+  locked = false;
+  $('#fidScan').classList.remove('on', 'ok');
+  $('#lock').classList.add('off');
+  phone.dataset.sb = 'dark';
+  $('#home').classList.add('on');
+  const apps = $('#apps');
+  apps.style.opacity = '0';
+  apps.style.transform = 'translateY(10px)';
+  apps.style.transition = 'none';
+  requestAnimationFrame(function(){
+    apps.style.transition = 'opacity .45s ease .12s, transform .55s cubic-bezier(.2,.7,.2,1) .12s';
+    apps.style.opacity = '1';
+    apps.style.transform = 'none';
+  });
+  const to = pendingApp; pendingApp = null;
+  if (to) setTimeout(function(){ openApp(to); }, 460);
+}
+
+/* 다시 잠그면 잠금화면이 돌아오고 Face ID도 다시 시작된다 */
+function relock(){
+  if (locked) return;
+  fidClear();
+  pendingApp = null;
+  state.app = null;
+  state.nav = null;
+  appEl.classList.remove('on');
+  appEl.setAttribute('aria-hidden', 'true');
+  $('#appbody').innerHTML = '';
+  $('#home').classList.remove('on');
+  const lock = $('#lock');
+  lock.style.transition = 'none';
+  lock.classList.remove('off');
+  void lock.offsetWidth;
+  lock.style.transition = '';
+  phone.dataset.sb = 'dark';
+  locked = true;
+  fidRender('idle', 'Face ID로 잠금 해제');
+  fidLater(function(){ if (locked) fidStart(); }, FID.relock);
 }
 function unlockTo(app){
+  if (!locked){ openApp(app); return; }
   pendingApp = app;
-  doUnlock();
+  if (fidState === 'ok') return;
+  /* 알림을 누른 건 본인 의도이므로 스캔 중이든 오류 상태든 바로 확인 처리 */
+  fidPass();
 }
 
 /* ---------- app shell ---------- */
@@ -1564,7 +1701,27 @@ document.addEventListener('keydown', function(e){
     else if (state.app) goHome();
   }
 });
+/* 홈바를 길게 누르면 기기 잠금 — 잠금화면과 Face ID를 다시 볼 수 있다 */
+(function(){
+  const bar = $('#homebar');
+  let hold = null;
+  function cancel(){ if (hold){ clearTimeout(hold); hold = null; } }
+  bar.addEventListener('pointerdown', function(){
+    cancel();
+    hold = setTimeout(function(){ hold = null; if (!locked){ relock(); toast('기기 잠금'); } }, 620);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function(ev){ bar.addEventListener(ev, cancel); });
+})();
+document.addEventListener('keydown', function(e){
+  if (e.key !== 'l' && e.key !== 'L') return;
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+  if (!locked) relock();
+});
+
 renderHome();
+/* 처음 화면 — 잠금화면이 뜨면 알아서 Face ID 스캔이 시작된다 */
+fidLater(function(){ if (locked) fidStart(); }, FID.boot);
 </script>
 </body>
 </html>
