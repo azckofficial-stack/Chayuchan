@@ -699,11 +699,6 @@ img{display:block}
 .kmenu{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:14px}
 .kmenu .mi{width:24px;text-align:center;font-size:15px}
 .kmenu .ms{margin-left:auto;font-size:12px;color:var(--ink3)}
-.kb.bvoice{padding:9px 12px}
-.kb.bvoice .vbar i{background:#3C1E1E;opacity:.5}
-.kb.bvoice .vsig{background:#3C1E1E;color:#FEE500;width:24px;height:24px;flex:0 0 24px;font-size:8px}
-.kb.bvoice .vdur{color:#2B1B10}
-.kb.bvoice.playing .vbar i{background:#3C1E1E;opacity:1}
 .star{font-size:10px;color:#E8B44A;margin-left:2px}
 .pfov{position:absolute;inset:0;z-index:84;display:none;align-items:center;justify-content:center;background:rgba(6,6,10,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .pfov.on{display:flex}
@@ -741,19 +736,6 @@ img{display:block}
 .gbtn.danger{flex:0 0 auto;padding:0 13px;color:#FF453A}
 .gmsg{font-size:11px;color:var(--ink2);margin-top:9px;line-height:1.5;min-height:15px;word-break:keep-all}
 .gmsg.bad{color:#FF453A}
-
-/* ============================================================
-   VOICE BUBBLE
-   ============================================================ */
-.bvoice{display:flex;align-items:center;gap:9px;text-align:left}
-.bvoice .vbar{display:flex;align-items:center;gap:2px;height:18px}
-.bvoice .vbar i{width:2.5px;border-radius:2px;background:var(--ink3);display:block}
-.bvoice .vsig{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font-size:8.5px;letter-spacing:0}
-.bvoice .vdur{font-size:10.5px;font-weight:700;color:var(--violet);margin-left:2px}
-.bvoice.playing .vbar i{background:var(--violet);animation:vbar .82s ease-in-out infinite alternate}
-.bvoice.playing .vbar i:nth-child(2n){animation-delay:.11s}
-.bvoice.playing .vbar i:nth-child(3n){animation-delay:.24s}
-@keyframes vbar{from{transform:scaleY(.42)}to{transform:scaleY(1)}}
 
 /* ============================================================
    WALLET · SETTINGS · WEATHER · CALCULATOR
@@ -955,7 +937,6 @@ img{display:block}
     <div class="pmodal" id="pmodal" role="dialog" aria-label="사진 보기"></div>
     <div class="vault" id="vault" role="dialog" aria-label="가려진 항목"></div>
     <div id="push" class="push" role="status" aria-live="polite"></div>
-    <audio id="bbAudio" src="voice.mp3" preload="auto"></audio>
     <div id="toast"></div>
 
     <!-- status bar -->
@@ -1200,7 +1181,6 @@ function relock(){
   pushHide();
   closeKeySheet();
   closeProfile();
-  stopVoice();
   pendingApp = null;
   state.app = null;
   state.nav = null;
@@ -1257,7 +1237,6 @@ function renderApp(){
 }
 function goHome(){
   if (!state.app) return;
-  stopVoice();
   closeKeySheet();
   closeProfile();
   if (state.app === 'kakao') kkRoom = null;
@@ -1398,36 +1377,6 @@ async function msgReply(id, v){
     sc.insertAdjacentHTML('beforeend', '<div class="mrow"><div class="mb">' + esc(reply) + '</div></div>');
     sc.scrollTop = sc.scrollHeight;
   }
-}
-
-/* ============================================================
-   음성 메시지 재생 (voice.mp3)
-   ============================================================ */
-const VBARS = [8, 13, 19, 11, 16, 22, 12, 9, 17, 14, 10, 18];
-function vbarHTML(){ return VBARS.map(function(h){ return '<i style="height:' + h + 'px"></i>'; }).join(''); }
-let voiceBtn = null;
-function voiceEl(){ return document.getElementById('bbAudio'); }
-function stopVoice(){
-  const a = voiceEl();
-  if (a){ try { a.pause(); a.currentTime = 0; } catch(e){} }
-  if (voiceBtn){
-    voiceBtn.classList.remove('playing');
-    const s = voiceBtn.querySelector('.vsig');
-    if (s) s.textContent = '▶';
-    voiceBtn = null;
-  }
-}
-function chatVoice(btn){
-  const a = voiceEl();
-  if (!a){ toast('음성 파일을 찾을 수 없어요'); return; }
-  if (!a.paused){ stopVoice(); return; }
-  if (voiceBtn && voiceBtn !== btn) stopVoice();
-  voiceBtn = btn;
-  btn.classList.add('playing');
-  const s = btn.querySelector('.vsig');
-  if (s) s.textContent = '❚❚';
-  const p = a.play();
-  if (p && p.catch) p.catch(function(){ stopVoice(); toast('이 곳에서는 음성을 재생할 수 없어요'); });
 }
 
 /* ============================================================
@@ -2186,8 +2135,7 @@ const KAKAO_ROOMS = [
     sp: [{ n: '전담 매니저', ini: '매', av: 'linear-gradient(150deg,#4b6a8f,#22344a)', bank: 'manager' }],
     msgs: [
       { t: '오후 2:40', x: '대기실에 김밥 말아 놨어요. 오셔서 드세요.' },
-      { t: '오후 8:39', x: '대기실 문 잠그지 마세요. 제가 이따 올라갈게요.' },
-      { t: '오후 8:41', me: true, voice: true, dur: '0:10', x: '오늘 하루도 고생했어. …진짜야.' }
+      { t: '오후 8:39', x: '대기실 문 잠그지 마세요. 제가 이따 올라갈게요.' }
     ]
   },
   {
@@ -2362,13 +2310,9 @@ function kakaoApp(){
 }
 function kkMsgHTML(r, m){
   if (m.me){
-    const body = m.voice
-      ? '<button class="kb bvoice" onclick="chatVoice(this)" aria-label="음성 메시지 재생">' +
-          '<span class="vsig">▶</span><span class="vbar">' + vbarHTML() + '</span>' +
-          '<span class="vdur">' + esc(m.dur || '0:10') + '</span></button>'
-      : '<div class="kb">' + esc(m.x) + '</div>';
     return '<div class="kmsg me"><div class="kcol"><div class="kline">' +
-      '<span class="kread">1</span><span class="kmeta">' + esc(m.t || '') + '</span>' + body + '</div></div></div>';
+      '<span class="kread">1</span><span class="kmeta">' + esc(m.t || '') + '</span>' +
+      '<div class="kb">' + esc(m.x) + '</div></div></div></div>';
   }
   const sp = kkSpk(r, m.by);
   const who = r.kind === 'group' ? (m.by || sp.n) : '';
@@ -2791,11 +2735,6 @@ document.addEventListener('keydown', function(e){
 
 renderHome();
 homeSwipe();
-/* 음성 재생이 끝나면 버튼을 원래대로 */
-(function(){
-  const a = voiceEl();
-  if (a) a.addEventListener('ended', stopVoice);
-})();
 /* 처음 화면 — 잠금화면이 뜨면 알아서 Face ID 스캔이 시작된다 */
 fidLater(function(){ if (locked) fidStart(); }, FID.boot);
 </script>
