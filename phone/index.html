@@ -98,9 +98,22 @@ img{display:block}
 /* ============================================================
    LOCK SCREEN
    ============================================================ */
-.lock{z-index:10;color:#fff;display:flex;flex-direction:column;padding:56px 20px 26px;
-  transition:opacity .5s ease,transform .6s cubic-bezier(.3,.7,.2,1)}
-.lock.off{opacity:0;transform:translateY(-26px) scale(1.008);pointer-events:none;visibility:hidden;transition:opacity .5s ease,transform .6s cubic-bezier(.3,.7,.2,1),visibility 0s .62s}
+.lock{z-index:25;color:#fff;display:flex;flex-direction:column;padding:96px 20px 26px;
+  transition:transform .72s cubic-bezier(.36,.86,.24,1),opacity .4s ease}
+.lock.off{transform:translateY(-104%);opacity:1;pointer-events:none;visibility:hidden;
+  transition:transform .72s cubic-bezier(.36,.86,.24,1),visibility 0s .74s}
+/* 상단 잠금 표시 — 실제 아이폰처럼 잠김 → 열림 */
+.lock .lockglyph{position:absolute;left:50%;top:50px;z-index:3;width:34px;height:34px;margin-left:-17px;
+  border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  box-shadow:0 8px 20px -12px rgba(0,0,0,.8);transition:background .3s ease,color .3s ease,transform .3s ease}
+.lock .lockglyph svg{width:17px;height:17px}
+.lock .lockglyph .lopen{display:none}
+.lock .lockglyph.unlocked{background:rgba(48,209,88,.2);border-color:rgba(48,209,88,.55);color:#7cf7a0}
+.lock .lockglyph.unlocked .lclosed{display:none}
+.lock .lockglyph.unlocked .lopen{display:block;animation:fidPop .34s both}
+.swipehint{position:relative;margin:12px 0 0;text-align:center;font-size:10.5px;letter-spacing:.06em;color:rgba(255,255,255,.4)}
 .wall{position:absolute;inset:0;overflow:hidden;background:#08090c;z-index:0;pointer-events:none}
 .lock>*:not(.wall){position:relative;z-index:1}
 .wall img{position:absolute;left:50%;top:2%;width:114%;height:auto;max-width:none;transform:translateX(-50%);
@@ -218,7 +231,8 @@ img{display:block}
 #fidScan.ok .fidring{border-color:rgba(48,209,88,.3)}
 #fidScan.ok .fidlabel b{color:#7cf7a0}
 @media (max-height:700px){
-  .lock{padding-top:50px}
+  .lock{padding-top:88px}
+  .lock .lockglyph{top:42px;width:30px;height:30px;margin-left:-15px}
   .lock-date{margin-top:14px;font-size:13px}
   .lock-clock .num{font-size:64px}
   .lock-clock .ampm{margin-top:13px;font-size:11px}
@@ -240,8 +254,9 @@ img{display:block}
    HOME SCREEN
    ============================================================ */
 .home{z-index:20;color:#fff;display:flex;flex-direction:column;padding:56px 20px 0;
-  opacity:0;pointer-events:none;transition:opacity .5s ease .06s}
-.home.on{opacity:1;pointer-events:auto}
+  opacity:0;transform:scale(1.035);pointer-events:none;
+  transition:opacity .34s ease .1s,transform .8s cubic-bezier(.25,.8,.3,1)}
+.home.on{opacity:1;transform:none;pointer-events:auto}
 .hwall{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;background:
   radial-gradient(130% 70% at 82% -8%,#3a3d46 0%,#1a1b20 38%,#0c0d11 70%,#06070a 100%)}
 .hwall::after{content:"";position:absolute;inset:0;
@@ -629,9 +644,9 @@ img{display:block}
 .track{display:flex;transition:transform .42s cubic-bezier(.22,.72,.2,1)}
 .page{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;padding-bottom:4px}
 .appb .badge{left:calc(50% + 19px);right:auto;top:-5px}
-.pdots{display:flex;justify-content:center;gap:7px;margin:14px 0 28px}
-.pdot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.26);transition:background .22s ease}
-.pdot.on{background:rgba(255,255,255,.92)}
+.pdots{position:relative;z-index:1;display:flex;justify-content:center;gap:8px;margin:12px 0 26px}
+.pdot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.34);border:0;transition:background .22s ease,transform .22s ease}
+.pdot.on{background:rgba(255,255,255,.95);transform:scale(1.12)}
 .ico-kakao{background:#FEE500}
 .ico-kakao svg{width:38px;height:38px}
 .ico-wallet{background:linear-gradient(178deg,#2c2c31,#0a0a0c)}
@@ -826,6 +841,10 @@ img{display:block}
     <!-- LOCK -->
     <section class="layer lock" id="lock" aria-label="잠금화면">
       <div class="wall"><img src="portrait.jpg" alt=""></div>
+      <button class="lockglyph" id="lockGlyph" onclick="fidTap()" aria-label="Face ID로 잠금 해제">
+        <svg class="lclosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.6" width="14" height="9.4" rx="2.6"/><path d="M8.4 10.6V8a3.6 3.6 0 0 1 7.2 0v2.6"/></svg>
+        <svg class="lopen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.6" width="14" height="9.4" rx="2.6"/><path d="M8.4 10.6V8a3.6 3.6 0 0 1 6.9-1.5"/></svg>
+      </button>
       <div class="devtag">FRAMEWORKS MANAGEMENT<i>ARTIST DEVICE · FW-2026-01</i></div>
       <div class="lock-date">12월 9일 수요일</div>
       <div class="lock-clock"><span class="ampm">오후</span><span class="num">8:41</span></div>
@@ -864,6 +883,7 @@ img{display:block}
         <span>얼굴을 인식할 수 없습니다</span>
       </div>
 
+      <div class="swipehint">위로 밀어서 잠금 해제</div>
       <button class="fidbtn" id="fidBtn" onclick="fidTap()" aria-busy="false">
         <span class="fid-scan">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
@@ -1106,7 +1126,8 @@ function fidFailFirst(){
 
 function fidRender(kind, label){
   fidState = kind;
-  const btn = $('#fidBtn'), notice = $('#fidNotice');
+  const btn = $('#fidBtn'), notice = $('#fidNotice'), glyph = $('#lockGlyph');
+  if (glyph) glyph.classList.toggle('unlocked', kind === 'ok');
   btn.classList.toggle('scanning', kind === 'scanning');
   btn.classList.toggle('err', kind === 'error');
   btn.classList.toggle('ok', kind === 'ok');
@@ -1189,14 +1210,48 @@ function relock(){
   $('#appbody').innerHTML = '';
   $('#home').classList.remove('on');
   const lock = $('#lock');
-  lock.style.transition = 'none';
+  lock.style.transform = '';
+  lock.style.opacity = '';
   lock.classList.remove('off');
   void lock.offsetWidth;
-  lock.style.transition = '';
   phone.dataset.sb = 'dark';
   locked = true;
   fidRender('idle', 'Face ID로 잠금 해제');
   fidLater(function(){ if (locked) fidStart(); }, FID.relock);
+}
+/* 위로 밀어서 잠금 해제 — 손가락을 따라 잠금화면이 올라간다 */
+function lockSwipe(){
+  const lock = $('#lock');
+  if (!lock) return;
+  let sy = 0, dy = 0, down = false;
+  lock.addEventListener('pointerdown', function(e){
+    if (e.target.closest('.notif') || e.target.closest('.fidbtn') || e.target.closest('.lockglyph')) return;
+    sy = e.clientY; dy = 0; down = true;
+    lock.style.transition = 'none';
+  });
+  lock.addEventListener('pointermove', function(e){
+    if (!down) return;
+    dy = Math.min(0, e.clientY - sy);
+    const d = Math.max(dy, -320);
+    lock.style.transform = 'translateY(' + d + 'px)';
+    lock.style.opacity = String(Math.max(0, 1 + d / 520));
+  });
+  function end(){
+    if (!down) return;
+    down = false;
+    lock.style.transition = '';
+    lock.style.transform = '';
+    lock.style.opacity = '';
+    if (dy < -72){
+      if (locked){
+        if (fidState === 'error') fidRetry();
+        else if (fidState === 'idle') fidStart({ fast: true });
+        else if (fidState !== 'scanning' && fidState !== 'ok') fidPass();
+      }
+    }
+    dy = 0;
+  }
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(ev){ lock.addEventListener(ev, end); });
 }
 function unlockTo(app){
   if (!locked){ openApp(app); return; }
@@ -2735,6 +2790,7 @@ document.addEventListener('keydown', function(e){
 
 renderHome();
 homeSwipe();
+lockSwipe();
 /* 처음 화면 — 잠금화면이 뜨면 알아서 Face ID 스캔이 시작된다 */
 fidLater(function(){ if (locked) fidStart(); }, FID.boot);
 </script>
