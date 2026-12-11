@@ -1525,18 +1525,25 @@ let groqModelsAt = 0;     /* 목록을 마지막으로 확인한 시각 (ms) */
 let groqModelsFromApi = false;   /* true = /models 응답, false = 기본 fallback 목록 */
 let groqNoModels = false; /* 이 키로 쓸 수 있는 채팅 모델이 0개 */
 let workingModel = '';    /* 마지막으로 응답에 성공한 모델 */
+/* 한국어가 자연스러운 모델을 앞에 둔다 (gpt-oss·gemma는 뒤로) */
 const GROQ_PREFERRED_MODELS = [
   'llama-3.3-70b-versatile',
   'meta-llama/llama-4-maverick-17b-128e-instruct',
   'meta-llama/llama-4-scout-17b-16e-instruct',
-  'llama-3.1-8b-instant',
   'qwen/qwen3-32b',
+  'llama-3.1-8b-instant',
   'openai/gpt-oss-120b',
   'openai/gpt-oss-20b',
   'gemma2-9b-it'
 ];
 /* /models 조회가 실패했을 때만 쓰는 기본 후보 */
-const GROQ_FALLBACK_MODELS = ['llama-3.3-70b-versatile', 'meta-llama/llama-4-scout-17b-16e-instruct', 'qwen/qwen3-32b', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
+const GROQ_FALLBACK_MODELS = ['llama-3.3-70b-versatile', 'meta-llama/llama-4-maverick-17b-128e-instruct', 'meta-llama/llama-4-scout-17b-16e-instruct', 'qwen/qwen3-32b', 'llama-3.1-8b-instant', 'openai/gpt-oss-20b'];
+/* 모든 AI 답장에 공통으로 붙는 한국어 말투 규칙 */
+const KO_REPLY_RULE = '반드시 자연스러운 한국어 구어체로만 1~2문장 짧게 답장해. 번역투, 어색한 한자어, 엉뚱한 문장, 이름 접두사(예: \'김도현 팀장:\')는 절대 쓰지 마. 상대가 방금 한 말에 바로 이어서 대답해.';
+/* 답장 앞에 붙는 이름표(예: '김도현 팀장:', '**하늘**:', '[어머니] ') */
+const GROQ_NAME_LABEL = '(?:프레임웍스\\s*|매니지먼트\\s*)?(?:김\\s*도\\s*현\\s*(?:팀장|팀장님)?|전담\\s*매니저|매니저|강\\s*도\\s*훈|윤\\s*세\\s*라|차\\s*유\\s*찬|하\\s*늘|어머니|엄마|대표님?|팀장님?|버블|팬)\\s*(?:님)?';
+const GROQ_NAME_PREFIX = new RegExp('^\\s*(?:[-•·]\\s*)?' + GROQ_NAME_LABEL + '\\s*[:：]\\s*');
+const GROQ_NAME_BRACKET = new RegExp('^\\s*[\\[(<（【]\\s*' + GROQ_NAME_LABEL + '\\s*[\\])>）】]\\s*[:：]?\\s*');
 /* 음성·가드·임베딩 등 대화에 쓸 수 없는 모델 */
 const GROQ_NON_CHAT = /whisper|tts|playai|guard|safeguard|orpheus|distil|nomic|embed/i;
 const GROQ_NO_MODEL_MSG = '사용 가능한 모델이 없어요 (Groq 콘솔에서 모델 권한 또는 프로젝트 설정을 확인해 주세요)';
@@ -1841,18 +1848,25 @@ async function testGroqKey(quiet){
 async function groqFetch(model, messages, maxTokens){
   const ctl = window.AbortController ? new AbortController() : null;
   const timer = ctl ? setTimeout(() => ctl.abort(), 15000) : null;
+  /* qwen3 계열은 추론 토큰을 다 써 버려 답이 비는 일이 있어 /no_think로 끈다 */
+  let msgs = messages;
+  let mt = maxTokens || 160;
+  if (/qwen3/i.test(String(model))){
+    msgs = messages.map((m, i) => i === 0 ? {role: m.role, content: m.content + ' /no_think'} : m);
+    mt = Math.max(mt, 220);
+  }
   try {
     return await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + groqKey},
       body: JSON.stringify({
         model: model,
-        messages: messages,
-        temperature: 0.9,
-        top_p: 0.95,
-        max_tokens: maxTokens || 160,
-        presence_penalty: 0.5,
-        frequency_penalty: 0.4
+        messages: msgs,
+        temperature: 0.65,
+        top_p: 0.9,
+        max_tokens: mt,
+        presence_penalty: 0.2,
+        frequency_penalty: 0.2
       }),
       signal: ctl ? ctl.signal : undefined
     });
@@ -1958,14 +1972,33 @@ async function groqChat(messages, maxTokens, opts){
   refreshAiBar();
   return { text: '', why: groqErr };
 }
+/* reasoning 모델(qwen 등)의 <think>…</think> 블록은 답장이 아니므로 통째로 버린다 */
+function stripThink(s){
+  let t = String(s == null ? '' : s).replace(/[\u200B-\u200D\uFEFF]/g, '');
+  t = t.replace(/<\s*think[^>]*>[\s\S]*?<\s*\/\s*think\s*>/gi, '');
+  t = t.replace(/<\s*think[^>]*>[\s\S]*$/i, '');
+  t = t.replace(/<\s*\/?\s*(?:think|thinking|reasoning)\s*>/gi, '');
+  return t;
+}
+/* 줄 앞의 이름표를 반복해서 떼어 낸다 ('**김도현 팀장**: ' 같은 형태 포함) */
+function stripNamePrefix(line){
+  let s = String(line == null ? '' : line).replace(/\*\*/g, '').trim();   /* **하늘**: → 하늘: */
+  for (let i = 0; i < 4; i++){
+    const before = s;
+    s = s.replace(/^[*\-•·]\s*/, '').trim();
+    s = s.replace(GROQ_NAME_PREFIX, '').replace(GROQ_NAME_BRACKET, '').trim();
+    if (s === before) break;
+  }
+  return s.trim();
+}
 function pickGroqText(d){
   let s = '';
   try { s = d.choices[0].message.content || ''; } catch(e){ s = ''; }
+  s = stripThink(s);
   s = String(s).trim();
   s = s.replace(/^["“”'']+/, '').replace(/["“”'']+$/, '');
-  s = s.replace(/^(전담 매니저|매니저|프레임웍스 팀장|팀장|대표님?|어머니|엄마|차유찬|윤세라|하늘|버블|팬)\s*[:：]\s*/, '');
-  s = s.replace(/\*\*/g, '').replace(/^[-•·]\s*/gm, '');
-  s = s.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 3).join('\n');
+  s = s.split('\n').map(x => x.trim()).filter(Boolean).map(stripNamePrefix).filter(Boolean).slice(0, 3).join('\n');
+  s = s.replace(/\*\*/g, '').trim();
   if (s.length > 240) s = s.slice(0, 240).replace(/\s+\S*$/, '') + '…';
   return s;
 }
@@ -1980,7 +2013,7 @@ function groqMessages(id, userText){
   const c = CHATS.find(x => x.id === id);
   const p = personaOf(c);
   const prev = chatAll(c).slice(0, -1).slice(-10).map(m => ({role: m.me ? 'user' : 'assistant', content: m.x}));
-  return [{role: 'system', content: p.sys}].concat(prev, [{role: 'user', content: userText}]);
+  return [{role: 'system', content: p.sys + ' ' + KO_REPLY_RULE}].concat(prev, [{role: 'user', content: userText}]);
 }
 
 /* ---------------- 스마트 맥락 답장 (기본 엔진) ---------------- */
@@ -3261,10 +3294,12 @@ function bubbleLocal(text){
   const pool = (bank[key] && bank[key].length) ? bank[key] : bank.other;
   return pickLine('bubble', pool) || bank.other[0];
 }
+const BUBBLE_TONE_RULE = '지금은 버블 1:1 메시지다. 상대는 팬이고, 너는 그 팬에게 직접 답장하는 톱배우 차유찬이다. 까칠하지만 다정한 반말로, 무뚝뚝한 말투 뒤에 속마음이 살짝 비치는 식으로 1~2문장만 쓴다. 말투 예시: "뭐야, 칭찬은 고마운데… 그렇게 빤히 보진 마." / "또 안 자고 있었어? 이 시간엔 자야지. 나는 이제 대기실이야." 팬을 무시하거나 딱딱한 존댓말로 답하지 마.';
 async function bubbleGen(userText){
   if (!groqKey) return bubbleLocal(userText);
   const hist = bubbleSaved().slice(0, -1).slice(-10).map(m => ({role: m.from === 'fan' ? 'user' : 'assistant', content: m.x}));
-  const r = await groqChat([{role: 'system', content: PERSONAS.artist.sys}].concat(hist, [{role: 'user', content: userText}]), 170);
+  const sys = PERSONAS.artist.sys + ' ' + KO_REPLY_RULE + ' ' + BUBBLE_TONE_RULE;
+  const r = await groqChat([{role: 'system', content: sys}].concat(hist, [{role: 'user', content: userText}]), 170);
   if (r.text) return r.text;
   announceGroqFail(groqErr);
   return bubbleLocal(userText);
@@ -3323,7 +3358,7 @@ const KAKAO_ROOMS = [
     id: 'kk-mom', name: '어머니', kind: 'direct', sub: '가족 · 카카오톡',
     ini: '엄', av: 'linear-gradient(150deg,#d9a38a,#a8664a)', unread: 1, bank: 'mother',
     speakers: [{n: '어머니', ini: '엄', av: 'linear-gradient(150deg,#d9a38a,#a8664a)'}],
-    sys: '너는 배우 차유찬의 어머니다. 카카오톡으로 아들과 이야기한다. 말투: 반말, 잔소리와 걱정이 섮여 있고 밥·주말·촬영·건강·혼사 이야기를 한다. 규칙: 한국어 카톡처럼 1~2문장, 지문·이모지 금지, 이름표 없이 말만.',
+    sys: '너는 배우 차유찬의 어머니다. 카카오톡으로 아들과 이야기한다. 말투: 반말, 잔소리와 걱정이 섞여 있고 밥·주말·촬영·건강·혼사 이야기를 한다. 규칙: 한국어 카톡처럼 1~2문장, 지문·이모지 금지, 이름표 없이 말만.',
     msgs: [
       {t: '오전 11:02', x: '유찬아 밥은 먹었니. 집에는 언제 오니.'}
     ]
@@ -3523,17 +3558,34 @@ async function kkReplyTo(r, userText){
 }
 async function kkGen(r, userText, spk){
   if (!groqKey) return kkLocal(r, userText, spk);
-  const hist = kkAll(r).slice(0, -1).slice(-10).map(m => ({role: m.me ? 'user' : 'assistant', content: (m.who ? m.who + ': ' : '') + m.x}));
   spk = spk || kkPickSpeaker(r);
-  const sys = r.kind === 'group'
-    ? r.sys + ' 이번 답장은 ' + spk.n + '의 말투로 쓴다.' +
-      (spk.n === '하늘' ? ' 친근한 반말에 ㅋㅋ를 섞는다.' : spk.n === '김도현 팀장' ? ' 업무 존댓말로 짧게.' : '')
-    : r.sys;
+  /* 단톡방은 누가 한 말인지 이름표를 붙여 보내되, 노란 말풍선(나)은 차유찬 본인으로 표시한다 */
+  const hist = kkAll(r).slice(0, -1).slice(-10).map(m => ({
+    role: m.me ? 'user' : 'assistant',
+    content: (r.kind === 'group' ? ((m.who || (m.me ? '차유찬' : spk.n)) + ': ') : '') + m.x
+  }));
+  const sys = r.sys + ' ' + KO_REPLY_RULE + ' ' + KK_USER_IS + ' ' + kkToneHint(r, spk) +
+    (r.kind === 'group' ? ' 이번 답장은 ' + spk.n + ' 한 사람의 말로만 쓴다.' : '');
   const out = await groqChat([{role: 'system', content: sys}].concat(hist, [{role: 'user', content: userText}]), 150);
   if (out.text){ r._spk = spk; return out.text; }
   announceGroqFail(groqErr);
   r._spk = spk;
   return kkLocal(r, userText, spk);
+}
+/* 카카오톡에서 노란 말풍선(나)은 차유찬 본인이라는 것과, 인물별 말투를 못박는 규칙 */
+const KK_USER_IS = '카카오톡 방의 노란 말풍선(나)은 배우 차유찬 본인이다. 너는 차유찬이 아니라 그에게 답장하는 상대이고, 차유찬이 방금 보낸 말에 바로 이어서 대답한다. 차유찬을 3인칭으로 부르거나 설명하지 마.';
+const KK_TONE = {
+  '김도현 팀장': '김도현 팀장은 차유찬에게 존댓말로 일정·촬영·포토월을 보고하듯 짧게 말한다. 가끔 ㅋㅋ.',
+  '하늘': '스타일리스트 하늘은 차유찬에게 친한 존댓말에 가벼운 ㅋㅋ를 섞는다.',
+  '윤세라': '배우 윤세라는 차유찬에게 편한 반말로 ㅋㅋ 섞어 농담한다.',
+  '강도훈': '배우 강도훈은 차유찬에게 편한 반말로 짧게 말한다.',
+  '어머니': '어머니는 아들 차유찬에게 걱정과 잔소리가 섞인 반말로 말한다.',
+  '전담 매니저': '전담 매니저는 차유찬에게 정중한 존댓말로 담백하게, 끝에 "…"를 자주 쓴다.',
+  '매니저': '전담 매니저는 차유찬에게 정중한 존댓말로 담백하게, 끝에 "…"를 자주 쓴다.'
+};
+function kkToneHint(r, spk){
+  const name = (spk && spk.n) || r.name;
+  return KK_TONE[name] || '';
 }
 function kkLocal(r, text, spk){
   const bankKey = (spk && spk.bank) ? spk.bank : r.bank;
