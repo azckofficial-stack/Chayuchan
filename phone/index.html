@@ -1515,11 +1515,33 @@ let threadId = null;
 const typingEls = {};
 const LS_CHAT = 'chayuchan_chat_';
 const LS_GROQ_KEY = 'chayuchan_groq_key';
+const LS_GROQ_MODEL = 'chayuchan_groq_model';   /* 마지막으로 실제 응답한 모델 (다음 대화 1순위) */
 let groqKey = '';
 let groqState = 'none';   /* none | ok | fail */
 let groqErr = '';         /* 마지막 AI 실패 사유 (짧은 한 줄) */
 let groqNotified = '';    /* 같은 사유를 반복해 알리지 않기 위한 기억 */
+let groqModels = [];      /* /models로 알아낸 이 키의 채팅 모델 후보 (선호 순) */
+let groqModelsAt = 0;     /* 목록을 마지막으로 확인한 시각 (ms) */
+let groqModelsFromApi = false;   /* true = /models 응답, false = 기본 fallback 목록 */
+let groqNoModels = false; /* 이 키로 쓸 수 있는 채팅 모델이 0개 */
+let workingModel = '';    /* 마지막으로 응답에 성공한 모델 */
+const GROQ_PREFERRED_MODELS = [
+  'llama-3.3-70b-versatile',
+  'meta-llama/llama-4-maverick-17b-128e-instruct',
+  'meta-llama/llama-4-scout-17b-16e-instruct',
+  'llama-3.1-8b-instant',
+  'qwen/qwen3-32b',
+  'openai/gpt-oss-120b',
+  'openai/gpt-oss-20b',
+  'gemma2-9b-it'
+];
+/* /models 조회가 실패했을 때만 쓰는 기본 후보 */
+const GROQ_FALLBACK_MODELS = ['llama-3.3-70b-versatile', 'meta-llama/llama-4-scout-17b-16e-instruct', 'qwen/qwen3-32b', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
+/* 음성·가드·임베딩 등 대화에 쓸 수 없는 모델 */
+const GROQ_NON_CHAT = /whisper|tts|playai|guard|safeguard|orpheus|distil|nomic|embed/i;
+const GROQ_NO_MODEL_MSG = '사용 가능한 모델이 없어요 (Groq 콘솔에서 모델 권한 또는 프로젝트 설정을 확인해 주세요)';
 try { groqKey = cleanGroqKey(lsRead(LS_GROQ_KEY, '') || ''); } catch(e){ groqKey = ''; }
+try { workingModel = lsRead(LS_GROQ_MODEL, '') || ''; } catch(e){ workingModel = ''; }
 /* 키에 섞여 들어오는 보이지 않는 문자(공백·줄바꿈·제로폭·BOM) 제거 */
 function cleanGroqKey(v){
   return String(v == null ? '' : v).replace(/[\s\u200B-\u200D\uFEFF]/g, '');
@@ -1715,7 +1737,7 @@ function openKeySheet(){
       '<button class="ai-btn" onclick="testGroqKey()">연결 확인</button>' +
       (groqKey ? '<button class="ai-btn danger" onclick="removeGroqKey()">키 삭제</button>' : '') +
     '</div>' +
-    '<div class="ai-note" id="aiTestNote">' + (groqKey ? (groqState === 'ok' ? '연결됨 · AI가 답장합니다.' : groqState === 'fail' ? '연결 실패 (' + esc(groqErr || '사유 미상') + ') · 스마트 답장으로 대화합니다.' : '연결 확인을 눌러 상태를 볼 수 있어요.') : 'GitHub Pages처럼 외부 네트워크가 열린 곳에서 AI가 동작합니다.') + '</div>' +
+    '<div class="ai-note" id="aiTestNote">' + (groqKey ? (groqState === 'ok' ? '연결됨' + (workingModel ? ' (' + esc(workingModel) + ')' : '') + ' · AI가 답장합니다.' : groqState === 'fail' ? '연결 실패 (' + esc(groqErr || '사유 미상') + ') · 스마트 답장으로 대화합니다.' : '연결 확인을 눌러 상태를 볼 수 있어요.') : 'GitHub Pages처럼 외부 네트워크가 열린 곳에서 AI가 동작합니다.') + '</div>' +
     '</div>';
   appEl.appendChild(sheet);
 }
@@ -1733,7 +1755,10 @@ function saveGroqKey(){
   groqState = 'none';
   groqErr = '';
   groqNotified = '';
+  groqModels = []; groqModelsAt = 0; groqModelsFromApi = false; groqNoModels = false;
+  workingModel = '';
   lsWrite(LS_GROQ_KEY, groqKey);
+  lsWrite(LS_GROQ_MODEL, '');
   closeKeySheet();
   refreshAiBar();
   toast(raw.replace(/\s/g, '').length !== raw.length ? 'AI 키를 저장했어요 (숨은 공백·줄바꿈 제거)' : 'AI 키를 저장했어요');
@@ -1744,7 +1769,10 @@ function removeGroqKey(){
   groqState = 'none';
   groqErr = '';
   groqNotified = '';
+  groqModels = []; groqModelsAt = 0; groqModelsFromApi = false; groqNoModels = false;
+  workingModel = '';
   lsWrite(LS_GROQ_KEY, '');
+  lsWrite(LS_GROQ_MODEL, '');
   closeKeySheet();
   refreshAiBar();
   toast('키를 지웠어요 · 스마트 답장');
@@ -1785,25 +1813,30 @@ function announceGroqFail(why){
 async function testGroqKey(quiet){
   const note = $('aiTestNote');
   if (!groqKey) { if (note) note.textContent = '먼저 API 키를 입력해 주세요.'; return; }
-  if (note) note.textContent = '연결 확인 중…';
-  let ok = false, why = '';
+  if (note) note.textContent = '연결 확인 중… (사용 가능한 모델 찾는 중)';
+  let r = null;
   try {
-    const res = await groqFetch('llama-3.1-8b-instant', [
+    /* 핑 전에 /models를 다시 읽어 이 키가 지금 쓸 수 있는 모델을 먼저 가린다 */
+    r = await groqChat([
       {role: 'system', content: '짧게 한국어로 "연결됨"이라고만 답해.'},
       {role: 'user', content: '핑'}
-    ], 20);
-    ok = res.ok;
-    if (!ok) why = await groqFailure(res, null);
+    ], 20, {fresh: true});
   } catch(e) {
-    ok = false;
-    why = await groqFailure(null, e);
+    r = { text: '', why: await groqFailure(null, e) };
   }
-  groqState = ok ? 'ok' : 'fail';
-  groqErr = ok ? '' : (why || '알 수 없는 오류');
-  refreshAiBar();
-  if (note) note.textContent = ok ? '연결됨 · AI가 답장합니다.' : '연결 실패 (' + groqErr + ') · 스마트 답장으로 대화합니다.';
-  if (ok) { if (!quiet) toast('Groq 연결됨'); }
-  else toast(groqFailLine(groqErr));
+  const ok = !!(r && r.text);
+  if (ok){
+    const used = r.model || workingModel;
+    if (note) note.textContent = '연결됨' + (used ? ' (' + used + ')' : '') + ' · AI가 답장합니다.';
+    if (!quiet) toast('Groq 연결됨 · ' + used);
+  } else {
+    const why = (r && r.why) || groqErr || '알 수 없는 오류';
+    if (note){
+      if ((r && r.noModels) || groqNoModels) note.textContent = GROQ_NO_MODEL_MSG;
+      else note.textContent = '연결 실패 (' + why + ') · 스마트 답장으로 대화합니다.';
+    }
+    toast(groqFailLine(why));
+  }
 }
 async function groqFetch(model, messages, maxTokens){
   const ctl = window.AbortController ? new AbortController() : null;
@@ -1827,6 +1860,104 @@ async function groqFetch(model, messages, maxTokens){
     if (timer) clearTimeout(timer);
   }
 }
+
+/* ---------------- Groq 사용 가능 모델 자동 탐색 ----------------
+   /models로 이 키가 실제로 접근할 수 있는 모델을 받아 채팅용만 선호 순으로 추리고,
+   404·400(모델 미지원/권한 없음)·429·5xx가 나면 다음 모델로 넘어간다.
+   성공한 모델은 workingModel로 기억해 다음 답장부터 1순위로 쓴다. */
+function pickWorkingModel(ids){
+  const chat = (Array.isArray(ids) ? ids : []).filter(id => typeof id === 'string' && id && !GROQ_NON_CHAT.test(id));
+  const out = [];
+  GROQ_PREFERRED_MODELS.forEach(m => { if (chat.indexOf(m) !== -1 && out.indexOf(m) === -1) out.push(m); });
+  chat.forEach(m => { if (out.indexOf(m) === -1) out.push(m); });   /* 남은 채팅 모델 전부 뒤에 붙임 */
+  return out;
+}
+async function fetchGroqModels(force){
+  const TTL = 10 * 60 * 1000;
+  if (!groqKey) return GROQ_FALLBACK_MODELS.slice();
+  if (!force && groqModelsAt && (Date.now() - groqModelsAt) < TTL) return groqModels.slice();
+  let ids = null;
+  const ctl = window.AbortController ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), 12000) : null;
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/models', {
+      method: 'GET',
+      headers: {'Authorization': 'Bearer ' + groqKey},
+      signal: ctl ? ctl.signal : undefined
+    });
+    if (res.ok){
+      const d = await res.json().catch(() => null);
+      const arr = d && Array.isArray(d.data) ? d.data : (Array.isArray(d) ? d : null);
+      if (arr) ids = arr.map(m => (m && (m.id || m.name)) || '').filter(Boolean);
+    }
+  } catch(e){ ids = null; }
+  finally { if (timer) clearTimeout(timer); }
+  groqModelsAt = Date.now();
+  if (ids === null){
+    /* 목록 조회 자체가 실패 → 기본 후보로 시도 */
+    groqModels = GROQ_FALLBACK_MODELS.slice();
+    groqModelsFromApi = false;
+    groqNoModels = false;
+  } else {
+    groqModels = pickWorkingModel(ids);
+    groqModelsFromApi = true;
+    groqNoModels = groqModels.length === 0;
+  }
+  return groqModels.slice();
+}
+async function modelCandidates(fresh){
+  const list = await fetchGroqModels(!!fresh);
+  const out = [];
+  if (workingModel) out.push(workingModel);   /* 지난번 성공한 모델 먼저 */
+  list.forEach(m => { if (out.indexOf(m) === -1) out.push(m); });
+  return out;
+}
+/* 후보를 순서대로 시도해 첫 성공 텍스트를 돌려준다. { text, model, why, noModels } */
+async function groqChat(messages, maxTokens, opts){
+  opts = opts || {};
+  if (!groqKey) return { text: '', why: '', noKey: true };
+  const cands = await modelCandidates(opts.fresh);
+  if (!cands.length){
+    groqState = 'fail'; groqErr = GROQ_NO_MODEL_MSG; refreshAiBar();
+    return { text: '', why: GROQ_NO_MODEL_MSG, noModels: true };
+  }
+  const t0 = Date.now();
+  const maxTry = Math.min(cands.length, 8);
+  let why = '';
+  for (let i = 0; i < maxTry; i++){
+    const model = cands[i];
+    let res = null;
+    try { res = await groqFetch(model, messages, maxTokens); }
+    catch(e){
+      /* 네트워크 차단·시간 초과는 모델을 바꿔도 같으므로 거기서 멈춘다 */
+      why = await groqFailure(null, e);
+      break;
+    }
+    if (!res.ok){
+      why = await groqFailure(res, null);
+      if (res.status === 400 || res.status === 403 || res.status === 404 || res.status === 422 || res.status === 429 || res.status >= 500){
+        if (Date.now() - t0 > 45000) break;   /* 전체 예산 */
+        continue;                            /* 모델 미지원·권한 없음·한도·장애 → 다음 모델 */
+      }
+      break;                                 /* 401(키 오류) 등은 모델을 바꿔도 같다 */
+    }
+    let data = null;
+    try { data = await res.json(); }
+    catch(e){ why = '응답 본문을 읽지 못함 (' + shortMsg(e && e.message, 50) + ')'; break; }
+    const out = pickGroqText(data);
+    if (out){
+      workingModel = model;
+      lsWrite(LS_GROQ_MODEL, model);
+      groqState = 'ok'; groqErr = ''; groqNotified = ''; refreshAiBar();
+      return { text: out, model: model };
+    }
+    why = '응답 텍스트가 비어 있음 (choices[0].message.content 없음)';   /* 내용이 빈 모델은 다음 모델로 */
+  }
+  groqState = 'fail';
+  groqErr = why || '알 수 없는 오류';
+  refreshAiBar();
+  return { text: '', why: groqErr };
+}
 function pickGroqText(d){
   let s = '';
   try { s = d.choices[0].message.content || ''; } catch(e){ s = ''; }
@@ -1840,26 +1971,8 @@ function pickGroqText(d){
 }
 async function genReply(id, userText){
   if (!groqKey) return localReply(id, userText);
-  const models = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
-  let why = '';
-  for (let i = 0; i < models.length; i++){
-    let res = null;
-    try { res = await groqFetch(models[i], groqMessages(id, userText), 180); }
-    catch(e){ why = await groqFailure(null, e); continue; }
-    if (!res.ok) why = await groqFailure(res, null);
-    if (res.status === 429 || res.status >= 500){ continue; }   /* 한도·장애 → 다음 모델 */
-    if (!res.ok){ break; }
-    let data = null;
-    try { data = await res.json(); }
-    catch(e){ why = '응답 본문을 읽지 못함 (' + shortMsg(e && e.message, 50) + ')'; break; }
-    const out = pickGroqText(data);
-    if (out){ groqState = 'ok'; groqErr = ''; groqNotified = ''; refreshAiBar(); return out; }
-    why = '응답 텍스트가 비어 있음 (choices[0].message.content 없음)';
-    break;
-  }
-  groqState = 'fail';
-  groqErr = why || '알 수 없는 오류';
-  refreshAiBar();
+  const r = await groqChat(groqMessages(id, userText), 180);
+  if (r.text) return r.text;
   announceGroqFail(groqErr);
   return localReply(id, userText);
 }
@@ -3150,27 +3263,9 @@ function bubbleLocal(text){
 }
 async function bubbleGen(userText){
   if (!groqKey) return bubbleLocal(userText);
-  const models = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
   const hist = bubbleSaved().slice(0, -1).slice(-10).map(m => ({role: m.from === 'fan' ? 'user' : 'assistant', content: m.x}));
-  let why = '';
-  for (let i = 0; i < models.length; i++){
-    let res = null;
-    try { res = await groqFetch(models[i], [{role: 'system', content: PERSONAS.artist.sys}].concat(hist, [{role: 'user', content: userText}]), 170); }
-    catch(e){ why = await groqFailure(null, e); continue; }
-    if (!res.ok) why = await groqFailure(res, null);
-    if (res.status === 429 || res.status >= 500){ continue; }
-    if (!res.ok){ break; }
-    let data = null;
-    try { data = await res.json(); }
-    catch(e){ why = '응답 본문을 읽지 못함 (' + shortMsg(e && e.message, 50) + ')'; break; }
-    const out = pickGroqText(data);
-    if (out){ groqState = 'ok'; groqErr = ''; groqNotified = ''; refreshAiBar(); return out; }
-    why = '응답 텍스트가 비어 있음 (choices[0].message.content 없음)';
-    break;
-  }
-  groqState = 'fail';
-  groqErr = why || '알 수 없는 오류';
-  refreshAiBar();
+  const r = await groqChat([{role: 'system', content: PERSONAS.artist.sys}].concat(hist, [{role: 'user', content: userText}]), 170);
+  if (r.text) return r.text;
   announceGroqFail(groqErr);
   return bubbleLocal(userText);
 }
@@ -3428,32 +3523,14 @@ async function kkReplyTo(r, userText){
 }
 async function kkGen(r, userText, spk){
   if (!groqKey) return kkLocal(r, userText, spk);
-  const models = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
   const hist = kkAll(r).slice(0, -1).slice(-10).map(m => ({role: m.me ? 'user' : 'assistant', content: (m.who ? m.who + ': ' : '') + m.x}));
   spk = spk || kkPickSpeaker(r);
   const sys = r.kind === 'group'
     ? r.sys + ' 이번 답장은 ' + spk.n + '의 말투로 쓴다.' +
       (spk.n === '하늘' ? ' 친근한 반말에 ㅋㅋ를 섞는다.' : spk.n === '김도현 팀장' ? ' 업무 존댓말로 짧게.' : '')
     : r.sys;
-  let why = '';
-  for (let i = 0; i < models.length; i++){
-    let res = null;
-    try { res = await groqFetch(models[i], [{role: 'system', content: sys}].concat(hist, [{role: 'user', content: userText}]), 150); }
-    catch(e){ why = await groqFailure(null, e); continue; }
-    if (!res.ok) why = await groqFailure(res, null);
-    if (res.status === 429 || res.status >= 500){ continue; }
-    if (!res.ok){ break; }
-    let data = null;
-    try { data = await res.json(); }
-    catch(e){ why = '응답 본문을 읽지 못함 (' + shortMsg(e && e.message, 50) + ')'; break; }
-    const out = pickGroqText(data);
-    if (out){ groqState = 'ok'; groqErr = ''; groqNotified = ''; refreshAiBar(); r._spk = spk; return out; }
-    why = '응답 텍스트가 비어 있음 (choices[0].message.content 없음)';
-    break;
-  }
-  groqState = 'fail';
-  groqErr = why || '알 수 없는 오류';
-  refreshAiBar();
+  const out = await groqChat([{role: 'system', content: sys}].concat(hist, [{role: 'user', content: userText}]), 150);
+  if (out.text){ r._spk = spk; return out.text; }
   announceGroqFail(groqErr);
   r._spk = spk;
   return kkLocal(r, userText, spk);
