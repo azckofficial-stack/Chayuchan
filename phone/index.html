@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#f4f4f6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>차유찬의 아이폰 · 화이트 티타늄</title>
+<link rel="icon" href="data:,">
 <style>
 /* ============================================================
    차유찬의 iPhone 16 Pro Max · White Titanium
@@ -319,8 +320,8 @@ body:before{
 .home-scroll{flex:1;min-height:0;display:flex;flex-direction:column}
 .home-pages{flex:1;min-height:0;position:relative;overflow:hidden;overflow:clip;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;overscroll-behavior:contain}
 .home-pages.dragging{cursor:grabbing}
-.home-track{display:flex;width:200%;height:100%;will-change:transform}
-.home-page{width:50%;flex:0 0 50%;min-width:0;box-sizing:border-box;padding:0 22px;display:flex;flex-direction:column}
+.home-track{display:flex;width:300%;height:100%;will-change:transform}
+.home-page{width:33.3333%;flex:0 0 33.3333%;min-width:0;box-sizing:border-box;padding:0 22px;display:flex;flex-direction:column}
 .page-dots{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:7px;height:22px;margin:6px 0 9px}
 .page-dots i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(22,26,36,.20);box-shadow:0 1px 1px rgba(255,255,255,.6);cursor:pointer;transition:background .22s ease,transform .22s ease}
 .page-dots i.on{background:rgba(22,26,36,.62);transform:scale(1.08)}
@@ -461,6 +462,77 @@ body:before{
 .typing i:nth-child(3){animation-delay:.32s}
 @keyframes tp{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
 .readmark{font-size:10px;color:#a3a8b1;text-align:right;padding:0 4px 2px}
+
+/* AI 연결 상태 · 키 시트 */
+.ai-bar{display:flex;align-items:center;gap:7px;padding:7px 16px;font-size:11.5px;color:#6b7280;background:#f7f8fa;border-bottom:1px solid rgba(0,0,0,.05);cursor:pointer}
+.ai-dot{width:7px;height:7px;border-radius:50%;background:#c3c7ce;flex:0 0 7px}
+.ai-dot.on{background:#30d158;box-shadow:0 0 0 3px rgba(48,209,88,.16)}
+.ai-hint{margin-left:auto;color:#9aa0aa;font-weight:600}
+.ai-sheet{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(10,12,16,.42)}
+.ai-card{background:#fff;border-radius:20px 20px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 34px rgba(0,0,0,.2)}
+.ai-head{display:flex;align-items:center;justify-content:space-between}
+.ai-title{font-size:16px;font-weight:700;letter-spacing:-.3px}
+.ai-x{width:28px;height:28px;border-radius:50%;border:0;background:#f0f1f4;color:#6b7280;font-size:13px;cursor:pointer}
+.ai-state{display:flex;align-items:center;gap:7px;font-size:12px;color:#4b5563;margin-top:10px;font-weight:600}
+.ai-desc{font-size:12px;color:#6b7280;line-height:1.55;margin:9px 0 12px}
+.ai-input{width:100%;box-sizing:border-box;border:1px solid #d7d9de;border-radius:12px;padding:11px 13px;font-size:14px;font-family:inherit;color:#111;outline:none}
+.ai-input:focus{border-color:#8b6cf0}
+.ai-note{font-size:10.5px;color:#9aa0aa;line-height:1.5;margin-top:7px}
+.ai-rows{display:flex;gap:8px;margin-top:12px}
+.ai-btn{flex:1;border:1px solid #dedfe4;background:#f7f8fa;color:#333;border-radius:12px;padding:10px 6px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+.ai-btn.primary{background:#8b6cf0;border-color:#8b6cf0;color:#fff}
+.ai-btn.danger{background:#fff;border-color:#f3c7c7;color:#d1453b}
+
+/* ---- bubble (아티스트 1:1 메신저) ---- */
+.w-bubble{height:200px;padding:14px;display:flex;flex-direction:column;cursor:pointer;background:linear-gradient(160deg,#dbc7ff 0%,#bfa2ff 52%,#a284ff 100%);color:#2a1e45;box-shadow:0 10px 22px -14px rgba(90,60,180,.55), inset 0 0 0 1px rgba(255,255,255,.6)}
+.w-bubble .wb-top{font-size:8.4px;letter-spacing:.18em;font-weight:700;opacity:.6}
+.w-bubble .wb-msg{font-size:12px;line-height:1.45;margin-top:10px;font-weight:600;letter-spacing:-.2px;background:rgba(255,255,255,.88);border-radius:6px 16px 16px 16px;padding:9px 11px;color:#33254f;box-shadow:0 4px 10px -8px rgba(70,40,140,.6);max-width:92%}
+.w-bubble .wb-bot{display:flex;align-items:center;gap:6px;font-size:9px;opacity:.7;margin-top:auto;padding-top:8px;font-weight:600}
+.w-bubble .wb-live{background:#ff3b5c;color:#fff;padding:1px 6px;border-radius:8px;font-size:8px;letter-spacing:.08em}
+.bb-wrap{flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#f7f4ff,#efeaff 42%,#e9e2ff)}
+.bb-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:58px 14px 11px;background:rgba(255,255,255,.72);border-bottom:1px solid rgba(90,70,150,.10)}
+.bb-av{width:42px;height:42px;flex:0 0 42px;border-radius:14px;overflow:hidden;background:#ddd0ff;box-shadow:0 3px 10px -4px rgba(70,50,120,.5)}
+.bb-av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.bb-name{font-size:14.5px;font-weight:700;letter-spacing:-.3px;color:#241a3c;display:flex;align-items:center;gap:5px}
+.bb-verify{font-size:9px;background:#8b6cf0;color:#fff;border-radius:8px;padding:1px 5px;font-weight:700}
+.bb-sub{font-size:10.5px;color:#7a7391;margin-top:1px;font-weight:600}
+.bb-live{margin-left:auto;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#fff;background:#ff3b5c;border-radius:10px;padding:4px 8px;display:flex;align-items:center;gap:4px}
+.bb-live i{width:5px;height:5px;border-radius:50%;background:#fff;animation:islPulse 1.4s infinite}
+.bb-plan{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 14px;font-size:10.5px;color:#6b6285;background:rgba(255,255,255,.6);border-bottom:1px solid rgba(90,70,150,.08);font-weight:600}
+.bb-toggle{margin-left:auto;display:flex;border-radius:9px;background:#e7e0fb;padding:2px}
+.bb-toggle button{border:0;background:none;font:inherit;font-size:10px;font-weight:700;color:#6b6285;padding:3px 8px;border-radius:7px;cursor:pointer}
+.bb-toggle button.on{background:#fff;color:#4a2fa8;box-shadow:0 1px 3px rgba(60,40,120,.16)}
+.bb-feed{flex:1;min-height:0;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:12px}
+.bb-day{text-align:center;font-size:10.5px;color:#8a8397;font-weight:600;margin:2px 0 2px}
+.bb-item{display:flex;gap:8px;align-items:flex-start;max-width:100%}
+.bb-item.me{justify-content:flex-end}
+.bb-mini{width:26px;height:26px;flex:0 0 26px;border-radius:9px;overflow:hidden;background:#ddd0ff}
+.bb-mini img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.bb-col{max-width:78%;min-width:0}
+.bb-meta{font-size:9.5px;color:#8f88a3;font-weight:600;margin-bottom:3px}
+.bb-b{background:#fff;border-radius:6px 18px 18px 18px;padding:10px 13px;font-size:13.6px;line-height:1.5;color:#241a3c;box-shadow:0 3px 10px -6px rgba(70,50,120,.45);word-break:keep-all}
+.bb-item.me .bb-b{background:linear-gradient(160deg,#a98cff,#7d5bf0);color:#fff;border-radius:18px 6px 18px 18px;box-shadow:0 4px 12px -6px rgba(90,60,200,.6)}
+.bb-item.me .bb-meta{text-align:right}
+.bb-foot{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:9.5px;color:#8f88a3;font-weight:600}
+.bb-foot .h{color:#ff4d70}
+.bb-selfie{overflow:hidden;border-radius:14px;max-width:210px;box-shadow:0 6px 16px -8px rgba(70,50,120,.6);background:#fff}
+.bb-selfie img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;object-position:50% 18%}
+.bb-selfie .cap{font-size:10px;color:#8f88a3;padding:6px 9px;font-weight:600}
+.bb-voice{display:flex;align-items:center;gap:9px}
+.bb-voice .bar{display:flex;align-items:center;gap:2px;height:22px}
+.bb-voice .bar i{width:2.5px;border-radius:2px;background:#b39bff;display:block}
+.bb-voice .sig{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:#8b6cf0;color:#fff;display:grid;place-items:center;font-size:10px}
+.bb-sys{align-self:center;font-size:10px;color:#7d7398;background:rgba(255,255,255,.72);border-radius:11px;padding:5px 10px;font-weight:600}
+.bb-input{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:9px 12px calc(22px + env(safe-area-inset-bottom));background:rgba(255,255,255,.9);border-top:1px solid rgba(90,70,150,.12)}
+.bb-input input{flex:1;min-width:0;border:1px solid #d9d2ee;background:#fff;border-radius:19px;padding:9px 14px;font-size:13.5px;font-family:inherit;color:#241a3c;outline:none}
+.bb-input input:focus{border-color:#8b6cf0}
+.bb-input .send{width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:0;background:linear-gradient(160deg,#a98cff,#7d5bf0);color:#fff;display:grid;place-items:center;cursor:pointer}
+.bb-lock{padding:8px 14px;font-size:10.5px;color:#6b6285;background:rgba(255,255,255,.9);border-top:1px solid rgba(90,70,150,.12);text-align:center;line-height:1.5}
+.bb-lock b{color:#4a2fa8}
+.bb-typing{display:flex;gap:4px;padding:11px 14px;background:#fff;border-radius:6px 18px 18px 18px;width:fit-content;box-shadow:0 3px 10px -6px rgba(70,50,120,.45)}
+.bb-typing i{width:6px;height:6px;border-radius:50%;background:#b9aee0;animation:tp 1.1s infinite}
+.bb-typing i:nth-child(2){animation-delay:.16s}
+.bb-typing i:nth-child(3){animation-delay:.32s}
 
 /* ---- phone ---- */
 .seg{display:flex;gap:4px;padding:10px 14px;background:#f4f4f6;border-bottom:1px solid rgba(0,0,0,.06);overflow-x:auto}
@@ -778,9 +850,19 @@ body:before{
 
             <div class="appgrid" id="appgrid2"></div>
             </div>
+            <div class="home-page">
+            <div class="widget-row" style="grid-template-columns:1fr">
+              <div class="widget w-bubble" onclick="openApp('bubble')">
+                <div class="wb-top">BUBBLE · ARTIST 1:1</div>
+                <div class="wb-msg">"촬영 끝. 오늘은 …네 생각이 났어."</div>
+                <div class="wb-bot"><span>차유찬 · FRAMEWORKS · 구독 D+365</span><span class="wb-live">LIVE</span></div>
+              </div>
+            </div>
+            <div class="appgrid" id="appgrid3"></div>
+            </div>
             </div>
            </div>
-            <div class="page-dots" id="pageDots"><i class="on" data-p="0"></i><i data-p="1"></i></div>
+            <div class="page-dots" id="pageDots"><i class="on" data-p="0"></i><i data-p="1"></i><i data-p="2"></i></div>
             <div class="dock" id="dock"></div>
           </div>
         </section>
@@ -948,7 +1030,8 @@ const ICON = {
   facetime: {n:"FaceTime", bg:"linear-gradient(180deg,#63f57a,#0bc531)", g:'<svg viewBox="0 0 64 64" width="40" height="40"><rect x="10" y="20" width="30" height="24" rx="6" fill="#fff"/><path d="M44 28l10-6v20l-10-6z" fill="#fff"/></svg>'},
   reminders: {n:"미리 알림", bg:"#fff", g:'<div style="position:absolute;inset:0;padding:12px 10px"><div style="display:flex;align-items:center;gap:5px;margin-bottom:7px"><i style="width:8px;height:8px;border-radius:50%;background:#0a84ff"></i><i style="height:3px;flex:1;background:#e3e4e8;border-radius:2px"></i></div><div style="display:flex;align-items:center;gap:5px;margin-bottom:7px"><i style="width:8px;height:8px;border-radius:50%;background:#ff3b30"></i><i style="height:3px;flex:1;background:#e3e4e8;border-radius:2px"></i></div><div style="display:flex;align-items:center;gap:5px;margin-bottom:7px"><i style="width:8px;height:8px;border-radius:50%;background:#ff9500"></i><i style="height:3px;flex:1;background:#e3e4e8;border-radius:2px"></i></div><div style="display:flex;align-items:center;gap:5px"><i style="width:8px;height:8px;border-radius:50%;background:#af52de"></i><i style="height:3px;flex:1;background:#e3e4e8;border-radius:2px"></i></div></div>'},
   files: {n:"파일", bg:"linear-gradient(180deg,#4facfe,#0a6cf5)", g:'<svg viewBox="0 0 64 64" width="44" height="44"><path d="M8 20a4 4 0 014-4h12l5 6h21a4 4 0 014 4v22a4 4 0 01-4 4H12a4 4 0 01-4-4z" fill="#fff" opacity=".92"/></svg>'},
-  framework: {n:"FRAMEWORKS", bg:"linear-gradient(180deg,#1d2027,#08090c)", g:'<div style="color:#fff;font-family:Georgia,serif;font-size:19px;letter-spacing:.02em;font-weight:700;line-height:1;text-align:center"><span style="display:block;font-size:8px;letter-spacing:.26em;color:#b9a06a;font-family:-apple-system,sans-serif;font-weight:700;margin-bottom:5px">MGMT</span>FW</div>'}
+  framework: {n:"FRAMEWORKS", bg:"linear-gradient(180deg,#1d2027,#08090c)", g:'<div style="color:#fff;font-family:Georgia,serif;font-size:19px;letter-spacing:.02em;font-weight:700;line-height:1;text-align:center"><span style="display:block;font-size:8px;letter-spacing:.26em;color:#b9a06a;font-family:-apple-system,sans-serif;font-weight:700;margin-bottom:5px">MGMT</span>FW</div>'},
+  bubble: {n:"bubble", bg:"linear-gradient(160deg,#d8ccff,#a98cff 52%,#7d5bf0)", g:'<svg viewBox="0 0 64 64" width="50" height="50"><path d="M32 11.5c12.9 0 23.3 8.2 23.3 18.3 0 10.1-10.4 18.3-23.3 18.3-2.3 0-4.5-.2-6.6-.7-3.3 2.5-7.5 4.1-12 4.5 2.2-2.3 3.5-5.1 3.9-7.9C12.6 41.1 8.7 35.7 8.7 29.8c0-10.1 10.4-18.3 23.3-18.3z" fill="#fff" opacity=".96"/><path d="M39.4 20.2l2.1 5.3 5.3 2.1-5.3 2.1-2.1 5.3-2.1-5.3-5.3-2.1 5.3-2.1z" fill="#8b6cf0"/><circle cx="26" cy="29" r="2.1" fill="#d8ccff"/><circle cx="33" cy="29" r="2.1" fill="#d8ccff"/></svg>', badge:1}
 };
 
 function iconHTML(id, withBadge){
@@ -962,11 +1045,13 @@ function appBtn(id, withLabel){
 }
 const HOME_PAGE_APPS = [
   ["photos","wallet","notes","calendar","settings","clock","weather","calculator"],
-  ["camera","maps","health","framework","contacts","facetime","reminders","files"]
+  ["camera","maps","health","framework","contacts","facetime","reminders","files"],
+  ["bubble"]
 ];
 function renderHome(){
   $("appgrid1").innerHTML = HOME_PAGE_APPS[0].map(id => appBtn(id, true)).join("");
   $("appgrid2").innerHTML = HOME_PAGE_APPS[1].map(id => appBtn(id, true)).join("");
+  if ($("appgrid3")) $("appgrid3").innerHTML = HOME_PAGE_APPS[2].map(id => appBtn(id, true)).join("");
   $("dock").innerHTML = ["phone","messages","safari","music"].map(id => appBtn(id, false)).join("");
   const w = $("wave");
   const hs = [38,66,52,84,44,72,58,92,48,64,36];
@@ -975,7 +1060,8 @@ function renderHome(){
 }
 
 /* ---------------- home pages · 좌우 스와이프 ---------------- */
-const HOME_PAGE_COUNT = 2;
+const HOME_PAGE_COUNT = 3;
+const PAGE_STEP = 100 / HOME_PAGE_COUNT;
 let homePage = 0;
 let homeSuppressClick = false;
 
@@ -984,7 +1070,7 @@ function goHomePage(p, animate){
   const track = $("homeTrack");
   if (!track) return;
   track.style.transition = animate === false ? "none" : "transform .42s cubic-bezier(.22,.7,.12,1)";
-  track.style.transform = "translate3d(" + (-homePage * 50) + "%,0,0)";
+  track.style.transform = "translate3d(" + (-homePage * PAGE_STEP) + "%,0,0)";
   const pagesEl = $("homePages");
   if (pagesEl && pagesEl.scrollLeft) pagesEl.scrollLeft = 0;
   const dots = document.querySelectorAll("#pageDots i");
@@ -1020,7 +1106,7 @@ function goHomePage(p, animate){
     if ((homePage === 0 && f > 0) || (homePage === HOME_PAGE_COUNT - 1 && f < 0)) f *= 0.34;
     frac = f;
     if (Math.abs(dx) > 8) homeSuppressClick = true;
-    track.style.transform = "translate3d(" + (-homePage * 50 + frac * 50) + "%,0,0)";
+    track.style.transform = "translate3d(" + (-homePage * PAGE_STEP + frac * PAGE_STEP) + "%,0,0)";
   });
 
   const endDrag = () => {
@@ -1063,6 +1149,7 @@ const NOTIFS = [
   {app:"phone", ic:"phone", ico:"linear-gradient(180deg,#63f57a,#0bc531)", title:"부재중 전화", who:"전담 매니저", body:"부재중 전화 3통", time:"지금", thread:null},
   {app:"messages", ic:"messages", ico:"linear-gradient(180deg,#63f57a,#0bc531)", title:"메시지", who:"전담 매니저", body:"…읽씹하면 10억짜리 매니저인데.", time:"오후 8:41", thread:"manager"},
   {app:"messages", ic:"messages", ico:"linear-gradient(180deg,#63f57a,#0bc531)", title:"메시지", who:"프레임웍스 팀장", body:"시상식 대기실 준비 완료. 출입카드는 매니저님만.", time:"오후 7:52", thread:"leader"},
+  {app:"bubble", ic:"messages", ico:"linear-gradient(160deg,#d8ccff,#7d5bf0)", title:"bubble", who:"차유찬 · FRAMEWORKS", body:"오늘 하루도 고생했어. …진짜야.", time:"오후 8:16", thread:null},
   {app:"calendar", ic:"calendar", ico:"#ff3b30", title:"캘린더", who:"오늘의 일정", body:"21:30 · 전담 매니저 단독 점검", time:"오후 6:00", thread:null}
 ];
 
@@ -1088,6 +1175,7 @@ function openNotif(i){
   setTimeout(() => {
     if (n.app === "messages") { openApp("messages"); if (n.thread) setTimeout(() => openThread(n.thread), 240); }
     else if (n.app === "phone") { openApp("phone"); }
+    else if (n.app === "bubble") { openApp("bubble"); }
     else { openApp("calendar"); }
   }, 520);
 }
@@ -1264,7 +1352,7 @@ function lockCamera(){
 })();
 
 /* ---------------- app open / close ---------------- */
-const APP_SB = {messages:"dark", phone:"dark", photos:"dark", wallet:"light", notes:"dark", calendar:"dark", music:"light", safari:"dark", settings:"dark", clock:"light", weather:"light", calculator:"light", camera:"light", maps:"dark", health:"dark", framework:"light", idcard:"light", contract:"light", contacts:"dark", facetime:"dark", reminders:"dark", files:"dark"};
+const APP_SB = {messages:"dark", phone:"dark", photos:"dark", wallet:"light", notes:"dark", calendar:"dark", music:"light", safari:"dark", settings:"dark", clock:"light", weather:"light", calculator:"light", camera:"light", maps:"dark", health:"dark", framework:"light", idcard:"light", contract:"light", contacts:"dark", facetime:"dark", reminders:"dark", files:"dark", bubble:"dark"};
 
 function closeApp(instant){
   if (!currentApp) return;
@@ -1343,6 +1431,12 @@ const CHATS = [
      {t:"오후 2:13", me:false, x:"밥은 먹고 다니니."}
    ],
    preview:"이번 주말에도 촬영이니?"},
+  {id:"ceo", name:"프레임웍스 대표", initial:"대", av:"linear-gradient(150deg,#3b4453,#12151b)", time:"오후 3:20", unread:1,
+   msgs:[
+     {t:"오후 3:18", me:false, x:"유찬아. 차기작 계약서 검토 들어갔다. 조건은 네가 말한 대로 맞춰뒀어."},
+     {t:"오후 3:20", me:false, x:"대신 시상식 끝나고 한 번만 얼굴 보자. 매니저도 데리고 와."}
+   ],
+   preview:"시상식 끝나고 한 번만 얼굴 보자."},
   {id:"unknown", name:"+82 10-****-****", initial:"?", av:"linear-gradient(150deg,#9a9da4,#5b5f68)", time:"오후 4:03",
    msgs:[
      {t:"오후 4:03", me:false, x:"차유찬 배우님 열애설 관련 확인 부탁드립니다. 사진 있습니다."}
@@ -1350,100 +1444,629 @@ const CHATS = [
    preview:"차유찬 배우님 열애설 관련 확인 부탁드립니다."}
 ];
 
+let threadId = null;
+const typingEls = {};
+const LS_CHAT = 'chayuchan_chat_';
+const LS_GROQ_KEY = 'chayuchan_groq_key';
+let groqKey = '';
+let groqState = 'none';   /* none | ok | fail */
+try { groqKey = lsRead(LS_GROQ_KEY, '') || ''; } catch(e){ groqKey = ''; }
+
+function lsRead(k, dflt){
+  try { const v = localStorage.getItem(k); return v === null ? dflt : v; } catch(e){ return dflt; }
+}
+function lsWrite(k, v){
+  try { localStorage.setItem(k, v); } catch(e){}
+}
+function esc(s){
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function escAttr(s){
+  return esc(s).replace(/"/g, '&quot;');
+}
+function clockLabel(d){
+  let h = d.getHours();
+  const ap = h < 12 ? '오전' : '오후';
+  h = h % 12; if (h === 0) h = 12;
+  return ap + ' ' + h + ':' + two(d.getMinutes());
+}
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+/* 방별 로그: 초기 화면은 덮어쓰지 않고, 전송·수신 때만 append */
+function chatSaved(id){
+  try {
+    const a = JSON.parse(lsRead(LS_CHAT + id, '[]'));
+    return Array.isArray(a) ? a.filter(m => m && typeof m.x === 'string') : [];
+  } catch(e){ return []; }
+}
+function chatAll(chat){ return (chat.msgs || []).concat(chatSaved(chat.id)); }
+function chatAppend(id, m){
+  const a = chatSaved(id);
+  a.push(m);
+  if (a.length > 300) a.splice(0, a.length - 300);
+  lsWrite(LS_CHAT + id, JSON.stringify(a));
+}
+function chatLast(chat){
+  const a = chatAll(chat);
+  return a.length ? a[a.length - 1] : null;
+}
+function isRead(id){ return lsRead('chayuchan_read_' + id, '') === '1'; }
+function markRead(id){ lsWrite('chayuchan_read_' + id, '1'); }
+
 function messagesList(){
-  return '<div class="appbar"><div class="appbar-title">메시지</div><button class="act" onclick="toast(\'새 메시지\')">✎</button></div>' +
-    '<div class="app-body">' + CHATS.map(c =>
-      '<div class="msgrow' + (c.unread ? ' unread' : '') + '" onclick="openThread(\'' + c.id + '\')">' +
+  threadId = null;
+  const on = groqState === 'ok';
+  return '<div class="appbar"><div class="appbar-title">메시지</div>' +
+      '<button class="act" style="font-size:16px" onclick="openKeySheet()" title="AI 연결 설정">🔑</button></div>' +
+    '<div class="ai-bar" onclick="openKeySheet()"><span class="ai-dot' + (on ? ' on' : '') + '"></span>' +
+      '<span>' + aiLabel() + '</span><span class="ai-hint">설정 ›</span></div>' +
+    '<div class="app-body">' + CHATS.map(c => {
+      const last = chatLast(c);
+      const unread = c.unread && !isRead(c.id);
+      return '<div class="msgrow' + (unread ? ' unread' : '') + '" onclick="openThread(\'' + c.id + '\')">' +
         '<div class="avatar" style="background:' + c.av + '">' + c.initial + '</div>' +
         '<div class="msgrow-main">' +
-          '<div class="msgrow-top"><div class="msgrow-name">' + (c.pinned ? '<span class="pin">📌</span>' : '') + c.name + '</div><div class="msgrow-time">' + c.time + '</div></div>' +
-          '<div class="msgrow-prev">' + c.preview + '</div>' +
-        '</div>' +
-        (c.unread ? '<span class="unread-dot"></span>' : '') +
-      '</div>').join("") + '</div>';
+          '<div class="msgrow-top"><div class="msgrow-name">' + (c.pinned ? '<span class="pin">📌</span>' : '') + c.name + '</div>' +
+          '<div class="msgrow-time">' + esc(last && last.t ? last.t : c.time) + '</div></div>' +
+          '<div class="msgrow-prev">' + esc(last ? last.x.replace(/\n/g, ' ') : c.preview) + '</div>' +
+        '</div>' + (unread ? '<span class="unread-dot"></span>' : '') +
+      '</div>';
+    }).join('') + '</div>';
 }
 
+/* 방별 저장 로그 · Groq 키 */
+function bubRow(m){
+  return '<div class="bub-row' + (m.me ? ' me' : '') + '">' +
+    (m.me ? '' : '') + '<div class="bub">' + esc(m.x) + '</div>' +
+    '<span class="bub-time">' + esc(m.t || '') + '</span></div>';
+}
 function chatThread(id){
   const c = CHATS.find(x => x.id === id);
-  const bubbles = c.msgs.map(m =>
-    '<div class="bub-row' + (m.me ? ' me' : '') + '">' +
-      '<div class="bub">' + m.x + '</div><span class="bub-time">' + m.t + '</span>' +
-    '</div>').join("");
-  return '<div class="appbar">' +
-      '<button class="backbtn" onclick="openApp(\'messages\')">' +
-        '<svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M10 2L2.5 10 10 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>메시지</button>' +
-      '<div style="display:flex;flex-direction:column;align-items:center;flex:1;min-width:0">' +
-        '<div class="avatar" style="width:30px;height:30px;flex:0 0 30px;font-size:12px;background:' + c.av + '">' + c.initial + '</div>' +
-        '<div style="font-size:10.5px;font-weight:600;margin-top:2px">' + c.name + '</div>' +
+  const bubbles = chatAll(c).map(bubRow).join('');
+  return '<div class="appbar" style="align-items:center">' +
+      '<button class="backbtn" onclick="backToMessages()" style="padding:0 2px 0 0">' +
+        '<svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M10 2L2.5 10 10 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>' +
+      '<div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0">' +
+        '<div class="avatar" style="width:28px;height:28px;flex:0 0 28px;font-size:11px;background:' + c.av + '">' + c.initial + '</div>' +
+        '<div style="min-width:0"><div style="font-size:13px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + c.name + '</div>' +
+        '<div style="font-size:9.5px;color:#8a8f99;font-weight:600">iMessage · ' + (groqState === 'ok' ? 'AI 연결됨' : '스마트 답장') + '</div></div>' +
       '</div>' +
-      '<button class="act" onclick="toast(\'통화 연결 중…\')">' +
-        '<svg width="19" height="19" viewBox="0 0 24 24"><path d="M6.4 3.2c.6 0 1.1.3 1.3.9l1.4 3c.2.5.1 1.1-.3 1.5l-1.1 1.1c1 2 2.6 3.6 4.6 4.6l1.1-1.1c.4-.4 1-.5 1.5-.3l3 1.4c.6.2.9.7.9 1.3v2.7c0 .9-.8 1.6-1.7 1.5C9.9 19.5 4.5 14.1 3.6 7c-.1-.9.6-1.7 1.5-1.7z" fill="currentColor"/></svg>' +
+      '<button class="act" style="font-size:14px;padding:0 6px 0 0" onclick="openKeySheet()" title="AI 연결 설정">🔑</button>' +
+      '<button class="act" style="padding:0" onclick="toast(\'통화 연결 중…\')" title="통화">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24"><path d="M6.4 3.2c.6 0 1.1.3 1.3.9l1.4 3c.2.5.1 1.1-.3 1.5l-1.1 1.1c1 2 2.6 3.6 4.6 4.6l1.1-1.1c.4-.4 1-.5 1.5-.3l3 1.4c.6.2.9.7.9 1.3v2.7c0 .9-.8 1.6-1.7 1.5C9.9 19.5 4.5 14.1 3.6 7c-.1-.9.6-1.7 1.5-1.7z" fill="currentColor"/></svg>' +
       '</button>' +
     '</div>' +
-    '<div class="app-body" style="background:#fff"><div class="chat-wrap" id="chatWrap">' +
-      '<div class="chat-day">오늘 오후 7:58</div>' + bubbles + '</div></div>' +
-    (id === "manager" ?
-      '<div class="chat-input"><input id="chatInput" placeholder="메시지" enterkeyhint="send" autocomplete="off" onkeydown="if(event.key===\'Enter\')sendMsg(\'manager\')">' +
-      '<button class="send" onclick="sendMsg(\'manager\')"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 3.5l8.5 8.5h-5v8h-7v-8h-5z" fill="#fff"/></svg></button></div>'
-      : '<div class="chat-input" style="justify-content:center;color:#a3a8b1;font-size:12px">읽기 전용 대화입니다</div>');
+    '<div class="app-body"><div class="chat-wrap" id="chatWrap">' +
+      '<div class="chat-day">오늘</div>' + bubbles + '</div></div>' +
+    '<div class="chat-input"><input id="chatInput" placeholder="메시지" enterkeyhint="send" autocomplete="off" ' +
+      'onkeydown="if(event.key===\'Enter\')sendMsg(\'' + id + '\')">' +
+      '<button class="send" onclick="sendMsg(\'' + id + '\')"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 3.5l8.5 8.5h-5v8h-7v-8h-5z" fill="#fff"/></svg></button></div>';
 }
-
 function openThread(id){
-  currentApp = "messages";
-  appEl.className = "app-view open";
+  const c = CHATS.find(x => x.id === id);
+  if (!c) return;
+  currentApp = 'messages';
+  threadId = id;
+  markRead(id);
+  appEl.className = 'app-view open';
   appEl.innerHTML = chatThread(id);
-  screenEl.dataset.sb = "dark";
-  setTimeout(() => { const w = $("chatWrap"); if (w) w.parentElement.scrollTop = 99999; }, 30);
+  screenEl.dataset.sb = 'dark';
+  setTimeout(scrollChat, 40);
 }
-
-const MGR_REPLIES = [
-  "…지금 장난하세요? 대기실 문 열어두라고 하셨잖아요.",
-  "10억 얘기 그만하세요. 진짜 무서우니까.",
-  "네, 갈게요. 1분도 안 늦을게요.",
-  "그 말 하면 제가 못 나가잖아요."
-];
-let replyIdx = 0;
-function mgrReply(text){
-  if (/늦/.test(text)) return "안 늦어요. 지금 나왔어요.";
-  if (/(사랑|좋아|보고싶)/.test(text)) return "…그건 대기실에서 하면 안 돼요?";
-  if (/\?/.test(text)) return "질문이 너무 많아요. 대기실에서 다 대답해 드릴게요.";
-  const r = MGR_REPLIES[replyIdx % MGR_REPLIES.length];
-  replyIdx++;
-  return r;
+function backToMessages(){
+  threadId = null;
+  appEl.innerHTML = messagesList();
+  screenEl.dataset.sb = 'dark';
+}
+function scrollChat(){
+  const w = $('chatWrap');
+  if (w && w.parentElement) w.parentElement.scrollTop = w.parentElement.scrollHeight;
 }
 function sendMsg(id){
-  const inp = $("chatInput");
-  const txt = (inp.value || "").trim();
+  const inp = $('chatInput');
+  if (!inp) return;
+  const txt = (inp.value || '').trim();
   if (!txt) return;
-  inp.value = "";
-  const wrap = $("chatWrap");
-  const now = new Date();
-  let h = now.getHours();
-  const ap = h < 12 ? "오후" : "오후";
-  h = h % 12; if (h === 0) h = 12;
-  const t = ap + " " + h + ":" + two(now.getMinutes());
-  const row = document.createElement("div");
-  row.className = "bub-row me";
-  row.innerHTML = '<div class="bub">' + txt.replace(/</g, "&lt;") + '</div><span class="bub-time">' + t + '</span>';
-  wrap.appendChild(row);
-  wrap.parentElement.scrollTop = 99999;
+  inp.value = '';
+  const m = {t: clockLabel(new Date()), me: true, x: txt};
+  appendRow($('chatWrap'), m);
+  chatAppend(id, m);
+  scrollChat();
+  replyTo(id, txt);
+}
+function appendRow(wrap, m){
+  if (!wrap) return;
+  wrap.insertAdjacentHTML('beforeend', bubRow(m));
+}
+async function replyTo(id, userText){
+  const t0 = Date.now();
+  const ty = document.createElement('div');
+  ty.className = 'bub-row';
+  ty.innerHTML = '<div class="typing"><i></i><i></i><i></i></div>';
+  const prevTy = typingEls[id];
+  if (prevTy && prevTy.parentNode) prevTy.remove();
+  typingEls[id] = ty;
   setTimeout(() => {
-    const ty = document.createElement("div");
-    ty.className = "bub-row";
-    ty.innerHTML = '<div class="typing"><i></i><i></i><i></i></div>';
-    wrap.appendChild(ty);
-    wrap.parentElement.scrollTop = 99999;
-    setTimeout(() => {
-      ty.remove();
-      const r = document.createElement("div");
-      r.className = "bub-row";
-      r.innerHTML = '<div class="bub">' + mgrReply(txt) + '</div><span class="bub-time">' + t + '</span>';
-      wrap.appendChild(r);
-      wrap.parentElement.scrollTop = 99999;
-    }, 1500);
-  }, 500);
+    if (threadId === id) { const w = $('chatWrap'); if (w) { w.appendChild(ty); scrollChat(); } }
+  }, 240);
+  const hold = 620 + Math.random() * 560;   /* 0.62 ~ 1.18초 타이핑 */
+  let text = '';
+  try { text = await genReply(id, userText); }
+  catch(e){ text = localReply(id, userText); }
+  const rest = hold - (Date.now() - t0);
+  if (rest > 0) await sleep(rest);
+  if (ty.parentNode) ty.remove();
+  if (typingEls[id] === ty) delete typingEls[id];
+  const m = {t: clockLabel(new Date()), me: false, x: text};
+  chatAppend(id, m);
+  if (threadId === id) { appendRow($('chatWrap'), m); scrollChat(); }
 }
 
+/* ---------------- AI 연결 (Groq) ---------------- */
+function aiLabel(){
+  if (!groqKey) return '기본 모드 · 스마트 답장';
+  if (groqState === 'ok') return 'AI 연결됨 · Groq';
+  if (groqState === 'fail') return '기본 모드 · AI 연결 안 됨';
+  return 'AI 키 저장됨 · 확인 전';
+}
+function refreshAiBar(){
+  const on = groqState === 'ok';
+  document.querySelectorAll('.ai-bar').forEach(el => {
+    el.innerHTML = '<span class="ai-dot' + (on ? ' on' : '') + '"></span><span>' + aiLabel() + '</span><span class="ai-hint">설정 ›</span>';
+  });
+}
+function openKeySheet(){
+  closeKeySheet();
+  const on = groqState === 'ok';
+  const sheet = document.createElement('div');
+  sheet.className = 'ai-sheet';
+  sheet.id = 'keySheet';
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) closeKeySheet(); });
+  sheet.innerHTML = '<div class="ai-card">' +
+    '<div class="ai-head"><div class="ai-title">AI 연결 · Groq</div><button class="ai-x" onclick="closeKeySheet()">✕</button></div>' +
+    '<div class="ai-state"><span class="ai-dot' + (on ? ' on' : '') + '"></span><span>' + aiLabel() + '</span></div>' +
+    '<p class="ai-desc">Groq API 키를 넣으면 대화방 상대가 AI로 답장해요. 키가 없거나 네트워크가 막힌 곳(이 미니앱 안 등)에서는 스마트 답장으로 자연스럽게 이어집니다.</p>' +
+    '<input class="ai-input" id="groqKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="gsk_..." value="' + escAttr(groqKey) + '">' +
+    '<div class="ai-note">키는 이 페이지 localStorage의 chayuchan_groq_key 에만 저장됩니다.</div>' +
+    '<div class="ai-rows">' +
+      '<button class="ai-btn primary" onclick="saveGroqKey()">저장</button>' +
+      '<button class="ai-btn" onclick="testGroqKey()">연결 확인</button>' +
+      (groqKey ? '<button class="ai-btn danger" onclick="removeGroqKey()">키 삭제</button>' : '') +
+    '</div>' +
+    '<div class="ai-note" id="aiTestNote">' + (groqKey ? (groqState === 'ok' ? '연결됨 · AI가 답장합니다.' : groqState === 'fail' ? '연결 실패 · 스마트 답장으로 대화합니다.' : '연결 확인을 눌러 상태를 볼 수 있어요.') : 'GitHub Pages처럼 외부 네트워크가 열린 곳에서 AI가 동작합니다.') + '</div>' +
+    '</div>';
+  appEl.appendChild(sheet);
+}
+function closeKeySheet(){
+  const el = $('keySheet');
+  if (el) el.remove();
+}
+function saveGroqKey(){
+  const inp = $('groqKeyInput');
+  if (!inp) return;
+  const v = (inp.value || '').trim();
+  if (!v) { removeGroqKey(); return; }
+  groqKey = v;
+  groqState = 'none';
+  lsWrite(LS_GROQ_KEY, groqKey);
+  closeKeySheet();
+  refreshAiBar();
+  toast('AI 키를 저장했어요');
+  testGroqKey(true);
+}
+function removeGroqKey(){
+  groqKey = '';
+  groqState = 'none';
+  lsWrite(LS_GROQ_KEY, '');
+  closeKeySheet();
+  refreshAiBar();
+  toast('키를 지웠어요 · 스마트 답장');
+}
+async function testGroqKey(quiet){
+  const note = $('aiTestNote');
+  if (!groqKey) { if (note) note.textContent = '먼저 API 키를 입력해 주세요.'; return; }
+  if (note) note.textContent = '연결 확인 중…';
+  let ok = false;
+  try {
+    const res = await groqFetch('llama-3.1-8b-instant', [
+      {role: 'system', content: '짧게 한국어로 "연결됨"이라고만 답해.'},
+      {role: 'user', content: '핑'}
+    ], 20);
+    ok = res.ok;
+  } catch(e) { ok = false; }
+  groqState = ok ? 'ok' : 'fail';
+  refreshAiBar();
+  if (note) note.textContent = ok ? '연결됨 · AI가 답장합니다.' : '연결 실패 · 스마트 답장으로 대화합니다. (네트워크가 막힌 환경일 수 있어요)';
+  if (!quiet) toast(ok ? 'Groq 연결됨' : '연결 안 됨 · 스마트 답장');
+}
+async function groqFetch(model, messages, maxTokens){
+  const ctl = window.AbortController ? new AbortController() : null;
+  const timer = ctl ? setTimeout(() => ctl.abort(), 9000) : null;
+  try {
+    return await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + groqKey},
+      body: JSON.stringify({
+        model: model,
+        messages: messages,
+        temperature: 0.9,
+        top_p: 0.95,
+        max_tokens: maxTokens || 160,
+        presence_penalty: 0.5,
+        frequency_penalty: 0.4
+      }),
+      signal: ctl ? ctl.signal : undefined
+    });
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+function pickGroqText(d){
+  let s = '';
+  try { s = d.choices[0].message.content || ''; } catch(e){ s = ''; }
+  s = String(s).trim();
+  s = s.replace(/^["“”'']+/, '').replace(/["“”'']+$/, '');
+  s = s.replace(/^(전담 매니저|매니저|프레임웍스 팀장|팀장|대표님?|어머니|엄마|차유찬|윤세라|하늘|버블|팬)\s*[:：]\s*/, '');
+  s = s.replace(/\*\*/g, '').replace(/^[-•·]\s*/gm, '');
+  s = s.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 3).join('\n');
+  if (s.length > 240) s = s.slice(0, 240).replace(/\s+\S*$/, '') + '…';
+  return s;
+}
+async function genReply(id, userText){
+  if (!groqKey) return localReply(id, userText);
+  const models = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+  for (let i = 0; i < models.length; i++){
+    let res = null;
+    try { res = await groqFetch(models[i], groqMessages(id, userText), 180); }
+    catch(e){ continue; }
+    if (res.status === 429 || res.status >= 500){ continue; }   /* 한도·장애 → 다음 모델 */
+    if (!res.ok){ break; }
+    let data = null;
+    try { data = await res.json(); } catch(e){ break; }
+    const out = pickGroqText(data);
+    if (out){ groqState = 'ok'; refreshAiBar(); return out; }
+    break;
+  }
+  groqState = 'fail';
+  refreshAiBar();
+  return localReply(id, userText);
+}
+function groqMessages(id, userText){
+  const c = CHATS.find(x => x.id === id);
+  const p = personaOf(c);
+  const prev = chatAll(c).slice(0, -1).slice(-10).map(m => ({role: m.me ? 'user' : 'assistant', content: m.x}));
+  return [{role: 'system', content: p.sys}].concat(prev, [{role: 'user', content: userText}]);
+}
+
+/* ---------------- 스마트 맥락 답장 (기본 엔진) ---------------- */
+const OWNER_DESC = '차유찬(27세, 183cm, 톱배우, 프레임웍스 소속, 위약금 10억 전속계약, 냉정하고 까칠해 보이지만 자기 사람과 전담 매니저에게는 은근히 집착하고 다정함)';
+const PERSONAS = {
+  manager: {
+    sys: '너는 톱배우 차유찬의 전담 매니저다. 3년째 차유찬만 담당하고 있고, 그를 누구보다 가까이에서 걱정한다. 상대는 ' + OWNER_DESC + '이다. 말투: 정중한 존댓말, 짧고 담백하며 끝에 "…"를 자주 쓴다. 다정하지만 애매하게 선을 긋는다. 일정·대기실·차량·계약서 3조·10억 위약금·식사·컨디션을 챙긴다. 규칙: 한국어 카톡처럼 1~2문장(최대 2줄), 지문·해설·이모지 금지, 이름표 없이 말만. 최근 대화 맥락을 이어서 답한다.',
+    lines: {
+      greet: ['왔어요? 저는 대기실 쪽에 있어요.', '네, 듣고 있어요. 오늘은 좀 조용하네요.'],
+      schedule: ['오늘 21:30 대기실 점검, 그대로예요.', '내일 10시 화보 먼저고, 18시 30분 포토월입니다.'],
+      food: ['밥은 먹었어요? 대기실에 김밥 말아 놨어요.', '카페라떼는 얼음 적게요. 기억하고 있어요.'],
+      tired: ['오늘 리허설 세 번이었죠. 30분만 눈 붙여요.', '피곤하면 차에서 자요. 깨워 드릴게요.'],
+      sick: ['어디 아파요? 약 챙겨서 갈게요.', '열 있으면 오늘 일정 접어요. 제가 말할게요.'],
+      love: ['…그건 대기실에서 하면 안 돼요.', '그런 말, 저한테 하면 제가 못 나가잖아요.'],
+      jealous: ['누구요. 이름만 말해 보세요.', '질투하는 거예요? …아니면 제가 오해한 거죠.'],
+      money: ['10억 그 얘기 그만해요. 진짜 무서우니까.', '계약서 3조 다시 읽었어요. 나쁜 조항이에요.'],
+      late: ['안 늦어요. 지금 나왔어요.', '5분 남았어요. 엘리베이터 잡아 둘게요.'],
+      angry: ['…화난 거 알아요. 일단 물부터 마셔요.', '저한테 화내면 풀리나요. 조금만 참아요.'],
+      question: ['질문이 너무 많아요. 대기실에서 다 대답해 드릴게요.', '그건 제가 확인하고 바로 알려 드릴게요.'],
+      short: ['네.', '…그 한 글자에 다 담겨 있네요.', '알겠어요. 그렇게 할게요.'],
+      praise: ['칭찬은 감사한데, 오늘은 제가 더 칭찬하고 싶네요.', '그렇게 말하면 제가 더 열심히 하잖아요.'],
+      thanks: ['고맙긴요. 제가 할 일인데.', '…그 말 들으려고 3년 했어요.'],
+      sorry: ['사과 안 해도 돼요. 저는 안 화났어요.', '미안하다고 하면 더 미안해지니까, 그냥 이리 와요.'],
+      weather: ['밖에 추워요. 코트 챙겼죠?', '눈 온대요. 차 조심하라고 미리 말해 두려고요.'],
+      weekend: ['이번 주말은 토요일만 촬영이에요. 일요일은 비워 뒀어요.', '주말에 뭐 하실 거예요. 저는 대기 중이에요.'],
+      work: ['오늘 무대, 제가 제일 앞줄에 있었어요.', '대본 3장, 아까 그 대사 좋았어요.'],
+      award: ['시상식은 31일 20시예요. 소감은 미리 안 써도 돼요.', '상 못 타도 저는 알아요. 오늘 제일 잘했어요.'],
+      press: ['기사는 내일 오전 9시에 나가요. 열애설 건은 제가 막을게요.', '인터뷰 질문지 봤어요. 3번은 안 받는 게 좋겠어요.'],
+      family: ['어머니한테 전화 왔었어요. 밥은 먹는다고 했어요.', '집안일은 제가 정리할게요. 신경 쓰지 마요.'],
+      gift: ['선물은 됐고, 생일날 하루만 비워 주세요.', '그거… 제가 받아도 되는 거예요?'],
+      night: ['이제 자요. 내일 7시에 깨울게요.', '새벽에 깨 있으면 저도 깨 있어요. 그러니까 자요.'],
+      yes: ['네, 그렇게 할게요.', '알겠어요. 제가 맞춰 둘게요.'],
+      other: ['…듣고 있어요. 계속 말해요.', '그 얘기, 조금 더 해 주세요.', '오늘은 왜 이렇게 말이 많아요. 좋네요.']
+    }
+  },
+  leader: {
+    sys: '너는 프레임웍스 매니지먼트의 팀장 김도현이다. 상대는 소속 배우 ' + OWNER_DESC + '이다. 말투: 정중한 업무 존댓말, 보고하듯 간결하다. 일정·포토월·대기실 출입카드·보안·CCTV·기사·계약을 다룬다. 배우의 요청은 들어주되 회사 규정과 이미지도 신경 쓴다. 규칙: 한국어 카톡처럼 1~2문장, 지문·이모지 금지, 이름표 없이 말만. 최근 대화 맥락을 이어서 답한다.',
+    lines: {
+      greet: ['유찬 씨, 확인했습니다. 필요한 것 말씀해 주세요.', '네, 유찬 씨. 오늘 일정은 제가 정리해서 보내 드렸습니다.'],
+      schedule: ['포토월 20분 당겼습니다. 매니저님 동행 필수입니다.', '내일 9시 기사 나가고, 14시 대본 리딩입니다.'],
+      food: ['대기실에 식사 준비해 두겠습니다. 드시고 싶은 것 있으세요?', '커피는 매니저님께 맡겼습니다. 저는 서류만 챙기겠습니다.'],
+      tired: ['오늘 일정이 길었습니다. 남은 건 제가 줄이겠습니다.', '잠깐 쉬셔도 됩니다. 다음 촬영은 30분 뒤입니다.'],
+      sick: ['몸 상태가 안 좋으시면 바로 말씀해 주세요. 일정 조정하겠습니다.', '병원 예약 잡아 두겠습니다.'],
+      love: ['…그 부분은 제가 답하기 어렵습니다.', '사적인 이야기는 매니저님과 하시는 게 좋겠습니다.'],
+      jealous: ['상대가 누구신지 말씀해 주시면 확인해 보겠습니다.', '그런 건 회사 이미지에 안 좋습니다.'],
+      money: ['계약 조건은 변동 없습니다. 3조는 법무 검토 중입니다.', '위약금 조항은 함부로 말씀드릴 수 없습니다.'],
+      late: ['5분 늦으시면 포토월 순서가 밀립니다. 서둘러 주세요.', '차량은 정문에 대기 중입니다.'],
+      angry: ['진정하시고, 문제는 제가 처리하겠습니다.', '불편한 점은 서면으로 주시면 바로 조치하겠습니다.'],
+      question: ['확인해서 정확히 알려 드리겠습니다.', '그건 제가 담당자에게 물어보고 답을 드리겠습니다.'],
+      short: ['네, 알겠습니다.', '확인했습니다. 그렇게 진행하겠습니다.'],
+      praise: ['과찬이십니다. 유찬 씨가 잘해 주신 덕입니다.', '그 말씀은 팀에 전달하겠습니다.'],
+      thanks: ['제가 할 일을 한 것뿐입니다.', '감사합니다. 다음 일정도 잘 챙기겠습니다.'],
+      sorry: ['괜찮습니다. 다음부터 말씀만 주세요.', '신경 쓰지 마십시오. 제가 정리했습니다.'],
+      weather: ['오늘 한파입니다. 현장 대기 시간 줄여 두겠습니다.', '눈 예보가 있어 차량을 미리 불러 두겠습니다.'],
+      weekend: ['토요일 오전 촬영만 있습니다. 일요일은 비워 두었습니다.', '주말 일정은 금요일까지 확정해 두겠습니다.'],
+      work: ['오늘 무대 반응 좋았습니다. 기사 톤도 좋게 나갈 겁니다.', '대본 리딩 자료 방금 보냈습니다.'],
+      award: ['시상식 좌석과 동선 정리해 두었습니다.', '소감은 30초 분량으로 준비하시면 됩니다.'],
+      press: ['열애설 기사는 회사에서 정리 중입니다. 답변은 하지 마십시오.', '인터뷰 질문지 검토해서 위험한 질문은 빼 두었습니다.'],
+      family: ['가족 관련 기사는 막아 두었습니다.', '집안 일로 연락 오면 제가 먼저 받겠습니다.'],
+      gift: ['선물은 회사 규정상 받기 어렵습니다.', '생일 일정은 비워 두겠습니다.'],
+      night: ['내일 6시 차량 배차했습니다. 일찍 주무십시오.', '늦게까지 연락 주셔도 괜찮습니다.'],
+      yes: ['네, 그렇게 하겠습니다.', '알겠습니다. 바로 반영하겠습니다.'],
+      other: ['말씀하신 내용 확인했습니다.', '계속 말씀해 주세요. 제가 정리해 두겠습니다.', '그 부분은 제가 판단해서 처리하겠습니다.']
+    }
+  },
+  ceo: {
+    sys: '너는 프레임웍스 엔터테인먼트 대표다. 상대는 회사 간판 배우 ' + OWNER_DESC + '이다. 말투: 위엄 있는 존댓말에 가끔 반말을 섞고, "유찬아"라고 부른다. 계약·이미지·차기작·시상식·회사 사정을 이야기하고, 배우를 아끼지만 회사 이익도 챙긴다. 규칙: 한국어 카톡처럼 1~2문장, 지문·이모지 금지, 이름표 없이 말만. 최근 대화 맥락을 이어서 답한다.',
+    lines: {
+      greet: ['유찬아, 잘 지냈나. 요즘 네 기사 많이 보인다.', '그래, 유찬아. 잠깐 이야기 좀 하지.'],
+      schedule: ['차기작 계약서 검토 들어갔다. 조건은 네 말대로 맞췄어.', '시상식 끝나고 한 번만 얼굴 보자. 매니저도 데리고 와.'],
+      food: ['밥은 챙겨 먹나. 그게 제일 중요해.', '회식 자리 한번 만들지. 네가 좋아하는 데로.'],
+      tired: ['일은 몰아서 하지 마라. 회사가 너 하나로 굴러가는 건 아니야.', '쉬어라. 그게 회사에도 이득이다.'],
+      sick: ['아프면 바로 말해라. 일정은 회사가 조정한다.', '병원부터 가라. 기사는 우리가 막는다.'],
+      love: ['그 이야기는 조심해야 한다. 너 하나 문제가 아니야.', '…사람은 좋은데, 시기가 문제다.'],
+      jealous: ['누구든 네 선택이면 회사가 정리한다. 대신 숨겨라.', '질투는 배우한테 안 어울린다.'],
+      money: ['10억 위약금은 회사가 건 게 아니다. 네가 건 거야.', '돈 문제는 법무랑 이야기해라. 내가 자리 만들어 주지.'],
+      late: ['늦으면 이미지가 깎인다. 매니저한테 미리 말해라.', '다음주 계약 관련해서 시간 비워 둬라.'],
+      angry: ['화내도 된다. 다만 밖에서는 웃어라.', '그건 회사가 처리한다. 너는 연기에만 집중해.'],
+      question: ['그건 내가 직접 답해 주지.', '한 번 만나서 이야기하자. 글로는 길어.'],
+      short: ['그래.', '알겠다. 진행해라.'],
+      praise: ['네가 우리 회사 간판인 이유가 있다.', '칭찬은 여기까지. 다음 작품으로 보여줘라.'],
+      thanks: ['고맙긴. 네가 잘해 주는 게 회사에 제일 큰 도움이다.', '됐다. 밥이나 먹자.'],
+      sorry: ['사과할 일 아니다. 다음에 잘하면 된다.', '괜찮다. 다들 너를 믿는다.'],
+      weather: ['날씨가 좋지 않다. 촬영장 컨디션 잘 챙겨라.', '감기 조심해라. 목이 재산이다.'],
+      weekend: ['주말에 시간 비워 둬라. 사람 하나 소개할 게 있다.', '주말은 쉬어라. 그게 지시다.'],
+      work: ['차기작 대본 봤다. 네가 맞다.', '연기 이야기 하면 내가 할 말이 없지.'],
+      award: ['이번엔 상 받을 때가 됐다. 기대해라.', '수상 소감은 짧게. 겸손이 제일이다.'],
+      press: ['열애설은 회사가 정리한다. 넌 아무 말도 하지 마라.', '기사는 내일 아침에 나간다. 톤은 좋게 맞췄다.'],
+      family: ['집안 일은 회사에 맡겨라. 네가 다 할 필요 없다.', '어머니께는 내가 인사드리지.'],
+      gift: ['생일날 회사에서 자리 만들지. 시간 비워 둬라.', '선물은 다음 작품 성공으로 받자.'],
+      night: ['이제 자라. 내일 회의 있다.', '새벽에 연락해도 된다. 대신 답은 아침에 한다.'],
+      yes: ['그래, 그렇게 하자.', '알겠다. 내가 말해 두지.'],
+      other: ['계속 이야기해 봐라.', '그건 내가 생각해 보지.', '유찬아, 너는 좀 더 욕심을 내도 된다.']
+    }
+  },
+  pd: {
+    sys: '너는 방송국 PD 윤세라다. 상대는 배우 ' + OWNER_DESC + '이다. 말투: 업무적 존댓말에 능글맞은 농담을 섞는다. 기사·대본 리딩·차기작·인터뷰·방송 편집을 이야기한다. 규칙: 한국어 카톡처럼 1~2문장, 지문·이모지 금지, 이름표 없이 말만. 최근 대화 맥락을 이어서 답한다.',
+    lines: {
+      greet: ['배우님, 잘 지내셨어요? 편집실에서 연락드려요.', '안녕하세요, 배우님. 오늘 목소리 좋아 보이시네요.'],
+      schedule: ['대본 리딩 15일 14시로 조율했습니다.', '내일 오전 9시 기사 나갑니다. 시간 맞춰 주세요.'],
+      food: ['촬영장에 커피는 제가 챙길게요. 뭐 드세요?', '밥 시간 놓치지 마세요. 오늘 촬영 길어요.'],
+      tired: ['오늘 촬영 길었죠. 다음 신은 제가 줄여 볼게요.', '피곤하시면 휴식 시간 늘릴게요. 말만 하세요.'],
+      sick: ['아프시면 신을 미룰게요. 방송은 기다려 줍니다.', '병원 먼저 다녀오세요. 편집은 제가 버틸게요.'],
+      love: ['그 이야기, 인터뷰에서 나오면 큰일 나요.', '…배우님, 저는 아무것도 못 들은 걸로 할게요.'],
+      jealous: ['그런 표정, 카메라에 다 잡혀요.', '질투는 연기로만 하세요.'],
+      money: ['출연료는 제가 협상해 드릴 수 있어요.', '위약금 이야기는 제가 끼어들 자리가 아니네요.'],
+      late: ['5분 늦으면 스태프 40명이 기다립니다.', '지금 출발하시면 늦지 않아요.'],
+      angry: ['화내지 마세요. 편집으로 다 살릴 수 있어요.', '그 장면, 오히려 좋았어요. 진짜 화난 얼굴이었거든요.'],
+      question: ['질문 좋은데요. 그건 제가 확인하고 답할게요.', '궁금한 거 있으시면 다 물어보세요.'],
+      short: ['네, 알겠습니다.', '그 한마디면 충분해요.'],
+      praise: ['과찬이에요. 배우님 연기가 만든 장면이죠.', '그 말, 편집실에 다 전할게요.'],
+      thanks: ['제가 고맙죠. 이런 배우 만나기 힘든데.', '감사는 시청률로 받을게요.'],
+      sorry: ['괜찮아요. 촬영은 원래 그런 거예요.', '사과하지 마세요. 저도 예민했어요.'],
+      weather: ['오늘 추워요. 야외 신은 오후로 미뤘어요.', '비 온대요. 우산은 스태프가 챙깁니다.'],
+      weekend: ['주말 촬영은 없어요. 푹 쉬세요.', '주말에 편집 회의 한 번만 하면 됩니다.'],
+      work: ['그 장면, 결말 그대로 갑니다. 배우님 요청이었죠.', '1인 2역 연기, 이번엔 진짜 보여 주세요.'],
+      award: ['시상식 중계 들어갑니다. 카메라 위치 제가 잡을게요.', '수상하면 소감 30초, 그 이상은 컷입니다.'],
+      press: ['기사 제목은 좋게 뽑았어요. 확인해 보세요.', '열애설은 제가 아니에요. 다른 데서 난 겁니다.'],
+      family: ['가족 이야기는 인터뷰에서 안 물어볼게요.', '집안일로 힘드시면 일정 비워 드릴게요.'],
+      gift: ['생일 축하해요. 편집실에서 케이크 준비했어요.', '선물은 시청률로 하죠.'],
+      night: ['야간 촬영 없어요. 오늘은 일찍 들어가세요.', '새벽 편집 끝나면 연락드릴게요.'],
+      yes: ['네, 그렇게 하죠.', '좋아요. 제가 스태프에 말할게요.'],
+      other: ['흥미로운데요. 더 이야기해 주세요.', '그건 대본에 써도 되겠네요.', '배우님, 오늘 컨디션 좋아 보여요.']
+    }
+  },
+  stylist: {
+    sys: '너는 스타일리스트 하늘이다. 상대는 배우 ' + OWNER_DESC + '이다. 말투: 친근한 반말에 ㅋㅋ를 섞고, 가끔 존댓말. 수트·색·톤·화보 컨셉·목 상처(면도)·머리를 이야기한다. 규칙: 한국어 카톡처럼 1~2문장, 지문·이모지 금지, 이름표 없이 말만. 최근 대화 맥락을 이어서 답한다.',
+    lines: {
+      greet: ['오 왔어요? 오늘 컨셉 미쳤는데요ㅋㅋ', '안녕하세요! 옷 다 세팅해놨어요.'],
+      schedule: ['내일 화보 10시, 그 전에 피팅 한 번만 해요.', '포토월 수트는 오늘 밤에 다시 잡을게요.'],
+      food: ['밥은 먹었어요? 이 시간에 라떼만 마시면 안 되죠ㅋㅋ', '커피 사 올까요? 저도 하나.'],
+      tired: ['피곤해 보여요. 눈 밑에 다 티 나요ㅋㅋ', '오늘은 편한 옷으로 갈까요?'],
+      sick: ['목 상처 또 났어요? 면도할 때 조심하라고ㅠㅠ', '아프면 화보 미뤄요. 얼굴이 재산이에요.'],
+      love: ['누구예요? 옷 스타일 보면 알아요ㅋㅋ', '…그 얘기 하면 저는 못 들은 걸로 할게요.'],
+      jealous: ['질투 나는 얼굴인데, 그거 화보에 써요.', '누구랑 비교당한 거예요? 저한테 말해요.'],
+      money: ['수트 하나가 몇백이에요. 계약 잘하세요ㅋㅋ', '돈 얘기는 저보다 팀장님이요.'],
+      late: ['늦으면 헤어 못 해요. 지금 출발해요!', '10분 남았어요. 뛰어요ㅋㅋ'],
+      angry: ['화나면 얼굴 굳어요. 웃으세요ㅋㅋ', '누가 또 열 받게 했어요?'],
+      question: ['옷이요? 톤이요? 뭐가 궁금해요?', '다 물어봐요ㅋㅋ 저 안 귀찮아요.'],
+      short: ['ㅇㅋㅋ', '네네, 그렇게 갈게요.', '그 한마디로 오케이요ㅋㅋ'],
+      praise: ['칭찬은 제 옷한테 하세요ㅋㅋ', '이건 제가 잘한 거 맞아요.'],
+      thanks: ['고맙긴요ㅋㅋ 제 일인데요.', '그 말 들으려고 새벽까지 피팅했어요.'],
+      sorry: ['괜찮아요. 옷은 다시 잡으면 돼요.', '사과 말고 커피 사세요ㅋㅋ'],
+      weather: ['오늘 추워서 코트 추가했어요.', '비 와서 구두는 다른 걸로 준비했어요.'],
+      weekend: ['주말에 피팅 가능해요? 저는 토요일 비어요.', '주말엔 쉬어요. 저도 쉬어야 해요ㅋㅋ'],
+      work: ['그 수트, 화면에서 진짜 잘 나왔어요.', '이번 컨셉은 화이트 티타늄이에요. 잘 어울려요.'],
+      award: ['시상식 수트 벌써 골라놨어요. 블랙이에요.', '넥타이는 안 하는 게 좋겠어요. 목이 더 세 보여요.'],
+      press: ['기사 사진 봤어요? 제 옷이 다 했죠ㅋㅋ', '열애설 사진은 옷이 별로예요. 아쉽다.'],
+      family: ['어머니 취향은 제가 모르지만, 선물은 옷 말고 다른 걸로요ㅋㅋ', '가족 모임이면 단정한 걸로 드릴게요.'],
+      gift: ['생일 축하해요! 선물은 옷으로 받으세요ㅋㅋ', '제가 고른 거 입어 봐요. 진짜 잘 어울려요.'],
+      night: ['이제 자요. 내일 얼굴 부어요ㅋㅋ', '새벽에 옷 고민되면 사진 보내요.'],
+      yes: ['ㅇㅋ요!', '좋아요, 그렇게 세팅할게요.'],
+      other: ['ㅋㅋㅋ 그거 좋네요.', '계속 말해요. 저 듣는 거 좋아해요.', '배우님, 오늘 진짜 잘 나왔어요.']
+    }
+  },
+  mother: {
+    sys: '너는 배우 차유찬의 어머니다. 상대는 아들 ' + OWNER_DESC + '이다. 말투: 반말, 잔소리와 걱정이 섞여 있고 밥·주말·촬영·건강·혼사 이야기를 한다. 규칙: 한국어 카톡처럼 1~2문장, 지문·이모지 금지, 이름표 없이 말만. 최근 대화 맥락을 이어서 답한다.',
+    lines: {
+      greet: ['유찬아, 밥은 먹었니?', '왜 이제 연락하니. 잘 있었어?'],
+      schedule: ['이번 주말에도 촬영이니?', '그렇게 일만 하면 몸이 못 버틴다.'],
+      food: ['밥은 꼭 챙겨 먹어라. 배달시키지 말고.', '집에 와라. 국 끓여 놨다.'],
+      tired: ['잠은 자면서 일하니?', '피곤하면 좀 쉬어라. 돈보다 네가 중요하다.'],
+      sick: ['어디 아프니? 엄마가 가까이 있으니까 말해라.', '약은 먹었어? 밥은?'],
+      love: ['좋은 사람 있으면 데려와라. 엄마는 반대 안 한다.', '…그런 건 엄마한테 먼저 말해야지.'],
+      jealous: ['누굴 좋아하는데? 얼굴 좀 보여 줘라.', '질투하는 거 보면 진짜 좋아하나 보다.'],
+      money: ['돈 벌어서 뭐 하니. 밥 먹고 잠 자라.', '그 큰 돈 얘기는 엄마가 무섭다.'],
+      late: ['또 늦었니? 밤에는 조심해야 한다.', '어디서 자니. 집에 들어가라.'],
+      angry: ['누가 우리 유찬이 화나게 했어?', '화내지 말고 밥 먹어라.'],
+      question: ['왜 그러니? 엄마한테 말해 봐라.', '무슨 일인지 자세히 말해라.'],
+      short: ['그게 다야?', '그래, 알았다.', '엄마는 네가 무슨 말 하는지 다 안다.'],
+      praise: ['우리 아들이 최고지.', '잘했어. 엄마가 제일 기뻐.'],
+      thanks: ['고맙긴. 엄마한테 고맙다는 말 하지 마라.', '엄마는 네가 잘되면 그걸로 됐다.'],
+      sorry: ['미안하다고 하지 마라. 엄마가 더 미안하다.', '괜찮다. 다음에 잘하면 된다.'],
+      weather: ['오늘 춥다. 코트 입고 다녀라.', '비 온다던데 우산 챙겨라.'],
+      weekend: ['주말에 집에 좀 와라. 얼굴 보고 싶다.', '이번 주말 쉬면 집에서 자라.'],
+      work: ['드라마는 봤다. 네가 나오는 장면만 봤다.', '연기 잘하더라. 엄마는 울었다.'],
+      award: ['상 받으면 엄마가 제일 앞에 앉는다.', '상 못 받아도 엄마는 네가 최고다.'],
+      press: ['신문에 또 네 얼굴이 나왔다.', '안 좋은 기사는 엄마가 안 본다.'],
+      family: ['아버지도 네 이야기 하셨다.', '가족들 다 네 걱정이다.'],
+      gift: ['생일 축하한다. 엄마가 미역국 끓였다.', '선물은 됐고 집에 와라.'],
+      night: ['이제 자라. 늦었다.', '불 끄고 자라.'],
+      yes: ['그래, 알았다.', '알겠다. 엄마가 해 둘게.'],
+      other: ['그래, 계속 말해라. 엄마 듣고 있다.', '유찬아, 너는 좋은 아들이다.', '엄마가 다 이해한다.']
+    }
+  },
+  unknown: {
+    sys: '너는 차유찬에게 연락해 온 모르는 번호의 사람(취재 기자)이다. 상대는 ' + OWNER_DESC + '이다. 말투: 정중하지만 집요한 기자 말투, 열애설·사진·확인을 요구한다. 규칙: 한국어 카톡처럼 1~2문장, 지문·이모지 금지, 이름표 없이 말만.',
+    lines: {
+      greet: ['안녕하세요, 차유찬 배우님. 취재 연락드렸습니다.', '배우님, 잠깐 몇 가지만 확인 부탁드립니다.'],
+      schedule: ['시상식 이후에 잠깐 시간 되십니까.', '오늘 저녁에 통화 가능하신가요.'],
+      food: ['식사 자리에서 짧게 인터뷰 가능할까요.', '커피 한 잔 대접하겠습니다.'],
+      tired: ['바쁘신 건 압니다. 5분만 드리겠습니다.', '늦은 시간에 죄송합니다.'],
+      sick: ['건강 문제인가요? 그 부분도 확인 부탁드립니다.', '아프시면 문답은 서면으로 드리겠습니다.'],
+      love: ['열애설 관련 확인 부탁드립니다. 사진 있습니다.', '두 분 관계가 사실인가요. 한 말씀 부탁드립니다.'],
+      jealous: ['다른 분과의 만남은 어떻게 설명하시겠습니까.', '누구신지 이름만 말씀해 주세요.'],
+      money: ['출연료와 위약금 조건도 확인 가능할까요.', '계약 관련 익명 제보를 받았습니다.'],
+      late: ['약속한 시간보다 늦으신데, 이유가 있으신가요.', '조금만 더 기다리겠습니다.'],
+      angry: ['불쾌하셨다면 사과드립니다. 다만 확인은 필요합니다.', '기사는 저희도 신중합니다. 반론 들어드리겠습니다.'],
+      question: ['질문에 대한 답변만 주시면 됩니다.', '회사 측 입장은 확인하셨습니까.'],
+      short: ['…답변으로는 부족합니다.', '확인 부탁드립니다.'],
+      praise: ['연기력은 저도 인정합니다. 이야기만 해주세요.', '작품은 좋게 쓰겠습니다.'],
+      thanks: ['감사합니다. 그럼 서면으로 몇 가지 여쭙겠습니다.', '도와주셔서 감사합니다.'],
+      sorry: ['사과는 필요 없습니다. 답변만 부탁드립니다.', '죄송하게 만들어서야 되겠습니까.'],
+      weather: ['오늘 추운데 밖에서 기다리지 않으셔도 됩니다.', '날씨가 안 좋아 일정이 바뀌었을까요.'],
+      weekend: ['주말에 잠깐 만나 뵐 수 있을까요.', '주말 일정도 알려 주신다면 도움이 됩니다.'],
+      work: ['차기작 출연 확정 맞습니까.', '대본 리딩 참석 소식도 들었습니다.'],
+      award: ['시상식 수상 가능성은 어떻게 보십니까.', '소감 미리 한 말씀 해주시면 좋겠습니다.'],
+      press: ['기사는 내일 아침 나갑니다. 입장 한 줄만 부탁드립니다.', '이미지 확보했습니다. 확인 부탁드립니다.'],
+      family: ['가족 관련 소문도 있습니다. 사실입니까.', '어머님과의 관계도 확인하고 싶습니다.'],
+      gift: ['생일 관련 축하 기사 써도 되겠습니다.', '선물 사진 받았습니다. 설명 부탁드립니다.'],
+      night: ['밤 늦게 죄송합니다. 내일 통화 가능할까요.', '새벽에 연락드린 점 사과드립니다.'],
+      yes: ['그럼 그렇게 알겠습니다.', '확인했습니다. 기사에 반영하겠습니다.'],
+      other: ['그 이야기 더 자세히 부탁드립니다.', '말씀 감사합니다. 기사에 인용하겠습니다.', '배우님, 이근처 소문은 사실인가요.']
+    }
+  },
+  artist: {
+    sys: '너는 톱배우 차유찬(27세, 183cm, 프레임웍스 소속, 위약금 10억, 냉정하고 까칠해 보이지만 팬에게는 은근히 다정하고 서툰 편)이다. 상대는 버블 1:1로 메시지를 보낸 팬이다. 말투: 반말, 짧고 담백, 가끔 "…"와 투덜거림, 속마음은 다정하다. 규칙: 한국어 카톡처럼 1~2문장, 지문·이모지 금지, 이름표 없이 말만. 최근 대화 맥락을 이어서 답한다.',
+    lines: {
+      greet: ['왔네. 나 기다렸어.', '안녕. 오늘도 안 자고 있네.'],
+      schedule: ['촬영 끝나고 대기실이야. 21:30에 점검 있어.', '내일 10시 화보. 그거 끝나면 좀 쉬어.'],
+      food: ['밥은 먹었어? 나는 아직 못 먹었어.', '카페라떼는 단 거 싫어해. 기억해.'],
+      tired: ['오늘 리허설 세 번 했어. 눈 붙이고 싶다.', '피곤하다고 말하면, 네가 재워 줘.'],
+      sick: ['어디 아파? 그 말 하면 내가 신경 쓰이잖아.', '약 먹고 자. 나중에 무대에서 봐.'],
+      love: ['…그 말, 두 번 하지 마. 심장에 안 좋아.', '나도 네 생각 했어. 오늘 특히.'],
+      jealous: ['누구랑 비교당했어? 이름 말해. 내가 갈게.', '그런 말 하면 내가 시크해질 거야.'],
+      money: ['10억? 그거 때문에 내가 못 떠나는 거야.', '돈 얘기 하지 마. 너한텐 재미없어.'],
+      late: ['안 늦었어. 지금 나왔어.', '5분 늦으면 계약서 3조 다시 읽어야 돼.'],
+      angry: ['화난 거 알아. 나도 화낼 때 있어.', '그냥 물어봐. 나는 화 안 냈어.'],
+      question: ['질문이 많네. 하나씩 해.', '그건… 아직 말하지 마.'],
+      short: ['응.', '…그 한 글자 좋네.', '알겠어. 그렇게 할게.'],
+      praise: ['칭찬받을 짓 안 했는데.', '그렇게 말하면 내가 더 잘할 것 같잖아.'],
+      thanks: ['고맙긴. 너한테 들으려고 여기 썼어.', '…고마워. 이런 말 평소엔 안 해.'],
+      sorry: ['사과 하지 마. 나는 안 화났어.', '미안하다고 하면 내가 더 미안해지니까 그냥 있어 줘.'],
+      weather: ['밖에 추워. 코트 챙겨.', '눈 온대. 나는 대기실에 있으니까.'],
+      weekend: ['이번 주말은 토요일만 촬영이야.', '주말에 뭐 해. 나는 쉬어.'],
+      work: ['무대에서 네가 제일 앞줄에 있었지. 봤어.', '대사 하나 틀렸어. 아무한테도 말하지 마.'],
+      award: ['시상식 31일. 상 못 타도 나는 안다, 너는 최고.'],
+      press: ['기사는 내일 나가. 안 좋은 말은 무시해.', '열애설? …그거 나도 궁금해.'],
+      family: ['집안일로 힘들면 말해. 내가 알아서 해.', '엄마한테 전화 왔었어. 밥은 먹는다고 했어.'],
+      gift: ['선물은 됐고, 생일날 하루만 비워.'],
+      night: ['이제 자. 내일 7시에 깨울게.', '새벽에 깨어 있으면 나도 깨어 있어.'],
+      yes: ['응, 그렇게 하자.', '알겠어. 맞춰 둘게.'],
+      other: ['…더 말해 봐. 듣고 있어.', '오늘 왜 이렇게 다정해. 좋네.', '읽씹하면 10억짜리 팬인데.']
+    }
+  },
+  gen: {
+    sys: '너는 ' + OWNER_DESC + '와 카카오톡으로 대화하는 상대방이다. 자연스럽고 다정한 한국어로 대화한다. 규칙: 한국어 카톡처럼 1~2문장, 지문·이모지 금지, 이름표 없이 말만. 최근 대화 맥락을 이어서 답한다.',
+    lines: {
+      greet: ['안녕, 잘 지냈어?', '와, 오랜만이네. 반가워.'],
+      schedule: ['오늘 일정은 다 끝났어?', '내일 몇 시에 시간 돼?'],
+      food: ['밥은 먹었어?', '커피 한잔 하면서 이야기할까?'],
+      tired: ['피곤해 보인다. 좀 쉬어.', '오늘은 일찍 자.'],
+      sick: ['아파? 병원은 가 봤어?', '몸조심해, 걱정된다.'],
+      love: ['나도 네 생각 했어.', '그런 말 하면 내가 설레잖아.'],
+      jealous: ['누구랑 있었는데?', '질투하는 거 다 보여.'],
+      money: ['돈 문제는 천천히 생각하자.', '그건 나중에 같이 정리하자.'],
+      late: ['어디야? 기다리고 있어.', '조금만 서둘러 줘.'],
+      angry: ['화났어? 무슨 일인지 말해 봐.', '진정하고 천천히 이야기하자.'],
+      question: ['궁금한 거 다 물어봐.', '그건 내가 아는 대로 말해 줄게.'],
+      short: ['응.', '알겠어.', 'ㅋㅋ 그렇구나.'],
+      praise: ['그렇게 말해 주니 고맙다.', '칭찬 고마워.'],
+      thanks: ['당연한 걸 뭘.', '고맙긴, 나도 고마워.'],
+      sorry: ['사과할 것까지 없어.', '괜찮아, 이해해.'],
+      weather: ['오늘 추워, 잘 챙겨 입어.', '비 온다던데 조심해.'],
+      weekend: ['주말에 시간 돼?', '주말엔 좀 쉬자.'],
+      work: ['오늘 일 잘 끝났어?', '고생했어, 오늘.'],
+      award: ['시상식 기대된다.', '수상 소감 꼭 보여 줘.'],
+      press: ['기사 봤어. 괜찮은 톤이더라.', '안 좋은 말은 신경 쓰지 마.'],
+      family: ['가족은 다 잘 지내시지?', '집안일은 좀 나눠서 해.'],
+      gift: ['생일 축하해.', '선물 뭐가 좋을지 생각 중이야.'],
+      night: ['이제 자자. 내일 봐.', '잘 자, 꿈에서 봐.'],
+      yes: ['응, 그렇게 하자.', '좋아, 알겠어.'],
+      other: ['그렇구나. 더 이야기해 줘.', '듣고 있어, 계속 말해.', '오늘 하루 어땠어?']
+    }
+  }
+};
+const INTENTS = [
+  ['night', /(잘 ?자|굿밤|굿나잇|새벽|자야|자는 ?중)/],
+  ['sick', /(아파|아픈|아프|열이|감기|두통|속이 ?안|병원|약 ?먹)/],
+  ['tired', /(피곤|졸려|졸린|힘들|지쳐|지친|눈이 ?감겨|잠이 ?와)/],
+  ['jealous', /(질투|누구랑|다른 ?(사람|여자|남자)|여배우|전여친|바람)/],
+  ['love', /(사랑|좋아해|보고 ?싶|그리워|심장|설레|애인|안아|고백)/],
+  ['money', /(돈|10억|십억|위약금|계약|월급|정산|출연료|수입)/],
+  ['late', /(늦|지각|언제 ?와|어디야|어디 ?있|기다리|몇 ?분)/],
+  ['angry', /(짜증|화나|화가|열받|빡치|꺼져|최악|ㅅㅂ|씨발|ㅂㅅ)/],
+  ['food', /(밥|먹었|먹을|배고|야식|커피|라떼|아메리카노|치킨|국수|간식|술)/],
+  ['weather', /(날씨|추워|추운|더워|더운|비 ?와|눈 ?와|바람)/],
+  ['award', /(시상식|연기대상|수상|소감|트로피|상 ?받)/],
+  ['press', /(기사|열애설|보도|인터뷰|기자|뉴스|공개)/],
+  ['work', /(연기|무대|대본|역할|캐릭터|장면|촬영|연습|리딩|리허설)/],
+  ['family', /(엄마|어머니|아버지|아빠|부모|가족|집안|형|누나)/],
+  ['gift', /(선물|생일|기념일|축하)/],
+  ['praise', /(잘했|멋있|멋지|최고|예쁘|잘생|대단|훌륭|멋져)/],
+  ['thanks', /(고마|고맙|땡큐|감사|수고)/],
+  ['sorry', /(미안|죄송|잘못했)/],
+  ['greet', /(안녕|하이|ㅎㅇ|왔어|출근|굿모닝|좋은 ?아침|반가)/],
+  ['schedule', /(일정|스케줄|대기실|포토월|몇 ?시|오늘|내일|모레|주말|월요일|화요일|수요일|목요일|금요일|토요일|일요일)/],
+  ['yes', /^(응|응응|ㅇㅇ|네|넵|예|오케이|ok|ㅇㅋ|좋아|콜|그래|알겠|당연|맞아)/i],
+  ['question', /\?|(뭐|왜|어떻게|몇|누구|어디|언제|무슨)/]
+];
+const recentLines = {};
+function personaOf(chat){
+  if (!chat) return PERSONAS.gen;
+  return PERSONAS[chat.id] || PERSONAS.gen;
+}
+function detectIntent(text){
+  const t = String(text).trim();
+  if (!t) return 'other';
+  if (/^(응+|ㅇㅇ+|네+|넵|예|ㅋㅋ+|ㅎㅎ+|ㅋ|굿|좋아|알겠|오케이|ok|ㅇㅋ|콜)$/i.test(t)) return 'short';
+  for (let i = 0; i < INTENTS.length; i++){
+    if (INTENTS[i][1].test(t)) return INTENTS[i][0];
+  }
+  return 'other';
+}
+function pickLine(id, pool){
+  if (!pool || !pool.length) return '';
+  const rec = recentLines[id] || (recentLines[id] = []);
+  let cands = pool.filter(l => rec.indexOf(l) < 0);
+  if (!cands.length) { rec.length = 0; cands = pool.slice(); }
+  const line = cands[Math.floor(Math.random() * cands.length)];
+  rec.push(line);
+  if (rec.length > Math.max(2, Math.min(7, pool.length - 1))) rec.shift();
+  return line;
+}
+function localReply(id, text){
+  const c = CHATS.find(x => x.id === id);
+  const bank = personaOf(c).lines;
+  const key = detectIntent(text);
+  const pool = (bank[key] && bank[key].length) ? bank[key] : bank.other;
+  return pickLine(id, pool) || bank.other[0];
+}
 /* ---------------- phone ---------------- */
 const CALLS = [
   {n:"전담 매니저", s:"부재중 전화 (3)", t:"오후 8:37", k:"miss"},
@@ -2244,9 +2867,180 @@ function filesApp(){
       '<div style="padding:22px 18px;font-size:11px;color:#a3a8b1;line-height:1.7">FRAMEWORKS 공유 폴더 · 읽기 전용<br>최근 동기화: 오늘 오후 8:40</div>' +
     '</div>';
 }
+/* ---------------- bubble · 아티스트 1:1 메신저 ---------------- */
+const LS_BUBBLE = 'chayuchan_bubble_msgs';
+const LS_BUBBLE_PLAN = 'chayuchan_bubble_plan';
+const BUBBLE_SEED = [
+  {t:'오후 8:12', from:'artist', kind:'text', x:'촬영 끝. 오늘 소파에서 세 번 잤어. …이런 얘기 팬들한테 하는 거 맞나 싶지만, 여기엔 쓰고 싶었어.'},
+  {t:'오후 8:14', from:'artist', kind:'selfie', x:'대기실 거울. 머리 망했는데 그냥 올림.', cap:'대기실 · 21:12', hearts:4128},
+  {t:'오후 8:16', from:'artist', kind:'voice', x:'오늘 하루도 고생했어. …진짜야.', dur:'0:12', hearts:2870},
+  {t:'오후 8:31', from:'artist', kind:'text', x:'한 가지 물어볼 게 있어. 나 오늘 무대, 어땠어?'}
+];
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate());
+}
+function bubbleSaved(){
+  try {
+    const a = JSON.parse(lsRead(LS_BUBBLE, '[]'));
+    return Array.isArray(a) ? a.filter(m => m && typeof m.x === 'string') : [];
+  } catch(e){ return []; }
+}
+function bubbleAppend(m){
+  const a = bubbleSaved();
+  a.push(m);
+  if (a.length > 400) a.splice(0, a.length - 400);
+  lsWrite(LS_BUBBLE, JSON.stringify(a));
+}
+function bubblePlan(){ return lsRead(LS_BUBBLE_PLAN, 'free') === 'unlimited' ? 'unlimited' : 'free'; }
+function bubbleUsed(){ return bubbleSaved().filter(m => m.from === 'fan' && m.d === todayKey()).length; }
+function scrollBubble(){
+  const f = $('bbFeed');
+  if (f) f.scrollTop = f.scrollHeight;
+}
+function bbItem(m){
+  if (m.from === 'sys') return '<div class="bb-sys">' + esc(m.x) + '</div>';
+  if (m.from === 'fan') {
+    return '<div class="bb-item me"><div class="bb-col"><div class="bb-meta">나 · ' + esc(m.t || '') + '</div>' +
+      '<div class="bb-b">' + esc(m.x) + '</div></div></div>';
+  }
+  let inner;
+  if (m.kind === 'selfie'){
+    inner = '<div class="bb-selfie"><img src="' + PORTRAIT + '" alt="셀카" style="object-position:50% 16%">' +
+      '<div class="cap">' + esc(m.cap || '') + '</div></div>';
+  } else if (m.kind === 'voice'){
+    const hs = [8, 13, 19, 11, 16, 23, 13, 9, 18, 14, 10, 20];
+    inner = '<div class="bb-b"><div class="bb-voice"><span class="sig">▶</span><span class="bar">' +
+      hs.map(h => '<i style="height:' + h + 'px"></i>').join('') + '</span>' +
+      '<span style="font-size:11px;font-weight:700;color:#7d5bf0;margin-left:2px">' + esc(m.dur || '0:12') + '</span></div></div>';
+  } else {
+    inner = '<div class="bb-b">' + esc(m.x) + '</div>';
+  }
+  const hearts = m.hearts ? '<div class="bb-foot"><span class="h">♥</span> 팬 ' + Number(m.hearts).toLocaleString() + '명이 하트를 눌렀어요</div>' : '';
+  return '<div class="bb-item"><div class="bb-mini"><img src="' + PORTRAIT + '" alt=""></div>' +
+    '<div class="bb-col"><div class="bb-meta">차유찬 · ' + esc(m.t || '') + '</div>' + inner + hearts + '</div></div>';
+}
+function bubbleApp(){
+  markRead('bubble');
+  if (ICON.bubble) ICON.bubble.badge = 0;
+  const plan = bubblePlan();
+  const used = bubbleUsed();
+  const left = Math.max(0, 3 - used);
+  const feed = BUBBLE_SEED.map(bbItem).join('') + bubbleSaved().map(bbItem).join('');
+  const canSend = plan === 'unlimited' || left > 0;
+  const tail = canSend
+    ? '<div class="bb-input"><input id="bbInput" placeholder="1:1 버블 보내기" enterkeyhint="send" autocomplete="off" ' +
+        'onkeydown="if(event.key===\'Enter\')bubbleSend()">' +
+        '<button class="send" onclick="bubbleSend()"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 3.5l8.5 8.5h-5v8h-7v-8h-5z" fill="#fff"/></svg></button></div>'
+    : '<div class="bb-lock">오늘 1:1 답장 <b>3회</b>를 다 썼어요.<br><b>무제한</b>으로 바꾸면 계속 보낼 수 있어요.</div>';
+  return '<div class="bb-wrap">' +
+    '<div class="bb-head">' +
+      '<button style="border:0;background:none;font-size:22px;line-height:1;color:#5a4a86;padding:0 4px 0 0;cursor:pointer" onclick="closeApp()">‹</button>' +
+      '<div class="bb-av"><img src="' + PORTRAIT + '" alt="차유찬"></div>' +
+      '<div style="min-width:0"><div class="bb-name">차유찬 <span class="bb-verify">ARTIST</span></div>' +
+        '<div class="bb-sub">FRAMEWORKS · 구독 D+365</div></div>' +
+      '<div class="bb-live"><i></i>LIVE</div>' +
+    '</div>' +
+    '<div class="bb-plan"><span>1:1 버블 · ' + (plan === 'unlimited' ? '무제한' : (left ? '오늘 ' + left + '회 남음' : '오늘 3회 모두 사용')) + '</span>' +
+      '<div class="bb-toggle">' +
+        '<button class="' + (plan === 'free' ? 'on' : '') + '" onclick="setBubblePlan(\'free\')">3회 제한</button>' +
+        '<button class="' + (plan === 'unlimited' ? 'on' : '') + '" onclick="setBubblePlan(\'unlimited\')">무제한</button>' +
+      '</div></div>' +
+    '<div class="bb-feed" id="bbFeed"><div class="bb-day">오늘 · 차유찬의 버블</div>' + feed + '</div>' +
+    tail +
+  '</div>';
+}
+function setBubblePlan(plan){
+  lsWrite(LS_BUBBLE_PLAN, plan === 'unlimited' ? 'unlimited' : 'free');
+  rerender();
+  setTimeout(scrollBubble, 40);
+  toast(plan === 'unlimited' ? '무제한 모드 · 1:1 버블 계속 보내기' : '3회 제한 모드');
+}
+function refreshBubblePlanBar(){
+  const el = document.querySelector('.bb-plan');
+  if (!el) return;
+  const plan = bubblePlan();
+  const left = Math.max(0, 3 - bubbleUsed());
+  const span = el.querySelector('span');
+  if (span) span.textContent = '1:1 버블 · ' + (plan === 'unlimited' ? '무제한' : (left ? '오늘 ' + left + '회 남음' : '오늘 3회 모두 사용'));
+}
+function bubbleSend(){
+  const inp = $('bbInput');
+  if (!inp) { toast('오늘 3회를 다 썼어요'); return; }
+  const plan = bubblePlan();
+  if (plan === 'free' && bubbleUsed() >= 3){ toast('오늘 3회를 다 썼어요 · 무제한으로 바꿔 보세요'); return; }
+  const txt = (inp.value || '').trim();
+  if (!txt) return;
+  inp.value = '';
+  const m = {t: clockLabel(new Date()), from: 'fan', kind: 'text', x: txt, d: todayKey()};
+  bubbleAppend(m);
+  const feed = $('bbFeed');
+  if (feed) { feed.insertAdjacentHTML('beforeend', bbItem(m)); scrollBubble(); }
+  refreshBubblePlanBar();
+  bubbleReplyTo(txt);
+}
+async function bubbleReplyTo(userText){
+  const t0 = Date.now();
+  const ty = document.createElement('div');
+  ty.className = 'bb-item';
+  ty.innerHTML = '<div class="bb-mini"><img src="' + PORTRAIT + '" alt=""></div>' +
+    '<div class="bb-col"><div class="bb-typing"><i></i><i></i><i></i></div></div>';
+  setTimeout(() => {
+    if (currentApp === 'bubble') { const f = $('bbFeed'); if (f) { f.appendChild(ty); scrollBubble(); } }
+  }, 250);
+  const hold = 700 + Math.random() * 600;
+  let text = '';
+  try { text = await bubbleGen(userText); }
+  catch(e){ text = bubbleLocal(userText); }
+  const rest = hold - (Date.now() - t0);
+  if (rest > 0) await sleep(rest);
+  if (ty.parentNode) ty.remove();
+  const m = {t: clockLabel(new Date()), from: 'artist', kind: 'text', x: text, d: todayKey()};
+  bubbleAppend(m);
+  if (currentApp === 'bubble'){
+    const f = $('bbFeed');
+    if (f) { f.insertAdjacentHTML('beforeend', bbItem(m)); scrollBubble(); }
+    if (Math.random() < 0.55){
+      await sleep(430);
+      const n = 40 + Math.floor(Math.random() * 460);
+      const sys = {t: clockLabel(new Date()), from: 'sys', kind: 'sys', x: '팬 ' + n + '명이 방금 하트를 눌렀어요', d: todayKey()};
+      bubbleAppend(sys);
+      const f2 = $('bbFeed');
+      if (f2) { f2.insertAdjacentHTML('beforeend', bbItem(sys)); scrollBubble(); }
+    }
+  }
+}
+function bubbleLocal(text){
+  const bank = PERSONAS.artist.lines;
+  const key = detectIntent(text);
+  const pool = (bank[key] && bank[key].length) ? bank[key] : bank.other;
+  return pickLine('bubble', pool) || bank.other[0];
+}
+async function bubbleGen(userText){
+  if (!groqKey) return bubbleLocal(userText);
+  const models = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+  const hist = bubbleSaved().slice(0, -1).slice(-10).map(m => ({role: m.from === 'fan' ? 'user' : 'assistant', content: m.x}));
+  for (let i = 0; i < models.length; i++){
+    let res = null;
+    try { res = await groqFetch(models[i], [{role: 'system', content: PERSONAS.artist.sys}].concat(hist, [{role: 'user', content: userText}]), 170); }
+    catch(e){ continue; }
+    if (res.status === 429 || res.status >= 500){ continue; }
+    if (!res.ok){ break; }
+    let data = null;
+    try { data = await res.json(); } catch(e){ break; }
+    const out = pickGroqText(data);
+    if (out){ groqState = 'ok'; refreshAiBar(); return out; }
+    break;
+  }
+  groqState = 'fail';
+  refreshAiBar();
+  return bubbleLocal(userText);
+}
+
 /* ---------------- renderers map ---------------- */
 const RENDER = {
   messages: messagesList,
+  bubble: bubbleApp,
   phone: phoneApp,
   photos: photosApp,
   wallet: walletApp,
@@ -2285,6 +3079,7 @@ function openApp(id){
 
 function afterApp(id){
   if (id === "messages") { /* list */ }
+  if (id === "bubble") setTimeout(scrollBubble, 50);
   if (id === "clock") tick();
   if (id === "calculator") { const o = $("calcOut"); if (o) o.textContent = (calcPrev ? calcPrev : "") + calcExpr; }
 }
