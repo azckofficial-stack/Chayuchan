@@ -774,7 +774,8 @@ img{display:block}
 .wid{background:#f4f5f7;color:#16181d;padding:12px 13px;display:flex;gap:12px;align-items:center}
 .wphoto{width:54px;height:66px;border-radius:6px;overflow:hidden;background:#dfe1e6;flex:0 0 auto}
 .wphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
-.widbox{flex:1;min-width:0}
+.widbox{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.widnm,.widpos,.widno,.wbar{display:block}
 .widnm{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
 .widpos{font-size:8.5px;letter-spacing:.13em;color:#7d828c;margin-top:3px;font-weight:800}
 .widno{font-family:var(--mono);font-size:9.5px;color:#5c616b;margin-top:7px}
@@ -1010,7 +1011,7 @@ const ICO = {
   settings: '<span class="ico ico-set"><svg viewBox="0 0 24 24"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Zm0 5.3a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4Z" fill="#fff"/><path d="M19.8 13.5v-3l-2-.4a6 6 0 0 0-.6-1.5l1.1-1.8-2.1-2.1-1.8 1.1a6 6 0 0 0-1.5-.6L12.5 3h-3l-.4 2.2a6 6 0 0 0-1.5.6L5.8 4.7 3.7 6.8 4.8 8.6a6 6 0 0 0-.6 1.5L2 10.5v3l2.2.4a6 6 0 0 0 .6 1.5l-1.1 1.8 2.1 2.1 1.8-1.1a6 6 0 0 0 1.5.6L9.5 21h3l.4-2.2a6 6 0 0 0 1.5-.6l1.8 1.1 2.1-2.1-1.1-1.8a6 6 0 0 0 .6-1.5l2-.4Z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span>',
   weather: '<span class="ico ico-wea"><svg viewBox="0 0 24 24"><circle cx="9.4" cy="9" r="3.6" fill="#FFD60A"/><path d="M16.4 19.4H8.6a3.6 3.6 0 0 1-.3-7.2 4.6 4.6 0 0 1 8.7-.9 3.3 3.3 0 0 1-.6 6.6Z" fill="#fff"/></svg></span>',
   calculator: '<span class="ico ico-calc"><svg viewBox="0 0 24 24"><rect x="5" y="3.6" width="14" height="16.8" rx="2.4" fill="#4b4b50"/><rect x="7" y="5.4" width="10" height="3.2" rx="1" fill="#f2f2f5"/><g fill="#8e8e93"><rect x="7" y="10.2" width="2.8" height="2.4" rx=".8"/><rect x="10.6" y="10.2" width="2.8" height="2.4" rx=".8"/><rect x="7" y="13.8" width="2.8" height="2.4" rx=".8"/><rect x="10.6" y="13.8" width="2.8" height="2.4" rx=".8"/></g><g fill="#FF9F0A"><rect x="14.2" y="10.2" width="2.8" height="2.4" rx=".8"/><rect x="14.2" y="13.8" width="2.8" height="5.4" rx=".8"/></g><rect x="7" y="17.2" width="6.4" height="2" rx=".8" fill="#8e8e93"/></svg></span>',
-  calendar: '<span class="ico ico-cal"><svg viewBox="0 0 24 24"><rect x="2.2" y="3.6" width="19.6" height="16.8" rx="3.2" fill="#fff"/><path d="M2.2 6.8a3.2 3.2 0 0 1 3.2-3.2h13.2a3.2 3.2 0 0 1 3.2 3.2v2.4H2.2Z" fill="#FF3B30"/><text x="12" y="18.4" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9.6" font-weight="600" fill="#1a1a1e">9</text></svg></span>',
+  calendar: '<span class="ico ico-cal"><svg viewBox="0 0 24 24"><rect x="2.2" y="3.6" width="19.6" height="16.8" rx="3.4" fill="#fff"/><path d="M2.2 7a3.4 3.4 0 0 1 3.4-3.4h12.8A3.4 3.4 0 0 1 21.8 7v1.6H2.2Z" fill="#FF3B30"/><g fill="#c3c6cd"><rect x="6" y="11" width="2.6" height="2.2" rx=".7"/><rect x="10.7" y="11" width="2.6" height="2.2" rx=".7"/><rect x="15.4" y="11" width="2.6" height="2.2" rx=".7"/><rect x="6" y="15.2" width="2.6" height="2.2" rx=".7"/><rect x="10.7" y="15.2" width="2.6" height="2.2" rx=".7"/></g></svg></span>',
   music: '<span class="ico ico-mus"><svg viewBox="0 0 24 24"><path d="M17.8 4.4v9.4a2.9 2.9 0 1 1-1.9-2.7V7.5l-6.6 1.4v6.9a2.9 2.9 0 1 1-1.9-2.7V7.3z" fill="#fff"/></svg></span>'
 };
 const APP_META = {
@@ -2953,7 +2954,7 @@ const APPS = {
     title: function(){ return state.nav === 'info' ? '정보' : '설정'; },
     render: settingsApp
   },
-  weather: { title: function(){ return '날씨'; }, render: weatherApp, sb: 'dark' },
+  weather: { title: function(){ return '날씨'; }, render: weatherApp },
   calculator: { title: function(){ return '계산기'; }, render: calcApp, sb: 'light' },
   memo: {
     title: function(){ return state.nav ? NOTES[parseInt(state.nav.replace('note',''), 10)].title : '메모'; },
