@@ -661,7 +661,7 @@ img{display:block}
 .kright{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
 .ktime2{font-size:10.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
 .kunread{min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#FEE500;color:#3C1E1E;font-size:11px;font-weight:800;display:grid;place-items:center;line-height:1}
-.ktabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--paper);padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.ktabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);background:var(--paper);padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 .ktab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 3px;color:var(--ink3);font-size:10px;font-weight:600}
 .ktab.on{color:var(--ink)}
 .ktab svg{width:21px;height:21px;fill:currentColor}
@@ -1241,7 +1241,7 @@ function openApp(id, nav){
   appEl.setAttribute('aria-hidden', 'false');
   phone.dataset.sb = (APPS[id] && APPS[id].sb) || 'light';
   renderApp();
-  armPush(11000 + Math.random() * 6000);
+  armPush(16000 + Math.random() * 9000);
 }
 function navTo(nav){
   state.nav = nav;
@@ -2064,7 +2064,7 @@ const LINES = {
 };
 function catOf(t){
   const s = String(t || '');
-  if (/잠|자요|자자|새벽|굿밤|피곤|졸려|힘들|지쳐/.test(s)) return 'night';
+  if (/잘 ?자|자자|굿밤|굿나잇|새벽|피곤|졸려|잠이|힘들|지쳐|눈이 ?감겨/.test(s)) return 'night';
   if (/밥|먹|커피|라떼|야식|술|배고|김밥/.test(s)) return 'food';
   if (/일정|내일|오늘|몇 ?시|대기실|촬영|리딩|화보|포토월|시상식|대본|차량|기사/.test(s)) return 'task';
   if (/사랑|좋아|보고 ?싶|심장|설레|귀여|미안|고마|수고|잘했|멋있|예쁘/.test(s)) return 'warm';
@@ -2312,7 +2312,7 @@ function kkFriends(){
   return '<div class="kme"><img src="portrait.jpg" alt="차유찬"><div><div class="kmenm">차유찬</div>' +
       '<div class="kmesub">촬영 중 · D-22</div></div></div>' +
     '<div class="ksec">즐겨찾기 ' + fav.length + '</div>' + fav.map(function(i){ return kkFriendRow(KK_FRIENDS[i], i); }).join('') +
-    '<div class="ksec">친구 ' + KK_FRIENDS.length + '</div>' + rest.map(function(i){ return kkFriendRow(KK_FRIENDS[i], i); }).join('');
+    '<div class="ksec">친구 ' + rest.length + '</div>' + rest.map(function(i){ return kkFriendRow(KK_FRIENDS[i], i); }).join('');
 }
 function kkFriend(i){
   const f = KK_FRIENDS[i];
@@ -2408,12 +2408,13 @@ function kkHistory(r){
     return { role: m.me ? 'user' : 'assistant', content: pre + String(m.x) };
   });
 }
+let kkMin = 41;   /* 대기실 21:30까지 남은 이야기 시계 · 오후 8:41부터 1분씩 */
 function kkClock(){
-  const d = new Date();
-  const h = d.getHours();
-  const ampm = h < 12 ? '오전' : '오후';
-  let hh = h % 12; if (hh === 0) hh = 12;
-  return ampm + ' ' + hh + ':' + String(d.getMinutes()).padStart(2, '0');
+  kkMin += 1;
+  const h = 20 + Math.floor(kkMin / 60);
+  const m = kkMin % 60;
+  const hh = ((h + 11) % 12) + 1;
+  return (h < 12 ? '오전' : '오후') + ' ' + hh + ':' + String(m).padStart(2, '0');
 }
 async function kkSend(){
   const r = kkRoomDef(kkRoom);
@@ -2462,7 +2463,15 @@ async function kkReply(r, v){
   if (kkRoom !== r.id) renderKkBadges();
 }
 function renderKkBadges(){
-  if (!state.app) renderHome();
+  if (!state.app){ renderHome(); return; }
+  const btn = document.querySelector('.appb[aria-label="카카오톡"]');
+  if (!btn) return;
+  const n = kkUnreadTotal();
+  let b = btn.querySelector('.badge');
+  if (n){
+    if (!b){ b = document.createElement('i'); b.className = 'badge'; btn.appendChild(b); }
+    b.textContent = n > 99 ? '99+' : n;
+  } else if (b) b.remove();
 }
 
 /* ============================================================
@@ -2614,7 +2623,7 @@ function calcKey(k){
    푸시 알림 · 카카오톡 (상단에서 내려오는 배너)
    ============================================================ */
 const PUSH_LINES = {
-  'kk-mgr': ['대기실 문 잠그지 마세요. 제가 이따 올라갈게요.', '김밥 식었어요. 빨리 오세요.', '차량 13시 20분, 제가 앞에서 기다릴게요.'],
+  'kk-mgr': ['김밥 식었어요. 빨리 오세요.', '차량 13시 20분, 제가 앞에서 기다릴게요.', '대기실 복도 조명 꺼 뒀어요. 조용히 올라오세요.'],
   'fw-team': ['유찬 씨, 기사 한 건 올라왔습니다. 확인 부탁드립니다.', '포토월 20분 당겼습니다. 매니저님 동행 부탁드립니다.'],
   'kk-haneul': ['수트 블랙으로 바꿨어요. 한번만 입어 봐요ㅋㅋ', '피팅 새벽 6시로 잡았어요. 안 자면 얼굴 부어요ㅋㅋ'],
   'kk-actors': ['유찬아 오늘 무대 봤다ㅋㅋ 진짜 미쳤더라', '시상식 끝나고 한잔, 진짜 한잔만.'],
