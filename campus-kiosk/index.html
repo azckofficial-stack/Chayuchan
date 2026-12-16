@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>캠퍼스 & 경호처 · 가상 매점 키오스크</title>
+<style>
+  :root {
+    --bg: #0c1017;
+    --card: #151b26;
+    --line: rgba(255,255,255,0.1);
+    --accent: #38bdf8;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100dvh; display: flex; justify-content: center; padding: 14px 12px 44px; }
+  .wrap { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 12px; }
+
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tab {
+    border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    border-radius: 14px; padding: 11px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .tab.active { background: rgba(56,189,248,0.16); border-color: var(--accent); color: #fff; }
+
+  .wallet {
+    background: linear-gradient(135deg, #1b2436, #111622); border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 18px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .w-label { font-size: 11px; color: var(--muted); }
+  .w-bal { font-size: 22px; font-weight: 900; color: #34d399; margin-top: 2px; }
+  .w-btn {
+    border: 1px solid rgba(52,211,153,0.4); background: rgba(16,185,129,0.15); color: #34d399;
+    border-radius: 10px; padding: 8px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .item {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px;
+    cursor: pointer; transition: transform .12s, border-color .15s;
+  }
+  .item:active { transform: scale(0.97); }
+  .item:hover { border-color: var(--accent); }
+  .i-ico { font-size: 26px; margin-bottom: 6px; }
+  .i-name { font-size: 13px; font-weight: 800; }
+  .i-price { font-size: 12px; color: var(--gold); font-weight: 700; margin-top: 3px; }
+
+  .cart-box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+  .c-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+  .c-list { font-size: 12px; color: var(--muted); line-height: 1.7; min-height: 24px; }
+  .pay-btn {
+    width: 100%; margin-top: 10px; border: none; border-radius: 14px; padding: 13px;
+    font-size: 14px; font-weight: 900; cursor: pointer;
+    background: linear-gradient(135deg, #38bdf8, #6366f1); color: #fff;
+  }
+  .pay-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .receipt {
+    background: #f8fafc; color: #0f172a; border-radius: 16px; padding: 14px;
+    font-size: 12px; line-height: 1.65; display: none;
+  }
+  .receipt.show { display: block; }
+  .copy-btn {
+    width: 100%; margin-top: 8px; border: 1px solid #cbd5e1; background: #e2e8f0; color: #0f172a;
+    border-radius: 10px; padding: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab active" id="tYH" onclick="setMode('yh')">🎓 연희대 매점·학식</button>
+    <button class="tab" id="tPS" onclick="setMode('ps')">🕶️ 경호처 복지 매점</button>
+  </div>
+
+  <div class="wallet">
+    <div>
+      <div class="w-label" id="wLabel">🎓 연희대 학생증 페이 잔액</div>
+      <div class="w-bal" id="wBal">50,000 P</div>
+    </div>
+    <button class="w-btn" onclick="charge()">+ 10,000P 충전</button>
+  </div>
+
+  <div class="grid" id="menuGrid"></div>
+
+  <div class="cart-box">
+    <div class="c-head">
+      <span>🛒 장바구니</span>
+      <span style="color:var(--accent);cursor:pointer;font-size:11.5px;" onclick="clearCart()">비우기</span>
+    </div>
+    <div class="c-list" id="cartList">메뉴를 눌러 담아 보세요!</div>
+    <button class="pay-btn" id="payBtn" onclick="pay()" disabled>💳 인식키 NFC 결제하기 (0 P)</button>
+  </div>
+
+  <div class="receipt" id="receiptBox">
+    <div style="font-weight:900;font-size:13.5px;border-bottom:1px dashed #94a3b8;padding-bottom:6px;margin-bottom:6px;">🧾 전자 영수증 (결제 완료)</div>
+    <div id="receiptBody"></div>
+    <button class="copy-btn" onclick="copyReceipt()">📋 영수증 복사해서 디코에 인증하기</button>
+    <div id="copyMsg" style="font-size:11px;color:#059669;text-align:center;margin-top:4px;"></div>
+  </div>
+</div>
+
+<script>
+const MENUS = {
+  yh: [
+    { ico: "🍑", name: "아샷추 (L)", price: 3200 },
+    { ico: "🍓", name: "딸기생크림 크로플", price: 4500 },
+    { ico: "🍲", name: "차돌된장·제육 정식", price: 5500 },
+    { ico: "🍛", name: "수제 치즈돈가스", price: 6500 },
+    { ico: "🥐", name: "갓 구운 소금빵", price: 2800 },
+    { ico: "🥤", name: "포카리 / 이온음료", price: 1800 },
+  ],
+  ps: [
+    { ico: "☕", name: "아이스 아메리카노", price: 1500 },
+    { ico: "⚡", name: "고카페인 에너지드링크", price: 2000 },
+    { ico: "🥤", name: "초코 프로틴 쉐이크", price: 3500 },
+    { ico: "🥪", name: "에그 클럽 샌드위치", price: 4800 },
+    { ico: "💊", name: "홍삼 활력 스틱", price: 2500 },
+    { ico: "🫧", name: "레몬 탄산수", price: 1200 },
+  ]
+};
+
+let mode = new URLSearchParams(location.search).get("mode") === "ps" ? "ps" : "yh";
+let bal = Number(localStorage.getItem("kiosk_bal") || 50000);
+let cart = [];
+let lastReceipt = "";
+
+function beep(f=1560) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.15, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.11);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + 0.12);
+  } catch(e){}
+}
+
+function setMode(m) {
+  mode = m;
+  cart = [];
+  document.getElementById("tYH").className = "tab" + (m==="yh"?" active":"");
+  document.getElementById("tPS").className = "tab" + (m==="ps"?" active":"");
+  document.getElementById("wLabel").textContent = m==="yh" ? "🎓 연희대 학생증 페이 잔액" : "🕶️ 경호처 복지카드 잔액";
+  render();
+}
+
+function charge() {
+  bal += 10000;
+  localStorage.setItem("kiosk_bal", bal);
+  beep(1760);
+  render();
+}
+
+function addItem(idx) {
+  cart.push(MENUS[mode][idx]);
+  beep(1400);
+  render();
+}
+
+function clearCart() {
+  cart = [];
+  render();
+}
+
+function pay() {
+  const total = cart.reduce((s, x) => s + x.price, 0);
+  if (total === 0) return;
+  if (bal < total) { alert("잔액이 부족해요! +10,000P 충전을 눌러 주세요."); return; }
+  bal -= total;
+  localStorage.setItem("kiosk_bal", bal);
+  beep(1840);
+  const now = new Date();
+  const t = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+  const orderNo = Math.floor(100 + Math.random() * 900);
+  const store = mode === "yh" ? "연희대 학생회관 매점" : "경호처 사내 복지매점";
+  const summary = cart.map(x => `${x.ico} ${x.name} (${x.price.toLocaleString()}원)`).join("\n");
+  lastReceipt = `[🧾 ${store} · 주문번호 #${orderNo}]\n${summary}\n총 결제: ${total.toLocaleString()} P (결제 시각 ${t})`;
+  document.getElementById("receiptBody").innerHTML = lastReceipt.replace(/\n/g, "<br>");
+  document.getElementById("receiptBox").classList.add("show");
+  document.getElementById("copyMsg").textContent = "";
+  cart = [];
+  render();
+}
+
+function copyReceipt() {
+  navigator.clipboard?.writeText(lastReceipt);
+  document.getElementById("copyMsg").textContent = "영수증 복사 완료! 매점/휴게실 채널에 붙여넣기 하세요.";
+}
+
+function render() {
+  document.getElementById("wBal").textContent = `${bal.toLocaleString()} P`;
+  document.getElementById("menuGrid").innerHTML = MENUS[mode].map((x, i) => `
+    <div class="item" onclick="addItem(${i})">
+      <div class="i-ico">${x.ico}</div>
+      <div class="i-name">${x.name}</div>
+      <div class="i-price">${x.price.toLocaleString()} P</div>
+    </div>
+  `).join("");
+
+  const total = cart.reduce((s, x) => s + x.price, 0);
+  document.getElementById("cartList").innerHTML = cart.length
+    ? cart.map(x => `${x.ico} ${x.name} (${x.price.toLocaleString()}P)`).join(" · ")
+    : "메뉴를 눌러 담아 보세요!";
+  const btn = document.getElementById("payBtn");
+  btn.disabled = total === 0;
+  btn.textContent = `💳 인식키 NFC 결제하기 (${total.toLocaleString()} P)`;
+}
+
+setMode(mode);
+</script>
+</body>
+</html>
