@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>PSS · NIS/CSI 통합 정보 관제 시스템</title>
+<style>
+  :root {
+    --bg: #04080e;
+    --panel: #0a121e;
+    --line: rgba(56, 189, 248, 0.25);
+    --cyan: #38bdf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: "JetBrains Mono", "Pretendard", -apple-system, monospace, sans-serif; }
+  body {
+    background: radial-gradient(circle at 50% 0%, #0b1b2e, #03060a 75%);
+    color: var(--text);
+    min-height: 100dvh;
+    padding: 14px 12px 40px;
+    display: flex;
+    justify-content: center;
+  }
+  body.alert-red { background: radial-gradient(circle at 50% 0%, #2d0a10, #050204 75%); }
+  .wrap { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 12px; }
+
+  /* HUD Header */
+  .hud-top {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 0 24px rgba(56,189,248,0.08);
+  }
+  .hud-title { font-size: 12.5px; font-weight: 800; color: var(--cyan); letter-spacing: 1px; }
+  .hud-clock { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .defcon-group { display: flex; gap: 5px; }
+  .def-btn {
+    border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: #94a3b8;
+    border-radius: 8px; padding: 5px 8px; font-size: 10px; font-weight: 800; cursor: pointer;
+  }
+  .def-btn.on-g { background: rgba(16,185,129,0.2); border-color: var(--green); color: #34d399; }
+  .def-btn.on-a { background: rgba(245,158,11,0.2); border-color: var(--amber); color: #fbbf24; }
+  .def-btn.on-r { background: rgba(239,68,68,0.25); border-color: var(--red); color: #f87171; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0.55; } }
+
+  .alert-banner {
+    display: none; background: rgba(239,68,68,0.2); border: 1px solid var(--red); color: #fecaca;
+    border-radius: 10px; padding: 9px 12px; font-size: 11.5px; font-weight: 800; text-align: center;
+  }
+  .alert-banner.show { display: block; }
+
+  /* Panel */
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .p-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; font-weight: 800; color: var(--cyan); }
+
+  /* 4-split CCTV */
+  .cctv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cam {
+    position: relative; height: 96px; border-radius: 10px; overflow: hidden;
+    background: linear-gradient(135deg, #0c1724, #060b12);
+    border: 1px solid rgba(56,189,248,0.22); padding: 8px;
+    display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+  }
+  .cam::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(56,189,248,0.04) 0px, rgba(56,189,248,0.04) 1px, transparent 1px, transparent 3px);
+    pointer-events: none;
+  }
+  .cam.active { border-color: var(--green); box-shadow: 0 0 14px rgba(16,185,129,0.25); }
+  .cam-top { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700; }
+  .rec { color: #f87171; }
+  .cam-mid { font-size: 11px; color: #94a3b8; text-align: center; }
+  .cam-bot { font-size: 9px; color: var(--cyan); display: flex; justify-content: space-between; }
+
+  /* Biometric / CSI Scanner */
+  .bio-box { display: flex; gap: 12px; align-items: center; }
+  .bio-pad {
+    width: 78px; height: 78px; border-radius: 14px; border: 1.5px dashed var(--cyan);
+    background: rgba(56,189,248,0.06); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0; font-size: 26px; transition: all .2s;
+  }
+  .bio-pad.ok { border-style: solid; border-color: var(--green); background: rgba(16,185,129,0.16); }
+  .bio-info { flex: 1; font-size: 11.5px; line-height: 1.55; color: #cbd5e1; }
+
+  /* Target Profile Search */
+  .search-row { display: flex; gap: 6px; margin-bottom: 10px; }
+  input, select {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(56,189,248,0.25); color: #fff;
+    border-radius: 9px; padding: 8px 10px; font-size: 12px; outline: none; width: 100%;
+  }
+  .btn {
+    border: 1px solid var(--cyan); background: rgba(56,189,248,0.14); color: var(--cyan);
+    border-radius: 9px; padding: 8px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .dossier {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 10px; padding: 10px;
+    font-size: 11.5px; line-height: 1.6;
+  }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; }
+  .t-safe { background: rgba(16,185,129,0.2); color: #34d399; }
+  .t-warn { background: rgba(239,68,68,0.22); color: #f87171; }
+
+  .log-feed { max-height: 140px; overflow-y: auto; font-size: 11px; line-height: 1.65; color: #cbd5e1; }
+  .log-item { border-bottom: 1px solid rgba(255,255,255,0.06); padding: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud-top">
+    <div>
+      <div class="hud-title">PSS · INTEGRATED INTEL HUD</div>
+      <div class="hud-clock" id="clock">2026-12-16 00:00:00 KST</div>
+    </div>
+    <div class="defcon-group">
+      <button class="def-btn on-g" id="bG" onclick="setDefcon('G')">평시</button>
+      <button class="def-btn" id="bA" onclick="setDefcon('A')">주의</button>
+      <button class="def-btn" id="bR" onclick="setDefcon('R')">비상</button>
+    </div>
+  </div>
+
+  <div class="alert-banner" id="alertBanner">🚨 CODE RED · 경호처 전 구역 비상 경계 태세 발령!</div>
+
+  <!-- 4-Split CCTV -->
+  <div class="panel">
+    <div class="p-head"><span>📹 사옥 · 현장 CCTV 4분할 관제</span><span id="camFocus" style="color:#34d399;">CAM-01 활성</span></div>
+    <div class="cctv-grid">
+      <div class="cam active" onclick="pickCam(this,'CAM-01 사령부 정문')">
+        <div class="cam-top"><span>CAM-01 · 정문</span><span class="rec">● REC</span></div>
+        <div class="cam-mid">차량 번호판 스캔 중</div>
+        <div class="cam-bot"><span>NORMAL</span><span class="ctime">15:00</span></div>
+      </div>
+      <div class="cam" onclick="pickCam(this,'CAM-02 VIP 로비')">
+        <div class="cam-top"><span>CAM-02 · VIP 로비</span><span class="rec">● REC</span></div>
+        <div class="cam-mid">안면 인식 · 이상 무</div>
+        <div class="cam-bot"><span>SECURED</span><span class="ctime">15:00</span></div>
+      </div>
+      <div class="cam" onclick="pickCam(this,'CAM-03 지하 주차장')">
+        <div class="cam-top"><span>CAM-03 · 지하 B2</span><span class="rec">● REC</span></div>
+        <div class="cam-mid">방탄 세단 대기 중</div>
+        <div class="cam-bot"><span>STANDBY</span><span class="ctime">15:00</span></div>
+      </div>
+      <div class="cam" onclick="pickCam(this,'CAM-04 행사장 외곽')">
+        <div class="cam-top"><span>CAM-04 · 외곽 드론</span><span class="rec">● REC</span></div>
+        <div class="cam-mid">반경 500m 감시 중</div>
+        <div class="cam-bot"><span>CLEAR</span><span class="ctime">15:00</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CSI Biometric Scanner -->
+  <div class="panel">
+    <div class="p-head"><span>🧬 CSI 생체 · 지문 정밀 조회</span><span style="color:var(--muted);">DATABASE v4.2</span></div>
+    <div class="bio-box">
+      <div class="bio-pad" id="bioPad" onclick="runBio()">🖐️<span style="font-size:9px;margin-top:3px;color:var(--cyan);">TAP SCAN</span></div>
+      <div class="bio-info" id="bioInfo">
+        지문 패드를 탭하면 현장 채취 지문·홍채 데이터를 경호처 및 국정원 DB와 실시간 대조합니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- Intel Dossier Search -->
+  <div class="panel">
+    <div class="p-head"><span>🔎 인물 신원 · 위협도 프로파일 조회</span></div>
+    <div class="search-row">
+      <input id="qInput" placeholder="이름 또는 코드네임 (예: 이시온, VIP, 용의자)" />
+      <button class="btn" onclick="searchTarget()">조회</button>
+    </div>
+    <div class="dossier" id="dossierBox">
+      <div><b>[AE-01] 이시온</b> <span class="tag t-safe">아군 · CLASS-S</span></div>
+      <div style="color:#94a3b8;margin-top:4px;">소속: 제1경호과 (VIP 전담 근접경호)<br>최종 위치: 사령부 15F 상황실 · 무장/무전 정상</div>
+    </div>
+  </div>
+
+  <!-- Live Radio / Incident Log -->
+  <div class="panel">
+    <div class="p-head"><span>📻 실시간 무전 · 작전 보고 로그</span></div>
+    <div class="search-row">
+      <input id="logInput" placeholder="무전/상황 보고 입력 (예: VIP 차량 정문 출발)" />
+      <button class="btn" onclick="addLog()">송신</button>
+    </div>
+    <div class="log-feed" id="logFeed"></div>
+  </div>
+</div>
+
+<script>
+const DB = [
+  { key: "이시온", title: "[AE-01] 이시온", tag: "아군 · CLASS-S", cls: "t-safe", desc: "소속: 제1경호과 (VIP 전담 근접경호)<br>위치: VIP 반경 2m 근접 호위 중 · 생체신호 정상" },
+  { key: "vip", title: "[VIP-01] 보호 대상", tag: "최우선 보호", cls: "t-safe", desc: "보안 등급: LEVEL-S<br>현재 위치: VIP 전용 라운지 · 방탄 차량 배차 완료" },
+  { key: "용의자", title: "[TARGET-X] 미확인 접근자", tag: "위험 · 감시대상", cls: "t-warn", desc: "특이사항: 행사장 외곽 배회 포착 (CAM-04)<br>지시: 근접경호과·특수경호과 즉시 차단 대기" },
+];
+
+const logs = [
+  { t: "15:02:11", msg: "[보안정보과] 사옥 전 구역 도청 탐지 완료 — 이상 없음." },
+  { t: "15:04:40", msg: "[의전수송과] 방탄 세단 1호기 지하 B2 대기 완료." },
+];
+
+function beep(freq=1480, dur=0.1) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.14, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + dur);
+  } catch(e){}
+}
+
+function setDefcon(lv) {
+  document.getElementById("bG").className = "def-btn" + (lv==="G"?" on-g":"");
+  document.getElementById("bA").className = "def-btn" + (lv==="A"?" on-a":"");
+  document.getElementById("bR").className = "def-btn" + (lv==="R"?" on-r":"");
+  document.body.classList.toggle("alert-red", lv==="R");
+  document.getElementById("alertBanner").classList.toggle("show", lv==="R");
+  beep(lv==="R" ? 880 : 1480, lv==="R" ? 0.22 : 0.08);
+  const label = lv==="R" ? "CODE RED 비상" : lv==="A" ? "주의 단계" : "평시 정상";
+  addSysLog(`[지휘부] 경계 태세 전환 → ${label}`);
+}
+
+function pickCam(el, name) {
+  document.querySelectorAll(".cam").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  document.getElementById("camFocus").textContent = name + " 활성";
+  beep(1600, 0.06);
+}
+
+function runBio() {
+  const pad = document.getElementById("bioPad");
+  const info = document.getElementById("bioInfo");
+  pad.classList.remove("ok");
+  info.innerHTML = "⏳ <b>지문/생체 패턴 스캔 중...</b><br>국정원 · 경호처 통합 DB 대조 중";
+  setTimeout(() => {
+    beep(1760, 0.12);
+    pad.classList.add("ok");
+    info.innerHTML = "✅ <b style='color:#34d399;'>MATCH 99.8% · 신원 확인 완료</b><br>대상: 경호처 인가 요원 (CLASS-S 보안 통과)";
+    addSysLog("[CSI 생체조회] 지문 스캔 일치율 99.8% 확인 완료.");
+  }, 600);
+}
+
+function searchTarget() {
+  const q = document.getElementById("qInput").value.trim().toLowerCase();
+  const box = document.getElementById("dossierBox");
+  const found = DB.find(d => q.includes(d.key) || d.title.toLowerCase().includes(q));
+  beep(1400, 0.07);
+  if (found) {
+    box.innerHTML = `<div><b>${found.title}</b> <span class="tag ${found.cls}">${found.tag}</span></div><div style="color:#94a3b8;margin-top:4px;">${found.desc}</div>`;
+  } else {
+    box.innerHTML = `<div><b>[조회 결과] ${q || "미입력"}</b> <span class="tag t-warn">신규 인물 · 추가 감시</span></div><div style="color:#94a3b8;margin-top:4px;">DB 미등록 인물입니다. 보안정보과 정밀 신원조회를 시작합니다.</div>`;
+  }
+}
+
+function addSysLog(msg) {
+  const d = new Date();
+  const t = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+  logs.unshift({ t, msg });
+  renderLogs();
+}
+
+function addLog() {
+  const inp = document.getElementById("logInput");
+  const v = inp.value.trim();
+  if (!v) return;
+  beep(1520, 0.06);
+  addSysLog(`[현장무전] ${v}`);
+  inp.value = "";
+}
+
+function renderLogs() {
+  document.getElementById("logFeed").innerHTML = logs.slice(0, 12).map(l =>
+    `<div class="log-item"><span style="color:var(--cyan);">[${l.t}]</span> ${l.msg}</div>`
+  ).join("");
+}
+
+function tick() {
+  const d = new Date();
+  const hh = String(d.getHours()).padStart(2,'0');
+  const mm = String(d.getMinutes()).padStart(2,'0');
+  const ss = String(d.getSeconds()).padStart(2,'0');
+  document.getElementById("clock").textContent = `2026-12-16 ${hh}:${mm}:${ss} KST`;
+  document.querySelectorAll(".ctime").forEach(el => el.textContent = `${hh}:${mm}:${ss}`);
+}
+
+renderLogs();
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
