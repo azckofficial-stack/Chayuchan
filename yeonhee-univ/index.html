@@ -397,6 +397,15 @@
   }
   @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
   .shake { animation: shake .28s ease; }
+  /* NFC Scan Gate Modal */
+  .scan-overlay { position:absolute; inset:0; z-index:45; background:rgba(10,14,24,0.88); backdrop-filter:blur(12px); display:none; flex-direction:column; align-items:center; justify-content:center; padding:24px; color:#fff; text-align:center; }
+  .scan-overlay.show { display:flex; }
+  .reader-box { width:190px; height:110px; border-radius:20px; border:2px solid rgba(255,255,255,0.22); background:rgba(255,255,255,0.08); display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; margin-bottom:20px; transition:all .25s ease; }
+  .reader-box.ok { border-color:#34d399; background:rgba(16,185,129,0.18); box-shadow:0 0 36px rgba(52,211,153,0.45); }
+  .scan-card-anim { width:130px; height:76px; border-radius:12px; background:linear-gradient(135deg,#6366f1,#a855f7); border:1px solid rgba(255,255,255,0.35); display:flex; flex-direction:column; justify-content:space-between; padding:10px; font-size:10px; font-weight:800; box-shadow:0 12px 24px rgba(0,0,0,0.4); transform:translateY(34px) scale(0.92); opacity:0.7; transition:all .35s cubic-bezier(.22,1,.36,1); }
+  .scan-card-anim.tap { transform:translateY(0) scale(1); opacity:1; }
+  .scan-badge { display:inline-block; padding:6px 14px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:1px; background:rgba(255,255,255,0.12); color:#cbd5e1; margin-bottom:8px; }
+  .scan-badge.ok { background:#10b981; color:#fff; }
 </style>
 </head>
 <body>
@@ -423,6 +432,20 @@
     </div>
 
     <!-- PIN KEYPAD -->
+    <!-- NFC Scan Gate Overlay -->
+    <div class="scan-overlay" id="scanOverlay" onclick="closeScan()">
+      <div class="scan-badge" id="scanBadge">📡 NFC 인식 대기 중...</div>
+      <div class="reader-box" id="readerBox">
+        <div class="scan-card-anim" id="scanCardAnim">
+          <div style="display:flex;justify-content:space-between;"><span>연희대</span><span>NFC</span></div>
+          <div id="scanCardWho" style="text-align:left;font-size:11px;">학생증</div>
+        </div>
+      </div>
+      <div id="scanStatusTitle" style="font-size:20px;font-weight:900;margin-bottom:6px;">카드를 대는 중...</div>
+      <div id="scanStatusSub" style="font-size:12px;color:#cbd5e1;line-height:1.5;">단말기에 학생증을 인식하고 있어요</div>
+      <div style="margin-top:22px;font-size:11px;color:#94a3b8;">화면을 탭하면 닫혀요</div>
+    </div>
+
     <div class="pin-overlay" id="pinOverlay">
       <div style="font-size:15px;font-weight:700;">암호 입력</div>
       <div style="font-size:11px;opacity:.75;margin-top:4px;" id="pinHint">기본 암호: 0000 (설정에서 변경 가능)</div>
@@ -795,15 +818,70 @@ function pressPin(n) {
   }
 }
 
+function playBeep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime;
+    [1320, 1760].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + i * 0.08);
+      gain.gain.setValueAtTime(0.16, now + i * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.09);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.08);
+      osc.stop(now + i * 0.08 + 0.1);
+    });
+  } catch(e){}
+}
+
+let scanTimer = null;
+function closeScan() {
+  document.getElementById("scanOverlay").classList.remove("show");
+  if (scanTimer) clearTimeout(scanTimer);
+}
+
 function scanGate(gate) {
   const now = new Date();
   const t = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
   state.logs.unshift({ gate, time: t });
   localStorage.setItem("yh_univ_phone_v1", JSON.stringify(state));
   renderAll();
+
+  const ov = document.getElementById("scanOverlay");
+  const rb = document.getElementById("readerBox");
+  const card = document.getElementById("scanCardAnim");
+  const badge = document.getElementById("scanBadge");
+  const title = document.getElementById("scanStatusTitle");
+  const sub = document.getElementById("scanStatusSub");
+  document.getElementById("scanCardWho").textContent = `${state.name} · ${state.major}`;
+
+  rb.classList.remove("ok");
+  card.classList.remove("tap");
+  badge.classList.remove("ok");
+  badge.textContent = "📡 NFC 단말기 인식 중...";
+  title.textContent = "카드를 대는 중...";
+  sub.textContent = `${gate} 보안 리더기`;
+  ov.classList.add("show");
+
+  setTimeout(() => { card.classList.add("tap"); }, 40);
+  setTimeout(() => {
+    playBeep();
+    rb.classList.add("ok");
+    badge.classList.add("ok");
+    badge.textContent = "✅ ACCESS GRANTED · 보안 승인";
+    title.textContent = "띡! 출입 승인 완료";
+    sub.innerHTML = `<b>${state.name}</b> (${state.major})<br>${gate} 문이 열렸습니다 · ${t}`;
+  }, 320);
+
+  if (scanTimer) clearTimeout(scanTimer);
+  scanTimer = setTimeout(() => { closeScan(); }, 2500);
+
   const toast = document.getElementById("scanToast");
   toast.style.display = "block";
-  toast.textContent = `🔊 삐빅! [${state.name} · ${state.major}] ${gate} 인증 완료 (${t})`;
+  toast.textContent = `🔊 띡! [${state.name} · ${state.major}] ${gate} 보안 승인 (${t})`;
 }
 
 function addEta() {

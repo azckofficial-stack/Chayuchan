@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>MAISON HQ · NFC 사원증 보안 게이트</title>
+<style>
+  :root {
+    --bg: #0c0e14;
+    --card: #151923;
+    --line: rgba(255,255,255,0.12);
+    --gold: #e5c07b;
+    --green: #10b981;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; }
+  body {
+    background: radial-gradient(circle at top, #1b2030, #090b10 70%);
+    color: var(--text);
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    padding: 18px 14px 40px;
+  }
+  .wrap { width: 100%; max-width: 410px; display: flex; flex-direction: column; gap: 14px; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: var(--gold); }
+  .sec-pill { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(16,185,129,0.16); color: #34d399; font-weight: 700; border: 1px solid rgba(52,211,153,0.35); }
+
+  /* Luxury Employee ID Card */
+  .id-card {
+    background: linear-gradient(135deg, #1b1f2c 0%, #10131b 60%, #1e1a14 100%);
+    border: 1px solid rgba(229,192,123,0.45);
+    border-radius: 22px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 44px rgba(0,0,0,0.55);
+    cursor: pointer;
+    transition: transform .18s ease;
+  }
+  .id-card:active { transform: scale(0.98); }
+  .id-card::after {
+    content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px;
+    background: radial-gradient(circle, rgba(229,192,123,0.18), transparent 70%);
+  }
+  .id-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .id-logo { font-size: 11px; font-weight: 800; letter-spacing: 2.2px; color: var(--gold); }
+  .nfc-chip { font-size: 10px; padding: 4px 9px; border-radius: 999px; background: rgba(229,192,123,0.16); color: var(--gold); font-weight: 700; }
+  .id-body { display: flex; gap: 14px; align-items: center; }
+  .id-photo { width: 72px; height: 88px; border-radius: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(229,192,123,0.35); display: flex; align-items: center; justify-content: center; font-size: 32px; overflow: hidden; flex-shrink: 0; }
+  .id-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .id-name { font-size: 21px; font-weight: 900; letter-spacing: -0.3px; }
+  .id-role { font-size: 12px; color: var(--gold); font-weight: 700; margin-top: 3px; }
+  .id-num { font-size: 11px; color: var(--muted); margin-top: 8px; font-family: monospace; }
+  .id-foot { margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.14); display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); }
+
+  /* Reader Box */
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px; }
+  .box-title { font-size: 13px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .gate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gate-btn {
+    border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: var(--text);
+    border-radius: 14px; padding: 12px 10px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: left;
+    transition: all .15s ease;
+  }
+  .gate-btn:hover { border-color: var(--gold); background: rgba(229,192,123,0.08); }
+  .gate-btn span { display: block; font-size: 10px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+
+  .log-list { font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+
+  /* Edit form */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  input, select {
+    width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--text);
+    border-radius: 10px; padding: 9px 10px; font-size: 12.5px; outline: none;
+  }
+  select option { background: #151923; color: #fff; }
+  .btn-gold {
+    width: 100%; border: none; border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 800;
+    background: linear-gradient(135deg, #e5c07b, #c89b4b); color: #111; cursor: pointer; margin-top: 4px;
+  }
+  .btn-ghost {
+    width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 10px; font-size: 12px; font-weight: 700;
+    background: transparent; color: var(--text); cursor: pointer; margin-top: 6px;
+  }
+
+  /* Fullscreen NFC Gate Modal */
+  .modal {
+    position: fixed; inset: 0; z-index: 99; background: rgba(6,9,15,0.9); backdrop-filter: blur(14px);
+    display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;
+  }
+  .modal.show { display: flex; }
+  .badge { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.12); color: #cbd5e1; margin-bottom: 16px; }
+  .badge.ok { background: var(--green); color: #fff; }
+  .reader {
+    width: 210px; height: 124px; border-radius: 22px; border: 2px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; transition: all .25s ease;
+  }
+  .reader.ok { border-color: #34d399; background: rgba(16,185,129,0.16); box-shadow: 0 0 42px rgba(52,211,153,0.45); }
+  .mini-card {
+    width: 144px; height: 84px; border-radius: 13px; background: linear-gradient(135deg,#252a38,#141720);
+    border: 1px solid rgba(229,192,123,0.7); padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
+    text-align: left; transform: translateY(36px) scale(0.92); opacity: 0.6; transition: all .35s cubic-bezier(.22,1,.36,1);
+  }
+  .mini-card.tap { transform: translateY(0) scale(1); opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <div class="brand">MAISON FASHION HQ</div>
+    <div class="sec-pill">● SECURITY ACTIVE</div>
+  </div>
+
+  <!-- 사원증 카드 (눌러도 태그됨) -->
+  <div class="id-card" onclick="tapGate('🚪 1F 메인 로비 스피드게이트')">
+    <div class="id-head">
+      <div class="id-logo">EMPLOYEE PASS · VIP</div>
+      <div class="nfc-chip">📡 NFC 인식키 · 탭해서 태그</div>
+    </div>
+    <div class="id-body">
+      <div class="id-photo" id="vPhoto">🪪</div>
+      <div>
+        <div class="id-name" id="vName">윤서진</div>
+        <div class="id-role" id="vRole">비서진 · Executive Office</div>
+        <div class="id-num" id="vNum">ID NO. MF-2026-0104</div>
+      </div>
+    </div>
+    <div class="id-foot">
+      <span>ACCESS LEVEL: <b id="vLevel" style="color:#34d399;">ALL FLOORS</b></span>
+      <span>TAP TO SCAN ↗</span>
+    </div>
+  </div>
+
+  <!-- 보안 게이트 단말기 -->
+  <div class="box">
+    <div class="box-title">
+      <span>📡 층별 보안 게이트 (카드를 찍어 주세요)</span>
+    </div>
+    <div class="gate-grid">
+      <button class="gate-btn" onclick="tapGate('🚪 1F 메인 로비 게이트')">🚪 1F 메인 로비<span>전 직원 출입 가능</span></button>
+      <button class="gate-btn" onclick="tapGate('🎨 12F 디자인 아틀리에')">🎨 12F 디자인실<span>샘플·원단 보안구역</span></button>
+      <button class="gate-btn" onclick="tapGate('📸 18F 쇼룸 · 피팅룸')">📸 18F 쇼룸/스튜디오<span>컬렉션 촬영장</span></button>
+      <button class="gate-btn" onclick="tapGate('👑 20F 대표이사 · 비서실')">👑 20F 임원실 VIP<span>최고 보안 등급</span></button>
+    </div>
+  </div>
+
+  <!-- 최근 출입 기록 -->
+  <div class="box">
+    <div class="box-title"><span>🕒 실시간 보안 승인 기록</span></div>
+    <div class="log-list" id="vLogs">아직 태그 기록이 없어요. 위 게이트를 눌러 카드를 찍어 보세요!</div>
+  </div>
+
+  <!-- 내 사원증 만들기 -->
+  <div class="box">
+    <div class="box-title"><span>⚙️ 내 사원증 커스텀</span></div>
+    <div class="form-row">
+      <div><label>이름</label><input id="fName" placeholder="예: 윤서진" /></div>
+      <div><label>사번</label><input id="fNum" placeholder="예: MF-2026-0104" /></div>
+    </div>
+    <div class="form-row">
+      <div>
+        <label>직책 / 부서</label>
+        <select id="fRole">
+          <option>대표이사 · CEO</option>
+          <option selected>비서진 · 비서실</option>
+          <option>디렉터 · Creative Director</option>
+          <option>부장 · 디자인실</option>
+          <option>팀장 · MD/마케팅</option>
+          <option>사원 · 패션팀</option>
+        </select>
+      </div>
+      <div>
+        <label>프로필 사진</label>
+        <input type="file" accept="image/*" onchange="onPhoto(event)" style="padding:6px;font-size:11px;" />
+      </div>
+    </div>
+    <button class="btn-gold" onclick="save()">사원증 저장 & 적용</button>
+    <button class="btn-ghost" onclick="copyUrl()">🔗 내 사원증 링크 복사 (디코 공유)</button>
+    <div id="copyNote" style="font-size:11px;color:#34d399;text-align:center;margin-top:6px;"></div>
+  </div>
+</div>
+
+<!-- NFC Gate Scan Modal -->
+<div class="modal" id="modal" onclick="closeModal()">
+  <div class="badge" id="mBadge">📡 NFC 단말기 인식 중...</div>
+  <div class="reader" id="mReader">
+    <div class="mini-card" id="mCard">
+      <div style="display:flex;justify-content:space-between;font-size:9px;color:#e5c07b;font-weight:800;"><span>MAISON HQ</span><span>NFC</span></div>
+      <div id="mCardText" style="font-size:11px;font-weight:800;color:#fff;">사원증</div>
+    </div>
+  </div>
+  <div id="mTitle" style="font-size:22px;font-weight:900;margin-bottom:6px;">카드를 대는 중...</div>
+  <div id="mSub" style="font-size:12.5px;color:#cbd5e1;line-height:1.5;">보안 게이트 확인 중</div>
+  <div style="margin-top:22px;font-size:11px;color:#64748b;">화면을 탭하면 닫혀요</div>
+</div>
+
+<script>
+const st = {
+  name: "윤서진",
+  role: "비서진 · 비서실",
+  num: "MF-2026-0104",
+  photo: "",
+  logs: []
+};
+
+function load() {
+  try {
+    const raw = localStorage.getItem("fashion_gate_v1");
+    if (raw) Object.assign(st, JSON.parse(raw));
+    const p = new URLSearchParams(location.search);
+    if (p.get("name")) st.name = p.get("name");
+    if (p.get("role")) st.role = p.get("role");
+    if (p.get("num")) st.num = p.get("num");
+  } catch(e){}
+}
+
+function render() {
+  document.getElementById("vName").textContent = st.name;
+  document.getElementById("vRole").textContent = st.role;
+  document.getElementById("vNum").textContent = `ID NO. ${st.num}`;
+  document.getElementById("vPhoto").innerHTML = st.photo ? `<img src="${st.photo}" />` : "🪪";
+  document.getElementById("fName").value = st.name;
+  document.getElementById("fNum").value = st.num;
+  document.getElementById("fRole").value = st.role;
+  document.getElementById("vLogs").innerHTML = st.logs.length
+    ? st.logs.slice(0, 6).map(l => `<div>✅ <b>${l.gate}</b> · ${l.who} (${l.time})</div>`).join("")
+    : "아직 태그 기록이 없어요. 위 게이트를 눌러 카드를 찍어 보세요!";
+}
+
+function onPhoto(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { st.photo = r.result; render(); };
+  r.readAsDataURL(f);
+}
+
+function save() {
+  st.name = document.getElementById("fName").value.trim() || "직원";
+  st.num = document.getElementById("fNum").value.trim() || "MF-2026-0104";
+  st.role = document.getElementById("fRole").value;
+  localStorage.setItem("fashion_gate_v1", JSON.stringify(st));
+  render();
+}
+
+function copyUrl() {
+  const q = new URLSearchParams({ name: st.name, role: st.role, num: st.num });
+  navigator.clipboard?.writeText(`${location.origin}${location.pathname}?${q.toString()}`);
+  document.getElementById("copyNote").textContent = "링크가 복사됐어요! 디코에 공유해 보세요.";
+}
+
+function playBeep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const now = ctx.currentTime;
+    [1380, 1840].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + i * 0.08);
+      gain.gain.setValueAtTime(0.16, now + i * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.09);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.08);
+      osc.stop(now + i * 0.08 + 0.1);
+    });
+  } catch(e){}
+}
+
+let timer = null;
+function closeModal() {
+  document.getElementById("modal").classList.remove("show");
+  if (timer) clearTimeout(timer);
+}
+
+function tapGate(gate) {
+  const now = new Date();
+  const t = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+  st.logs.unshift({ gate, who: st.name, time: t });
+  localStorage.setItem("fashion_gate_v1", JSON.stringify(st));
+  render();
+
+  const m = document.getElementById("modal");
+  const r = document.getElementById("mReader");
+  const c = document.getElementById("mCard");
+  const b = document.getElementById("mBadge");
+  document.getElementById("mCardText").textContent = `${st.name} · ${st.role.split(" ")[0]}`;
+  r.classList.remove("ok");
+  c.classList.remove("tap");
+  b.classList.remove("ok");
+  b.textContent = "📡 NFC 단말기 인식 중...";
+  document.getElementById("mTitle").textContent = "카드를 대는 중...";
+  document.getElementById("mSub").textContent = gate;
+  m.classList.add("show");
+
+  setTimeout(() => c.classList.add("tap"), 40);
+  setTimeout(() => {
+    playBeep();
+    r.classList.add("ok");
+    b.classList.add("ok");
+    b.textContent = "✅ ACCESS GRANTED · 보안 승인";
+    document.getElementById("mTitle").textContent = "띡! 출입 승인 완료";
+    document.getElementById("mSub").innerHTML = `<b>${st.name}</b> (${st.role})<br>${gate} 문이 열렸습니다 · ${t}`;
+  }, 320);
+
+  if (timer) clearTimeout(timer);
+  timer = setTimeout(closeModal, 2500);
+}
+
+load();
+render();
+</script>
+</body>
+</html>
