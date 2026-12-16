@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>PSS · NIS/CSI 통합 정보 관제 시스템</title>
+<title>PSS · 특수정보국 통합 정보 관제 시스템</title>
 <style>
   :root {
     --bg: #04080e;
@@ -156,7 +156,7 @@
     <div class="bio-box">
       <div class="bio-pad" id="bioPad" onclick="runBio()">🖐️<span style="font-size:9px;margin-top:3px;color:var(--cyan);">TAP SCAN</span></div>
       <div class="bio-info" id="bioInfo">
-        지문 패드를 탭하면 현장 채취 지문·홍채 데이터를 경호처 및 국정원 DB와 실시간 대조합니다.
+        지문 패드를 탭하면 현장 채취 지문·홍채 데이터를 경호처 및 특수정보국 DB와 실시간 대조합니다.
       </div>
     </div>
   </div>
@@ -231,7 +231,7 @@ function runBio() {
   const pad = document.getElementById("bioPad");
   const info = document.getElementById("bioInfo");
   pad.classList.remove("ok");
-  info.innerHTML = "⏳ <b>지문/생체 패턴 스캔 중...</b><br>국정원 · 경호처 통합 DB 대조 중";
+  info.innerHTML = "⏳ <b>지문/생체 패턴 스캔 중...</b><br>특수정보국 · 경호처 통합 DB 대조 중";
   setTimeout(() => {
     beep(1760, 0.12);
     pad.classList.add("ok");
