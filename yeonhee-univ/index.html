@@ -406,15 +406,74 @@
   .scan-card-anim.tap { transform:translateY(0) scale(1); opacity:1; }
   .scan-badge { display:inline-block; padding:6px 14px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:1px; background:rgba(255,255,255,0.12); color:#cbd5e1; margin-bottom:8px; }
   .scan-badge.ok { background:#10b981; color:#fff; }
+
+  /* Guest / share-view banner */
+  .guest-bar {
+    position: relative; z-index: 42; flex-shrink: 0;
+    margin: 2px 10px 6px; padding: 8px 10px 9px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff7d6, #ffe9f6);
+    border: 1px solid #f6d7ef;
+    box-shadow: 0 6px 16px rgba(120,90,160,0.18);
+  }
+  .guest-bar .gb-text { font-size: 11.5px; font-weight: 800; color: #5b3b8a; line-height: 1.4; }
+  .guest-bar .gb-sub { font-weight: 600; color: #8a7aa8; font-size: 10.5px; }
+  .guest-bar .gb-btns { display: flex; gap: 6px; margin-top: 6px; }
+  .gb-btn {
+    flex: 1; border: 1px solid #e3cff2; background: #fff; color: #5b43b8;
+    border-radius: 10px; padding: 7px 4px; font-size: 10px; font-weight: 800; letter-spacing: -0.2px;
+    cursor: pointer; font-family: inherit; line-height: 1.25; white-space: nowrap;
+  }
+  .gb-btn.primary { background: linear-gradient(135deg,#8b74ff,#f294c8); color: #fff; border: none; }
+  .gb-btn:active { transform: scale(0.97); }
+  .lock.with-guest { padding-top: 138px; }
+
+  /* Multi phone manager */
+  .pm-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .pm-item {
+    display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+    border: 1.5px solid #e7def8; background: #fff; border-radius: 14px;
+    padding: 8px 10px; cursor: pointer; font-family: inherit;
+  }
+  .pm-item.active { border-color: #8b74ff; background: #f5f1ff; }
+  .pm-av {
+    width: 32px; height: 32px; border-radius: 10px;
+    background: linear-gradient(135deg,#ffd6e8,#d8ccff);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; flex-shrink: 0; font-size: 16px;
+  }
+  .pm-av img { width: 100%; height: 100%; object-fit: cover; }
+  .pm-name { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+  .pm-meta { font-size: 10.5px; color: var(--muted); }
+  .pm-check { margin-left: auto; font-size: 11px; font-weight: 800; color: #5b43b8; white-space: nowrap; }
+  .pm-sep { height: 1px; background: #f0eafb; margin: 12px 0 2px; }
+
+  /* Global toast */
+  .app-toast {
+    position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(8px);
+    background: rgba(34,34,59,0.92); color: #fff; font-size: 11.5px; font-weight: 700;
+    padding: 9px 14px; border-radius: 999px; z-index: 70; opacity: 0; pointer-events: none;
+    transition: all .25s; max-width: 86%; text-align: center; line-height: 1.4;
+  }
+  .app-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 <div class="phone">
-  <div class="screen">
+  <div class="screen" id="screen">
     <div class="status-bar">
       <span id="sbTime">12:50</span>
       <div class="island">YEONHEE UNIV</div>
       <span>5G · 94%</span>
+    </div>
+
+    <!-- GUEST / SHARE VIEW BANNER -->
+    <div class="guest-bar" id="guestBar" style="display:none;">
+      <div class="gb-text">👀 <span id="gbName">윤서아</span>님의 폰 구경 중 <span class="gb-sub">· 내 저장 폰은 그대로예요</span></div>
+      <div class="gb-btns">
+        <button class="gb-btn" onclick="exitGuest()">🏠 내 폰으로 돌아가기</button>
+        <button class="gb-btn primary" onclick="adoptGuestAsNewPhone()">✨ 이 설정으로 만들기</button>
+      </div>
     </div>
 
     <!-- LOCK SCREEN -->
@@ -583,6 +642,10 @@
     <!-- EDIT / SHARE VIEW -->
     <div id="v-edit" class="view">
       <div class="sec-title"><span>⚙️ 내 학생 정보 & 폰 공유</span></div>
+
+      <!-- MULTI PHONE MANAGER -->
+      <div class="widget-card" id="phoneManagerCard"></div>
+
       <div class="widget-card">
         <div class="field"><label>이름</label><input id="fName" placeholder="예: 윤서아" /></div>
         <div class="field"><label>학번</label><input id="fNum" placeholder="예: 202611042" /></div>
@@ -630,6 +693,8 @@
       </div>
     </div>
 
+    <div class="app-toast" id="appToast"></div>
+
     <!-- DOCK -->
     <div class="dock">
       <button class="dock-btn active" id="d-home" onclick="go('home')">🏠<span>홈</span></button>
@@ -645,68 +710,279 @@
 const GENS = ["🧠 연애와 심리학","🎞️ 영화와 로맨스","☕ 카페·바리스타 실습","📸 캠퍼스 사진과 감성","🎤 스피치와 자기표현","🍷 와인과 테이블 매너"];
 const CLUBS = ["💃 댄스부","🎸 밴드부","📷 사진·필름부","🎨 드로잉·굿즈부","📻 교내 방송국","🤝 총학생회"];
 
-let state = {
-  name: "윤서아",
-  num: "202611042",
-  grade: "1학년",
-  major: "🎵 실음과",
-  gens: ["🧠 연애와 심리학", "📸 캠퍼스 사진과 감성"],
-  clubs: ["💃 댄스부"],
-  pin: "0000",
-  lockPhoto: "",
-  memo: "설정에서 내 이름·학과·잠금화면·비번을 직접 꾸며 보세요!",
-  photo: "",
-  logs: [],
-  eta: [
+const STORE_KEY = "yh_univ_phones_v2";
+const LEGACY_KEY = "yh_univ_phone_v1";
+const SHARE_KEYS = ["name","num","grade","major","gens","clubs","pin","memo"];
+
+function seedEta() {
+  return [
     { who: "익명1", time: "방금", text: "오늘 중앙광장에서 실음과랑 밴드부 합동 버스킹 한대요!! 다들 구경 ㄱㄱ" },
     { who: "익명2", time: "12분 전", text: "제빵과 실습실 근처 지나가는데 크루아상 냄새 미쳤다 🥐" },
     { who: "익명3", time: "34분 전", text: "연애와 심리학 조별과제 팀원 구해요~ 카톡 주세요!" }
-  ]
-};
-
-function load() {
-  try {
-    const saved = localStorage.getItem("yh_univ_phone_v1");
-    if (saved) state = { ...state, ...JSON.parse(saved) };
-    const p = new URLSearchParams(location.search);
-    if (p.get("name")) state.name = p.get("name");
-    if (p.get("num")) state.num = p.get("num");
-    if (p.get("grade")) state.grade = p.get("grade");
-    if (p.get("major")) state.major = p.get("major");
-    if (p.get("gens")) state.gens = p.get("gens").split(",");
-    if (p.get("clubs")) state.clubs = p.get("clubs").split(",");
-    if (p.get("pin")) state.pin = p.get("pin");
-    if (p.get("memo")) state.memo = p.get("memo");
-  } catch(e){}
+  ];
 }
 
-function renderAll() {
+function defaultState() {
+  return {
+    name: "윤서아",
+    num: "202611042",
+    grade: "1학년",
+    major: "🎵 실음과",
+    gens: ["🧠 연애와 심리학", "📸 캠퍼스 사진과 감성"],
+    clubs: ["💃 댄스부"],
+    pin: "0000",
+    lockPhoto: "",
+    memo: "설정에서 내 이름·학과·잠금화면·비번을 직접 꾸며 보세요!",
+    photo: "",
+    logs: [],
+    eta: seedEta()
+  };
+}
+
+function blankState() {
+  return {
+    name: "새 학생",
+    num: "",
+    grade: "1학년",
+    major: "🎵 실음과",
+    gens: [],
+    clubs: [],
+    pin: "0000",
+    lockPhoto: "",
+    memo: "",
+    photo: "",
+    logs: [],
+    eta: seedEta()
+  };
+}
+
+function normalizeState(raw, base) {
+  const s = { ...(base || defaultState()), ...(raw && typeof raw === "object" ? raw : {}) };
+  s.gens = Array.isArray(s.gens) ? s.gens.filter(Boolean) : [];
+  s.clubs = Array.isArray(s.clubs) ? s.clubs.filter(Boolean) : [];
+  s.logs = Array.isArray(s.logs) ? s.logs : [];
+  s.eta = Array.isArray(s.eta) ? s.eta : seedEta();
+  s.pin = /^\d{4}$/.test(String(s.pin || "")) ? String(s.pin) : "0000";
+  s.lockPhoto = typeof s.lockPhoto === "string" ? s.lockPhoto : "";
+  s.photo = typeof s.photo === "string" ? s.photo : "";
+  s.memo = typeof s.memo === "string" ? s.memo : "";
+  s.num = s.num == null ? "" : String(s.num);
+  s.name = s.name == null ? "" : String(s.name);
+  s.grade = s.grade || "1학년";
+  s.major = s.major || "🎵 실음과";
+  return s;
+}
+
+function esc(v) {
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function newId() {
+  return "p_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+let store = null;
+let state = null;
+let guestMode = false;
+let migratedFromV1 = false;
+let toastTimer = null;
+
+function showToast(msg) {
+  const el = document.getElementById("appToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function isGuestUrl() {
+  try {
+    const p = new URLSearchParams(location.search);
+    if (SHARE_KEYS.some(k => p.has(k))) return true;
+    if (p.has("guest") || p.has("view")) return true;
+  } catch(e){}
+  return false;
+}
+
+function guestStateFromQuery() {
+  const p = new URLSearchParams(location.search);
+  const s = defaultState();
+  s.logs = [];
+  s.photo = "";
+  s.lockPhoto = "";
+  s.eta = seedEta();
+  if (p.get("name")) s.name = p.get("name");
+  if (p.get("num")) s.num = p.get("num");
+  if (p.get("grade")) s.grade = p.get("grade");
+  if (p.get("major")) s.major = p.get("major");
+  if (p.has("gens")) s.gens = p.get("gens").split(",").map(x => x.trim()).filter(Boolean);
+  if (p.has("clubs")) s.clubs = p.get("clubs").split(",").map(x => x.trim()).filter(Boolean);
+  if (p.get("pin") && /^\d{4}$/.test(p.get("pin"))) s.pin = p.get("pin");
+  if (p.has("memo")) s.memo = p.get("memo");
+  return normalizeState(s);
+}
+
+function saveStoreObject(obj) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(obj)); return true; }
+  catch(e) { return false; }
+}
+
+function loadStore(allowCreateDefault) {
+  // 1) v2 multi-phone store
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const obj = JSON.parse(raw);
+      if (obj && obj.profiles && typeof obj.profiles === "object") {
+        const ids = Object.keys(obj.profiles);
+        if (ids.length) {
+          const profiles = {};
+          ids.forEach(id => {
+            const p = normalizeState(obj.profiles[id]);
+            p.id = id;
+            profiles[id] = p;
+          });
+          const activeId = (obj.activeId && profiles[obj.activeId]) ? obj.activeId : ids[0];
+          return { activeId, profiles };
+        }
+      }
+    }
+  } catch(e){}
+
+  // 2) migrate legacy single-phone data (yh_univ_phone_v1) into the first slot
+  try {
+    const raw1 = localStorage.getItem(LEGACY_KEY);
+    if (raw1) {
+      const legacy = normalizeState(JSON.parse(raw1));
+      const id = newId();
+      legacy.id = id;
+      legacy.createdAt = Date.now();
+      const obj = { activeId: id, profiles: { [id]: legacy } };
+      saveStoreObject(obj);
+      migratedFromV1 = true;
+      return obj;
+    }
+  } catch(e){}
+
+  if (allowCreateDefault === false) return { activeId: null, profiles: {} };
+
+  // 3) first visit: default Yeonhee Univ phone
+  const id = newId();
+  const s = normalizeState(defaultState());
+  s.id = id;
+  s.createdAt = Date.now();
+  const obj = { activeId: id, profiles: { [id]: s } };
+  saveStoreObject(obj);
+  return obj;
+}
+
+function persist() {
+  if (guestMode) return true; // never overwrite my saved phones while viewing a shared link
+  if (!store || !store.activeId) return false;
+  try {
+    state.id = store.activeId;
+    store.profiles[store.activeId] = { ...state };
+    const ok = saveStoreObject(store);
+    if (!ok) showToast("⚠️ 저장 공간이 부족해요. 사진을 줄이거나 폰을 정리해 주세요.");
+    return ok;
+  } catch(e) { return false; }
+}
+
+function renderChips() {
+  document.getElementById("genChips").innerHTML = GENS.map(g =>
+    `<span class="chip ${state.gens.includes(g)?'on':''}" onclick="toggleArr('gens','${g}')">${g}</span>`
+  ).join("");
+  document.getElementById("clubChips").innerHTML = CLUBS.map(c =>
+    `<span class="chip ${state.clubs.includes(c)?'on':''}" onclick="toggleArr('clubs','${c}')">${c}</span>`
+  ).join("");
+}
+
+function renderPhoneManager() {
+  const card = document.getElementById("phoneManagerCard");
+  if (!card) return;
+  if (guestMode) {
+    card.innerHTML = `
+      <div style="font-size:13px;font-weight:800;">👀 구경 모드</div>
+      <div style="font-size:11.5px;color:var(--muted);line-height:1.55;margin:4px 0 6px;">
+        <b>${esc(state.name || "이름 없음")}</b>님의 공유 폰을 보고 있어요. 내 저장 폰은 바뀌지 않아요.<br>
+        여기서 바꾼 내용은 내 폰에 저장되지 않아요. 새 폰으로 만들려면 아래 버튼을 눌러 주세요.
+      </div>
+      <button class="sub-btn" style="margin-top:0;" onclick="exitGuest()">🏠 내 폰으로 돌아가기</button>
+      <button class="primary-btn" onclick="adoptGuestAsNewPhone()">✨ 이 설정으로 내 폰 새로 만들기</button>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px;text-align:center;">지금 보는 이름·학번·잠금화면·메모로 새 슬롯이 만들어져요.</div>
+    `;
+    return;
+  }
+  const ids = Object.keys(store.profiles);
+  const items = ids.map(id => {
+    const p = store.profiles[id];
+    const active = id === store.activeId;
+    const av = p.photo ? `<img src="${esc(p.photo)}" alt="" />` : "🎓";
+    return `
+      <button class="pm-item ${active ? "active" : ""}" onclick="switchPhone('${id}')">
+        <span class="pm-av">${av}</span>
+        <span>
+          <div class="pm-name">${esc(p.name || "이름 없음")}</div>
+          <div class="pm-meta">${esc(p.major || "")} · ${esc(p.num || "학번 미입력")}</div>
+        </span>
+        <span class="pm-check">${active ? "✓ 사용 중" : "전환"}</span>
+      </button>`;
+  }).join("");
+
+  card.innerHTML = `
+    <div style="font-size:13px;font-weight:800;">📱 내 폰 전환 · 새 폰 만들기</div>
+    <div style="font-size:11px;color:var(--muted);margin-top:2px;">캐릭터 폰을 각각 따로 보관해요. 서로 섞이지 않아요.</div>
+    <div class="pm-list">${items}</div>
+    <div class="pm-sep"></div>
+    <button class="primary-btn" onclick="createNewPhone()">➕ 새 폰 만들기 (깨끗한 새 폰)</button>
+    <button class="sub-btn" onclick="deleteCurrentPhone()" style="color:#c0392b;border-color:#f3c4c4;">🗑 현재 폰 삭제·초기화</button>
+    <div style="font-size:10.5px;color:var(--muted);margin-top:6px;text-align:center;">현재 ${ids.length}개의 폰을 보관 중</div>
+  `;
+}
+
+function renderAll(skipForm) {
+  const safeName = state.name || "이름 없음";
   const clubText = state.clubs.length ? state.clubs.join(" · ") : "미가입";
-  document.getElementById("lockSub").textContent = `연희대학교 ${state.major} · ${state.name}`;
+  const numText = state.num || "학번 미입력";
+
+  document.getElementById("lockSub").textContent = `연희대학교 ${state.major} · ${safeName}`;
   document.getElementById("lockNotiTxt").textContent = state.memo || "오늘도 즐거운 연희대 캠퍼스!";
   document.getElementById("pinHint").textContent = `4자리 암호 입력 (현재 설정: ${state.pin === "0000" ? "기본 0000" : "사용자 지정"})`;
+
+  const lockEl = document.getElementById("lock");
   if (state.lockPhoto) {
-    document.getElementById("lock").style.backgroundImage = `linear-gradient(180deg, rgba(25,20,45,0.42) 0%, rgba(25,20,45,0.18) 45%, rgba(25,20,45,0.62) 100%), url("${state.lockPhoto}")`;
+    lockEl.style.backgroundImage = `linear-gradient(180deg, rgba(25,20,45,0.42) 0%, rgba(25,20,45,0.18) 45%, rgba(25,20,45,0.62) 100%), url("${state.lockPhoto}")`;
+  } else {
+    lockEl.style.backgroundImage = "";
   }
-  document.getElementById("homeName").textContent = state.name;
-  document.getElementById("homeDept").textContent = `${state.major} · ${state.grade} · ${state.num}`;
+  lockEl.classList.toggle("with-guest", guestMode);
+
+  // Guest banner
+  document.getElementById("guestBar").style.display = guestMode ? "" : "none";
+  if (guestMode) document.getElementById("gbName").textContent = safeName;
+
+  document.getElementById("homeName").textContent = safeName;
+  document.getElementById("homeDept").textContent = `${state.major} · ${state.grade} · ${numText}`;
   document.getElementById("homeClub").textContent = clubText;
 
-  document.getElementById("idName").textContent = state.name;
-  document.getElementById("idNum").textContent = state.num;
+  document.getElementById("idName").textContent = safeName;
+  document.getElementById("idNum").textContent = numText;
   document.getElementById("idMajor").textContent = state.major;
   document.getElementById("idGrade").textContent = state.grade;
   document.getElementById("idClub").textContent = clubText;
-  document.getElementById("idKey").textContent = `YH-${state.num.slice(-6)}`;
+  document.getElementById("idKey").textContent = `YH-${(state.num || "000000").slice(-6)}`;
 
-  const avHtml = state.photo ? `<img src="${state.photo}" />` : "🎓";
+  const avHtml = state.photo ? `<img src="${esc(state.photo)}" />` : "🎓";
   document.getElementById("homeAvatar").innerHTML = avHtml;
   document.getElementById("idPhoto").innerHTML = avHtml;
 
   // Barcode
   const bars = document.getElementById("bars");
   bars.innerHTML = "";
-  const seed = state.num + state.name;
+  const seed = (state.num || "202600000") + safeName;
   for (let i = 0; i < 28; i++) {
     const d = document.createElement("div");
     d.className = "bar";
@@ -718,14 +994,14 @@ function renderAll() {
   // Logs
   const logEl = document.getElementById("scanLog");
   logEl.innerHTML = state.logs.length
-    ? state.logs.slice(0, 5).map(l => `<div>✅ <b>${l.gate}</b> · ${l.time}</div>`).join("")
+    ? state.logs.slice(0, 5).map(l => `<div>✅ <b>${esc(l.gate)}</b> · ${esc(l.time)}</div>`).join("")
     : "아직 태그 기록이 없어요. 위 버튼을 눌러 찍어 보세요!";
 
   // Eta
   document.getElementById("etaList").innerHTML = state.eta.map(p => `
     <div class="post">
-      <div class="post-head"><span>👤 ${p.who}</span><span>${p.time}</span></div>
-      <div class="post-body">${p.text}</div>
+      <div class="post-head"><span>👤 ${esc(p.who)}</span><span>${esc(p.time)}</span></div>
+      <div class="post-body">${esc(p.text)}</div>
     </div>
   `).join("");
 
@@ -741,60 +1017,185 @@ function renderAll() {
   document.getElementById("timeList").innerHTML = items.map(it => `
     <div class="post">
       <div class="post-head"><span class="badge">${it.tag}</span><span>${it.time}</span></div>
-      <div class="post-body" style="font-weight:700;margin-top:4px;">${it.title}</div>
+      <div class="post-body" style="font-weight:700;margin-top:4px;">${esc(it.title)}</div>
     </div>
   `).join("");
 
-  // Form
-  document.getElementById("fName").value = state.name;
-  document.getElementById("fNum").value = state.num;
-  document.getElementById("fGrade").value = state.grade;
-  document.getElementById("fMajor").value = state.major;
-  document.getElementById("fPin").value = state.pin || "0000";
-  document.getElementById("fMemo").value = state.memo || "";
+  // Form (kept intact while editing unless a full re-render is requested)
+  if (!skipForm) {
+    document.getElementById("fName").value = state.name;
+    document.getElementById("fNum").value = state.num;
+    document.getElementById("fGrade").value = state.grade;
+    document.getElementById("fMajor").value = state.major;
+    document.getElementById("fPin").value = state.pin || "0000";
+    document.getElementById("fMemo").value = state.memo || "";
+  }
 
-  document.getElementById("genChips").innerHTML = GENS.map(g =>
-    `<span class="chip ${state.gens.includes(g)?'on':''}" onclick="toggleArr('gens','${g}')">${g}</span>`
-  ).join("");
-  document.getElementById("clubChips").innerHTML = CLUBS.map(c =>
-    `<span class="chip ${state.clubs.includes(c)?'on':''}" onclick="toggleArr('clubs','${c}')">${c}</span>`
-  ).join("");
+  renderChips();
+  renderPhoneManager();
 }
 
 function toggleArr(key, val) {
   const idx = state[key].indexOf(val);
   if (idx >= 0) state[key].splice(idx, 1);
   else state[key].push(val);
-  renderAll();
+  renderChips();
+}
+
+// Photos are shrunk before saving so several phones (each with a photo) still fit in the browser storage.
+function readImageCompressed(file, maxSide, cb) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const src = reader.result;
+    const img = new Image();
+    img.onload = () => {
+      try {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        const scale = Math.min(1, maxSide / Math.max(w, h));
+        w = Math.max(1, Math.round(w * scale));
+        h = Math.max(1, Math.round(h * scale));
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        cb(c.toDataURL("image/jpeg", 0.85));
+      } catch(err) { cb(src); }
+    };
+    img.onerror = () => cb(src);
+    img.src = src;
+  };
+  reader.readAsDataURL(file);
 }
 
 function onPhoto(e) {
   const file = e.target.files[0];
+  e.target.value = "";
   if (!file) return;
-  const r = new FileReader();
-  r.onload = () => { state.photo = r.result; renderAll(); };
-  r.readAsDataURL(file);
+  readImageCompressed(file, 900, (dataUrl) => {
+    state.photo = dataUrl;
+    const ok = persist();
+    renderAll(true);
+    if (ok) showToast("📸 학생증 사진을 저장했어요.");
+  });
 }
 
 function onLockPhoto(e) {
   const file = e.target.files[0];
+  e.target.value = "";
   if (!file) return;
-  const r = new FileReader();
-  r.onload = () => { state.lockPhoto = r.result; renderAll(); };
-  r.readAsDataURL(file);
+  readImageCompressed(file, 1300, (dataUrl) => {
+    state.lockPhoto = dataUrl;
+    const ok = persist();
+    renderAll(true);
+    if (ok) showToast("🖼 잠금화면 배경을 저장했어요.");
+  });
 }
 
 function saveProfile() {
   state.name = document.getElementById("fName").value.trim() || "연희대 학생";
-  state.num = document.getElementById("fNum").value.trim() || "202611042";
+  state.num = document.getElementById("fNum").value.trim();
   state.grade = document.getElementById("fGrade").value;
   state.major = document.getElementById("fMajor").value;
   const pVal = document.getElementById("fPin").value.replace(/\D/g, "").slice(0,4);
   if (pVal.length === 4) state.pin = pVal;
   state.memo = document.getElementById("fMemo").value.trim();
-  localStorage.setItem("yh_univ_phone_v1", JSON.stringify(state));
+  if (guestMode) {
+    renderAll();
+    go("id");
+    showToast("👀 구경 중이라 내 저장 폰에는 저장되지 않아요.");
+    return;
+  }
+  persist();
   renderAll();
-  go('id');
+  go("id");
+  showToast("💾 저장했어요! 학생증에 적용됐어요.");
+}
+
+/* ---------- Multi phone slots ---------- */
+
+function switchPhone(id) {
+  if (guestMode || !store || !store.profiles[id] || id === store.activeId) return;
+  store.activeId = id;
+  state = normalizeState(store.profiles[id]);
+  state.id = id;
+  persist();
+  renderAll();
+  go("home");
+  showToast(`📱 '${state.name || "이름 없음"}' 폰으로 전환했어요.`);
+}
+
+function createNewPhone() {
+  if (guestMode || !store) return;
+  const id = newId();
+  const s = normalizeState(blankState());
+  s.id = id;
+  s.createdAt = Date.now();
+  store.profiles[id] = s;
+  store.activeId = id;
+  state = normalizeState(s);
+  state.id = id;
+  const ok = persist();
+  renderAll();
+  go("edit");
+  showToast(ok ? "✨ 새 폰이 만들어졌어요. 이름·학번을 입력해 꾸며 보세요!" : "⚠️ 새 폰을 만들었지만 저장 공간이 부족해요.");
+}
+
+function deleteCurrentPhone() {
+  if (guestMode || !store) return;
+  const curName = state.name || "이름 없음";
+  if (!confirm(`현재 폰(${curName})을 삭제·초기화할까요?\n이름·학번·사진·잠금화면·메모·출입기록이 모두 사라집니다.`)) return;
+  const ids = Object.keys(store.profiles);
+  if (ids.length <= 1) {
+    const id = store.activeId;
+    const s = normalizeState(blankState());
+    s.id = id;
+    store.profiles[id] = s;
+    state = normalizeState(s);
+    state.id = id;
+    persist();
+    renderAll();
+    go("edit");
+    showToast("🧹 현재 폰을 깨끗하게 초기화했어요.");
+    return;
+  }
+  delete store.profiles[store.activeId];
+  const nextId = Object.keys(store.profiles)[0];
+  store.activeId = nextId;
+  state = normalizeState(store.profiles[nextId]);
+  state.id = nextId;
+  persist();
+  renderAll();
+  go("home");
+  showToast(`🗑 폰을 삭제했어요. '${state.name || "이름 없음"}' 폰으로 전환했어요.`);
+}
+
+/* ---------- Guest / share view mode ---------- */
+
+function exitGuest() {
+  location.href = location.origin + location.pathname;
+}
+
+function adoptGuestAsNewPhone() {
+  try {
+    const owned = loadStore(false);
+    const id = newId();
+    const fresh = normalizeState({
+      ...state,
+      logs: [],
+      eta: seedEta(),
+      createdAt: Date.now()
+    }, blankState());
+    fresh.id = id;
+    owned.profiles[id] = fresh;
+    owned.activeId = id;
+    if (!saveStoreObject(owned)) {
+      alert("저장 공간이 부족해 새 폰으로 만들지 못했어요. 새로고침 후 다시 시도해 주세요.");
+      return;
+    }
+    location.href = location.origin + location.pathname;
+  } catch(e) {
+    alert("저장에 실패했어요. 다시 시도해 주세요.");
+  }
 }
 
 let curPin = "";
@@ -847,7 +1248,7 @@ function scanGate(gate) {
   const now = new Date();
   const t = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
   state.logs.unshift({ gate, time: t });
-  localStorage.setItem("yh_univ_phone_v1", JSON.stringify(state));
+  persist();
   renderAll();
 
   const ov = document.getElementById("scanOverlay");
@@ -873,7 +1274,7 @@ function scanGate(gate) {
     badge.classList.add("ok");
     badge.textContent = "✅ ACCESS GRANTED · 보안 승인";
     title.textContent = "띡! 출입 승인 완료";
-    sub.innerHTML = `<b>${state.name}</b> (${state.major})<br>${gate} 문이 열렸습니다 · ${t}`;
+    sub.innerHTML = `<b>${esc(state.name)}</b> (${esc(state.major)})<br>${esc(gate)} 문이 열렸습니다 · ${t}`;
   }, 320);
 
   if (scanTimer) clearTimeout(scanTimer);
@@ -890,8 +1291,8 @@ function addEta() {
   if (!txt) return;
   state.eta.unshift({ who: "익명", time: "방금", text: txt });
   inp.value = "";
-  localStorage.setItem("yh_univ_phone_v1", JSON.stringify(state));
-  renderAll();
+  persist();
+  renderAll(true);
 }
 
 function copyShare() {
@@ -906,8 +1307,31 @@ function copyShare() {
     memo: state.memo || ""
   });
   const url = `${location.origin}${location.pathname}?${q.toString()}`;
-  navigator.clipboard?.writeText(url);
-  document.getElementById("copyMsg").textContent = "링크가 복사됐어요! 디코에 붙여넣기 하세요.";
+  const done = () => {
+    document.getElementById("copyMsg").textContent = "링크가 복사됐어요! 디코에 붙여넣기 하세요.";
+    showToast("🔗 공유 링크를 복사했어요!");
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+  } else {
+    fallbackCopy(url, done);
+  }
+}
+
+function fallbackCopy(text, done) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    done();
+  } catch(e) {
+    document.getElementById("copyMsg").textContent = "복사에 실패했어요. 주소창의 링크를 직접 복사해 주세요.";
+  }
 }
 
 function go(name) {
@@ -924,12 +1348,36 @@ function tick() {
   document.getElementById("sbTime").textContent = `${hh}:${mm}`;
   document.getElementById("heroTime").textContent = `${hh}:${mm}`;
   document.getElementById("lockTime").textContent = `${hh}:${mm}`;
+  const days = ["일","월","화","수","목","금","토"];
+  const dateTxt = `${d.getMonth()+1}월 ${d.getDate()}일 ${days[d.getDay()]}요일`;
+  document.getElementById("lockDate").textContent = dateTxt;
+  document.getElementById("heroDate").textContent = dateTxt;
 }
 
-load();
-renderAll();
-tick();
-setInterval(tick, 10000);
+function init() {
+  guestMode = isGuestUrl();
+  if (guestMode) {
+    store = null;
+    state = guestStateFromQuery();
+  } else {
+    store = loadStore(true);
+    if (!store.activeId || !store.profiles[store.activeId]) {
+      const id = newId();
+      const s = normalizeState(defaultState());
+      s.id = id;
+      store = { activeId: id, profiles: { [id]: s } };
+      saveStoreObject(store);
+    }
+    state = normalizeState(store.profiles[store.activeId]);
+    state.id = store.activeId;
+  }
+  renderAll();
+  tick();
+  setInterval(tick, 10000);
+  if (migratedFromV1) setTimeout(() => showToast("💾 기존에 꾸민 폰을 첫 번째 슬롯으로 불러왔어요."), 400);
+}
+
+init();
 </script>
 </body>
 </html>
