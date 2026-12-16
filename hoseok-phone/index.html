@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>정호석의 iPhone · 연희대학교</title>
+<style>
+  :root {
+    --ink: #1f1b2e;
+    --muted: #6c6684;
+    --accent: #7c5cff;
+    --pink: #f48fb1;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2d2248 0%, #4b3869 50%, #26223b 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; color: var(--ink);
+  }
+  .phone {
+    width: 100%; max-width: 390px; height: 780px;
+    background: #14121d; border-radius: 46px; padding: 11px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.45), inset 0 0 0 2px #3b3554;
+    position: relative;
+  }
+  .screen {
+    width: 100%; height: 100%; border-radius: 36px; overflow: hidden;
+    position: relative; display: flex; flex-direction: column;
+    background: linear-gradient(165deg, #f3e8ff 0%, #fde6f2 50%, #e8f3ff 100%);
+  }
+  .status {
+    height: 42px; padding: 10px 22px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; font-weight: 700; z-index: 30; flex-shrink: 0;
+  }
+  .island {
+    width: 112px; height: 26px; background: #111; border-radius: 16px;
+    position: absolute; left: 50%; top: 10px; transform: translateX(-50%);
+    display: flex; align-items: center; justify-content: center;
+    color: #e9d5ff; font-size: 10px; font-weight: 700; letter-spacing: .3px;
+  }
+  /* Lock Screen */
+  .lock {
+    position: absolute; inset: 0; z-index: 40;
+    background: linear-gradient(180deg, rgba(20,16,32,0.45) 0%, rgba(20,16,32,0.18) 45%, rgba(20,16,32,0.65) 100%), url("lock.jpg") center/cover no-repeat;
+    color: #fff; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 58px 20px 26px; text-align: center;
+    transition: transform .45s cubic-bezier(.22,1,.36,1), opacity .35s;
+  }
+  .lock.unlocked { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+  .pin-overlay {
+    position: absolute; inset: 0; z-index: 45;
+    background: rgba(24, 18, 40, 0.78); backdrop-filter: blur(22px);
+    color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .pin-overlay.show { display: flex; }
+  .pin-dots { display: flex; gap: 14px; margin: 16px 0 24px; }
+  .pin-dot { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid #fff; }
+  .pin-dot.fill { background: #fff; }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 68px); gap: 12px 18px; }
+  .pin-key {
+    width: 68px; height: 68px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.14);
+    color: #fff; font-size: 24px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pin-key:active { background: rgba(255,255,255,0.35); }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  .shake { animation: shake .28s ease; }
+  .lock-time { font-size: 62px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+  .lock-date { font-size: 14px; opacity: .9; margin-bottom: 6px; font-weight: 600; }
+  .noti {
+    background: rgba(255,255,255,0.18); backdrop-filter: blur(16px);
+    border-radius: 18px; padding: 12px 14px; text-align: left;
+    margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.22);
+  }
+  .noti-top { display: flex; justify-content: space-between; font-size: 11px; opacity: .85; margin-bottom: 3px; }
+  .noti-txt { font-size: 12.5px; line-height: 1.4; }
+  .unlock-btn {
+    background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.35);
+    color: #fff; padding: 12px 20px; border-radius: 999px; font-size: 13px;
+    font-weight: 700; cursor: pointer; backdrop-filter: blur(10px);
+  }
+
+  .view { flex: 1; overflow-y: auto; padding: 10px 16px 84px; display: none; }
+  .view.active { display: block; }
+  .view::-webkit-scrollbar { display: none; }
+
+  .card {
+    background: rgba(255,255,255,0.88); backdrop-filter: blur(12px);
+    border-radius: 20px; padding: 14px; margin-bottom: 10px;
+    border: 1px solid rgba(255,255,255,0.95);
+    box-shadow: 0 8px 20px rgba(70,40,120,0.08);
+  }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 10px; margin-top: 10px; }
+  .app { border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; font-family: inherit; }
+  .icon {
+    width: 56px; height: 56px; border-radius: 16px; display: flex;
+    align-items: center; justify-content: center; font-size: 25px;
+    box-shadow: 0 8px 16px rgba(60,35,110,0.14);
+  }
+  .app span { font-size: 11px; font-weight: 700; color: #2b2440; }
+
+  .sec { font-size: 16px; font-weight: 800; margin: 4px 0 10px; display: flex; justify-content: space-between; align-items: center; }
+  .pill { font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #efe8ff; color: #5f3dc4; }
+
+  /* Student ID */
+  .id-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f5ebff 60%, #fde8f3 100%);
+    border-radius: 22px; padding: 16px; border: 1.5px solid #fff;
+    box-shadow: 0 12px 26px rgba(90,50,140,0.15); margin-bottom: 12px;
+  }
+  .bars { display: flex; gap: 2px; height: 28px; align-items: stretch; }
+  .bar { background: #221c35; border-radius: 1px; }
+  .gate-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; margin-top: 8px; }
+  .gate-btn {
+    border: 1px solid #e3d7fa; background: #fff; border-radius: 12px;
+    padding: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .toast {
+    margin-top: 8px; padding: 9px 11px; border-radius: 12px;
+    background: #e6faf5; color: #0c6b58; font-size: 11.5px; font-weight: 700; display: none;
+  }
+
+  /* Chat */
+  .chat-item { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #f2ecfa; cursor: pointer; }
+  .chat-item:last-child { border-bottom: none; }
+  .av {
+    width: 42px; height: 42px; border-radius: 14px;
+    background: linear-gradient(135deg,#d8b4fe,#fbcfe8);
+    display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0;
+  }
+  .bubble-me {
+    background: #7c5cff; color: #fff; padding: 9px 12px; border-radius: 16px 16px 4px 16px;
+    font-size: 12.5px; max-width: 78%; align-self: flex-end; margin-bottom: 6px; line-height: 1.4;
+  }
+  .bubble-other {
+    background: #fff; color: var(--ink); padding: 9px 12px; border-radius: 16px 16px 16px 4px;
+    font-size: 12.5px; max-width: 78%; align-self: flex-start; margin-bottom: 6px; line-height: 1.4;
+    border: 1px solid #efe9fa;
+  }
+
+  /* Dock */
+  .dock {
+    position: absolute; bottom: 12px; left: 14px; right: 14px; height: 58px;
+    background: rgba(255,255,255,0.85); backdrop-filter: blur(16px);
+    border-radius: 22px; display: flex; justify-content: space-around; align-items: center;
+    box-shadow: 0 10px 24px rgba(50,30,90,0.14); z-index: 25;
+  }
+  .db { border: none; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 19px; color: var(--muted); cursor: pointer; font-family: inherit; }
+  .db span { font-size: 10px; font-weight: 700; }
+  .db.active { color: #6741d9; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="screen">
+    <div class="status">
+      <span id="t1">12:55</span>
+      <div class="island">💜 HOSEOK · 연희대</div>
+      <span>5G · 92%</span>
+    </div>
+
+    <!-- LOCK SCREEN -->
+    <div class="lock" id="lock">
+      <div>
+        <div class="lock-date">12월 16일 수요일</div>
+        <div class="lock-time" id="t2">12:55</div>
+        <div style="font-size:12px;opacity:.85;margin-top:6px;">연희대학교 실무과 24학번 · 정호석</div>
+      </div>
+
+      <div>
+        <div class="noti">
+          <div class="noti-top"><span>💬 카카오톡 · 댄스부 단톡방</span><span>방금 전</span></div>
+          <div class="noti-txt">호석 선배 오늘 6시 연습실 오시죠?! 신입 부원들 다 기다리고 있어요 💃</div>
+        </div>
+        <div class="noti">
+          <div class="noti-top"><span>🪪 연희대 스마트 캠퍼스</span><span>14분 전</span></div>
+          <div class="noti-txt">실무과 안무실(B102) 인식키 출입이 인증되었습니다.</div>
+        </div>
+      </div>
+
+      <button class="unlock-btn" onclick="openPin()">🔒 암호 입력해서 잠금 해제</button>
+    </div>
+
+    <!-- PIN KEYPAD (0218) -->
+    <div class="pin-overlay" id="pinOverlay">
+      <div style="font-size:15px;font-weight:700;">암호 입력</div>
+      <div style="font-size:11.5px;opacity:.75;margin-top:4px;" id="pinHint">정호석의 iPhone</div>
+      <div class="pin-dots" id="pinDots">
+        <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+      </div>
+      <div class="pin-pad">
+        <button class="pin-key" onclick="pressPin('1')">1</button>
+        <button class="pin-key" onclick="pressPin('2')">2</button>
+        <button class="pin-key" onclick="pressPin('3')">3</button>
+        <button class="pin-key" onclick="pressPin('4')">4</button>
+        <button class="pin-key" onclick="pressPin('5')">5</button>
+        <button class="pin-key" onclick="pressPin('6')">6</button>
+        <button class="pin-key" onclick="pressPin('7')">7</button>
+        <button class="pin-key" onclick="pressPin('8')">8</button>
+        <button class="pin-key" onclick="pressPin('9')">9</button>
+        <button class="pin-key" style="font-size:13px;background:none;border:none;" onclick="closePin()">취소</button>
+        <button class="pin-key" onclick="pressPin('0')">0</button>
+        <button class="pin-key" style="font-size:16px;background:none;border:none;" onclick="delPin()">⌫</button>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div id="v-home" class="view active">
+      <div class="card" style="background:linear-gradient(135deg,#7c5cff,#d980fa);color:#fff;">
+        <div style="font-size:11px;opacity:.9;font-weight:700;">💜 YEONHEE UNIV · 24학번</div>
+        <div style="font-size:20px;font-weight:800;margin:2px 0;">정호석 (J-HOPE)</div>
+        <div style="font-size:12px;opacity:.95;">💃 실용무용과 3학년 · 댄스부 에이스</div>
+      </div>
+
+      <div class="card" onclick="go('music')" style="cursor:pointer;display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#a78bfa,#f472b6);display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;">🎵</div>
+        <div style="flex:1;">
+          <div style="font-size:11px;color:var(--muted);font-weight:700;">연습실 재생 중</div>
+          <div style="font-size:13.5px;font-weight:800;">NEURON (with 개코, 윤미래)</div>
+        </div>
+        <span class="pill">▶ 재생</span>
+      </div>
+
+      <div class="grid">
+        <button class="app" onclick="go('id')"><div class="icon" style="background:linear-gradient(135deg,#d0bfff,#f3d9fa);">🪪</div><span>학생증</span></button>
+        <button class="app" onclick="go('talk')"><div class="icon" style="background:linear-gradient(135deg,#ffe066,#ffd43b);">💬</div><span>카톡</span></button>
+        <button class="app" onclick="go('memo')"><div class="icon" style="background:linear-gradient(135deg,#fff3bf,#ffe8cc);">📝</div><span>메모</span></button>
+        <button class="app" onclick="go('music')"><div class="icon" style="background:linear-gradient(135deg,#ffc9de,#e5dbff);">🎵</div><span>플리</span></button>
+        <button class="app" onclick="go('time')"><div class="icon" style="background:linear-gradient(135deg,#c3fae8,#d0ebff);">📅</div><span>시간표</span></button>
+        <button class="app" onclick="document.getElementById('lock').classList.remove('unlocked')"><div class="icon" style="background:linear-gradient(135deg,#e9ecef,#dee2e6);">🔒</div><span>잠금</span></button>
+      </div>
+    </div>
+
+    <!-- STUDENT ID -->
+    <div id="v-id" class="view">
+      <div class="sec"><span>🪪 모바일 학생증</span><span class="pill">NFC 인식키</span></div>
+      <div class="id-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #e2d6f8;padding-bottom:8px;margin-bottom:10px;">
+          <b style="font-size:12.5px;color:#5f3dc4;">YEONHEE UNIVERSITY</b>
+          <span style="font-size:10px;font-weight:800;color:#0e7c66;background:#e6faf5;padding:3px 8px;border-radius:999px;">● 인식키 활성</span>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div style="width:74px;height:92px;border-radius:14px;background:linear-gradient(135deg,#d8b4fe,#fbcfe8);overflow:hidden;border:2px solid #fff;flex-shrink:0;"><img src="lock.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;" /></div>
+          <div>
+            <div style="font-size:18px;font-weight:800;margin-bottom:4px;">정호석</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.55;">
+              <div><b>학번</b> 202410218</div>
+              <div><b>학과</b> 💃 실무과 (3학년)</div>
+              <div><b>동아리</b> 💃 댄스부</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px;background:#fff;border-radius:12px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;">
+          <div class="bars" id="bars"></div>
+          <div style="text-align:right;font-family:monospace;font-size:11px;font-weight:800;">YH-24-0218</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:13px;font-weight:800;margin-bottom:4px;">📡 인식키 태그하기</div>
+        <div class="gate-grid">
+          <button class="gate-btn" onclick="tag('💃 실무과 안무실')">💃 실무과 안무실</button>
+          <button class="gate-btn" onclick="tag('✨ 댄스부 연습실')">✨ 댄스부 연습실</button>
+          <button class="gate-btn" onclick="tag('📚 중앙도서관')">📚 중앙도서관</button>
+          <button class="gate-btn" onclick="tag('☕ 학생회관 카페')">☕ 학생회관</button>
+        </div>
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+
+    <!-- TALK -->
+    <div id="v-talk" class="view">
+      <div class="sec"><span>💬 호석이의 카톡</span></div>
+      <div class="card" id="chatList">
+        <div class="chat-item" onclick="openRoom('dance')">
+          <div class="av">💃</div>
+          <div style="flex:1;"><div style="font-weight:800;font-size:13.5px;">연희대 댄스부 단톡</div><div style="font-size:12px;color:var(--muted);">오늘 6시 안무실 집합 맞죠?</div></div>
+          <span class="pill">3</span>
+        </div>
+        <div class="chat-item" onclick="openRoom('jimin')">
+          <div class="av">🐥</div>
+          <div style="flex:1;"><div style="font-weight:800;font-size:13.5px;">박지민 (실무과 동기)</div><div style="font-size:12px;color:var(--muted);">형 연습 끝나고 학식 ㄱㄱ?</div></div>
+        </div>
+        <div class="chat-item" onclick="openRoom('jungkook')">
+          <div class="av">🐰</div>
+          <div style="flex:1;"><div style="font-weight:800;font-size:13.5px;">전정국 (실음과 후배)</div><div style="font-size:12px;color:var(--muted);">선배님 아까 보컬실 앞 지나가셨죠!</div></div>
+        </div>
+      </div>
+
+      <div class="card" id="chatRoom" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <b id="roomTitle" style="font-size:14px;"></b>
+          <button onclick="closeRoom()" style="border:none;background:#f1ecfa;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;">목록</button>
+        </div>
+        <div id="roomMsgs" style="display:flex;flex-direction:column;min-height:220px;"></div>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <input id="msgIn" placeholder="호석이로 답장하기..." style="flex:1;padding:8px 10px;border-radius:12px;border:1px solid #dfd7f3;font-size:12.5px;" />
+          <button onclick="sendMsg()" style="border:none;background:#7c5cff;color:#fff;border-radius:12px;padding:0 12px;font-weight:700;cursor:pointer;">전송</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEMO -->
+    <div id="v-memo" class="view">
+      <div class="sec"><span>📝 호석의 비밀 메모</span></div>
+      <div class="card">
+        <div style="font-weight:800;font-size:13.5px;margin-bottom:4px;">💃 이번 축제 댄스부 인트로 동선</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.55;">1절 브릿지 조명 끄고 스포트라이트 1번<br/>신입생 2명 센터 맞춰주기 (너무 긴장 안 하게!)</div>
+      </div>
+      <div class="card">
+        <div style="font-weight:800;font-size:13.5px;margin-bottom:4px;">🔑 연습실 & 사물함</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.55;">실무과 안무실 B102: 학생증 태그<br/>개인 사물함 비번: 0218*</div>
+      </div>
+      <div class="card">
+        <div style="font-weight:800;font-size:13.5px;margin-bottom:4px;">☕ 공강 때 자주 가는 카페</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.55;">후문 라벤더 라떼 맛집 (아이스 아메리카노 샷추가도 굿)</div>
+      </div>
+    </div>
+
+    <!-- MUSIC -->
+    <div id="v-music" class="view">
+      <div class="sec"><span>🎵 연습실 플레이리스트</span></div>
+      <div class="card"><b>1. NEURON</b><div style="font-size:11.5px;color:var(--muted);">j-hope · 댄스부 오프닝 후보</div></div>
+      <div class="card"><b>2. Chicken Noodle Soup</b><div style="font-size:11.5px;color:var(--muted);">j-hope · 프리스타일 워밍업</div></div>
+      <div class="card"><b>3. ON THE STREET</b><div style="font-size:11.5px;color:var(--muted);">j-hope · 퇴근길 힐링곡</div></div>
+    </div>
+
+    <!-- TIMETABLE -->
+    <div id="v-time" class="view">
+      <div class="sec"><span>📅 호석의 수강 시간표</span></div>
+      <div class="card"><span class="pill">전공</span> <b>스트릿·코레오그래피 실습</b><div style="font-size:11.5px;color:var(--muted);margin-top:3px;">월·수 10:30 · 실무과 안무실</div></div>
+      <div class="card"><span class="pill">교양</span> <b>📸 캠퍼스 사진과 감성</b><div style="font-size:11.5px;color:var(--muted);margin-top:3px;">화 13:00 · 인문관 204</div></div>
+      <div class="card"><span class="pill">교양</span> <b>🧠 연애와 심리학</b><div style="font-size:11.5px;color:var(--muted);margin-top:3px;">목 15:00 · 대강당</div></div>
+      <div class="card"><span class="pill">동아리</span> <b>💃 댄스부 정기 연습</b><div style="font-size:11.5px;color:var(--muted);margin-top:3px;">금 18:00 · 동아리관 B1</div></div>
+    </div>
+
+    <div class="dock">
+      <button class="db active" id="d-home" onclick="go('home')">🏠<span>홈</span></button>
+      <button class="db" id="d-id" onclick="go('id')">🪪<span>학생증</span></button>
+      <button class="db" id="d-talk" onclick="go('talk')">💬<span>카톡</span></button>
+      <button class="db" id="d-memo" onclick="go('memo')">📝<span>메모</span></button>
+      <button class="db" id="d-time" onclick="go('time')">📅<span>시간표</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+let pin = "";
+function openPin() { pin = ""; renderPin(); document.getElementById("pinOverlay").classList.add("show"); }
+function closePin() { document.getElementById("pinOverlay").classList.remove("show"); }
+function renderPin() {
+  document.querySelectorAll("#pinDots .pin-dot").forEach((d, i) => d.classList.toggle("fill", i < pin.length));
+}
+function delPin() { pin = pin.slice(0, -1); renderPin(); }
+function pressPin(n) {
+  if (pin.length >= 4) return;
+  pin += n; renderPin();
+  if (pin.length === 4) {
+    if (pin === "0218") {
+      setTimeout(() => {
+        document.getElementById("pinOverlay").classList.remove("show");
+        document.getElementById("lock").classList.add("unlocked");
+      }, 150);
+    } else {
+      const dots = document.getElementById("pinDots");
+      dots.classList.add("shake");
+      document.getElementById("pinHint").textContent = "암호가 맞지 않아요 (힌트: 생일 4자리)";
+      setTimeout(() => { dots.classList.remove("shake"); pin = ""; renderPin(); }, 400);
+    }
+  }
+}
+
+const rooms = {
+  dance: { title: "💃 연희대 댄스부 단톡", msgs: [
+    { me: false, txt: "호석 선배 오늘 6시 안무실 집합 맞죠?!" },
+    { me: true, txt: "응응! 다들 물 챙겨서 10분 전까지 와~" }
+  ]},
+  jimin: { title: "🐥 박지민 (실무과 동기)", msgs: [
+    { me: false, txt: "형 연습 끝나고 학식 ㄱㄱ?" },
+    { me: true, txt: "좋지 오늘 돈가스 나온대!" }
+  ]},
+  jungkook: { title: "🐰 전정국 (실음과 후배)", msgs: [
+    { me: false, txt: "선배님 아까 보컬실 앞 지나가셨죠!" },
+    { me: true, txt: "어어 맞앜ㅋㅋ 연습 열심히 하더라 파이팅!" }
+  ]}
+};
+let curRoom = null;
+
+function openRoom(k) {
+  curRoom = k;
+  document.getElementById("chatList").style.display = "none";
+  document.getElementById("chatRoom").style.display = "block";
+  document.getElementById("roomTitle").textContent = rooms[k].title;
+  renderRoom();
+}
+function closeRoom() {
+  document.getElementById("chatRoom").style.display = "none";
+  document.getElementById("chatList").style.display = "block";
+}
+function renderRoom() {
+  document.getElementById("roomMsgs").innerHTML = rooms[curRoom].msgs.map(m =>
+    `<div class="${m.me?'bubble-me':'bubble-other'}">${m.txt}</div>`
+  ).join("");
+}
+function sendMsg() {
+  const inp = document.getElementById("msgIn");
+  const t = inp.value.trim();
+  if (!t || !curRoom) return;
+  rooms[curRoom].msgs.push({ me: true, txt: t });
+  inp.value = "";
+  renderRoom();
+}
+function tag(place) {
+  const now = new Date();
+  const s = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+  const t = document.getElementById("toast");
+  t.style.display = "block";
+  t.textContent = `🔊 삐빅! [정호석 · 실무과] ${place} 인증 완료 (${s})`;
+}
+function go(v) {
+  document.querySelectorAll(".view").forEach(x => x.classList.remove("active"));
+  document.getElementById("v-"+v).classList.add("active");
+  document.querySelectorAll(".db").forEach(x => x.classList.remove("active"));
+  const db = document.getElementById("d-"+v);
+  if (db) db.classList.add("active");
+}
+const bars = document.getElementById("bars");
+for (let i = 0; i < 26; i++) {
+  const d = document.createElement("div");
+  d.className = "bar";
+  d.style.width = ((i * 7 + 3) % 3 + 1) + "px";
+  bars.appendChild(d);
+}
+function tick() {
+  const d = new Date();
+  const s = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  document.getElementById("t1").textContent = s;
+  document.getElementById("t2").textContent = s;
+}
+tick(); setInterval(tick, 10000);
+</script>
+</body>
+</html>
