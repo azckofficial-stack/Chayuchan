@@ -143,7 +143,7 @@
   .bio-pad {
     width: 78px; height: 78px; border-radius: 14px; border: 1.5px dashed var(--accent);
     background: rgba(var(--accent-rgb), 0.06); display: flex; flex-direction: column; align-items: center; justify-content: center;
-    cursor: pointer; flex-shrink: 0; font-size: 26px; transition: all 0.2s;
+    cursor: pointer; flex-shrink: 0; font-size: 24px; line-height: 1; gap: 3px; transition: all 0.2s;
   }
   .bio-pad.ok { border-style: solid; border-color: var(--green); background: rgba(16,185,129,0.16); }
   .bio-info { flex: 1; font-size: 11.5px; line-height: 1.55; color: #cbd5e1; min-width: 0; word-break: break-word; }
@@ -927,7 +927,7 @@ function csiBody() {
   }
   return pHead("csi", "🧬 CSI 생체 · 지문 정밀 조회", "DATABASE v4.3") + `
     <div class="bio-box">
-      <div class="bio-pad ${b.status === "ok" ? "ok" : ""}" id="bioPad" onclick="runBio()">🖐️<span style="font-size:9px;margin-top:3px;color:var(--accent);">TAP SCAN</span></div>
+      <div class="bio-pad ${b.status === "ok" ? "ok" : ""}" id="bioPad" onclick="runBio()">🖐️<span style="font-size:8.5px;color:var(--accent);letter-spacing:0.3px;line-height:1;">TAP SCAN</span></div>
       <div class="bio-info" id="bioInfo">${info}</div>
     </div>
     <div class="hint">등록 인물 ${getDB().length}명 · 지문 템플릿 ${(12480 + getDB().length).toLocaleString()}건 대조</div>
