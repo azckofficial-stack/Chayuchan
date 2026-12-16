@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>연희대학교 캠퍼스 폰 · 모바일 학생증</title>
+<style>
+  :root {
+    --bg: #f4eef8;
+    --pink: #f8b4d9;
+    --lav: #c7b8ff;
+    --mint: #b8f2e6;
+    --ink: #22223b;
+    --muted: #6c6f85;
+    --card: rgba(255,255,255,0.88);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fde2f3 0%, #e8e6ff 50%, #dff7f3 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .phone {
+    width: 100%;
+    max-width: 390px;
+    height: 780px;
+    background: #14141f;
+    border-radius: 46px;
+    padding: 11px;
+    box-shadow: 0 28px 60px rgba(45, 35, 80, 0.25), inset 0 0 0 2px #36364f;
+    position: relative;
+  }
+  .screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 36px;
+    background: linear-gradient(165deg, #fff4fa 0%, #efeaff 48%, #e6faf6 100%);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .status-bar {
+    height: 42px;
+    padding: 10px 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 20;
+    flex-shrink: 0;
+  }
+  .island {
+    width: 108px;
+    height: 26px;
+    background: #111;
+    border-radius: 16px;
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .view {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 16px 86px;
+    display: none;
+  }
+  .view.active { display: block; }
+  .view::-webkit-scrollbar { display: none; }
+
+  /* Lock / Home Header */
+  .hero-clock {
+    text-align: center;
+    margin: 6px 0 14px;
+  }
+  .hero-date { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .hero-time { font-size: 46px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.05; color: #2b244d; }
+
+  .widget-card {
+    background: var(--card);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 22px rgba(72, 52, 120, 0.08);
+    border: 1px solid rgba(255,255,255,0.85);
+    margin-bottom: 12px;
+  }
+  .mini-id-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffd6e8, #d8ccff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid #fff;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #f0e8ff;
+    color: #5b43b8;
+  }
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px 10px;
+    margin-top: 14px;
+  }
+  .app-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+    font-family: inherit;
+  }
+  .app-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 8px 16px rgba(60, 40, 100, 0.12);
+    transition: transform .15s;
+  }
+  .app-btn:active .app-icon { transform: scale(0.92); }
+  .app-label { font-size: 11px; font-weight: 600; color: #333; }
+
+  /* Student ID Card */
+  .id-wrap { perspective: 1000px; margin-bottom: 14px; }
+  .id-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f9f2ff 55%, #eef9ff 100%);
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: 0 14px 32px rgba(78, 56, 130, 0.16);
+    border: 1.5px solid rgba(255,255,255,0.95);
+    position: relative;
+    overflow: hidden;
+  }
+  .id-card::before {
+    content: "";
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(248,180,217,0.35), transparent 70%);
+  }
+  .id-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed #e2d9f3;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .univ-title { font-size: 13px; font-weight: 800; color: #4c3b8f; letter-spacing: 0.4px; }
+  .nfc-pill {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #e6faf5;
+    color: #0e7c66;
+  }
+  .id-body { display: flex; gap: 14px; align-items: center; }
+  .id-photo {
+    width: 78px; height: 96px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffe1ef, #e4dcff);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    overflow: hidden;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    flex-shrink: 0;
+  }
+  .id-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .id-info h3 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+  .id-meta { font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .barcode-box {
+    margin-top: 14px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #eee6fa;
+  }
+  .bars {
+    display: flex;
+    gap: 2px;
+    height: 30px;
+    align-items: stretch;
+  }
+  .bar { background: #22223b; border-radius: 1px; }
+
+  .gate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .gate-btn {
+    border: 1px solid #e5dcf7;
+    background: #fff;
+    border-radius: 14px;
+    padding: 10px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: center;
+    transition: all .15s;
+  }
+  .gate-btn:active { transform: scale(0.96); background: #f3ecff; }
+  .scan-toast {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #e6faf5;
+    color: #0b6b57;
+    font-size: 12px;
+    font-weight: 700;
+    display: none;
+    animation: pop .25s ease;
+  }
+  @keyframes pop { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  /* Forms & Inputs */
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 12px;
+    border: 1px solid #dfd7f3;
+    background: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid #dfd7f3;
+    background: #fff;
+    cursor: pointer;
+  }
+  .chip.on {
+    background: #6c5ce7;
+    color: #fff;
+    border-color: #6c5ce7;
+  }
+  .primary-btn {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #8b74ff, #f294c8);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .sub-btn {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #d8cef2;
+    border-radius: 12px;
+    background: #fff;
+    color: #5b43b8;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  /* Post / Timetable */
+  .post {
+    background: #fff;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 8px;
+    border: 1px solid #f0eafb;
+  }
+  .post-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .post-body { font-size: 13px; line-height: 1.45; }
+
+  /* Bottom Dock */
+  .dock {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    right: 14px;
+    height: 60px;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(16px);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    box-shadow: 0 10px 24px rgba(50,35,90,0.14);
+    border: 1px solid rgba(255,255,255,0.9);
+    z-index: 30;
+  }
+  .dock-btn {
+    border: none;
+    background: none;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    color: var(--muted);
+    font-family: inherit;
+  }
+  .dock-btn span { font-size: 10px; font-weight: 700; }
+  .dock-btn.active { color: #5b43b8; }
+
+  .sec-title { font-size: 16px; font-weight: 800; margin: 4px 0 10px; display: flex; align-items: center; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="screen">
+    <div class="status-bar">
+      <span id="sbTime">12:50</span>
+      <div class="island">YEONHEE UNIV</div>
+      <span>5G · 94%</span>
+    </div>
+
+    <!-- HOME VIEW -->
+    <div id="v-home" class="view active">
+      <div class="hero-clock">
+        <div class="hero-date" id="heroDate">12월 16일 수요일</div>
+        <div class="hero-time" id="heroTime">12:50</div>
+      </div>
+
+      <div class="widget-card" onclick="go('id')" style="cursor:pointer;">
+        <div class="mini-id-row">
+          <div class="avatar" id="homeAvatar">🎓</div>
+          <div style="flex:1;">
+            <div style="font-size:15px; font-weight:800;" id="homeName">윤서아</div>
+            <div style="font-size:12px; color:var(--muted);" id="homeDept">실음과 · 1학년 · 202611042</div>
+            <div style="margin-top:4px;"><span class="badge" id="homeClub">💃 댄스부</span></div>
+          </div>
+          <div style="font-size:18px;">🪪</div>
+        </div>
+      </div>
+
+      <div class="widget-card" style="padding:11px 14px;">
+        <div style="font-size:11px; font-weight:800; color:#5b43b8; margin-bottom:4px;">📢 오늘의 연희대 학사공지</div>
+        <div style="font-size:12px; line-height:1.45;">동아리 신입 모집 & 중앙광장 버스킹 신청 중! 학생증 인식키로 도서관 24시간 출입 가능해요.</div>
+      </div>
+
+      <div class="app-grid">
+        <button class="app-btn" onclick="go('id')">
+          <div class="app-icon" style="background:linear-gradient(135deg,#c9b8ff,#f8b4d9);">🪪</div>
+          <span class="app-label">학생증</span>
+        </button>
+        <button class="app-btn" onclick="go('eta')">
+          <div class="app-icon" style="background:linear-gradient(135deg,#ffd6d6,#ffb3c6);">📱</div>
+          <span class="app-label">연희 에타</span>
+        </button>
+        <button class="app-btn" onclick="go('time')">
+          <div class="app-icon" style="background:linear-gradient(135deg,#b8f2e6,#a8e0ff);">📅</div>
+          <span class="app-label">시간표</span>
+        </button>
+        <button class="app-btn" onclick="go('edit')">
+          <div class="app-icon" style="background:linear-gradient(135deg,#fff0c2,#ffd1b3);">⚙️</div>
+          <span class="app-label">내 정보</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STUDENT ID (인식키) VIEW -->
+    <div id="v-id" class="view">
+      <div class="sec-title">
+        <span>🪪 모바일 학생증</span>
+        <button onclick="go('edit')" style="border:none;background:#efeaff;color:#5b43b8;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;">수정</button>
+      </div>
+
+      <div class="id-wrap">
+        <div class="id-card">
+          <div class="id-top">
+            <span class="univ-title">YEONHEE UNIVERSITY</span>
+            <span class="nfc-pill">● NFC 인식키 활성</span>
+          </div>
+          <div class="id-body">
+            <div class="id-photo" id="idPhoto">🎓</div>
+            <div class="id-info">
+              <h3 id="idName">윤서아</h3>
+              <div class="id-meta">
+                <div><b>학번</b> <span id="idNum">202611042</span></div>
+                <div><b>학과</b> <span id="idMajor">🎵 실음과</span> (<span id="idGrade">1학년</span>)</div>
+                <div><b>동아리</b> <span id="idClub">💃 댄스부</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="barcode-box">
+            <div class="bars" id="bars"></div>
+            <div style="text-align:right;">
+              <div style="font-size:10px;color:var(--muted);font-weight:700;">ACCESS KEY</div>
+              <div style="font-size:12px;font-weight:800;font-family:monospace;" id="idKey">YH-2026-1042</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget-card">
+        <div style="font-size:13px;font-weight:800;margin-bottom:4px;">📡 인식키 태그하기 (출입 인증)</div>
+        <div style="font-size:11px;color:var(--muted);">찍을 장소를 누르면 학생증 인식키가 바로 인증돼요!</div>
+        <div class="gate-grid">
+          <button class="gate-btn" onclick="scanGate('📚 중앙도서관 게이트')">📚 중앙도서관</button>
+          <button class="gate-btn" onclick="scanGate('🏫 소속 학과 과방')">🏫 과방·실습실</button>
+          <button class="gate-btn" onclick="scanGate('✨ 동아리방 출입문')">✨ 동아리방</button>
+          <button class="gate-btn" onclick="scanGate('🚌 연희대 셔틀버스')">🚌 교내 셔틀</button>
+        </div>
+        <div id="scanToast" class="scan-toast"></div>
+      </div>
+
+      <div class="widget-card">
+        <div style="font-size:12px;font-weight:800;margin-bottom:6px;">🕒 최근 출입 기록</div>
+        <div id="scanLog" style="font-size:11px;color:var(--muted);line-height:1.6;">아직 태그 기록이 없어요. 위 버튼을 눌러 찍어 보세요!</div>
+      </div>
+    </div>
+
+    <!-- ETA VIEW -->
+    <div id="v-eta" class="view">
+      <div class="sec-title"><span>📱 연희 에브리타임</span></div>
+      <div class="widget-card">
+        <div class="field" style="margin-bottom:6px;">
+          <textarea id="etaInput" rows="2" placeholder="익명 에타에 캠퍼스 소식이나 썰을 남겨 보세요..."></textarea>
+        </div>
+        <button class="primary-btn" onclick="addEta()" style="margin-top:0;">익명 글 올리기</button>
+      </div>
+      <div id="etaList"></div>
+    </div>
+
+    <!-- TIMETABLE VIEW -->
+    <div id="v-time" class="view">
+      <div class="sec-title"><span>📅 내 수강 시간표</span></div>
+      <div id="timeList"></div>
+    </div>
+
+    <!-- EDIT / SHARE VIEW -->
+    <div id="v-edit" class="view">
+      <div class="sec-title"><span>⚙️ 내 학생 정보 & 폰 공유</span></div>
+      <div class="widget-card">
+        <div class="field"><label>이름</label><input id="fName" placeholder="예: 윤서아" /></div>
+        <div class="field"><label>학번</label><input id="fNum" placeholder="예: 202611042" /></div>
+        <div class="field">
+          <label>학년</label>
+          <select id="fGrade">
+            <option>1학년</option><option>2학년</option><option>3학년</option><option>4학년</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>소속 학과 (8개)</label>
+          <select id="fMajor">
+            <option>🎵 실음과</option><option>💃 실무과</option><option>🌟 K-POP과</option>
+            <option>🎨 일러스트과</option><option>🎬 크리에이터과</option><option>💄 뷰티메이크업과</option>
+            <option>🥐 제빵과</option><option>🏨 호텔리어과</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>수강 교양 (여러 개 클릭)</label>
+          <div class="chip-wrap" id="genChips"></div>
+        </div>
+        <div class="field">
+          <label>가입 동아리</label>
+          <div class="chip-wrap" id="clubChips"></div>
+        </div>
+        <div class="field">
+          <label>학생증 증명사진 (선택)</label>
+          <input type="file" accept="image/*" onchange="onPhoto(event)" />
+        </div>
+        <button class="primary-btn" onclick="saveProfile()">저장하고 학생증 적용하기</button>
+        <button class="sub-btn" onclick="copyShare()">🔗 내 폰·학생증 공유 링크 복사</button>
+        <div id="copyMsg" style="font-size:11px;color:#0e7c66;font-weight:700;margin-top:6px;text-align:center;"></div>
+      </div>
+    </div>
+
+    <!-- DOCK -->
+    <div class="dock">
+      <button class="dock-btn active" id="d-home" onclick="go('home')">🏠<span>홈</span></button>
+      <button class="dock-btn" id="d-id" onclick="go('id')">🪪<span>학생증</span></button>
+      <button class="dock-btn" id="d-eta" onclick="go('eta')">📱<span>에타</span></button>
+      <button class="dock-btn" id="d-time" onclick="go('time')">📅<span>시간표</span></button>
+      <button class="dock-btn" id="d-edit" onclick="go('edit')">⚙️<span>설정</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+const GENS = ["🧠 연애와 심리학","🎞️ 영화와 로맨스","☕ 카페·바리스타 실습","📸 캠퍼스 사진과 감성","🎤 스피치와 자기표현","🍷 와인과 테이블 매너"];
+const CLUBS = ["💃 댄스부","🎸 밴드부","📷 사진·필름부","🎨 드로잉·굿즈부","📻 교내 방송국","🤝 총학생회"];
+
+let state = {
+  name: "윤서아",
+  num: "202611042",
+  grade: "1학년",
+  major: "🎵 실음과",
+  gens: ["🧠 연애와 심리학", "📸 캠퍼스 사진과 감성"],
+  clubs: ["💃 댄스부"],
+  photo: "",
+  logs: [],
+  eta: [
+    { who: "익명1", time: "방금", text: "오늘 중앙광장에서 실음과랑 밴드부 합동 버스킹 한대요!! 다들 구경 ㄱㄱ" },
+    { who: "익명2", time: "12분 전", text: "제빵과 실습실 근처 지나가는데 크루아상 냄새 미쳤다 🥐" },
+    { who: "익명3", time: "34분 전", text: "연애와 심리학 조별과제 팀원 구해요~ 카톡 주세요!" }
+  ]
+};
+
+function load() {
+  try {
+    const saved = localStorage.getItem("yh_univ_phone_v1");
+    if (saved) state = { ...state, ...JSON.parse(saved) };
+    const p = new URLSearchParams(location.search);
+    if (p.get("name")) state.name = p.get("name");
+    if (p.get("num")) state.num = p.get("num");
+    if (p.get("grade")) state.grade = p.get("grade");
+    if (p.get("major")) state.major = p.get("major");
+    if (p.get("gens")) state.gens = p.get("gens").split(",");
+    if (p.get("clubs")) state.clubs = p.get("clubs").split(",");
+  } catch(e){}
+}
+
+function renderAll() {
+  const clubText = state.clubs.length ? state.clubs.join(" · ") : "미가입";
+  document.getElementById("homeName").textContent = state.name;
+  document.getElementById("homeDept").textContent = `${state.major} · ${state.grade} · ${state.num}`;
+  document.getElementById("homeClub").textContent = clubText;
+
+  document.getElementById("idName").textContent = state.name;
+  document.getElementById("idNum").textContent = state.num;
+  document.getElementById("idMajor").textContent = state.major;
+  document.getElementById("idGrade").textContent = state.grade;
+  document.getElementById("idClub").textContent = clubText;
+  document.getElementById("idKey").textContent = `YH-${state.num.slice(-6)}`;
+
+  const avHtml = state.photo ? `<img src="${state.photo}" />` : "🎓";
+  document.getElementById("homeAvatar").innerHTML = avHtml;
+  document.getElementById("idPhoto").innerHTML = avHtml;
+
+  // Barcode
+  const bars = document.getElementById("bars");
+  bars.innerHTML = "";
+  const seed = state.num + state.name;
+  for (let i = 0; i < 28; i++) {
+    const d = document.createElement("div");
+    d.className = "bar";
+    const w = ((seed.charCodeAt(i % seed.length) + i) % 3) + 1;
+    d.style.width = w + "px";
+    bars.appendChild(d);
+  }
+
+  // Logs
+  const logEl = document.getElementById("scanLog");
+  logEl.innerHTML = state.logs.length
+    ? state.logs.slice(0, 5).map(l => `<div>✅ <b>${l.gate}</b> · ${l.time}</div>`).join("")
+    : "아직 태그 기록이 없어요. 위 버튼을 눌러 찍어 보세요!";
+
+  // Eta
+  document.getElementById("etaList").innerHTML = state.eta.map(p => `
+    <div class="post">
+      <div class="post-head"><span>👤 ${p.who}</span><span>${p.time}</span></div>
+      <div class="post-body">${p.text}</div>
+    </div>
+  `).join("");
+
+  // Timetable
+  const items = [
+    { tag: "전공필수", title: `${state.major} 전공 실기 및 워크숍`, time: "월 · 수 10:30" },
+    ...state.gens.map((g, idx) => ({
+      tag: "교양",
+      title: g,
+      time: ["화 13:00", "목 15:00", "금 11:00", "수 14:00", "월 16:00", "화 10:00"][idx % 6]
+    }))
+  ];
+  document.getElementById("timeList").innerHTML = items.map(it => `
+    <div class="post">
+      <div class="post-head"><span class="badge">${it.tag}</span><span>${it.time}</span></div>
+      <div class="post-body" style="font-weight:700;margin-top:4px;">${it.title}</div>
+    </div>
+  `).join("");
+
+  // Form
+  document.getElementById("fName").value = state.name;
+  document.getElementById("fNum").value = state.num;
+  document.getElementById("fGrade").value = state.grade;
+  document.getElementById("fMajor").value = state.major;
+
+  document.getElementById("genChips").innerHTML = GENS.map(g =>
+    `<span class="chip ${state.gens.includes(g)?'on':''}" onclick="toggleArr('gens','${g}')">${g}</span>`
+  ).join("");
+  document.getElementById("clubChips").innerHTML = CLUBS.map(c =>
+    `<span class="chip ${state.clubs.includes(c)?'on':''}" onclick="toggleArr('clubs','${c}')">${c}</span>`
+  ).join("");
+}
+
+function toggleArr(key, val) {
+  const idx = state[key].indexOf(val);
+  if (idx >= 0) state[key].splice(idx, 1);
+  else state[key].push(val);
+  renderAll();
+}
+
+function onPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => { state.photo = r.result; renderAll(); };
+  r.readAsDataURL(file);
+}
+
+function saveProfile() {
+  state.name = document.getElementById("fName").value.trim() || "연희대 학생";
+  state.num = document.getElementById("fNum").value.trim() || "202611042";
+  state.grade = document.getElementById("fGrade").value;
+  state.major = document.getElementById("fMajor").value;
+  localStorage.setItem("yh_univ_phone_v1", JSON.stringify(state));
+  renderAll();
+  go('id');
+}
+
+function scanGate(gate) {
+  const now = new Date();
+  const t = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+  state.logs.unshift({ gate, time: t });
+  localStorage.setItem("yh_univ_phone_v1", JSON.stringify(state));
+  renderAll();
+  const toast = document.getElementById("scanToast");
+  toast.style.display = "block";
+  toast.textContent = `🔊 삐빅! [${state.name} · ${state.major}] ${gate} 인증 완료 (${t})`;
+}
+
+function addEta() {
+  const inp = document.getElementById("etaInput");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  state.eta.unshift({ who: "익명", time: "방금", text: txt });
+  inp.value = "";
+  localStorage.setItem("yh_univ_phone_v1", JSON.stringify(state));
+  renderAll();
+}
+
+function copyShare() {
+  const q = new URLSearchParams({
+    name: state.name,
+    num: state.num,
+    grade: state.grade,
+    major: state.major,
+    gens: state.gens.join(","),
+    clubs: state.clubs.join(",")
+  });
+  const url = `${location.origin}${location.pathname}?${q.toString()}`;
+  navigator.clipboard?.writeText(url);
+  document.getElementById("copyMsg").textContent = "링크가 복사됐어요! 디코에 붙여넣기 하세요.";
+}
+
+function go(name) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("v-" + name).classList.add("active");
+  document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("d-" + name).classList.add("active");
+}
+
+function tick() {
+  const d = new Date();
+  const hh = String(d.getHours()).padStart(2,"0");
+  const mm = String(d.getMinutes()).padStart(2,"0");
+  document.getElementById("sbTime").textContent = `${hh}:${mm}`;
+  document.getElementById("heroTime").textContent = `${hh}:${mm}`;
+}
+
+load();
+renderAll();
+tick();
+setInterval(tick, 10000);
+</script>
+</body>
+</html>
