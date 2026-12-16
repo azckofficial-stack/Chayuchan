@@ -8,20 +8,23 @@
   :root {
     --bg: #04080e;
     --panel: #0a121e;
+    --accent: #38bdf8;
+    --accent-rgb: 56, 189, 248;
     --line: rgba(56, 189, 248, 0.25);
-    --cyan: #38bdf8;
+    --bg-glow: rgba(56, 189, 248, 0.16);
     --green: #10b981;
     --amber: #f59e0b;
     --red: #ef4444;
     --text: #e2e8f0;
     --muted: #64748b;
+    --cyan: var(--accent);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: "JetBrains Mono", "Pretendard", -apple-system, monospace, sans-serif; }
   body {
-    background: radial-gradient(circle at 50% 0%, #0b1b2e, #03060a 75%);
+    background: radial-gradient(circle at 50% 0%, var(--bg-glow), #03060a 75%);
     color: var(--text);
     min-height: 100dvh;
-    padding: 14px 12px 40px;
+    padding: 14px 12px 44px;
     display: flex;
     justify-content: center;
   }
@@ -31,261 +34,1458 @@
   /* HUD Header */
   .hud-top {
     background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
-    display: flex; justify-content: space-between; align-items: center;
-    box-shadow: 0 0 24px rgba(56,189,248,0.08);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.08);
   }
-  .hud-title { font-size: 12.5px; font-weight: 800; color: var(--cyan); letter-spacing: 1px; }
-  .hud-clock { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .defcon-group { display: flex; gap: 5px; }
-  .def-btn {
-    border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: #94a3b8;
-    border-radius: 8px; padding: 5px 8px; font-size: 10px; font-weight: 800; cursor: pointer;
-  }
-  .def-btn.on-g { background: rgba(16,185,129,0.2); border-color: var(--green); color: #34d399; }
-  .def-btn.on-a { background: rgba(245,158,11,0.2); border-color: var(--amber); color: #fbbf24; }
-  .def-btn.on-r { background: rgba(239,68,68,0.25); border-color: var(--red); color: #f87171; animation: blink 1s infinite; }
+  .hud-title { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+  .hud-clock { font-size: 11px; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .hud-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .hud-sub { font-size: 8.5px; color: var(--muted); letter-spacing: 0.4px; white-space: nowrap; }
+  .def-pill { border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; padding: 4px 9px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+  .def-pill.g { background: rgba(16,185,129,0.16); border-color: var(--green); color: #34d399; }
+  .def-pill.a { background: rgba(245,158,11,0.18); border-color: var(--amber); color: #fbbf24; }
+  .def-pill.r { background: rgba(239,68,68,0.24); border-color: var(--red); color: #f87171; animation: blink 1s infinite; }
   @keyframes blink { 50% { opacity: 0.55; } }
 
-  .alert-banner {
-    display: none; background: rgba(239,68,68,0.2); border: 1px solid var(--red); color: #fecaca;
-    border-radius: 10px; padding: 9px 12px; font-size: 11.5px; font-weight: 800; text-align: center;
+  /* Role bar + config */
+  .role-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .role-bar { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .role-badge { font-size: 11.5px; font-weight: 800; color: var(--accent); line-height: 1.45; word-break: keep-all; }
+  .role-badge .clear { color: #e2e8f0; }
+  .role-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .role-name { font-size: 11px; color: #cbd5e1; font-weight: 700; }
+  .role-config { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .role-config.hidden { display: none; }
+  .cfg-head { font-size: 11.5px; font-weight: 800; color: var(--accent); line-height: 1.5; }
+  .cfg-head span { font-weight: 500; color: var(--muted); font-size: 9.5px; margin-left: 4px; }
+  .cfg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cfg-grid .field:nth-child(3) { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: 10px; color: var(--muted); min-width: 0; }
+  .field > span { font-weight: 700; letter-spacing: 0.2px; }
+  input, select, textarea {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(var(--accent-rgb), 0.28); color: #fff;
+    border-radius: 9px; padding: 8px 10px; font-size: 12px; outline: none; width: 100%; min-width: 0;
   }
-  .alert-banner.show { display: block; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.15); }
+  select option { background: #0a121e; color: #e2e8f0; }
+  select:disabled { opacity: 0.65; }
+  textarea { resize: vertical; min-height: 50px; line-height: 1.45; }
+  .cfg-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cfg-hint { font-size: 10px; color: var(--muted); }
+  .cfg-url { font-size: 9.5px; color: var(--muted); line-height: 1.65; word-break: break-all; }
+  .cfg-url code { color: #94a3b8; background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 5px; }
 
-  /* Panel */
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-  .p-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; font-weight: 800; color: var(--cyan); }
+  .btn {
+    border: 1px solid var(--accent); background: rgba(var(--accent-rgb), 0.14); color: var(--accent);
+    border-radius: 9px; padding: 8px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.small { padding: 5px 9px; font-size: 10.5px; }
+  .btn.primary { background: var(--accent); color: #04121e; border-color: var(--accent); }
+  .btn.ghost { background: transparent; }
+  .btn.wide { width: 100%; }
+  .btn.danger { border-color: var(--red); background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Banners */
+  .alert-banner { display: none; border-radius: 10px; padding: 9px 12px; font-size: 11.5px; font-weight: 800; text-align: center; }
+  .alert-banner.show { display: block; }
+  .alert-banner.red { background: rgba(239,68,68,0.2); border: 1px solid var(--red); color: #fecaca; }
+  .alert-banner.amber { background: rgba(245,158,11,0.16); border: 1px solid var(--amber); color: #fde68a; }
+  .pending-banner { display: none; border-radius: 10px; padding: 8px 12px; font-size: 10.5px; font-weight: 700; text-align: center; background: rgba(245,158,11,0.12); border: 1px dashed var(--amber); color: #fde68a; line-height: 1.5; }
+  .pending-banner.show { display: block; }
+
+  /* Panels */
+  .panels { display: flex; flex-direction: column; gap: 12px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .panel.emph { border-color: rgba(var(--accent-rgb), 0.55); box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.12); }
+  .panel.locked { padding: 10px 12px; }
+  .lock-row { display: flex; justify-content: space-between; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+  .lock-name { font-size: 11px; font-weight: 700; color: #94a3b8; }
+  .lock-tag { font-size: 9.5px; font-weight: 800; color: #64748b; background: rgba(255,255,255,0.04); border: 1px dashed rgba(148,163,184,0.3); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .lock-sub { font-size: 9px; color: #5b6b80; line-height: 1.5; margin-top: 3px; }
+  .p-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--accent); flex-wrap: wrap; }
+  .p-right { font-size: 10px; font-weight: 700; color: #94a3b8; }
+  .emph-tag { font-size: 9px; background: rgba(var(--accent-rgb), 0.18); border: 1px solid rgba(var(--accent-rgb), 0.4); border-radius: 6px; padding: 1px 5px; color: var(--accent); vertical-align: middle; font-weight: 800; }
+  .sub-title { font-size: 11px; font-weight: 800; color: #cbd5e1; margin-top: 2px; display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .sub-title span { font-size: 9.5px; font-weight: 600; color: var(--muted); }
+  .hint { font-size: 9.5px; color: var(--muted); line-height: 1.55; }
+
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+  .stat-k { font-size: 9.5px; color: var(--muted); font-weight: 700; }
+  .stat-v { font-size: 13px; font-weight: 800; margin-top: 3px; word-break: break-word; }
+  .v-green { color: #34d399; } .v-amber { color: #fbbf24; } .v-red { color: #f87171; }
+
+  .lock-title { font-size: 12px; font-weight: 800; color: #94a3b8; }
 
   /* 4-split CCTV */
   .cctv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .cam {
     position: relative; height: 96px; border-radius: 10px; overflow: hidden;
     background: linear-gradient(135deg, #0c1724, #060b12);
-    border: 1px solid rgba(56,189,248,0.22); padding: 8px;
+    border: 1px solid rgba(var(--accent-rgb), 0.22); padding: 8px;
     display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
   }
   .cam::before {
     content: ""; position: absolute; inset: 0;
-    background: repeating-linear-gradient(0deg, rgba(56,189,248,0.04) 0px, rgba(56,189,248,0.04) 1px, transparent 1px, transparent 3px);
+    background: repeating-linear-gradient(0deg, rgba(var(--accent-rgb), 0.05) 0px, rgba(var(--accent-rgb), 0.05) 1px, transparent 1px, transparent 3px);
     pointer-events: none;
   }
   .cam.active { border-color: var(--green); box-shadow: 0 0 14px rgba(16,185,129,0.25); }
-  .cam-top { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700; }
+  .cam-top { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700; gap: 4px; }
   .rec { color: #f87171; }
-  .cam-mid { font-size: 11px; color: #94a3b8; text-align: center; }
-  .cam-bot { font-size: 9px; color: var(--cyan); display: flex; justify-content: space-between; }
+  .cam-mid { font-size: 10.5px; color: #94a3b8; text-align: center; line-height: 1.35; }
+  .cam-bot { font-size: 9px; color: var(--accent); display: flex; justify-content: space-between; gap: 4px; }
 
   /* Biometric / CSI Scanner */
   .bio-box { display: flex; gap: 12px; align-items: center; }
   .bio-pad {
-    width: 78px; height: 78px; border-radius: 14px; border: 1.5px dashed var(--cyan);
-    background: rgba(56,189,248,0.06); display: flex; flex-direction: column; align-items: center; justify-content: center;
-    cursor: pointer; flex-shrink: 0; font-size: 26px; transition: all .2s;
+    width: 78px; height: 78px; border-radius: 14px; border: 1.5px dashed var(--accent);
+    background: rgba(var(--accent-rgb), 0.06); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0; font-size: 26px; transition: all 0.2s;
   }
   .bio-pad.ok { border-style: solid; border-color: var(--green); background: rgba(16,185,129,0.16); }
-  .bio-info { flex: 1; font-size: 11.5px; line-height: 1.55; color: #cbd5e1; }
+  .bio-info { flex: 1; font-size: 11.5px; line-height: 1.55; color: #cbd5e1; min-width: 0; word-break: break-word; }
 
-  /* Target Profile Search */
-  .search-row { display: flex; gap: 6px; margin-bottom: 10px; }
-  input, select {
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(56,189,248,0.25); color: #fff;
-    border-radius: 9px; padding: 8px 10px; font-size: 12px; outline: none; width: 100%;
-  }
-  .btn {
-    border: 1px solid var(--cyan); background: rgba(56,189,248,0.14); color: var(--cyan);
-    border-radius: 9px; padding: 8px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
-  }
-  .dossier {
-    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 10px; padding: 10px;
-    font-size: 11.5px; line-height: 1.6;
-  }
+  /* Dossier / Search */
+  .search-row { display: flex; gap: 6px; }
+  .search-row input { flex: 1; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { border: 1px solid rgba(var(--accent-rgb), 0.35); background: rgba(var(--accent-rgb), 0.08); color: #cbd5e1; border-radius: 999px; padding: 4px 9px; font-size: 10px; cursor: pointer; font-weight: 700; }
+  .chip:active { background: rgba(var(--accent-rgb), 0.22); }
+  .dossier { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 10px; padding: 10px; font-size: 11.5px; line-height: 1.6; word-break: break-word; }
+  .d-meta { color: #94a3b8; margin-top: 4px; line-height: 1.65; word-break: keep-all; overflow-wrap: break-word; }
+  .nw { white-space: nowrap; }
   .tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; }
   .t-safe { background: rgba(16,185,129,0.2); color: #34d399; }
   .t-warn { background: rgba(239,68,68,0.22); color: #f87171; }
+  .t-new { background: rgba(var(--accent-rgb), 0.2); color: var(--accent); }
 
-  .log-feed { max-height: 140px; overflow-y: auto; font-size: 11px; line-height: 1.65; color: #cbd5e1; }
-  .log-item { border-bottom: 1px solid rgba(255,255,255,0.06); padding: 4px 0; }
+  /* Forms */
+  .reg-form { display: flex; flex-direction: column; gap: 8px; border: 1px solid rgba(var(--accent-rgb), 0.25); background: rgba(var(--accent-rgb), 0.04); border-radius: 11px; padding: 10px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ok-msg { font-size: 10.5px; color: #34d399; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); border-radius: 8px; padding: 6px 8px; line-height: 1.45; word-break: break-all; }
+
+  /* Roster */
+  .roster { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+  .roster-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 9px; padding: 7px 9px; }
+  .roster-info { min-width: 0; }
+  .roster-name { font-size: 11.5px; font-weight: 800; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .roster-id { font-size: 9px; color: var(--muted); font-weight: 600; }
+  .roster-sub { font-size: 9.5px; color: #94a3b8; margin-top: 2px; line-height: 1.45; }
+  .del-btn { border: 1px solid rgba(239,68,68,0.4); background: rgba(239,68,68,0.12); color: #fca5a5; border-radius: 8px; padding: 5px 7px; font-size: 11px; cursor: pointer; flex-shrink: 0; }
+  .empty { font-size: 10.5px; color: var(--muted); padding: 6px 0; }
+
+  /* Log feed */
+  .log-feed { max-height: 160px; overflow-y: auto; font-size: 11px; line-height: 1.65; color: #cbd5e1; display: flex; flex-direction: column; gap: 2px; }
+  .log-feed.small { max-height: 120px; font-size: 10.5px; }
+  .log-item { border-bottom: 1px solid rgba(255,255,255,0.06); padding: 4px 0; word-break: break-word; }
+  .log-t { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  /* DEFCON panel */
+  .def-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .def-btn { border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: #94a3b8; border-radius: 9px; padding: 9px 4px; font-size: 10.5px; font-weight: 800; cursor: pointer; }
+  .def-btn.on-g { background: rgba(16,185,129,0.2); border-color: var(--green); color: #34d399; }
+  .def-btn.on-a { background: rgba(245,158,11,0.2); border-color: var(--amber); color: #fbbf24; }
+  .def-btn.on-r { background: rgba(239,68,68,0.25); border-color: var(--red); color: #f87171; animation: blink 1s infinite; }
+  .def-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .def-note { font-size: 10px; line-height: 1.5; color: #86efac; }
+  .def-note.warn { color: #fcd34d; }
+  .pending-inline { font-size: 10px; color: #fcd34d; background: rgba(245,158,11,0.1); border: 1px dashed rgba(245,158,11,0.5); border-radius: 8px; padding: 6px 8px; line-height: 1.5; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+
+  /* Command panel */
+  .cmd-red { display: flex; flex-direction: column; gap: 6px; }
+  .btn-red { width: 100%; border: 1px solid var(--red); background: rgba(239,68,68,0.22); color: #fecaca; border-radius: 10px; padding: 11px; font-size: 12.5px; font-weight: 900; cursor: pointer; letter-spacing: 0.3px; }
+  .btn-red:active { transform: scale(0.98); }
+  .cmd-red-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cmd-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cmd-add input { grid-column: 1 / -1; }
+
+  /* Transport */
+  .veh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 8px; }
+  .veh-card, .route-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(var(--accent-rgb), 0.22); border-radius: 11px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .veh-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; flex-wrap: wrap; }
+  .veh-badge { font-size: 9.5px; font-weight: 800; border-radius: 999px; padding: 3px 7px; background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.4); color: #34d399; white-space: nowrap; }
+  .veh-badge.moving { background: rgba(245,158,11,0.18); border-color: var(--amber); color: #fbbf24; }
+  .veh-badge.done { background: rgba(var(--accent-rgb), 0.16); border-color: rgba(var(--accent-rgb), 0.45); color: var(--accent); }
+  .veh-sub { font-size: 9.5px; color: #94a3b8; line-height: 1.45; }
+  .veh-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+  .veh-btns.seg { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .veh-btns.seg .mini-btn { padding: 5px 2px; text-align: center; }
+  .mini-btn { border: 1px solid rgba(var(--accent-rgb), 0.35); background: rgba(var(--accent-rgb), 0.08); color: #cbd5e1; border-radius: 7px; padding: 5px 8px; font-size: 10px; font-weight: 700; cursor: pointer; }
+  .mini-btn.on { background: var(--accent); color: #04121e; border-color: var(--accent); }
+  .mini-btn:active { transform: scale(0.96); }
+  .mini-btn.big { width: 100%; padding: 7px 8px; }
+  .route-steps { display: flex; gap: 4px; }
+  .route-step { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 9px; color: #64748b; text-align: center; line-height: 1.3; }
+  .route-step .dot { width: 9px; height: 9px; border-radius: 50%; background: #253244; border: 1px solid #3b4c63; }
+  .route-step.on { color: #cbd5e1; }
+  .route-step.on .dot { background: var(--accent); border-color: var(--accent); }
+  .route-step.cur .dot { box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.25); }
+
+  /* VIP briefing */
+  .vip-safe { display: flex; align-items: center; gap: 10px; border-radius: 11px; padding: 10px 12px; border: 1px solid rgba(16,185,129,0.4); background: rgba(16,185,129,0.1); }
+  .vip-safe.warn { border-color: var(--amber); background: rgba(245,158,11,0.12); }
+  .vip-safe.danger { border-color: var(--red); background: rgba(239,68,68,0.16); animation: blink 1.2s infinite; }
+  .vip-safe-icon { font-size: 22px; flex-shrink: 0; }
+  .vip-safe-title { font-size: 12px; font-weight: 800; color: #34d399; }
+  .vip-safe.warn .vip-safe-title { color: #fbbf24; }
+  .vip-safe.danger .vip-safe-title { color: #f87171; }
+  .vip-safe-sub { font-size: 9.5px; color: #94a3b8; margin-top: 2px; line-height: 1.45; }
+  .vip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .vip-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+  .vip-k { font-size: 9.5px; color: var(--muted); font-weight: 700; }
+  .vip-v { font-size: 11px; font-weight: 700; margin-top: 4px; line-height: 1.5; word-break: keep-all; }
+  .vip-v span { font-size: 9.5px; color: #94a3b8; font-weight: 500; }
+  .vip-lock-note { font-size: 9.5px; color: #94a3b8; border: 1px dashed rgba(148,163,184,0.3); border-radius: 9px; padding: 7px 9px; line-height: 1.5; text-align: center; }
+
+  .foot { text-align: center; font-size: 9px; color: #475569; line-height: 1.5; padding-top: 4px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 20px);
+    background: #0b1622; border: 1px solid var(--accent); color: #e2e8f0; padding: 9px 14px;
+    border-radius: 999px; font-size: 11px; font-weight: 700; opacity: 0; pointer-events: none;
+    transition: all 0.22s ease; z-index: 99; max-width: calc(100vw - 28px); text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 420px) {
+    body { padding: 10px 8px 38px; }
+    .panel, .hud-top, .role-bar, .role-config { padding: 11px; border-radius: 12px; }
+    .hud-title { font-size: 11px; letter-spacing: 0.5px; }
+    .hud-sub { display: none; }
+    .vip-grid { grid-template-columns: 1fr; }
+    .cam { height: 88px; padding: 7px; }
+    .cam-mid { font-size: 9.5px; }
+    .stat-v { font-size: 12px; }
+    .form-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 350px) {
+    .cctv-grid { grid-template-columns: 1fr; }
+    .def-grid { grid-template-columns: 1fr; }
+    .cfg-grid, .form-grid { grid-template-columns: 1fr; }
+    .cfg-grid .field:nth-child(3) { grid-column: auto; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hud-top">
+  <header class="hud-top">
     <div>
       <div class="hud-title">PSS · INTEGRATED INTEL HUD</div>
-      <div class="hud-clock" id="clock">2026-12-16 00:00:00 KST</div>
+      <div class="hud-clock" id="clock">----</div>
     </div>
-    <div class="defcon-group">
-      <button class="def-btn on-g" id="bG" onclick="setDefcon('G')">평시</button>
-      <button class="def-btn" id="bA" onclick="setDefcon('A')">주의</button>
-      <button class="def-btn" id="bR" onclick="setDefcon('R')">비상</button>
+    <div class="hud-right">
+      <div class="def-pill g" id="defPill">🟢 평시</div>
+      <div class="hud-sub">특수정보국 통합 정보 관제</div>
     </div>
-  </div>
+  </header>
 
-  <div class="alert-banner" id="alertBanner">🚨 CODE RED · 경호처 전 구역 비상 경계 태세 발령!</div>
-
-  <!-- 4-Split CCTV -->
-  <div class="panel">
-    <div class="p-head"><span>📹 사옥 · 현장 CCTV 4분할 관제</span><span id="camFocus" style="color:#34d399;">CAM-01 활성</span></div>
-    <div class="cctv-grid">
-      <div class="cam active" onclick="pickCam(this,'CAM-01 사령부 정문')">
-        <div class="cam-top"><span>CAM-01 · 정문</span><span class="rec">● REC</span></div>
-        <div class="cam-mid">차량 번호판 스캔 중</div>
-        <div class="cam-bot"><span>NORMAL</span><span class="ctime">15:00</span></div>
-      </div>
-      <div class="cam" onclick="pickCam(this,'CAM-02 VIP 로비')">
-        <div class="cam-top"><span>CAM-02 · VIP 로비</span><span class="rec">● REC</span></div>
-        <div class="cam-mid">안면 인식 · 이상 무</div>
-        <div class="cam-bot"><span>SECURED</span><span class="ctime">15:00</span></div>
-      </div>
-      <div class="cam" onclick="pickCam(this,'CAM-03 지하 주차장')">
-        <div class="cam-top"><span>CAM-03 · 지하 B2</span><span class="rec">● REC</span></div>
-        <div class="cam-mid">방탄 세단 대기 중</div>
-        <div class="cam-bot"><span>STANDBY</span><span class="ctime">15:00</span></div>
-      </div>
-      <div class="cam" onclick="pickCam(this,'CAM-04 행사장 외곽')">
-        <div class="cam-top"><span>CAM-04 · 외곽 드론</span><span class="rec">● REC</span></div>
-        <div class="cam-mid">반경 500m 감시 중</div>
-        <div class="cam-bot"><span>CLEAR</span><span class="ctime">15:00</span></div>
+  <section class="role-wrap">
+    <div class="role-bar">
+      <div class="role-badge" id="roleBadge">🕵️ 보안정보과 · 팀장 · CLEARANCE: CLASS-A</div>
+      <div class="role-meta">
+        <span class="role-name" id="roleName">👤 정호석</span>
+        <button class="btn small" id="roleToggleBtn" onclick="toggleRoleConfig()">🎭 역할 변경</button>
       </div>
     </div>
-  </div>
-
-  <!-- CSI Biometric Scanner -->
-  <div class="panel">
-    <div class="p-head"><span>🧬 CSI 생체 · 지문 정밀 조회</span><span style="color:var(--muted);">DATABASE v4.2</span></div>
-    <div class="bio-box">
-      <div class="bio-pad" id="bioPad" onclick="runBio()">🖐️<span style="font-size:9px;margin-top:3px;color:var(--cyan);">TAP SCAN</span></div>
-      <div class="bio-info" id="bioInfo">
-        지문 패드를 탭하면 현장 채취 지문·홍채 데이터를 경호처 및 특수정보국 DB와 실시간 대조합니다.
+    <div class="role-config" id="roleConfig">
+      <div class="cfg-head">🎭 요원 역할 선택 <span>부서 + 직급 → 화면 · 권한 · 테마 자동 변경</span></div>
+      <div class="cfg-grid">
+        <label class="field"><span>부서</span><select id="deptSel" onchange="onDeptSelChange()"></select></label>
+        <label class="field"><span>직급</span><select id="rankSel"></select></label>
+        <label class="field"><span>요원명</span><input id="nameInput" maxlength="20" placeholder="예: 정호석" /></label>
       </div>
+      <div class="cfg-foot">
+        <button class="btn primary" onclick="applyRoleFromForm()">적용 · 저장</button>
+        <span class="cfg-hint" id="cfgHint">저장됨 · localStorage</span>
+      </div>
+      <div class="cfg-url">직행 예시: <code>?dept=보안정보과&amp;rank=팀장&amp;name=정호석</code></div>
     </div>
-  </div>
+  </section>
 
-  <!-- Intel Dossier Search -->
-  <div class="panel">
-    <div class="p-head"><span>🔎 인물 신원 · 위협도 프로파일 조회</span></div>
-    <div class="search-row">
-      <input id="qInput" placeholder="이름 또는 코드네임 (예: 이시온, VIP, 용의자)" />
-      <button class="btn" onclick="searchTarget()">조회</button>
-    </div>
-    <div class="dossier" id="dossierBox">
-      <div><b>[AE-01] 이시온</b> <span class="tag t-safe">아군 · CLASS-S</span></div>
-      <div style="color:#94a3b8;margin-top:4px;">소속: 제1경호과 (VIP 전담 근접경호)<br>최종 위치: 사령부 15F 상황실 · 무장/무전 정상</div>
-    </div>
-  </div>
+  <div class="alert-banner" id="alertBanner"></div>
+  <div class="pending-banner" id="pendingBanner"></div>
 
-  <!-- Live Radio / Incident Log -->
-  <div class="panel">
-    <div class="p-head"><span>📻 실시간 무전 · 작전 보고 로그</span></div>
-    <div class="search-row">
-      <input id="logInput" placeholder="무전/상황 보고 입력 (예: VIP 차량 정문 출발)" />
-      <button class="btn" onclick="addLog()">송신</button>
-    </div>
-    <div class="log-feed" id="logFeed"></div>
-  </div>
+  <main id="panels" class="panels"></main>
+
+  <div class="foot">PSS 특수정보국 · 가상 세계관 관제 소품 · 입력한 정보는 이 브라우저(localStorage)에만 저장됩니다.</div>
 </div>
+<div class="toast" id="toast"></div>
 
 <script>
-const DB = [
-  { key: "이시온", title: "[AE-01] 이시온", tag: "아군 · CLASS-S", cls: "t-safe", desc: "소속: 제1경호과 (VIP 전담 근접경호)<br>위치: VIP 반경 2m 근접 호위 중 · 생체신호 정상" },
-  { key: "vip", title: "[VIP-01] 보호 대상", tag: "최우선 보호", cls: "t-safe", desc: "보안 등급: LEVEL-S<br>현재 위치: VIP 전용 라운지 · 방탄 차량 배차 완료" },
-  { key: "용의자", title: "[TARGET-X] 미확인 접근자", tag: "위험 · 감시대상", cls: "t-warn", desc: "특이사항: 행사장 외곽 배회 포착 (CAM-04)<br>지시: 근접경호과·특수경호과 즉시 차단 대기" },
+/* ============================================================
+   PSS 특수정보국 통합 정보 관제 시스템 — 역할 맞춤형
+   ============================================================ */
+
+const DEPTS = [
+  { id: "지휘부(총괄)",        emoji: "👑", color: "#e5c07b" },
+  { id: "근접경호과",          emoji: "🛡️", color: "#34d399" },
+  { id: "특수경호과·대테러",   emoji: "🕶️", color: "#fb7185" },
+  { id: "보안정보과",          emoji: "🕵️", color: "#38bdf8" },
+  { id: "의전수송과",          emoji: "🚘", color: "#a78bfa" },
+  { id: "인사행정과·교육팀",   emoji: "📋", color: "#f59e0b" },
+  { id: "VIP",                 emoji: "🌟", color: "#f472b6" },
+];
+const DEPT_MAP = Object.fromEntries(DEPTS.map(d => [d.id, d]));
+
+const RANKS = ["처장", "실장", "팀장", "전담 요원", "수습 요원"];
+const RANK_LEVEL = { "처장": 5, "실장": 4, "팀장": 3, "전담 요원": 2, "수습 요원": 1, "VIP-S": 0 };
+const CLEARANCE = {
+  "처장": "CLASS-S", "실장": "CLASS-S", "팀장": "CLASS-A",
+  "전담 요원": "CLASS-B", "수습 요원": "CLASS-C", "VIP-S": "LEVEL-S"
+};
+
+const SAMPLE_NAMES = {
+  "지휘부(총괄)": "정호석",
+  "근접경호과": "이시온",
+  "특수경호과·대테러": "박도윤",
+  "보안정보과": "한지우",
+  "의전수송과": "강민재",
+  "인사행정과·교육팀": "윤하린",
+  "VIP": "VIP",
+};
+
+const PANELS = {
+  cmd:       { icon: "🎖️", title: "지휘 통제 · CODE RED / 요원 DB", lock: "지휘부(처장·실장) 전용 — 전체 관제·비상 발령·요원 DB 관리" },
+  cctv:      { icon: "📹", title: "사옥 · 현장 CCTV 4분할 관제", lock: "현장 경호 부서(근접경호과·특수경호과·의전수송과) 전용" },
+  defcon:    { icon: "🚨", title: "경계 태세 제어 · 비상 발령", lock: "근접경호과 · 특수경호과 · 지휘부 전용" },
+  csi:       { icon: "🧬", title: "CSI 생체 · 지문 정밀 조회", lock: "보안정보과 · 지휘부 전용" },
+  dossier:   { icon: "🔎", title: "인물 신원 · 위협도 프로파일 조회", lock: "보안정보과 · 지휘부 전용 (현장 부서는 조회만 가능)" },
+  intel:     { icon: "📡", title: "도청 · 보안 감시 요약", lock: "보안정보과 · 지휘부 전용" },
+  transport: { icon: "🚘", title: "의전 차량 · VIP 동선 관제", lock: "의전수송과 · 지휘부 전용" },
+  hr:        { icon: "📋", title: "인물 · 요원 DB 직접 등록", lock: "인사행정과·교육팀 · 지휘부 전용" },
+  radio:     { icon: "📻", title: "실시간 무전 · 작전 보고 로그", lock: "경호팀 전용 — VIP 접근 제한" },
+  vipbrief:  { icon: "🌟", title: "VIP 전용 경호 브리핑", lock: "VIP 전용" },
+};
+
+const DEFAULT_DB = [
+  { id: "AE-01", name: "이시온", type: "요원", dept: "근접경호과", rank: "전담 요원", clearance: "CLASS-S", tag: "아군 · CLASS-S", cls: "t-safe", note: "VIP 전담 근접경호 — VIP 반경 2m 근접 호위 중 · 생체신호 정상", keywords: ["이시온", "AE-01"] },
+  { id: "CMD-01", name: "정호석", type: "요원", dept: "지휘부(총괄)", rank: "처장", clearance: "CLASS-S", tag: "아군 · 지휘관", cls: "t-safe", note: "경호처 처장 · 통합 지휘 권한 보유 · 사옥 15F 지휘통제실 상주", keywords: ["정호석", "CMD-01", "처장"] },
+  { id: "CMD-02", name: "서도현", type: "요원", dept: "지휘부(총괄)", rank: "실장", clearance: "CLASS-S", tag: "아군 · 지휘부", cls: "t-safe", note: "경호처 실장 · 작전 기획 및 비상 태세 승인 권한", keywords: ["서도현", "CMD-02"] },
+  { id: "AE-02", name: "최유진", type: "요원", dept: "근접경호과", rank: "팀장", clearance: "CLASS-A", tag: "아군 · CLASS-A", cls: "t-safe", note: "제1근접경호팀장 · VIP 동선 사전 점검 및 현장 지휘", keywords: ["최유진", "AE-02"] },
+  { id: "TAC-01", name: "박도윤", type: "요원", dept: "특수경호과·대테러", rank: "팀장", clearance: "CLASS-A", tag: "아군 · 대테러", cls: "t-safe", note: "대테러팀장 · 사전답사 및 외곽 위협 차단 담당", keywords: ["박도윤", "TAC-01"] },
+  { id: "INT-01", name: "한지우", type: "요원", dept: "보안정보과", rank: "팀장", clearance: "CLASS-A", tag: "아군 · 정보", cls: "t-safe", note: "보안정보과 팀장 · CSI 생체조회 및 도청 감시 총괄", keywords: ["한지우", "INT-01"] },
+  { id: "ESC-01", name: "강민재", type: "요원", dept: "의전수송과", rank: "전담 요원", clearance: "CLASS-B", tag: "아군 · 의전", cls: "t-safe", note: "방탄 세단 1호기 전담 운전·기동 요원", keywords: ["강민재", "ESC-01"] },
+  { id: "HR-01", name: "윤하린", type: "요원", dept: "인사행정과·교육팀", rank: "실장", clearance: "CLASS-S", tag: "아군 · 인사", cls: "t-safe", note: "인사행정과·교육팀 총괄 · 요원 DB 및 교육 담당", keywords: ["윤하린", "HR-01"] },
+  { id: "VIP-01", name: "VIP", type: "VIP", dept: "VIP", rank: "VIP-S", clearance: "LEVEL-S", tag: "최우선 보호", cls: "t-safe", note: "보안 등급: LEVEL-S · 현재 위치: VIP 전용 라운지 (15F) · 방탄 차량 배차 완료", keywords: ["vip", "VIP-01", "보호대상"] },
+  { id: "TARGET-X", name: "미확인 접근자", type: "위협", dept: "미상", rank: "-", clearance: "-", tag: "위험 · 감시대상", cls: "t-warn", note: "특이사항: 행사장 외곽 배회 포착 (CAM-04) · 지시: 근접경호과·특수경호과 즉시 차단 대기", keywords: ["용의자", "target-x", "미확인", "접근자"] },
 ];
 
-const logs = [
-  { t: "15:02:11", msg: "[보안정보과] 사옥 전 구역 도청 탐지 완료 — 이상 없음." },
-  { t: "15:04:40", msg: "[의전수송과] 방탄 세단 1호기 지하 B2 대기 완료." },
-];
+const state = {
+  role: { dept: "지휘부(총괄)", rank: "처장", name: "정호석" },
+  layout: [],
+  defcon: "G",
+  emergencyReq: null,
+  cam: "CAM-01",
+  bio: { status: "idle" },
+  dossierQuery: "",
+  dossierResult: { type: "found", id: "AE-01" },
+  showRegForm: false,
+  regDraft: null,
+  intel: {
+    scanning: false,
+    result: "이상 없음 (12/12)",
+    lastScan: "-",
+    events: [
+      { t: timeKst(kstNow(-520000)), msg: "3F 지휘통제실 · 도청 장치 탐지 — 이상 없음" },
+      { t: timeKst(kstNow(-360000)), msg: "15F VIP 라운지 · 보안 스윕 완료 — CLEAN" },
+      { t: timeKst(kstNow(-210000)), msg: "사옥 외곽 드론 · 불법 신호 0건" },
+    ],
+  },
+  transport: { sedan1: "B2 대기", sedan2: "예비 대기", door: "LOCKED", vipStep: 0 },
+  hrMsg: "",
+  cmdMsg: "",
+  logs: [
+    { t: timeKst(kstNow(-180000)), msg: "[보안정보과] 사옥 전 구역 도청 탐지 완료 — 이상 없음." },
+    { t: timeKst(kstNow(-110000)), msg: "[의전수송과] 방탄 세단 1호기 지하 B2 대기 완료." },
+    { t: timeKst(kstNow(-45000)), msg: "[근접경호과] VIP 전용 라운지 근접 경호 배치 완료 — 이상 없음." },
+  ],
+};
 
-function beep(freq=1480, dur=0.1) {
+/* ---------------- Utilities ---------------- */
+const LS = {
+  get(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+    catch (e) { return fallback; }
+  },
+  set(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  },
+};
+
+function kstNow(offsetMs = 0) { return new Date(Date.now() + offsetMs + 9 * 3600 * 1000); }
+function fmtKst(d) {
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}`;
+}
+function timeKst(d = kstNow()) {
+  const p = n => String(n).padStart(2, "0");
+  return `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}`;
+}
+function norm(s) { return String(s ?? "").toLowerCase().replace(/\s+/g, ""); }
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function hexToRgb(hex) {
+  const h = hex.replace("#", "");
+  return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) };
+}
+function val(id) { const el = document.getElementById(id); return el ? el.value : ""; }
+
+let audioCtx = null;
+function beep(freq = 1480, dur = 0.1) {
   try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = ctx.createOscillator(), g = ctx.createGain();
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
     o.frequency.value = freq;
-    g.gain.setValueAtTime(0.14, ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-    o.connect(g); g.connect(ctx.destination);
-    o.start(); o.stop(ctx.currentTime + dur);
-  } catch(e){}
+    g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
 }
 
-function setDefcon(lv) {
-  document.getElementById("bG").className = "def-btn" + (lv==="G"?" on-g":"");
-  document.getElementById("bA").className = "def-btn" + (lv==="A"?" on-a":"");
-  document.getElementById("bR").className = "def-btn" + (lv==="R"?" on-r":"");
-  document.body.classList.toggle("alert-red", lv==="R");
-  document.getElementById("alertBanner").classList.toggle("show", lv==="R");
-  beep(lv==="R" ? 880 : 1480, lv==="R" ? 0.22 : 0.08);
-  const label = lv==="R" ? "CODE RED 비상" : lv==="A" ? "주의 단계" : "평시 정상";
-  addSysLog(`[지휘부] 경계 태세 전환 → ${label}`);
+let toastTimer = null;
+function notify(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
-function pickCam(el, name) {
-  document.querySelectorAll(".cam").forEach(c => c.classList.remove("active"));
-  el.classList.add("active");
-  document.getElementById("camFocus").textContent = name + " 활성";
-  beep(1600, 0.06);
+/* ---------------- DB helpers (default + localStorage custom) ---------------- */
+function getCustom() { const c = LS.get("pss_custom_db_v1", []); return Array.isArray(c) ? c : []; }
+function getDeleted() { const d = LS.get("pss_deleted_db_v1", []); return Array.isArray(d) ? d : []; }
+function getDB() {
+  const del = new Set(getDeleted());
+  const defs = DEFAULT_DB.filter(p => !del.has(p.id));
+  const custom = getCustom().filter(p => p && !del.has(p.id));
+  return [...defs, ...custom];
+}
+function addPersonRecord(person) {
+  const custom = getCustom();
+  custom.push(person);
+  LS.set("pss_custom_db_v1", custom);
+}
+const ID_PREFIX = {
+  "지휘부(총괄)": "CMD", "근접경호과": "AE", "특수경호과·대테러": "TAC",
+  "보안정보과": "INT", "의전수송과": "ESC", "인사행정과·교육팀": "HR", "VIP": "VIP",
+};
+function genPersonId(type, dept) {
+  const db = getDB();
+  const exists = id => db.some(p => p.id === id) || DEFAULT_DB.some(p => p.id === id);
+  const prefix = type === "위협" ? "TARGET" : type === "VIP" ? "VIP" : (ID_PREFIX[dept] || "AE");
+  let n = 1, id;
+  do { id = `${prefix}-${String(n).padStart(2, "0")}`; n++; } while (exists(id));
+  return id;
+}
+function makeOfficerRecord({ name, dept, rank, clearance, note }) {
+  const id = genPersonId("요원", dept);
+  const cl = clearance || CLEARANCE[rank] || "CLASS-C";
+  return {
+    id, name, type: "요원", dept, rank, clearance: cl,
+    tag: `아군 · ${cl}`, cls: "t-safe",
+    note: note || `${dept} 소속 ${rank} · 경호처 등록 요원`,
+    custom: true,
+  };
 }
 
-function runBio() {
-  const pad = document.getElementById("bioPad");
-  const info = document.getElementById("bioInfo");
-  pad.classList.remove("ok");
-  info.innerHTML = "⏳ <b>지문/생체 패턴 스캔 중...</b><br>특수정보국 · 경호처 통합 DB 대조 중";
-  setTimeout(() => {
-    beep(1760, 0.12);
-    pad.classList.add("ok");
-    info.innerHTML = "✅ <b style='color:#34d399;'>MATCH 99.8% · 신원 확인 완료</b><br>대상: 경호처 인가 요원 (CLASS-S 보안 통과)";
-    addSysLog("[CSI 생체조회] 지문 스캔 일치율 99.8% 확인 완료.");
-  }, 600);
+/* ---------------- Role resolution ---------------- */
+function cleanKey(s) { return String(s ?? "").replace(/\s+/g, "").replace(/[()（）]/g, "").toLowerCase(); }
+const DEPT_ALIASES = {
+  "지휘부총괄": "지휘부(총괄)", "지휘부": "지휘부(총괄)", "총괄": "지휘부(총괄)", "지휘부비서실": "지휘부(총괄)", "지휘부비서부속실": "지휘부(총괄)", "처장실": "지휘부(총괄)",
+  "근접경호과": "근접경호과", "근접경호": "근접경호과", "근접경호팀": "근접경호과", "제1경호과": "근접경호과", "제1경호과근접경호": "근접경호과", "경호과": "근접경호과",
+  "특수경호과·대테러": "특수경호과·대테러", "특수경호과": "특수경호과·대테러", "대테러": "특수경호과·대테러", "특수경호": "특수경호과·대테러", "특수경호팀": "특수경호과·대테러",
+  "보안정보과": "보안정보과", "보안정보": "보안정보과", "정보보안": "보안정보과", "보안정보과감시실": "보안정보과", "정보보안감시팀": "보안정보과", "정보": "보안정보과",
+  "의전수송과": "의전수송과", "의전수송": "의전수송과", "의전": "의전수송과", "의전수송과차량실": "의전수송과", "의전차량기동팀": "의전수송과",
+  "인사행정과·교육팀": "인사행정과·교육팀", "인사행정과": "인사행정과·교육팀", "교육팀": "인사행정과·교육팀", "인사행정": "인사행정과·교육팀", "인사행정과교육": "인사행정과·교육팀",
+  "vip": "VIP", "vips": "VIP", "경호대상": "VIP",
+};
+function normalizeDept(raw) {
+  if (!raw) return null;
+  const k = cleanKey(raw);
+  if (DEPT_ALIASES[k]) return DEPT_ALIASES[k];
+  for (const d of DEPTS) {
+    const dk = cleanKey(d.id);
+    if (dk === k || dk.includes(k) || k.includes(dk)) return d.id;
+  }
+  if (k.includes("vip")) return "VIP";
+  return null;
+}
+const RANK_ALIASES = {
+  "처장": "처장", "실장": "실장", "팀장": "팀장",
+  "전담요원": "전담 요원", "전담": "전담 요원", "요원": "전담 요원", "일반요원": "전담 요원",
+  "수습요원": "수습 요원", "수습": "수습 요원",
+  "vips": "VIP-S", "vip": "VIP-S", "vip-s": "VIP-S", "vips급": "VIP-S",
+};
+function normalizeRank(raw) {
+  if (!raw) return null;
+  const k = cleanKey(raw);
+  return RANK_ALIASES[k] || null;
+}
+function loadInitialRole() {
+  const p = new URLSearchParams(location.search);
+  const qDept = normalizeDept(p.get("dept"));
+  const qRank = normalizeRank(p.get("rank"));
+  const qName = (p.get("name") || "").trim();
+  const hasUrl = !!(qDept || qRank || qName);
+  const saved = LS.get("pss_role_v1", null);
+  const savedDept = saved ? normalizeDept(saved.dept) : null;
+  const savedRank = saved ? normalizeRank(saved.rank) : null;
+  const savedName = saved && typeof saved.name === "string" ? saved.name.trim() : "";
+  let dept = qDept || savedDept || "지휘부(총괄)";
+  let rank = qRank || savedRank;
+  let name = qName;
+  if (!name) {
+    if (qDept || !savedDept || savedDept !== dept) name = SAMPLE_NAMES[dept] || "";
+    else name = savedName || SAMPLE_NAMES[dept] || "";
+  }
+  if (dept === "VIP") rank = "VIP-S";
+  else if (!rank || rank === "VIP-S") rank = dept === "지휘부(총괄)" ? "처장" : "전담 요원";
+  return { role: { dept, rank, name: name || SAMPLE_NAMES[dept] || "요원" }, firstVisit: !hasUrl && !saved };
 }
 
-function searchTarget() {
-  const q = document.getElementById("qInput").value.trim().toLowerCase();
-  const box = document.getElementById("dossierBox");
-  const found = DB.find(d => q.includes(d.key) || d.title.toLowerCase().includes(q));
-  beep(1400, 0.07);
-  if (found) {
-    box.innerHTML = `<div><b>${found.title}</b> <span class="tag ${found.cls}">${found.tag}</span></div><div style="color:#94a3b8;margin-top:4px;">${found.desc}</div>`;
+function syncUrl() {
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set("dept", state.role.dept);
+    url.searchParams.set("rank", state.role.rank);
+    if (state.role.name) url.searchParams.set("name", state.role.name);
+    else url.searchParams.delete("name");
+    history.replaceState(null, "", url.pathname + "?" + url.searchParams.toString() + url.hash);
+  } catch (e) {}
+}
+
+function getLayout(role) {
+  const dept = role.dept;
+  const L = (id, locked = false, emph = false) => ({ id, locked, emph });
+  if (dept === "지휘부(총괄)") {
+    return ["cmd", "cctv", "defcon", "csi", "dossier", "intel", "transport", "hr", "radio", "vipbrief"]
+      .map(id => L(id, false, id === "cmd"));
+  }
+  if (dept === "근접경호과" || dept === "특수경호과·대테러") {
+    return [
+      L("cctv", false, true), L("defcon", false, true), L("radio", false, true), L("dossier", false, false),
+      L("csi", true), L("intel", true), L("transport", true), L("hr", true), L("cmd", true),
+    ];
+  }
+  if (dept === "보안정보과") {
+    return [
+      L("csi", false, true), L("dossier", false, true), L("intel", false, true), L("radio", false, false),
+      L("cctv", true), L("defcon", true), L("transport", true), L("hr", true), L("cmd", true),
+    ];
+  }
+  if (dept === "의전수송과") {
+    return [
+      L("transport", false, true), L("cctv", false, true), L("radio", false, false),
+      L("defcon", true), L("csi", true), L("dossier", true), L("intel", true), L("hr", true), L("cmd", true),
+    ];
+  }
+  if (dept === "인사행정과·교육팀") {
+    return [
+      L("hr", false, true), L("dossier", false, false), L("radio", false, false),
+      L("cctv", true), L("defcon", true), L("csi", true), L("intel", true), L("transport", true), L("cmd", true),
+    ];
+  }
+  if (dept === "VIP") {
+    return [
+      L("vipbrief", false, true),
+      L("csi", true), L("dossier", true), L("intel", true), L("defcon", true), L("transport", true),
+      L("hr", true), L("cmd", true), L("radio", true), L("cctv", true),
+    ];
+  }
+  return [L("cmd", true)];
+}
+
+function hasPanel(id) {
+  return state.layout.some(x => x.id === id && !x.locked);
+}
+function canIssueDefcon(role = state.role) {
+  if (role.dept === "VIP") return false;
+  if (role.dept === "지휘부(총괄)") return true;
+  return (RANK_LEVEL[role.rank] || 0) >= 3;
+}
+function canRegisterPerson() {
+  return hasPanel("dossier") && (state.role.dept === "보안정보과" || state.role.dept === "지휘부(총괄)");
+}
+
+/* ---------------- Role apply / chrome ---------------- */
+function applyRole(roleInput, opts = {}) {
+  const dept = normalizeDept(roleInput && roleInput.dept) || "지휘부(총괄)";
+  const nr = normalizeRank(roleInput && roleInput.rank);
+  let rank;
+  if (dept === "VIP") rank = "VIP-S";
+  else if (nr && nr !== "VIP-S") rank = nr;
+  else rank = dept === "지휘부(총괄)" ? "처장" : "전담 요원";
+  let name = String((roleInput && roleInput.name) || "").trim();
+  if (!name) name = SAMPLE_NAMES[dept] || "요원";
+
+  state.role = { dept, rank, name };
+  state.hrMsg = "";
+  state.cmdMsg = "";
+  state.layout = getLayout(state.role);
+  LS.set("pss_role_v1", state.role);
+  syncUrl();
+
+  if (dept === "의전수송과") state.cam = "CAM-03";
+
+  updateRoleChrome();
+  renderAllPanels();
+  updateDefChrome();
+
+  if (opts.logSwitch) {
+    addLogEntry(`[요원 인증] ${dept} · ${rank} · ${name} — CLEARANCE ${CLEARANCE[rank]}`);
+  }
+  if (opts.collapse) toggleRoleConfig(false);
+}
+
+function updateRoleChrome() {
+  const r = state.role;
+  const d = DEPT_MAP[r.dept] || DEPTS[0];
+  const clear = CLEARANCE[r.rank] || "CLASS-C";
+  const rgb = hexToRgb(d.color);
+  const root = document.documentElement.style;
+  root.setProperty("--accent", d.color);
+  root.setProperty("--accent-rgb", `${rgb.r}, ${rgb.g}, ${rgb.b}`);
+  root.setProperty("--line", `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.28)`);
+  root.setProperty("--bg-glow", `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.18)`);
+
+  document.getElementById("roleBadge").innerHTML =
+    `<span class="rb-dept">${d.emoji} ${esc(r.dept)}</span> · <span class="rb-rank">${esc(r.rank)}</span> · <span class="clear">CLEARANCE: ${esc(clear)}</span>`;
+  document.getElementById("roleName").textContent = `👤 ${r.name || "미지정"}`;
+
+  const deptSel = document.getElementById("deptSel");
+  deptSel.value = r.dept;
+  const rankSel = document.getElementById("rankSel");
+  if (r.dept === "VIP") {
+    rankSel.innerHTML = '<option value="VIP-S">VIP-S</option>';
+    rankSel.value = "VIP-S";
+    rankSel.disabled = true;
   } else {
-    box.innerHTML = `<div><b>[조회 결과] ${q || "미입력"}</b> <span class="tag t-warn">신규 인물 · 추가 감시</span></div><div style="color:#94a3b8;margin-top:4px;">DB 미등록 인물입니다. 보안정보과 정밀 신원조회를 시작합니다.</div>`;
+    rankSel.disabled = false;
+    rankSel.innerHTML = RANKS.map(x => `<option value="${x}">${x}</option>`).join("");
+    rankSel.value = r.rank;
+  }
+  document.getElementById("nameInput").value = r.name;
+}
+
+function onDeptSelChange() {
+  const dept = document.getElementById("deptSel").value;
+  const rankSel = document.getElementById("rankSel");
+  const nameInp = document.getElementById("nameInput");
+  if (dept === "VIP") {
+    rankSel.innerHTML = '<option value="VIP-S">VIP-S</option>';
+    rankSel.value = "VIP-S";
+    rankSel.disabled = true;
+  } else {
+    const prev = rankSel.value === "VIP-S" ? (dept === "지휘부(총괄)" ? "처장" : "전담 요원") : rankSel.value;
+    rankSel.disabled = false;
+    rankSel.innerHTML = RANKS.map(x => `<option value="${x}">${x}</option>`).join("");
+    rankSel.value = RANKS.includes(prev) ? prev : "전담 요원";
+  }
+  const curName = nameInp.value.trim();
+  if (!curName || Object.values(SAMPLE_NAMES).includes(curName)) {
+    nameInp.value = SAMPLE_NAMES[dept] || "";
   }
 }
 
-function addSysLog(msg) {
-  const d = new Date();
-  const t = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
-  logs.unshift({ t, msg });
-  renderLogs();
+function applyRoleFromForm() {
+  const dept = document.getElementById("deptSel").value;
+  const rank = dept === "VIP" ? "VIP-S" : document.getElementById("rankSel").value;
+  const name = document.getElementById("nameInput").value.trim() || SAMPLE_NAMES[dept] || "요원";
+  applyRole({ dept, rank, name }, { logSwitch: true, collapse: true });
+  notify(`🎭 역할 적용: ${dept} · ${rank}`);
 }
 
+function toggleRoleConfig(force) {
+  const el = document.getElementById("roleConfig");
+  const btn = document.getElementById("roleToggleBtn");
+  const isHidden = el.classList.contains("hidden");
+  const open = typeof force === "boolean" ? force : isHidden;
+  el.classList.toggle("hidden", !open);
+  btn.textContent = open ? "🎭 역할 변경 닫기" : "🎭 역할 변경";
+}
+
+/* ---------------- Shared HTML fragments ---------------- */
+function deptOptionsHtml(includeVip = false) {
+  return DEPTS.filter(d => includeVip || d.id !== "VIP")
+    .map(d => `<option value="${d.id}">${d.emoji} ${d.id}</option>`).join("");
+}
+function rankOptionsHtml(selected) {
+  return RANKS.map(r => `<option value="${r}" ${r === selected ? "selected" : ""}>${r}</option>`).join("");
+}
+function clearOptionsHtml(selected) {
+  return ["CLASS-S", "CLASS-A", "CLASS-B", "CLASS-C"]
+    .map(c => `<option value="${c}" ${c === selected ? "selected" : ""}>${c}</option>`).join("");
+}
+function pHead(id, title, right = "") {
+  const item = state.layout.find(x => x.id === id);
+  const emph = item && item.emph;
+  return `<div class="p-head"><span>${title}${emph ? ' <span class="emph-tag">★ 우선</span>' : ""}</span><span class="p-right">${right}</span></div>`;
+}
+function defconLabel(lv) {
+  return lv === "R" ? "🔴 CODE RED" : lv === "A" ? "🟡 주의" : "🟢 평시";
+}
+
+/* ---------------- Panel renderers ---------------- */
+function renderAllPanels() {
+  const host = document.getElementById("panels");
+  host.innerHTML = "";
+  state.layout.forEach(item => {
+    const sec = document.createElement("section");
+    sec.className = "panel" + (item.emph ? " emph" : "") + (item.locked ? " locked" : "");
+    sec.id = "panel-" + item.id;
+    sec.innerHTML = item.locked ? lockedBody(item.id) : panelBody(item.id);
+    host.appendChild(sec);
+  });
+  tick();
+}
+
+function refreshPanel(id) {
+  const sec = document.getElementById("panel-" + id);
+  if (!sec) return;
+  const item = state.layout.find(x => x.id === id);
+  if (!item) return;
+  sec.className = "panel" + (item.emph ? " emph" : "") + (item.locked ? " locked" : "");
+  sec.innerHTML = item.locked ? lockedBody(id) : panelBody(id);
+  tick();
+}
+function refreshPanels(ids) { ids.forEach(id => refreshPanel(id)); }
+
+function lockedBody(id) {
+  const meta = PANELS[id] || { icon: "🔒", title: id, lock: "" };
+  const vip = state.role.dept === "VIP";
+  const tag = vip ? "🔒 기밀 구역 — 경호팀 전용" : "🔒 접근 권한 없음";
+  const sub = vip
+    ? "VIP 보호 대상에게는 기밀 작전 · 위협 프로파일 · 조작 권한이 공개되지 않습니다."
+    : meta.lock;
+  return `<div class="lock-row">
+      <span class="lock-name">${meta.icon} ${esc(meta.title)}</span>
+      <span class="lock-tag">${tag}</span>
+    </div>
+    <div class="lock-sub">${esc(sub)}</div>`;
+}
+
+function panelBody(id) {
+  switch (id) {
+    case "cmd": return commandBody();
+    case "cctv": return cctvBody();
+    case "defcon": return defconBody();
+    case "csi": return csiBody();
+    case "dossier": return dossierBody();
+    case "intel": return intelBody();
+    case "transport": return transportBody();
+    case "hr": return hrBody();
+    case "radio": return radioBody();
+    case "vipbrief": return vipBriefBody();
+    default: return "";
+  }
+}
+
+/* --- 1. 지휘 통제 (지휘부) --- */
+function commandBody() {
+  const db = getDB();
+  const officers = db.filter(p => p.type === "요원");
+  const threats = db.filter(p => p.type === "위협");
+  const activeCount = state.layout.filter(x => !x.locked).length;
+  const pending = state.emergencyReq;
+  return pHead("cmd", "🎖️ 지휘 통제 · CODE RED / 요원 DB", `전체 ${activeCount}개 패널 활성`) + `
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-k">경계 태세</div><div class="stat-v ${state.defcon === "R" ? "v-red" : state.defcon === "A" ? "v-amber" : "v-green"}">${defconLabel(state.defcon)}</div></div>
+      <div class="stat"><div class="stat-k">등록 요원</div><div class="stat-v">${officers.length}명</div></div>
+      <div class="stat"><div class="stat-k">감시 위협</div><div class="stat-v ${threats.length ? "v-red" : "v-green"}">${threats.length}건</div></div>
+      <div class="stat"><div class="stat-k">활성 패널</div><div class="stat-v">${activeCount} / ${Object.keys(PANELS).length}</div></div>
+    </div>
+    <div class="cmd-red">
+      <button class="btn-red" onclick="setDefcon('R')">🚨 CODE RED · 전 구역 비상 발령</button>
+      <div class="cmd-red-row">
+        <button class="mini-btn" onclick="setDefcon('A')">🟡 주의 단계</button>
+        <button class="mini-btn" onclick="setDefcon('G')">🟢 평시 복귀</button>
+      </div>
+    </div>
+    ${pending ? `<div class="pending-inline"><span>⏳ 비상 발령 요청 — ${esc(pending.dept)} ${esc(pending.rank)} ${esc(pending.name)}</span><span><button class="mini-btn" onclick="approveEmergency()">승인 → CODE RED</button> <button class="mini-btn" onclick="dismissEmergency()">기각</button></span></div>` : ""}
+    <div class="sub-title">👥 요원 DB 관리 <span>직접 추가 · 삭제 (localStorage 저장)</span></div>
+    <div class="cmd-add">
+      <input id="cmdAddName" maxlength="20" placeholder="요원 이름 (예: 김도현)" />
+      <select id="cmdAddDept">${deptOptionsHtml(false)}</select>
+      <select id="cmdAddRank">${rankOptionsHtml("전담 요원")}</select>
+      <select id="cmdAddClear">${clearOptionsHtml("CLASS-B")}</select>
+      <button class="btn" onclick="cmdAddOfficer()">➕ 요원 추가</button>
+    </div>
+    ${state.cmdMsg ? `<div class="ok-msg">${esc(state.cmdMsg)}</div>` : ""}
+    <div class="roster">${rosterHtml(officers, true)}</div>
+    <div class="hint">※ 요원 DB 삭제는 지휘부(처장·실장) 전용 권한입니다. 기본 샘플 삭제 기록도 저장됩니다.</div>
+  `;
+}
+
+function rosterHtml(list, canDel) {
+  if (!list.length) return `<div class="empty">등록된 요원이 없습니다.</div>`;
+  return list.map(p => `<div class="roster-item">
+      <div class="roster-info">
+        <div class="roster-name">${esc(p.name)} <span class="roster-id">[${esc(p.id)}]</span>${p.custom ? ' <span class="tag t-new">신규</span>' : ""}</div>
+        <div class="roster-sub">${esc(p.dept)} · ${esc(p.rank)} · <span class="nw">${esc(p.clearance)}</span></div>
+      </div>
+      ${canDel ? `<button class="del-btn" data-id="${esc(p.id)}" onclick="deletePerson(this.dataset.id)" title="요원 DB에서 삭제">🗑️</button>` : ""}
+    </div>`).join("");
+}
+
+function cmdAddOfficer() {
+  if (!hasPanel("cmd")) return;
+  const name = val("cmdAddName").trim();
+  const dept = val("cmdAddDept") || DEPTS[0].id;
+  const rank = val("cmdAddRank") || "전담 요원";
+  const clearance = val("cmdAddClear") || "CLASS-B";
+  if (!name) { state.cmdMsg = "⚠️ 요원 이름을 입력하세요."; refreshPanel("cmd"); return; }
+  if (getDB().some(p => norm(p.name) === norm(name))) {
+    state.cmdMsg = `⚠️ 이미 DB에 '${name}'이(가) 있습니다.`; refreshPanel("cmd"); return;
+  }
+  const person = makeOfficerRecord({ name, dept, rank, clearance, note: `${dept} 소속 ${rank} · 지휘부 등록 요원` });
+  addPersonRecord(person);
+  state.cmdMsg = `✅ [${person.id}] ${name} 추가 완료 — ${dept} · ${rank} · ${clearance}`;
+  addLogEntry(`[지휘부] 요원 DB 추가 — [${person.id}] ${name} (${dept} · ${rank} · ${clearance})`);
+  beep(1700, 0.1);
+  notify(`✅ ${name} 요원 추가 완료`);
+  refreshPanels(["cmd", "hr", "dossier"]);
+}
+
+/* --- 2. CCTV --- */
+function cctvBody() {
+  const t = state.transport;
+  const isTransport = state.role.dept === "의전수송과";
+  const cams = [
+    { id: "CAM-01", short: "CAM-01 · 정문", focus: "CAM-01 사령부 정문", desc: "차량 번호판 스캔 중", status: "NORMAL" },
+    { id: "CAM-02", short: "CAM-02 · VIP 로비", focus: "CAM-02 VIP 로비", desc: "안면 인식 · 이상 무", status: "SECURED" },
+    { id: "CAM-03", short: "CAM-03 · 지하 B2", focus: "CAM-03 지하 B2", desc: `세단 1호기 ${t.sedan1} · B2 출입문 ${t.door === "OPEN" ? "개방" : "잠김"}`, status: t.door === "OPEN" ? "DOOR OPEN" : "STANDBY" },
+    { id: "CAM-04", short: "CAM-04 · 외곽 드론", focus: "CAM-04 행사장 외곽", desc: "반경 500m 감시 중", status: "CLEAR" },
+  ];
+  const ordered = isTransport ? [cams[2], cams[0], cams[1], cams[3]] : cams;
+  const active = ordered.find(c => c.id === state.cam) || ordered[0];
+  return pHead("cctv", "📹 사옥 · 현장 CCTV 4분할 관제", `${isTransport ? "🎯 " : ""}<span id="camFocus">${esc(active.focus)} 활성</span>`) + `
+    <div class="cctv-grid">
+      ${ordered.map(c => `<div class="cam ${c.id === state.cam ? "active" : ""}" onclick="pickCam('${c.id}')">
+        <div class="cam-top"><span>${esc(c.short)}</span><span class="rec">● REC</span></div>
+        <div class="cam-mid">${esc(c.desc)}</div>
+        <div class="cam-bot"><span>${esc(c.status)}</span><span class="ctime">--:--:--</span></div>
+      </div>`).join("")}
+    </div>
+    ${isTransport ? `<div class="hint">※ 의전수송과 우선 관제: 지하 B2 · 사령부 정문 채널이 최상단에 고정됩니다.</div>` : ""}
+  `;
+}
+function pickCam(id) {
+  if (!hasPanel("cctv")) return;
+  state.cam = id;
+  beep(1600, 0.06);
+  refreshPanel("cctv");
+}
+
+/* --- 3. 경계 태세 --- */
+function defconBody() {
+  const role = state.role;
+  const can = canIssueDefcon(role);
+  const lv = state.defcon;
+  const btns = [
+    { v: "G", label: "🟢 평시", cls: "on-g" },
+    { v: "A", label: "🟡 주의", cls: "on-a" },
+    { v: "R", label: "🚨 CODE RED", cls: "on-r" },
+  ];
+  return pHead("defcon", "🚨 경계 태세 제어 · 비상 발령", `현재: ${defconLabel(lv)}`) + `
+    <div class="def-grid">
+      ${btns.map(b => `<button class="def-btn ${lv === b.v ? b.cls : ""}" ${can ? "" : "disabled"} onclick="setDefcon('${b.v}')">${b.label}</button>`).join("")}
+    </div>
+    <div class="def-note ${can ? "" : "warn"}">${can
+      ? `✅ ${esc(role.rank)} 권한 — 경계 태세를 즉시 발령할 수 있습니다.`
+      : `🔒 ${esc(role.rank)} 권한 — 비상 발령은 팀장 이상만 가능합니다. 아래 [비상 요청]으로 요청하세요.`}</div>
+    ${!can ? `<button class="btn danger wide" onclick="requestEmergency()">🆘 비상 발령 요청 (팀장 승인 대기)</button>` : ""}
+    ${state.emergencyReq ? `<div class="pending-inline"><span>⏳ 비상 요청 접수 중 — ${esc(state.emergencyReq.dept)} ${esc(state.emergencyReq.rank)} ${esc(state.emergencyReq.name)}</span></div>` : ""}
+    <div class="hint">발령 즉시 전 구역 비상 경보(CODE RED)와 무전 로그가 연동됩니다.</div>
+  `;
+}
+
+/* --- 4. CSI 생체 --- */
+function csiBody() {
+  const b = state.bio;
+  let info;
+  if (b.status === "scanning") {
+    info = "⏳ <b>지문/생체 패턴 스캔 중...</b><br>특수정보국 · 경호처 통합 DB 대조 중";
+  } else if (b.status === "ok") {
+    const p = getDB().find(x => x.id === b.personId);
+    info = p
+      ? `✅ <b style="color:#34d399;">MATCH ${esc(b.match)}% · 신원 확인 완료</b><br>대상: [${esc(p.id)}] ${esc(p.name)} — ${esc(p.dept)} · ${esc(p.rank)}<br><span style="color:#94a3b8;">${esc(p.tag)}${p.clearance && !String(p.tag || "").includes(p.clearance) ? " · " + esc(p.clearance) : ""}</span>`
+      : "✅ <b>신원 확인 완료</b>";
+  } else {
+    info = "지문 패드를 탭하면 현장 채취 지문·홍채 데이터를 경호처 및 특수정보국 DB와 실시간 대조합니다.";
+  }
+  return pHead("csi", "🧬 CSI 생체 · 지문 정밀 조회", "DATABASE v4.3") + `
+    <div class="bio-box">
+      <div class="bio-pad ${b.status === "ok" ? "ok" : ""}" id="bioPad" onclick="runBio()">🖐️<span style="font-size:9px;margin-top:3px;color:var(--accent);">TAP SCAN</span></div>
+      <div class="bio-info" id="bioInfo">${info}</div>
+    </div>
+    <div class="hint">등록 인물 ${getDB().length}명 · 지문 템플릿 ${(12480 + getDB().length).toLocaleString()}건 대조</div>
+  `;
+}
+function runBio() {
+  if (!hasPanel("csi") || state.bio.status === "scanning") return;
+  state.bio = { status: "scanning" };
+  refreshPanel("csi");
+  beep(1650, 0.05);
+  setTimeout(() => {
+    if (!hasPanel("csi")) return;
+    const officers = getDB().filter(p => p.type === "요원");
+    const pool = officers.length ? officers : getDB();
+    if (!pool.length) { state.bio = { status: "idle" }; refreshPanel("csi"); return; }
+    const p = pool[Math.floor(Math.random() * pool.length)];
+    const match = (99 + Math.random() * 0.9).toFixed(1);
+    state.bio = { status: "ok", personId: p.id, match };
+    beep(1760, 0.12);
+    refreshPanel("csi");
+    addLogEntry(`[CSI 생체조회] 지문 스캔 일치율 ${match}% — [${p.id}] ${p.name} (${p.dept})`);
+  }, 650);
+}
+
+/* --- 5. 인물 프로파일 dossier --- */
+function dossierCard(p) {
+  return `<div class="dossier">
+    <div><b>[${esc(p.id)}] ${esc(p.name)}</b> <span class="tag ${esc(p.cls || "t-safe")}">${esc(p.tag || "")}</span>${p.custom ? ' <span class="tag t-new">신규 등록</span>' : ""}</div>
+    <div class="d-meta">
+      구분: ${esc(p.type || "-")} · 소속: ${esc(p.dept || "-")} · 직급: ${esc(p.rank || "-")} · 보안 등급: <span class="nw">${esc(p.clearance || "-")}</span><br>
+      ${esc(p.note || "").replace(/\n/g, "<br>")}
+    </div>
+  </div>`;
+}
+
+function regFormHtml() {
+  const d = state.regDraft || {};
+  const type = d.type || "요원";
+  const threat = type === "위협";
+  const vip = type === "VIP";
+  const locked = threat || vip;
+  const depts = DEPTS.filter(x => x.id !== "VIP").map(x => x.id);
+  const classes = ["CLASS-S", "CLASS-A", "CLASS-B", "CLASS-C"];
+  let deptHtml, rankHtml, clearHtml;
+  if (threat) {
+    deptHtml = '<option value="미상">미상 · 신원 미확인</option>';
+    rankHtml = '<option value="-">-</option>';
+    clearHtml = '<option value="-">-</option>';
+  } else if (vip) {
+    deptHtml = '<option value="VIP">VIP</option>';
+    rankHtml = '<option value="VIP-S">VIP-S</option>';
+    clearHtml = '<option value="LEVEL-S">LEVEL-S</option>';
+  } else {
+    deptHtml = depts.map(x => `<option value="${x}" ${d.dept === x ? "selected" : ""}>${x}</option>`).join("");
+    rankHtml = RANKS.map(r => `<option value="${r}" ${d.rank === r ? "selected" : ""}>${r}</option>`).join("");
+    clearHtml = classes.map(c => `<option value="${c}" ${d.clearance === c ? "selected" : ""}>${c}</option>`).join("");
+  }
+  const dis = locked ? "disabled" : "";
+  return `<div class="reg-form">
+    <div class="sub-title">➕ 신규 인물 DB 등록 <span>localStorage 저장</span></div>
+    <div class="form-grid">
+      <label class="field"><span>이름 *</span><input id="regName" maxlength="24" value="${esc(d.name || "")}" placeholder="예: 홍길동" oninput="regDraftSync()" /></label>
+      <label class="field"><span>구분</span><select id="regType" onchange="regDraftSync(); onRegTypeChange()">${["요원", "위협", "VIP", "기타"].map(t => `<option value="${t}" ${type === t ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+      <label class="field"><span>소속</span><select id="regDept" ${dis} onchange="regDraftSync()">${deptHtml}</select></label>
+      <label class="field"><span>직급</span><select id="regRank" ${dis} onchange="regDraftSync()">${rankHtml}</select></label>
+      <label class="field"><span>보안 등급</span><select id="regClear" ${dis} onchange="regDraftSync()">${clearHtml}</select></label>
+      <label class="field"><span>위협 태그</span><input id="regTag" maxlength="30" value="${esc(d.tag || "")}" placeholder="예: 위험 · 감시대상" oninput="regDraftSync()" /></label>
+    </div>
+    <label class="field"><span>특이사항 · 프로파일</span><textarea id="regNote" rows="2" placeholder="예: 행사장 외곽 배회 포착 (CAM-04) · 즉시 차단 대기" oninput="regDraftSync()">${esc(d.note || "")}</textarea></label>
+    <div class="cfg-foot"><button class="btn primary" onclick="saveNewPerson()">💾 DB 등록 · 저장</button><button class="btn" onclick="closeRegForm()">취소</button></div>
+  </div>`;
+}
+
+function regDraftSync() {
+  if (!state.showRegForm) return;
+  const g = id => { const el = document.getElementById(id); return el ? el.value : undefined; };
+  state.regDraft = {
+    name: g("regName") ?? "", type: g("regType") || "요원",
+    dept: g("regDept"), rank: g("regRank"), clearance: g("regClear"),
+    tag: g("regTag") ?? "", note: g("regNote") ?? "",
+  };
+}
+
+function onRegTypeChange() {
+  const type = val("regType") || "요원";
+  const deptEl = document.getElementById("regDept");
+  const rankEl = document.getElementById("regRank");
+  const clearEl = document.getElementById("regClear");
+  const tagEl = document.getElementById("regTag");
+  if (!deptEl || !rankEl || !clearEl) return;
+  const depts = DEPTS.filter(x => x.id !== "VIP").map(x => x.id);
+  if (type === "위협") {
+    deptEl.innerHTML = '<option value="미상">미상 · 신원 미확인</option>';
+    rankEl.innerHTML = '<option value="-">-</option>';
+    clearEl.innerHTML = '<option value="-">-</option>';
+    deptEl.disabled = rankEl.disabled = clearEl.disabled = true;
+    if (tagEl && !tagEl.value.trim()) tagEl.value = "위험 · 감시대상";
+  } else if (type === "VIP") {
+    deptEl.innerHTML = '<option value="VIP">VIP</option>';
+    rankEl.innerHTML = '<option value="VIP-S">VIP-S</option>';
+    clearEl.innerHTML = '<option value="LEVEL-S">LEVEL-S</option>';
+    deptEl.disabled = rankEl.disabled = clearEl.disabled = true;
+    if (tagEl && !tagEl.value.trim()) tagEl.value = "최우선 보호";
+  } else {
+    const curDept = depts.includes(deptEl.value) ? deptEl.value : depts[0];
+    const curRank = RANKS.includes(rankEl.value) ? rankEl.value : "전담 요원";
+    const curClear = ["CLASS-S", "CLASS-A", "CLASS-B", "CLASS-C"].includes(clearEl.value) ? clearEl.value : "CLASS-B";
+    deptEl.innerHTML = depts.map(x => `<option value="${x}">${x}</option>`).join("");
+    rankEl.innerHTML = RANKS.map(r => `<option value="${r}">${r}</option>`).join("");
+    clearEl.innerHTML = ["CLASS-S", "CLASS-A", "CLASS-B", "CLASS-C"].map(c => `<option value="${c}">${c}</option>`).join("");
+    deptEl.value = curDept; rankEl.value = curRank; clearEl.value = curClear;
+    deptEl.disabled = rankEl.disabled = clearEl.disabled = false;
+  }
+  regDraftSync();
+}
+
+function dossierBody() {
+  const canReg = canRegisterPerson();
+  const db = getDB();
+  const res = state.dossierResult || { type: "idle" };
+  const q = state.dossierQuery || "";
+  const chipNames = ["이시온", "정호석", "VIP", "용의자"];
+  db.filter(p => p.custom).map(p => p.name).forEach(n => { if (!chipNames.includes(n)) chipNames.push(n); });
+  const chipHtml = chipNames.slice(0, 8)
+    .map(n => `<button class="chip" data-q="${esc(n)}" onclick="quickSearch(this.dataset.q)">${esc(n)}</button>`).join("");
+
+  let resultHtml;
+  if (res.type === "found") {
+    const p = db.find(x => x.id === res.id);
+    resultHtml = p ? dossierCard(p) : `<div class="dossier"><div class="d-meta">DB에서 해당 인물을 찾을 수 없습니다.</div></div>`;
+  } else if (res.type === "none") {
+    resultHtml = `<div class="dossier"><div><b>[조회 결과] ${esc(res.query || "미입력")}</b> <span class="tag t-warn">신규 인물 · 추가 감시</span></div><div class="d-meta">DB 미등록 인물입니다. 보안정보과 정밀 신원조회를 시작합니다.</div></div>`;
+  } else {
+    resultHtml = `<div class="dossier"><div class="d-meta">이름·코드네임·부서로 인물을 조회하세요. (예: 이시온 · 정호석 · VIP · 용의자)</div></div>`;
+  }
+
+  let actionHtml;
+  if (canReg) {
+    actionHtml = state.showRegForm
+      ? regFormHtml()
+      : `<button class="btn wide ghost" onclick="openRegForm()">➕ 신규 인물 DB 등록</button>`;
+  } else if (state.role.dept === "인사행정과·교육팀") {
+    actionHtml = `<div class="hint">🔒 조회 전용 — 신규 요원 등록은 [📋 인물 · 요원 DB 직접 등록] 폼을 이용하세요.</div>`;
+  } else {
+    actionHtml = `<div class="hint">🔒 조회 전용 — 신규 등록은 보안정보과 · 지휘부 권한입니다.</div>`;
+  }
+
+  return pHead("dossier", "🔎 인물 신원 · 위협도 프로파일 조회", `DB ${db.length}명`) + `
+    <div class="search-row">
+      <input id="qInput" value="${esc(q)}" placeholder="이름 또는 코드네임 (예: 이시온, VIP, 정호석, 용의자)" onkeydown="if(event.key==='Enter'){searchTarget();}" />
+      <button class="btn" onclick="searchTarget()">조회</button>
+    </div>
+    <div class="chip-row">${chipHtml}</div>
+    ${resultHtml}
+    ${actionHtml}
+    <div class="hint">등록한 인물은 이 브라우저(localStorage)에 저장됩니다.</div>
+  `;
+}
+
+function quickSearch(name) {
+  state.dossierQuery = name;
+  searchTarget(name);
+}
+
+function searchTarget(forced) {
+  if (!hasPanel("dossier")) return;
+  let q = forced;
+  if (q === undefined) {
+    const el = document.getElementById("qInput");
+    q = el ? el.value : "";
+  }
+  q = String(q || "").trim();
+  state.dossierQuery = q;
+  beep(1400, 0.07);
+  if (!q) { state.dossierResult = { type: "idle" }; refreshPanel("dossier"); return; }
+  const t = norm(q);
+  const db = getDB();
+  const found = db.find(p => {
+    const fields = [p.name, p.id, p.dept, p.rank, p.tag, ...(p.keywords || [])];
+    return fields.some(f => {
+      const n = norm(f);
+      return n.length >= 2 && (n === t || n.includes(t) || t.includes(n));
+    });
+  });
+  if (found) state.dossierResult = { type: "found", id: found.id };
+  else state.dossierResult = { type: "none", query: q };
+  refreshPanel("dossier");
+}
+
+function openRegForm(prefill) {
+  if (!canRegisterPerson()) return;
+  const d = { type: "요원", dept: DEPTS[0].id, rank: "전담 요원", clearance: "CLASS-B" };
+  if (typeof prefill === "string" && prefill.trim()) d.name = prefill.trim();
+  else if (state.dossierResult && state.dossierResult.type === "none" && state.dossierQuery) d.name = state.dossierQuery;
+  state.regDraft = d;
+  state.showRegForm = true;
+  refreshPanel("dossier");
+}
+function closeRegForm() {
+  state.showRegForm = false;
+  state.regDraft = null;
+  refreshPanel("dossier");
+}
+
+function saveNewPerson() {
+  if (!hasPanel("dossier") || !canRegisterPerson()) return;
+  const name = val("regName").trim();
+  const type = val("regType") || "요원";
+  let dept = val("regDept") || DEPTS[0].id;
+  let rank = val("regRank") || "전담 요원";
+  let clearance = val("regClear") || "CLASS-B";
+  if (type === "VIP") { dept = "VIP"; rank = "VIP-S"; clearance = "LEVEL-S"; }
+  if (type === "위협") { dept = "미상"; rank = "-"; clearance = "-"; }
+  const tagInput = val("regTag").trim();
+  const noteInput = val("regNote").trim();
+  if (!name) { notify("⚠️ 이름을 입력하세요."); return; }
+  if (getDB().some(p => norm(p.name) === norm(name))) { notify(`⚠️ 이미 DB에 '${name}'이(가) 있습니다.`); return; }
+
+  const tag = tagInput || (type === "위협" ? "위험 · 감시대상" : type === "VIP" ? "최우선 보호" : `아군 · ${clearance}`);
+  const cls = type === "위협" ? "t-warn" : "t-safe";
+  const person = {
+    id: genPersonId(type, dept), name, type, dept, rank, clearance, tag, cls,
+    note: noteInput || "보안정보과 신규 등록 인물 · 추가 감시 대상", custom: true,
+  };
+  addPersonRecord(person);
+  state.showRegForm = false;
+  state.regDraft = null;
+  state.dossierQuery = name;
+  state.dossierResult = { type: "found", id: person.id };
+  addLogEntry(`[보안정보과] 신규 인물 DB 등록 — [${person.id}] ${name} (${type})`);
+  beep(1700, 0.12);
+  notify(`✅ [${person.id}] ${name} DB 등록 완료`);
+  refreshPanels(["dossier", "cmd", "hr"]);
+}
+
+/* --- 6. 도청 · 보안 감시 요약 --- */
+function intelBody() {
+  const it = state.intel;
+  const alerts = state.defcon === "R" ? 3 : state.defcon === "A" ? 1 : 0;
+  const tone = alerts ? (state.defcon === "R" ? "v-red" : "v-amber") : "v-green";
+  const scanSuspect = it.result.includes("의심");
+  return pHead("intel", "📡 도청 · 보안 감시 요약", "SECURE ROOM") + `
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-k">도청 탐지</div><div class="stat-v ${scanSuspect ? "v-amber" : "v-green"}">${it.scanning ? "스캔 중…" : esc(it.result)}</div></div>
+      <div class="stat"><div class="stat-k">감시 채널</div><div class="stat-v">4 / 4 정상</div></div>
+      <div class="stat"><div class="stat-k">보안 경보</div><div class="stat-v ${tone}">${alerts}건</div></div>
+      <div class="stat"><div class="stat-k">최근 스캔</div><div class="stat-v" style="font-size:11px;">${esc(it.lastScan)}</div></div>
+    </div>
+    <button class="btn wide ${it.scanning ? "" : "primary"}" ${it.scanning ? "disabled" : ""} onclick="runIntelScan()">${it.scanning ? "📡 정밀 도청 스캔 중…" : "📡 정밀 도청 스캔 실행"}</button>
+    <div class="sub-title">🧾 최근 보안 이벤트 <span>${it.events.length}건</span></div>
+    <div class="log-feed small">${it.events.slice(0, 8).map(e => `<div class="log-item"><span class="log-t">[${esc(e.t)}]</span> ${esc(e.msg)}</div>`).join("")}</div>
+  `;
+}
+function runIntelScan() {
+  if (!hasPanel("intel") || state.intel.scanning) return;
+  state.intel.scanning = true;
+  refreshPanel("intel");
+  beep(1300, 0.05);
+  setTimeout(() => {
+    if (!hasPanel("intel")) { state.intel.scanning = false; return; }
+    const suspect = Math.random() < 0.28;
+    const now = timeKst();
+    state.intel.scanning = false;
+    state.intel.lastScan = now;
+    state.intel.result = suspect ? "의심 신호 1건 · 추적 중" : "이상 없음 (12/12)";
+    state.intel.events.unshift({ t: now, msg: suspect ? "3F 회의실 인근 의심 신호 포착 — 추적 채널 활성" : "사옥 전 구역 정밀 도청 스캔 완료 — 이상 없음" });
+    beep(suspect ? 900 : 1760, 0.12);
+    refreshPanel("intel");
+    addLogEntry(`[보안정보과] 도청 정밀 스캔 — ${state.intel.result}`);
+    notify(suspect ? "⚠️ 의심 신호 1건 포착 — 추적 중" : "✅ 도청 스캔 이상 없음");
+  }, 900);
+}
+
+/* --- 7. 의전 차량 · VIP 동선 --- */
+function transportBody() {
+  const t = state.transport;
+  const stepLabels = ["출발 전", "이동 중 (B2 → 정문)", "행사장 도착", "사옥 복귀 완료"];
+  const vehCard = (key, title, sub, options) => `
+    <div class="veh-card">
+      <div class="veh-top"><span>${title}</span><span class="veh-badge ${t[key] === "출발" || t[key] === "호위 출동" ? "moving" : t[key] === "도착" || t[key] === "복귀" ? "done" : ""}">${esc(t[key])}</span></div>
+      <div class="veh-sub">${sub}</div>
+      <div class="veh-btns seg">${options.map(o => `<button class="mini-btn ${t[key] === o ? "on" : ""}" onclick="setSedan('${key}','${o}')">${o}</button>`).join("")}</div>
+    </div>`;
+  return pHead("transport", "🚘 의전 차량 · VIP 동선 관제", "배차실 LIVE") + `
+    <div class="veh-grid">
+      ${vehCard("sedan1", "🚙 방탄 세단 1호기", "VIP 전용 · B6 방탄 · 차량 01-경호", ["B2 대기", "출발", "도착"])}
+      ${vehCard("sedan2", "🚙 방탄 세단 2호기", "호위 · 예비 차량 · 차량 02-경호", ["예비 대기", "호위 출동", "복귀"])}
+      <div class="veh-card">
+        <div class="veh-top"><span>🚪 지하 B2 출입문</span><span class="veh-badge ${t.door === "OPEN" ? "moving" : "done"}">${t.door === "OPEN" ? "🔓 개방" : "🔒 잠김"}</span></div>
+        <div class="veh-sub">의전 차량 전용 출입구 · 출입 통제 연동</div>
+        <div class="veh-btns"><button class="mini-btn big ${t.door === "OPEN" ? "on" : ""}" onclick="toggleDoor()">${t.door === "OPEN" ? "🔒 잠금으로 전환" : "🔓 개방으로 전환"}</button></div>
+      </div>
+    </div>
+    <div class="route-card">
+      <div class="veh-top"><span>🌟 VIP 동선</span><span class="veh-badge ${t.vipStep > 0 && t.vipStep < 3 ? "moving" : t.vipStep === 3 ? "done" : ""}">${stepLabels[t.vipStep]}</span></div>
+      <div class="route-steps">
+        ${["B2 출발", "행사장 도착", "사옥 복귀"].map((s, i) => `<div class="route-step ${t.vipStep >= i + 1 ? "on" : ""} ${t.vipStep === i + 1 ? "cur" : ""}"><span class="dot"></span>${s}</div>`).join("")}
+      </div>
+      <div class="veh-btns">
+        <button class="mini-btn ${t.vipStep === 1 ? "on" : ""}" onclick="setVipStep(1)">🚗 VIP 출발 체크</button>
+        <button class="mini-btn ${t.vipStep === 2 ? "on" : ""}" onclick="setVipStep(2)">✅ VIP 도착 체크</button>
+        <button class="mini-btn ${t.vipStep === 3 ? "on" : ""}" onclick="setVipStep(3)">🏠 사옥 복귀</button>
+        <button class="mini-btn" onclick="setVipStep(0)">↺ 초기화</button>
+      </div>
+    </div>
+    <div class="hint">모든 조작은 실시간 무전 · 작전 로그에 [${esc(state.role.dept)}] 명의로 기록됩니다.</div>
+  `;
+}
+function setSedan(key, val) {
+  if (!hasPanel("transport")) return;
+  state.transport[key] = val;
+  const label = key === "sedan1" ? "방탄 세단 1호기" : "방탄 세단 2호기";
+  beep(1520, 0.07);
+  addLogEntry(`[${state.role.dept}] ${label} 상태 → ${val}`);
+  refreshAfterTransport();
+}
+function toggleDoor() {
+  if (!hasPanel("transport")) return;
+  state.transport.door = state.transport.door === "OPEN" ? "LOCKED" : "OPEN";
+  const open = state.transport.door === "OPEN";
+  beep(open ? 1320 : 1100, 0.12);
+  addLogEntry(`[${state.role.dept}] 지하 B2 출입문 ${open ? "개방" : "잠금"} — ${state.role.rank} ${state.role.name}`);
+  refreshAfterTransport();
+}
+function setVipStep(n) {
+  if (!hasPanel("transport")) return;
+  const labels = ["출발 전", "이동 중 (B2 → 정문)", "행사장 도착", "사옥 복귀 완료"];
+  state.transport.vipStep = n;
+  if (n === 0) { state.transport.sedan1 = "B2 대기"; state.transport.door = "LOCKED"; }
+  if (n === 1) { state.transport.sedan1 = "출발"; state.transport.door = "OPEN"; }
+  if (n === 2) { state.transport.sedan1 = "도착"; state.transport.door = "LOCKED"; }
+  if (n === 3) { state.transport.sedan1 = "도착"; state.transport.door = "LOCKED"; }
+  beep(n === 0 ? 1480 : 1560, n === 0 ? 0.06 : 0.1);
+  addLogEntry(`[${state.role.dept}] VIP 동선 → ${labels[n]} (${state.role.rank} ${state.role.name})`);
+  refreshAfterTransport();
+  if (n > 0) notify(`🌟 VIP 동선: ${labels[n]}`);
+}
+function refreshAfterTransport() {
+  refreshPanels(["transport", "cctv", "vipbrief"]);
+}
+
+/* --- 8. 인사행정과 · 교육팀 --- */
+function hrBody() {
+  const officers = getDB().filter(p => p.type === "요원");
+  const canDel = state.role.dept === "지휘부(총괄)";
+  return pHead("hr", "📋 인물 · 요원 DB 직접 등록", `등록 요원 ${officers.length}명`) + `
+    <div class="reg-form">
+      <div class="sub-title">➕ 신규 요원 등록 <span>이름 · 소속 부서 · 직급 · 보안 등급</span></div>
+      <div class="form-grid">
+        <label class="field"><span>이름 *</span><input id="hrName" maxlength="24" placeholder="예: 김도현" /></label>
+        <label class="field"><span>소속 부서</span><select id="hrDept">${deptOptionsHtml(false)}</select></label>
+        <label class="field"><span>직급</span><select id="hrRank">${rankOptionsHtml("전담 요원")}</select></label>
+        <label class="field"><span>보안 등급</span><select id="hrClear">${clearOptionsHtml("CLASS-B")}</select></label>
+      </div>
+      <label class="field"><span>비고 (선택)</span><input id="hrNote" maxlength="60" placeholder="예: 제2근접경호팀 · 야간 근무" /></label>
+      <div class="cfg-foot"><button class="btn primary" onclick="hrRegister()">💾 요원 DB 등록 · 저장</button></div>
+      ${state.hrMsg ? `<div class="ok-msg">${esc(state.hrMsg)}</div>` : ""}
+    </div>
+    <div class="sub-title">👥 등록된 요원 현황 <span>${canDel ? "삭제 가능" : "조회 전용"}</span></div>
+    <div class="roster">${rosterHtml(officers, canDel)}</div>
+    <div class="hint">등록한 요원은 인물 신원 조회 DB · 요원 목록에 즉시 반영되며 이 브라우저(localStorage)에 저장됩니다.</div>
+  `;
+}
+function hrRegister() {
+  if (!hasPanel("hr")) return;
+  const name = val("hrName").trim();
+  const dept = val("hrDept") || DEPTS[0].id;
+  const rank = val("hrRank") || "전담 요원";
+  const clearance = val("hrClear") || "CLASS-B";
+  const note = val("hrNote").trim();
+  if (!name) { state.hrMsg = "⚠️ 이름을 입력하세요."; refreshPanel("hr"); return; }
+  if (getDB().some(p => norm(p.name) === norm(name))) {
+    state.hrMsg = `⚠️ 이미 DB에 '${name}'이(가) 있습니다.`; refreshPanel("hr"); return;
+  }
+  const person = makeOfficerRecord({
+    name, dept, rank, clearance,
+    note: note ? `${dept} 소속 ${rank} · ${note}` : `${dept} 소속 ${rank} · 인사행정과 등록 요원`,
+  });
+  addPersonRecord(person);
+  state.hrMsg = `✅ [${person.id}] ${name} 등록 완료 — ${dept} · ${rank} · ${clearance}`;
+  addLogEntry(`[${state.role.dept}] 신규 요원 등록 — [${person.id}] ${name} (${dept} · ${rank} · ${clearance})`);
+  beep(1700, 0.12);
+  notify(`✅ ${name} 요원 등록 완료`);
+  refreshPanels(["hr", "dossier", "cmd"]);
+}
+
+/* --- 9. 무전 로그 --- */
+function radioBody() {
+  const r = state.role;
+  const field = r.dept === "근접경호과" || r.dept === "특수경호과·대테러";
+  return pHead("radio", "📻 실시간 무전 · 작전 보고 로그", `LIVE · ${state.logs.length}건`) + `
+    <div class="search-row">
+      <input id="logInput" maxlength="120" placeholder="무전/상황 보고 입력 (예: VIP 차량 정문 출발)" onkeydown="if(event.key==='Enter'){addLog();}" />
+      <button class="btn" onclick="addLog()">송신</button>
+    </div>
+    <div class="log-feed" id="logFeed">${state.logs.slice(0, 24).map(l => `<div class="log-item"><span class="log-t">[${esc(l.t)}]</span> ${esc(l.msg)}</div>`).join("")}</div>
+    <div class="hint">${field ? "★ 현장 채널 강조 — 송신자: " : "송신자: "}[${esc(r.dept)} · ${esc(r.rank)}${r.name ? " " + esc(r.name) : ""}]로 기록됩니다.</div>
+  `;
+}
 function addLog() {
+  if (!hasPanel("radio")) return;
   const inp = document.getElementById("logInput");
-  const v = inp.value.trim();
+  const v = inp ? inp.value.trim() : "";
   if (!v) return;
+  const r = state.role;
   beep(1520, 0.06);
-  addSysLog(`[현장무전] ${v}`);
-  inp.value = "";
+  addLogEntry(`[현장무전 · ${r.dept} ${r.rank}${r.name ? " " + r.name : ""}] ${v}`);
+}
+function addLogEntry(msg) {
+  state.logs.unshift({ t: timeKst(), msg: String(msg) });
+  if (state.logs.length > 60) state.logs.length = 60;
+  refreshPanel("radio");
 }
 
-function renderLogs() {
-  document.getElementById("logFeed").innerHTML = logs.slice(0, 12).map(l =>
-    `<div class="log-item"><span style="color:var(--cyan);">[${l.t}]</span> ${l.msg}</div>`
-  ).join("");
+/* --- 10. VIP 전용 브리핑 --- */
+function vipBriefBody() {
+  const t = state.transport;
+  const lv = state.defcon;
+  const safety = lv === "R"
+    ? { cls: "danger", icon: "🚨", title: "비상 — 안전 대피 동선 확보 중", sub: "근접경호팀 밀착 호위 · 지하 B2 대피 차량 대기" }
+    : lv === "A"
+      ? { cls: "warn", icon: "⚠️", title: "주의 — 경계 강화 중", sub: "외곽 경계 강화 · 경호팀 대기 태세 유지" }
+      : { cls: "", icon: "✅", title: "안심 — 경호 태세 정상", sub: "주변 위협 없음 · 근접경호팀 정상 배치" };
+  const loc = ["VIP 전용 라운지 (15F)", "이동 중 — 방탄 세단 1호기", "행사장 VIP 대기실", "사옥 VIP 라운지 복귀"][t.vipStep] || "VIP 전용 라운지 (15F)";
+  const team = getDB().filter(p => p.dept === "근접경호과" && p.type === "요원");
+  const teamText = team.length ? team.map(p => `${p.rank} ${p.name}`).join(" · ") : "제1근접경호팀 배정 완료";
+  return pHead("vipbrief", "🌟 VIP 전용 경호 브리핑", "VIP-S · LEVEL-S") + `
+    <div class="vip-safe ${safety.cls}">
+      <div class="vip-safe-icon">${safety.icon}</div>
+      <div><div class="vip-safe-title">${safety.title}</div><div class="vip-safe-sub">${safety.sub}</div></div>
+    </div>
+    <div class="vip-grid">
+      <div class="vip-item"><div class="vip-k">현재 배정 근접경호팀</div><div class="vip-v">🛡️ 제1근접경호팀<br><span>${esc(teamText)}</span></div></div>
+      <div class="vip-item"><div class="vip-k">방탄 세단 대기 상태</div><div class="vip-v">🚙 세단 1호기 · ${esc(t.sedan1)}<br><span>세단 2호기 · ${esc(t.sedan2)}</span></div></div>
+      <div class="vip-item"><div class="vip-k">지하 B2 출입문</div><div class="vip-v">${t.door === "OPEN" ? "🔓 개방" : "🔒 잠김"}<br><span>의전 차량 전용</span></div></div>
+      <div class="vip-item"><div class="vip-k">현재 위치</div><div class="vip-v">📍 ${esc(loc)}</div></div>
+    </div>
+    <div class="vip-lock-note">🔒 기밀 작전 · 위협 프로파일 · CODE RED 조작 · 무전 송신은 경호팀 전용 구역입니다.</div>
+  `;
 }
 
+/* ---------------- DEFCON & emergency actions ---------------- */
+function updateDefChrome() {
+  const lv = state.defcon;
+  const pill = document.getElementById("defPill");
+  pill.className = "def-pill " + (lv === "R" ? "r" : lv === "A" ? "a" : "g");
+  pill.textContent = lv === "R" ? "🔴 CODE RED" : lv === "A" ? "🟡 주의" : "🟢 평시";
+  document.body.classList.toggle("alert-red", lv === "R");
+  const banner = document.getElementById("alertBanner");
+  if (lv === "R") {
+    banner.className = "alert-banner show red";
+    banner.textContent = "🚨 CODE RED · 경호처 전 구역 비상 경계 태세 발령!";
+  } else if (lv === "A") {
+    banner.className = "alert-banner show amber";
+    banner.textContent = "🟡 주의 단계 · 전 구역 경계 태세 강화 중";
+  } else {
+    banner.className = "alert-banner";
+    banner.textContent = "";
+  }
+  updatePendingBanner();
+}
+function updatePendingBanner() {
+  const el = document.getElementById("pendingBanner");
+  if (state.emergencyReq && state.defcon !== "R") {
+    const p = state.emergencyReq;
+    el.className = "pending-banner show";
+    el.innerHTML = `⏳ <b>비상 발령 요청 접수</b> — ${esc(p.dept)} ${esc(p.rank)} ${esc(p.name)} · 승인 대기 (팀장 이상)`;
+  } else {
+    el.className = "pending-banner";
+    el.innerHTML = "";
+  }
+}
+function setDefcon(lv) {
+  if (!hasPanel("defcon")) { notify("🔒 이 역할은 경계 태세를 조작할 수 없습니다."); return; }
+  if (!canIssueDefcon()) { notify("🔒 비상 발령은 팀장 이상만 가능합니다. [비상 요청]을 이용하세요."); return; }
+  applyDefcon(lv);
+}
+function applyDefcon(lv) {
+  state.defcon = lv;
+  if (lv === "R") state.emergencyReq = null;
+  beep(lv === "R" ? 880 : 1480, lv === "R" ? 0.22 : 0.08);
+  const label = lv === "R" ? "CODE RED 비상" : lv === "A" ? "주의 단계" : "평시 정상";
+  addLogEntry(`[${state.role.dept}] 경계 태세 전환 → ${label} (${state.role.rank} ${state.role.name})`);
+  updateDefChrome();
+  refreshPanels(["defcon", "vipbrief", "cmd", "intel"]);
+  if (lv === "R") notify("🚨 CODE RED — 전 구역 비상 경계 태세 발령!");
+  else if (lv === "A") notify("🟡 주의 단계 — 경계 태세 강화");
+  else notify("🟢 평시 — 정상 경계 태세 복귀");
+}
+function requestEmergency() {
+  if (!hasPanel("defcon")) return;
+  if (canIssueDefcon()) { notify("✅ 팀장 이상 권한 보유 — 경계 태세를 직접 발령할 수 있습니다."); return; }
+  if (state.emergencyReq) { notify("⏳ 이미 비상 요청이 접수되어 승인 대기 중입니다."); return; }
+  state.emergencyReq = { ...state.role };
+  beep(1000, 0.18);
+  addLogEntry(`[비상 요청] ${state.role.dept} ${state.role.rank} ${state.role.name} — CODE RED 발령 요청 (팀장 이상 승인 대기)`);
+  updatePendingBanner();
+  refreshPanels(["defcon", "cmd"]);
+  notify("🆘 비상 발령 요청 접수 — 팀장 이상 승인 대기");
+}
+function approveEmergency() {
+  if (state.role.dept !== "지휘부(총괄)" || !state.emergencyReq) return;
+  applyDefcon("R");
+}
+function dismissEmergency() {
+  if (state.role.dept !== "지휘부(총괄)" || !state.emergencyReq) return;
+  const p = state.emergencyReq;
+  state.emergencyReq = null;
+  addLogEntry(`[지휘부] 비상 요청 기각 — ${p.dept} ${p.rank} ${p.name}`);
+  updatePendingBanner();
+  refreshPanels(["defcon", "cmd"]);
+  notify("비상 발령 요청을 기각했습니다.");
+}
+
+/* ---------------- Delete officer ---------------- */
+function deletePerson(id) {
+  if (state.role.dept !== "지휘부(총괄)") { notify("🔒 요원 DB 삭제는 지휘부(처장·실장) 전용입니다."); return; }
+  const p = getDB().find(x => x.id === id);
+  if (!p) return;
+  const custom = getCustom();
+  const idx = custom.findIndex(x => x.id === id);
+  if (idx >= 0) {
+    custom.splice(idx, 1);
+    LS.set("pss_custom_db_v1", custom);
+  } else {
+    const del = getDeleted();
+    if (!del.includes(id)) { del.push(id); LS.set("pss_deleted_db_v1", del); }
+  }
+  state.cmdMsg = `🗑️ [${p.id}] ${p.name} 삭제 완료`;
+  if (state.dossierResult && state.dossierResult.type === "found" && state.dossierResult.id === id) {
+    state.dossierResult = { type: "idle" };
+  }
+  if (state.bio && state.bio.status === "ok" && state.bio.personId === id) state.bio = { status: "idle" };
+  addLogEntry(`[지휘부] 요원 DB 삭제 — [${p.id}] ${p.name}`);
+  beep(900, 0.08);
+  notify(`🗑️ ${p.name} 삭제 완료`);
+  refreshPanels(["cmd", "hr", "dossier", "csi"]);
+}
+
+/* ---------------- Clock ---------------- */
 function tick() {
-  const d = new Date();
-  const hh = String(d.getHours()).padStart(2,'0');
-  const mm = String(d.getMinutes()).padStart(2,'0');
-  const ss = String(d.getSeconds()).padStart(2,'0');
-  document.getElementById("clock").textContent = `2026-12-16 ${hh}:${mm}:${ss} KST`;
-  document.querySelectorAll(".ctime").forEach(el => el.textContent = `${hh}:${mm}:${ss}`);
+  const now = kstNow();
+  const clockEl = document.getElementById("clock");
+  if (clockEl) clockEl.textContent = fmtKst(now) + " KST";
+  const t = timeKst(now);
+  document.querySelectorAll(".ctime").forEach(el => { el.textContent = t; });
 }
 
-renderLogs();
-tick();
-setInterval(tick, 1000);
+/* ---------------- Init ---------------- */
+function init() {
+  const deptSel = document.getElementById("deptSel");
+  deptSel.innerHTML = DEPTS.map(d => `<option value="${d.id}">${d.emoji} ${d.id}</option>`).join("");
+
+  const { role, firstVisit } = loadInitialRole();
+  applyRole(role, { fromInit: true });
+  toggleRoleConfig(firstVisit);
+  updateDefChrome();
+  tick();
+  setInterval(tick, 1000);
+}
+
+init();
 </script>
 </body>
 </html>
