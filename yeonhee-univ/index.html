@@ -357,6 +357,46 @@
   .dock-btn.active { color: #5b43b8; }
 
   .sec-title { font-size: 16px; font-weight: 800; margin: 4px 0 10px; display: flex; align-items: center; justify-content: space-between; }
+
+  /* DIY Lockscreen + PIN */
+  .lock {
+    position: absolute; inset: 0; z-index: 40;
+    background: linear-gradient(180deg, rgba(25,20,45,0.42) 0%, rgba(25,20,45,0.18) 45%, rgba(25,20,45,0.62) 100%), linear-gradient(160deg, #b892ff 0%, #f8b4d9 100%);
+    background-size: cover; background-position: center;
+    color: #fff; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 56px 20px 26px; text-align: center;
+    transition: transform .45s cubic-bezier(.22,1,.36,1), opacity .35s;
+  }
+  .lock.unlocked { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+  .lock-time { font-size: 56px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; }
+  .lock-noti {
+    background: rgba(255,255,255,0.2); backdrop-filter: blur(14px);
+    border-radius: 16px; padding: 11px 13px; text-align: left;
+    border: 1px solid rgba(255,255,255,0.25); font-size: 12px; line-height: 1.4;
+  }
+  .unlock-btn {
+    background: rgba(255,255,255,0.24); border: 1px solid rgba(255,255,255,0.38);
+    color: #fff; padding: 11px 18px; border-radius: 999px; font-size: 13px;
+    font-weight: 700; cursor: pointer; backdrop-filter: blur(10px);
+  }
+  .pin-overlay {
+    position: absolute; inset: 0; z-index: 45;
+    background: rgba(24, 18, 40, 0.8); backdrop-filter: blur(22px);
+    color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .pin-overlay.show { display: flex; }
+  .pin-dots { display: flex; gap: 14px; margin: 14px 0 22px; }
+  .pin-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #fff; }
+  .pin-dot.fill { background: #fff; }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 64px); gap: 10px 16px; }
+  .pin-key {
+    width: 64px; height: 64px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.14);
+    color: #fff; font-size: 22px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  .shake { animation: shake .28s ease; }
 </style>
 </head>
 <body>
@@ -366,6 +406,37 @@
       <span id="sbTime">12:50</span>
       <div class="island">YEONHEE UNIV</div>
       <span>5G · 94%</span>
+    </div>
+
+    <!-- LOCK SCREEN -->
+    <div class="lock" id="lock">
+      <div>
+        <div style="font-size:13px;opacity:.9;font-weight:600;margin-bottom:4px;" id="lockDate">12월 16일 수요일</div>
+        <div class="lock-time" id="lockTime">12:50</div>
+        <div style="font-size:12px;opacity:.88;margin-top:6px;" id="lockSub">연희대학교 · 윤서아</div>
+      </div>
+      <div class="lock-noti">
+        <div style="font-size:10.5px;opacity:.85;margin-bottom:2px;">🪪 연희대 스마트 캠퍼스</div>
+        <div id="lockNotiTxt">설정에서 내 이름·학과·잠금화면·비번을 직접 꾸며 보세요!</div>
+      </div>
+      <button class="unlock-btn" onclick="openPin()">🔒 잠금 해제</button>
+    </div>
+
+    <!-- PIN KEYPAD -->
+    <div class="pin-overlay" id="pinOverlay">
+      <div style="font-size:15px;font-weight:700;">암호 입력</div>
+      <div style="font-size:11px;opacity:.75;margin-top:4px;" id="pinHint">기본 암호: 0000 (설정에서 변경 가능)</div>
+      <div class="pin-dots" id="pinDots">
+        <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+      </div>
+      <div class="pin-pad">
+        <button class="pin-key" onclick="pressPin('1')">1</button><button class="pin-key" onclick="pressPin('2')">2</button><button class="pin-key" onclick="pressPin('3')">3</button>
+        <button class="pin-key" onclick="pressPin('4')">4</button><button class="pin-key" onclick="pressPin('5')">5</button><button class="pin-key" onclick="pressPin('6')">6</button>
+        <button class="pin-key" onclick="pressPin('7')">7</button><button class="pin-key" onclick="pressPin('8')">8</button><button class="pin-key" onclick="pressPin('9')">9</button>
+        <button class="pin-key" style="font-size:12px;background:none;border:none;" onclick="closePin()">취소</button>
+        <button class="pin-key" onclick="pressPin('0')">0</button>
+        <button class="pin-key" style="font-size:15px;background:none;border:none;" onclick="delPin()">⌫</button>
+      </div>
     </div>
 
     <!-- HOME VIEW -->
@@ -407,7 +478,11 @@
         </button>
         <button class="app-btn" onclick="go('edit')">
           <div class="app-icon" style="background:linear-gradient(135deg,#fff0c2,#ffd1b3);">⚙️</div>
-          <span class="app-label">내 정보</span>
+          <span class="app-label">내 폰 꾸미기</span>
+        </button>
+        <button class="app-btn" onclick="lockNow()">
+          <div class="app-icon" style="background:linear-gradient(135deg,#e9ecef,#dee2e6);">🔒</div>
+          <span class="app-label">화면 잠금</span>
         </button>
       </div>
     </div>
@@ -511,8 +586,20 @@
           <div class="chip-wrap" id="clubChips"></div>
         </div>
         <div class="field">
+          <label>잠금화면 비번 (숫자 4자리)</label>
+          <input id="fPin" maxlength="4" inputmode="numeric" placeholder="예: 0218" />
+        </div>
+        <div class="field">
+          <label>잠금화면 배경사진 (선택)</label>
+          <input type="file" accept="image/*" onchange="onLockPhoto(event)" />
+        </div>
+        <div class="field">
           <label>학생증 증명사진 (선택)</label>
           <input type="file" accept="image/*" onchange="onPhoto(event)" />
+        </div>
+        <div class="field">
+          <label>내 상태메시지 / 비밀 메모</label>
+          <textarea id="fMemo" rows="2" placeholder="예: 오늘 6시 동아리 연습실!"></textarea>
         </div>
         <button class="primary-btn" onclick="saveProfile()">저장하고 학생증 적용하기</button>
         <button class="sub-btn" onclick="copyShare()">🔗 내 폰·학생증 공유 링크 복사</button>
@@ -542,6 +629,9 @@ let state = {
   major: "🎵 실음과",
   gens: ["🧠 연애와 심리학", "📸 캠퍼스 사진과 감성"],
   clubs: ["💃 댄스부"],
+  pin: "0000",
+  lockPhoto: "",
+  memo: "설정에서 내 이름·학과·잠금화면·비번을 직접 꾸며 보세요!",
   photo: "",
   logs: [],
   eta: [
@@ -562,11 +652,19 @@ function load() {
     if (p.get("major")) state.major = p.get("major");
     if (p.get("gens")) state.gens = p.get("gens").split(",");
     if (p.get("clubs")) state.clubs = p.get("clubs").split(",");
+    if (p.get("pin")) state.pin = p.get("pin");
+    if (p.get("memo")) state.memo = p.get("memo");
   } catch(e){}
 }
 
 function renderAll() {
   const clubText = state.clubs.length ? state.clubs.join(" · ") : "미가입";
+  document.getElementById("lockSub").textContent = `연희대학교 ${state.major} · ${state.name}`;
+  document.getElementById("lockNotiTxt").textContent = state.memo || "오늘도 즐거운 연희대 캠퍼스!";
+  document.getElementById("pinHint").textContent = `4자리 암호 입력 (현재 설정: ${state.pin === "0000" ? "기본 0000" : "사용자 지정"})`;
+  if (state.lockPhoto) {
+    document.getElementById("lock").style.backgroundImage = `linear-gradient(180deg, rgba(25,20,45,0.42) 0%, rgba(25,20,45,0.18) 45%, rgba(25,20,45,0.62) 100%), url("${state.lockPhoto}")`;
+  }
   document.getElementById("homeName").textContent = state.name;
   document.getElementById("homeDept").textContent = `${state.major} · ${state.grade} · ${state.num}`;
   document.getElementById("homeClub").textContent = clubText;
@@ -629,6 +727,8 @@ function renderAll() {
   document.getElementById("fNum").value = state.num;
   document.getElementById("fGrade").value = state.grade;
   document.getElementById("fMajor").value = state.major;
+  document.getElementById("fPin").value = state.pin || "0000";
+  document.getElementById("fMemo").value = state.memo || "";
 
   document.getElementById("genChips").innerHTML = GENS.map(g =>
     `<span class="chip ${state.gens.includes(g)?'on':''}" onclick="toggleArr('gens','${g}')">${g}</span>`
@@ -653,14 +753,46 @@ function onPhoto(e) {
   r.readAsDataURL(file);
 }
 
+function onLockPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => { state.lockPhoto = r.result; renderAll(); };
+  r.readAsDataURL(file);
+}
+
 function saveProfile() {
   state.name = document.getElementById("fName").value.trim() || "연희대 학생";
   state.num = document.getElementById("fNum").value.trim() || "202611042";
   state.grade = document.getElementById("fGrade").value;
   state.major = document.getElementById("fMajor").value;
+  const pVal = document.getElementById("fPin").value.replace(/\D/g, "").slice(0,4);
+  if (pVal.length === 4) state.pin = pVal;
+  state.memo = document.getElementById("fMemo").value.trim();
   localStorage.setItem("yh_univ_phone_v1", JSON.stringify(state));
   renderAll();
   go('id');
+}
+
+let curPin = "";
+function openPin() { curPin = ""; renderPin(); document.getElementById("pinOverlay").classList.add("show"); }
+function closePin() { document.getElementById("pinOverlay").classList.remove("show"); }
+function renderPin() { document.querySelectorAll("#pinDots .pin-dot").forEach((d,i)=>d.classList.toggle("fill", i < curPin.length)); }
+function delPin() { curPin = curPin.slice(0,-1); renderPin(); }
+function lockNow() { document.getElementById("lock").classList.remove("unlocked"); }
+function pressPin(n) {
+  if (curPin.length >= 4) return;
+  curPin += n; renderPin();
+  if (curPin.length === 4) {
+    if (curPin === (state.pin || "0000")) {
+      setTimeout(() => { closePin(); document.getElementById("lock").classList.add("unlocked"); }, 140);
+    } else {
+      const dots = document.getElementById("pinDots");
+      dots.classList.add("shake");
+      document.getElementById("pinHint").textContent = "암호가 맞지 않아요!";
+      setTimeout(() => { dots.classList.remove("shake"); curPin = ""; renderPin(); }, 400);
+    }
+  }
 }
 
 function scanGate(gate) {
@@ -691,7 +823,9 @@ function copyShare() {
     grade: state.grade,
     major: state.major,
     gens: state.gens.join(","),
-    clubs: state.clubs.join(",")
+    clubs: state.clubs.join(","),
+    pin: state.pin || "0000",
+    memo: state.memo || ""
   });
   const url = `${location.origin}${location.pathname}?${q.toString()}`;
   navigator.clipboard?.writeText(url);
@@ -711,6 +845,7 @@ function tick() {
   const mm = String(d.getMinutes()).padStart(2,"0");
   document.getElementById("sbTime").textContent = `${hh}:${mm}`;
   document.getElementById("heroTime").textContent = `${hh}:${mm}`;
+  document.getElementById("lockTime").textContent = `${hh}:${mm}`;
 }
 
 load();
