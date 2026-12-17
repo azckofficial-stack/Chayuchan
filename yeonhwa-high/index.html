@@ -117,6 +117,22 @@ p{margin:0}
 }
 .gate-input::placeholder{color:#BFA7B3; letter-spacing:0}
 .gate-input:focus{outline:none; border-color:var(--pink); box-shadow:0 0 0 5px rgba(247,168,208,.22)}
+.gate-eye{
+  position:absolute; top:50%; right:7px; transform:translateY(-50%);
+  width:44px; height:44px; padding:0; border:0; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:transparent; color:var(--muted); cursor:pointer;
+  font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji','Segoe UI Symbol',var(--sans); font-size:20px; line-height:1;
+  transition:background-color .18s ease, transform .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.gate-eye:hover{background:var(--pink-mist)}
+.gate-eye:active{transform:translateY(-50%) scale(.93)}
+.gate-eye:focus{outline:none}
+.gate-eye:focus-visible{outline:none; box-shadow:0 0 0 3px rgba(247,168,208,.5)}
+.gate-eye[aria-pressed="true"]{background:rgba(247,168,208,.24)}
+.gate-input-wrap .gate-input{padding-right:58px}
+@media (prefers-reduced-motion:reduce){.gate-eye{transition:none}}
 .gate-btn{
   width:100%; height:56px; margin-top:10px; border:0; border-radius:999px; cursor:pointer;
   background:linear-gradient(135deg,#F49AC6,#D2699B 62%,#C05C8C);
@@ -2089,6 +2105,8 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
           <div class="gate-input-wrap">
             <input class="gate-input" id="gateCode" name="code" type="password" inputmode="text" autocomplete="off"
                    spellcheck="false" maxlength="40" placeholder="입장 코드를 입력해 주세요" aria-describedby="gateError gateHint">
+            <button class="gate-eye" type="button" id="gateCodeEye" aria-label="입학 코드 보기/숨기기"
+                    aria-controls="gateCode" aria-pressed="false" title="입학 코드 보기">👁️</button>
           </div>
           <button class="gate-btn" type="submit" id="gateSubmit">교문 열기 →</button>
           <p class="gate-error" id="gateError" role="alert" aria-live="polite"></p>
@@ -3407,13 +3425,13 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
   var SHEET_API = 'https://script.google.com/macros/s/AKfycbzht05gHn9bH38eYWIpWMhOH06yRZRHHlCyCqpGHivbZg04RYr7e3BzUGxi6A60ppo2_A/exec';
   var SHEET_TIMEOUT = 9000;
   /* 입학 코드는 평문으로 저장하지 않고 해시만 둡니다 — 코드는 서버 멤버에게만 별도 안내돼요 */
-  var CODE_SHA   = 'db7a7623e1e828dd4adbb9443fe79642ac0843095d19ed2788ebd887b29886a9';
-  var CODE_DJB2  = 4080088272;
+  var CODE_SHA   = 'd4a0af7bf8b998b6d582ef93b6e561d4964c91e252a2ae81c51d2b6d75a569ae';
+  var CODE_DJB2  = 3523716736;
   var MAX_FAILS  = 5;
   var LOCK_MS    = 30000;
   var CLUBS      = ['댄스부', '보컬부', '연기부', '밴드부', '미술부', '방송부'];
   /* 허용 학생 명단 — 이 이름(공백 제거 후 정확히 일치)만 학생증 발급·임관표 등록을 할 수 있어요 */
-  var ALLOWED_STUDENTS = ['정호석', '전정국', '김석진', '안유진', '김민정', '채수빈', '장원영'];
+  var ALLOWED_STUDENTS = ['정호석', '전정국', '김석진', '안유진', '김민정', '채수빈', '장원영', '박지민'];
   var NOT_ALLOWED_MSG = '🚫 등록된 연화고 재학생 명단에 없는 이름입니다! 관리자에게 문의해 주세요.';
   function isAllowedStudent(name) {
     return ALLOWED_STUDENTS.indexOf(String(name || '').trim()) >= 0;
@@ -4244,6 +4262,7 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
       if (ok) {
         gateState.fails = 0; gateState.until = 0; saveGateState();
         codeInput.value = '';
+        setCodeRevealed(false);
         gateError.classList.remove('show');
         markAttendance();
         setTerm('main', 'pass');
@@ -4260,6 +4279,25 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
       gateError.textContent = '';
     }
   });
+
+  /* ========== 입학 코드 보기/숨기기 토글 ========== */
+  var codeEye = $('#gateCodeEye');
+  function setCodeRevealed(show) {
+    codeInput.type = show ? 'text' : 'password';
+    if (!codeEye) { return; }
+    codeEye.textContent = show ? '🙈' : '👁️';
+    codeEye.setAttribute('aria-pressed', show ? 'true' : 'false');
+    codeEye.setAttribute('title', show ? '입학 코드 숨기기' : '입학 코드 보기');
+  }
+  if (codeEye) {
+    codeEye.addEventListener('click', function () {
+      var show = codeInput.type === 'password';
+      setCodeRevealed(show);
+      try { codeInput.focus({ preventScroll: true }); } catch (err) { codeInput.focus(); }
+      var len = codeInput.value.length;
+      try { codeInput.setSelectionRange(len, len); } catch (err) {}
+    });
+  }
 
   /* ========== payloa/QR helpers ========== */
   function checksumFor(code, name, grade, club) {
