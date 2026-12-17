@@ -1158,6 +1158,8 @@ tr.is-mine:hover{background:#FFEEF7}
 .daily-hello{font-family:'Gowun Batang',var(--serif); font-size:17px; color:#3B2933; line-height:1.55}
 .daily-hello b{color:var(--pink-ink)}
 .daily-sub{font-size:12px; color:#8A7180; margin-top:6px; line-height:1.7}
+.daily-cta{margin-top:10px; padding:11px 14px; border-radius:16px; background:linear-gradient(120deg,#FFE9F3,#FFF5FA); border:1.5px solid var(--pink); box-shadow:0 12px 24px -20px rgba(226,92,148,.95); font-family:'Gowun Batang',var(--serif); font-size:14px; font-weight:800; color:#A3325F; line-height:1.55; letter-spacing:-.01em}
+.daily-cta b{color:#8E2350; text-decoration:underline; text-decoration-color:rgba(226,92,148,.5); text-underline-offset:3px}
 .daily-methods{display:grid; gap:10px; margin-top:16px}
 .daily-methods .scan-drop{padding:10px 10px 14px}
 .daily-methods .scan-view{height:76px; margin-bottom:11px}
@@ -1867,10 +1869,11 @@ tr.is-mine:hover{background:#FFEEF7}
     </div>
     <div class="daily-body">
       <p class="daily-hello" id="dailyHello">좋은 아침이에요, <b>학생</b>님.</p>
-      <p class="daily-sub">오늘 하루도 연화에서 만나요. 저장해 둔 <b>학생증 카드(QR 이미지)</b>로 등교를 인증해 주세요.</p>
+      <p class="daily-sub">오늘 하루도 연화에서 만나요.</p>
+      <p class="daily-cta">🪪 오늘 등교 시 <b>학생증 카드 인증</b>을 해 주세요!</p>
       <p class="daily-lock" id="dailyLock" role="note">
-        <span class="dl-strong">🔒 내일부터는 저장하신 학생증 카드(QR 이미지)를 스캔해야 등교가 승인됩니다!</span>
-        지문 인증·입학 코드로는 등교할 수 없어요. 카드 이미지를 잊었다면 아래 <b>🔄 초기화</b>로 새 학생으로 시작해 주세요.
+        <span class="dl-strong">🔒 저장하신 학생증 카드(QR 이미지)를 스캔하면 등교가 승인돼요!</span>
+        지문 인증·입학 코드로는 등교할 수 없어요. 다른 사람의 학생증으로는 등교가 안 되니 공지에서 다시 등록하고 등교해 주세요. 카드 이미지를 잊었다면 아래 <b>🔄 초기화</b> 후 공지의 입학 코드로 다시 등록하면 돼요.
       </p>
       <div class="daily-methods">
         <label class="scan-drop" for="dailyFile">
@@ -2989,7 +2992,8 @@ tr.is-mine:hover{background:#FFEEF7}
   /* ========== terminal: status LED · laser · beep ========== */
   var SOUND_KEY = 'yeonhwa.sound.off.v1';
   var TERM_TXT = { idle: '스캔 대기', scan: '📡 본인 학생증 인식 스캔 중입니다...', read: '판독 중…',
-    pass: '✅ 본인 학생증 확인되었습니다!', fail: '❌ 학생증 카드가 확인되지 않았어요...' };
+    pass: '✅ 본인 학생증 확인되었습니다!', fail: '❌ 학생증 카드가 확인되지 않았어요...',
+    notmine: '❌ 다른 사람의 학생증이에요...' };
   var TERM_HINT = { idle: 'SCAN ID CARD', scan: 'SCANNING ID CARD…', read: 'READING QR…',
     pass: 'ACCESS GRANTED', fail: 'SCAN FAILED' };
 
@@ -3001,16 +3005,17 @@ tr.is-mine:hover{background:#FFEEF7}
   function setTerm(mode, state) {
     var r = termRefs(mode);
     if (!r.led) { return; }
-    r.led.setAttribute('data-st', state);
+    var ledSt = state === 'notmine' ? 'fail' : state;
+    r.led.setAttribute('data-st', ledSt);
     r.led.style.animation = 'none';
     void r.led.offsetWidth;
     r.led.style.animation = '';
     if (r.st) { r.st.textContent = TERM_TXT[state] || TERM_TXT.idle; }
     var bar = r.led.closest ? r.led.closest('.term-bar') : null;
-    if (bar) { bar.classList.toggle('is-wide', state === 'scan' || state === 'pass'); }
+    if (bar) { bar.classList.toggle('is-wide', ledSt === 'scan' || ledSt === 'pass'); }
     if (r.view) {
-      r.view.setAttribute('data-st', state);
-      if (r.hint) { r.hint.textContent = TERM_HINT[state] || TERM_HINT.idle; }
+      r.view.setAttribute('data-st', ledSt);
+      if (r.hint) { r.hint.textContent = TERM_HINT[ledSt] || TERM_HINT.idle; }
     }
   }
   function soundEnabled() { return lsGet(SOUND_KEY) !== '1'; }
@@ -3512,9 +3517,10 @@ tr.is-mine:hover{background:#FFEEF7}
     if (codeNote) { codeNote.hidden = only; }
     if (ruleBody) {
       ruleBody.innerHTML = only
-        ? '<span class="kn-strong">🔒 내일부터는 저장하신 학생증 카드(QR 이미지)를 스캔해야 등교가 승인됩니다!</span>' +
+        ? '<span class="kn-strong">🪪 저장하신 학생증 카드(QR 이미지)로 카드 인증을 해 주셔야 등교가 승인됩니다!</span>' +
           '발급할 때 저장한 PNG 학생증을 올려 주세요. 입학 코드·지문으로는 열리지 않아요.' +
-          '<em class="kn-em">(카드 이미지를 잃어버렸다면 아래 🔄 초기화로 새 학생으로 시작할 수 있어요.)</em>'
+          '다른 사람의 학생증으로는 등교가 안 되니 공지에서 다시 등록하고 등교해 주세요.' +
+          '<em class="kn-em">(카드 이미지를 잊어버렸다면 아래 🔄 초기화 후 공지의 입학 코드로 다시 등록할 수 있어요.)</em>'
         : '<span class="kn-strong">오늘 학생증을 발급해 이미지로 저장해 두세요!</span>' +
           '내일부터는 <b>학생증 카드(QR 이미지)</b>가 없으면 등교 승인이 되지 않습니다.' +
           '<em class="kn-em">(입학 코드·지문으로는 등교할 수 없어요 — 학생증 섹션에서 💾 이미지 저장까지!)</em>';
@@ -3808,20 +3814,28 @@ tr.is-mine:hover{background:#FFEEF7}
       setTimeout(function () { enterSite(true); }, 1900);
     }).catch(function (err) {
       var noqr = err && err.message === 'noqr';
+      var notmine = err && err.message === 'notmine';
       var msg = (err && err.message === 'decoder')
         ? 'QR 인식 모듈을 불러오지 못했어요. 새로고침 후 다시 시도해 주세요.'
-        : (noqr
-          ? '❌ 학생증 카드가 확인되지 않았어요. 발급 시 저장한 QR 학생증 이미지를 올려 주세요! (QR을 찾지 못했어요)'
-          : '❌ 학생증 카드가 확인되지 않았어요. 발급 시 저장한 QR 학생증 이미지를 올려 주세요!');
+        : (notmine
+          ? '❌ 다른 사람의 학생증이에요! 공지에서 다시 등록하고 등교해 주세요!'
+          : '❌ 학생증 카드가 확인되지 않았어요! 저장한 QR 학생증을 올리거나, 없다면 🔄 초기화 후 공지에서 다시 등록하고 등교해 주세요!');
       errEl.textContent = msg;
       SCANNING[mode] = false;
       setScanLabel(mode, '');
-      setTerm(mode, 'fail');
+      setTerm(mode, notmine ? 'notmine' : 'fail');
       setScanPreview(mode, '');
       beep('bad');
       setTimeout(function () {
-        if (mode === 'daily') { showDailyBad(noqr ? 'QR을 찾지 못했어요' : '학생증 카드 확인 실패'); }
-        else { showBadFlash(noqr ? 'QR을 찾지 못했어요' : '학생증 카드 확인 실패'); }
+        if (notmine) {
+          var nTitle = '다른 사람의 학생증이에요';
+          var nName = '공지에서 다시 등록해 주세요';
+          var nInfo = '본인 학생증 카드(QR 이미지)로 카드 인증을 해 주세요.';
+          if (mode === 'daily') { showDailyBad(nTitle, nName, nInfo); } else { showBadFlash(nTitle, nName, nInfo); }
+        } else {
+          var fTitle = noqr ? 'QR을 찾지 못했어요' : '학생증 카드 확인 실패';
+          if (mode === 'daily') { showDailyBad(fTitle); } else { showBadFlash(fTitle); }
+        }
       }, 380);
       setTimeout(function () {
         setTerm(mode, 'idle');
@@ -3869,21 +3883,21 @@ tr.is-mine:hover{background:#FFEEF7}
     $('#dFlashInfo').textContent = info.grade + '학년 ' + info.club + ' ' + info.name + ' 학생 · 연속 ' + streak + '일차 🌸';
     dFlash.classList.add('show');
   }
-  function showBadFlash(title) {
+  function showBadFlash(title, name, info) {
     flash.classList.add('bad');
     flashIcon.textContent = '⚠️';
     flashBig.textContent = title || '인식 실패';
-    flashName.textContent = '다시 한 번 확인해 주세요';
-    flashInfo.textContent = '학생증 카드(QR 이미지)가 필요한 등교예요.';
+    flashName.textContent = name || '다시 한 번 확인해 주세요';
+    flashInfo.textContent = info || '학생증 카드(QR 이미지)가 필요한 등교예요.';
     flash.classList.add('show');
     setTimeout(function () { flash.classList.remove('show'); }, 1900);
   }
-  function showDailyBad(title) {
+  function showDailyBad(title, name, info) {
     dFlash.classList.add('bad');
     $('#dFlashIcon').textContent = '⚠️';
     $('#dFlashBig').textContent = title || '학생증 카드 확인 실패';
-    $('#dFlashName').textContent = '학생증 카드가 확인되지 않았어요';
-    $('#dFlashInfo').textContent = '발급할 때 저장한 QR 학생증 이미지를 올려 주세요.';
+    $('#dFlashName').textContent = name || '학생증 카드가 확인되지 않았어요';
+    $('#dFlashInfo').textContent = info || '발급할 때 저장한 QR 학생증 이미지를 올려 주세요.';
     dFlash.classList.add('show');
     setTimeout(function () { dFlash.classList.remove('show'); }, 1900);
   }
