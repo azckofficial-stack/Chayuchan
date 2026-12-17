@@ -141,37 +141,136 @@ p{margin:0}
   30%,50%,70%{transform:translateX(-7px)} 40%,60%{transform:translateX(7px)}
 }
 
-/* ---------- topbar ---------- */
+/* ---------- portal header (GNB) ---------- */
 .site[hidden]{display:none}
 .topbar{
   position:sticky; top:0; z-index:60;
-  background:rgba(255,249,252,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
+  background:rgba(255,250,253,.94); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(214,150,182,.34);
+  box-shadow:0 14px 30px -26px rgba(120,60,90,.55);
 }
-.topbar-in{display:flex; align-items:center; gap:16px; min-height:66px; padding-top:8px; padding-bottom:8px}
+.topbar-in{display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:64px; padding-top:8px; padding-bottom:8px}
 .brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:inherit; flex:0 0 auto}
-.brand img{width:38px; height:38px; border-radius:50%; border:1px solid rgba(201,161,92,.45); object-fit:cover; background:#fff}
+.brand img{width:40px; height:40px; border-radius:50%; border:1px solid rgba(201,161,92,.45); object-fit:cover; background:#fff}
 .brand-txt{display:flex; flex-direction:column; line-height:1.16}
-.brand-txt b{font-family:var(--serif); font-size:15.5px; letter-spacing:.01em}
+.brand-txt b{font-family:var(--serif); font-size:16.5px; letter-spacing:.01em}
 .brand-txt span{font-family:var(--serif); font-size:9px; letter-spacing:.28em; color:var(--pink-deep); text-transform:uppercase}
-.nav{margin-left:auto; display:flex; align-items:center; gap:2px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
-.nav::-webkit-scrollbar{display:none}
-.nav a{
-  flex:0 0 auto; text-decoration:none; color:#7A5F6D; font-size:13px; font-weight:400;
-  padding:8px 13px; border-radius:999px; white-space:nowrap; position:relative; transition:background .18s, color .18s;
+.gnb-util{display:flex; align-items:center; gap:8px; flex:0 0 auto}
+.gnb-year{
+  font-family:var(--serif); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:#9A6E4E;
+  background:#FFFDFB; border:1px solid rgba(201,161,92,.4); border-radius:999px; padding:5px 12px; white-space:nowrap;
 }
-.nav a:hover{background:var(--pink-mist); color:var(--pink-ink)}
-.nav a.active{color:var(--pink-ink); font-weight:700}
-.nav a.active::after{
-  content:""; position:absolute; left:50%; bottom:1px; transform:translateX(-50%);
-  width:4px; height:4px; border-radius:50%; background:var(--pink-deep);
+.gnb{
+  background:linear-gradient(100deg,#6E2A4B 0%,#8E3E63 44%,#AB4A79 100%);
+  border-top:1px solid rgba(255,255,255,.16);
 }
+.gnb-in{display:flex; align-items:stretch; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.gnb-in::-webkit-scrollbar{display:none}
+.gnb a{
+  flex:1 1 0; min-width:0; position:relative; text-align:center; text-decoration:none; white-space:nowrap;
+  color:rgba(255,243,249,.9); font-size:13.5px; letter-spacing:.01em; padding:13px 6px; transition:background .18s, color .18s;
+}
+.gnb a + a::before{
+  content:""; position:absolute; left:0; top:50%; transform:translateY(-50%);
+  width:1px; height:13px; background:rgba(255,255,255,.2);
+}
+.gnb a:hover{color:#fff; background:rgba(255,255,255,.1)}
+.gnb a.active{color:#fff; font-weight:700; background:rgba(255,255,255,.15)}
+.gnb a.active::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:3px;
+  background:linear-gradient(90deg,#FFD9EC,#F7A8D0);
+}
+.gnb a .ext{font-size:9.5px; opacity:.72; margin-left:2px}
 .logout{
   flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#7A5F6D;
   border-radius:999px; padding:8px 14px; font-size:12.5px; cursor:pointer; transition:.18s;
 }
 .logout:hover{border-color:var(--pink); color:var(--pink-ink); background:var(--pink-mist)}
-.topbar .nav{margin-left:auto}
+
+/* ---------- hero banner carousel ---------- */
+.hs{position:relative; padding:clamp(14px,2.2vw,24px) 0 0; background:linear-gradient(180deg,#FFF4FA,#FFF9FC)}
+.hs-viewport{
+  position:relative; overflow:hidden; border-radius:26px; background:#F2DFE9;
+  border:1px solid rgba(214,150,182,.28); box-shadow:0 26px 54px -34px rgba(150,80,115,.7);
+}
+.hs-track{display:flex; transition:transform .72s cubic-bezier(.22,.8,.25,1)}
+.hs-slide{position:relative; flex:0 0 100%; height:clamp(238px,33vw,404px); overflow:hidden}
+.hs-slide img{width:100%; height:100%; object-fit:cover}
+.hs-slide::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(100deg,rgba(52,16,34,.74) 0%,rgba(58,20,38,.44) 44%,rgba(58,20,38,.04) 76%);
+}
+.hs-copy{
+  position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+  gap:9px; padding:clamp(20px,3.6vw,52px); max-width:min(620px,86%);
+}
+.hs-eyebrow{
+  font-family:var(--serif); font-size:10.5px; letter-spacing:.3em; text-transform:uppercase;
+  color:#FFD9EC; margin:0;
+}
+.hs-title{
+  font-family:var(--serif); font-size:clamp(22px,3.3vw,39px); line-height:1.26; color:#fff; margin:0;
+  text-shadow:0 3px 20px rgba(45,8,28,.42); letter-spacing:.005em;
+}
+.hs-sub{font-size:clamp(12px,1.35vw,14px); color:rgba(255,247,251,.92); line-height:1.8; margin:0; max-width:44ch}
+.hs-cta{
+  margin-top:8px; display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+  background:rgba(255,255,255,.94); color:#8E3E63; font-size:12.5px; font-weight:700;
+  border-radius:999px; padding:9px 18px; transition:.18s;
+}
+.hs-cta:hover{background:#fff; transform:translateY(-1px); box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
+.hs-nav{
+  position:absolute; top:50%; transform:translateY(-50%); z-index:5;
+  width:42px; height:42px; display:flex; align-items:center; justify-content:center;
+  border-radius:50%; border:1px solid rgba(255,255,255,.5); background:rgba(52,16,34,.32);
+  color:#fff; font-size:19px; line-height:1; cursor:pointer; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  transition:background .18s, border-color .18s;
+}
+.hs-nav:hover{background:rgba(52,16,34,.58); border-color:rgba(255,255,255,.8)}
+.hs-nav.prev{left:14px}
+.hs-nav.next{right:14px}
+.hs-dots{position:absolute; left:0; right:0; bottom:14px; z-index:5; display:flex; justify-content:center; gap:7px}
+.hs-dot{
+  width:8px; height:8px; padding:0; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.8); background:rgba(255,255,255,.32); transition:width .25s, background .25s;
+}
+.hs-dot[aria-selected="true"]{width:24px; background:#fff; border-color:#fff}
+.hs-count{
+  position:absolute; right:16px; top:16px; z-index:5; font-family:var(--serif); font-size:11px; letter-spacing:.16em;
+  color:#fff; background:rgba(52,16,34,.34); border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:4px 11px;
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+}
+.hs-count b{font-size:12.5px}
+
+/* ---------- notice boards ---------- */
+.board-grid{display:grid; grid-template-columns:1.08fr .92fr; gap:clamp(16px,2.4vw,26px); align-items:start; min-width:0}
+.board{
+  background:linear-gradient(180deg,#FFFDFB,#FFF8FC); border:1px solid var(--line);
+  border-radius:24px; box-shadow:var(--shadow-soft); overflow:hidden; min-width:0;
+}
+.board-head{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  padding:17px 22px 14px; border-bottom:1px solid rgba(214,150,182,.3); background:linear-gradient(180deg,#FFF9FD,#FFF5FA);
+}
+.board-head h3{font-size:19px; display:flex; align-items:center; gap:9px}
+.board-head .bh-sub{font-family:var(--serif); font-size:9.5px; letter-spacing:.26em; text-transform:uppercase; color:var(--pink-deep)}
+.board ul{list-style:none; margin:0; padding:4px 0}
+.board li{
+  display:flex; align-items:center; gap:11px; padding:12px 22px; min-width:0;
+  border-bottom:1px dashed rgba(214,150,182,.3);
+}
+.board li:last-child{border-bottom:0}
+.board li:hover{background:#FFF6FB}
+.board .tag{
+  flex:0 0 auto; font-size:10px; letter-spacing:.02em; padding:2px 8px; border-radius:999px;
+  border:1px solid rgba(214,150,182,.5); color:#B0688F; background:#FFF6FB; white-space:nowrap;
+}
+.board .tag.hot{background:linear-gradient(135deg,#F49AC6,#D2699B); color:#fff; border-color:transparent; font-weight:700}
+.board .ttl{flex:1 1 auto; min-width:0; font-size:13.5px; color:#4B3742; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.board .date{flex:0 0 auto; font-size:11.5px; color:#A2919B; font-variant-numeric:tabular-nums}
+.board-foot{padding:11px 22px 13px; border-top:1px solid rgba(214,150,182,.24); background:#FFFBFD; font-size:11.5px; color:#9A7F8D}
+.board-foot b{color:var(--pink-ink)}
+.acad-host{scroll-margin-top:126px; min-width:0}
 
 /* ---------- hero ---------- */
 .hero{
@@ -264,7 +363,8 @@ p{margin:0}
 }
 
 /* ---------- sections ---------- */
-.sec{position:relative; padding:clamp(54px,8vw,96px) 0; scroll-margin-top:88px}
+.sec{position:relative; padding:clamp(54px,8vw,96px) 0; scroll-margin-top:126px}
+#home{scroll-margin-top:0}
 .sec-head{max-width:720px; margin-bottom:clamp(26px,4vw,40px)}
 .eyebrow{
   font-family:var(--serif); font-size:11px; font-weight:600; letter-spacing:.34em; text-transform:uppercase;
@@ -416,23 +516,25 @@ p{margin:0}
 /* ---------- roster ---------- */
 .roster-card{overflow:hidden; border-radius:26px}
 .roster-head{
-  display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap;
   padding:18px 22px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#FFF9FD,#FFF4FA);
 }
-.filters{display:flex; gap:6px; flex-wrap:wrap}
+.filters{display:flex; gap:6px; flex-wrap:wrap; align-items:center}
+.filters .f-label{
+  flex:0 0 auto; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:#A2919B; margin-right:2px;
+}
 .chip-btn{
   border:1px solid var(--line); background:#fff; color:#7A5F6D; border-radius:999px; padding:7px 15px;
-  font-size:12.5px; cursor:pointer; transition:.18s;
+  font-size:12.5px; cursor:pointer; transition:.18s; white-space:nowrap;
 }
 .chip-btn:hover{border-color:var(--pink); color:var(--pink-ink)}
 .chip-btn[aria-pressed="true"]{background:linear-gradient(135deg,#F49AC6,#D2699B); color:#fff; border-color:transparent; font-weight:700; box-shadow:0 8px 18px -10px rgba(192,92,140,.8)}
 .roster-count{font-size:12px; color:#9A7F8D; letter-spacing:.02em}
 .roster-count b{color:var(--pink-ink); font-family:var(--serif); font-size:14px}
 table.roster{width:100%; border-collapse:collapse; font-size:14px; table-layout:fixed}
-table.roster th:nth-child(1),table.roster td:nth-child(1){width:15%}
-table.roster th:nth-child(2),table.roster td:nth-child(2){width:26%}
-table.roster th:nth-child(3),table.roster td:nth-child(3){width:32%}
-table.roster th:nth-child(4),table.roster td:nth-child(4){width:27%}
+table.roster th:nth-child(1),table.roster td:nth-child(1){width:17%}
+table.roster th:nth-child(2),table.roster td:nth-child(2){width:30%}
+table.roster th:nth-child(3),table.roster td:nth-child(3){width:53%}
 table.roster thead th{
   text-align:left; font-family:var(--serif); font-weight:600; font-size:10.5px; letter-spacing:.2em; text-transform:uppercase;
   color:#9A7F8D; padding:12px 20px; background:#FFFBFD; border-bottom:1px solid var(--line); white-space:nowrap;
@@ -456,9 +558,30 @@ table.roster td{padding:14px 20px; vertical-align:middle; color:#4B3742}
 .dept[data-dept="밴드부"] .dot{background:#A9A6D9}
 .dept[data-dept="미술부"] .dot{background:#8FC3B2}
 .dept[data-dept="방송부"] .dot{background:#8FB6D9}
-.role{font-size:12.5px; color:#6D5665}
-.role.lead{color:var(--pink-ink); font-weight:700}
-.role.council{color:#9A6E4E; font-weight:700}
+.roster-filters{display:flex; flex-direction:column; gap:7px; min-width:0}
+.roster-tools{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.chip-btn{display:inline-flex; align-items:center; gap:6px}
+.chip-n{
+  font-size:10.5px; line-height:1; padding:3px 6px; border-radius:999px; font-variant-numeric:tabular-nums;
+  background:#FFF1F8; color:#B0688F; border:1px solid rgba(214,150,182,.35); transition:.18s;
+}
+.chip-btn[aria-pressed="true"] .chip-n{background:rgba(255,255,255,.26); color:#fff; border-color:rgba(255,255,255,.55)}
+.roster-sync{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:#9A7F8D; white-space:nowrap}
+.roster-sync i{width:7px; height:7px; border-radius:50%; background:#C9B7C1; display:inline-block; transition:background .2s}
+.roster-sync.is-ok i{background:#6FC7A2; box-shadow:0 0 0 3px rgba(111,199,162,.18)}
+.roster-sync.is-off i{background:#E0B36A; box-shadow:0 0 0 3px rgba(224,179,106,.16)}
+.roster-refresh{
+  display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:#fff; color:#7A5F6D;
+  border-radius:999px; padding:7px 14px; font-size:12px; cursor:pointer; transition:.18s;
+}
+.roster-refresh:hover{border-color:var(--pink); color:var(--pink-ink); background:var(--pink-mist)}
+.roster-refresh.is-busy{opacity:.7; pointer-events:none}
+.roster-refresh.is-busy .ic{display:inline-block; animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.roster-empty{padding:clamp(30px,6vw,52px) 22px; text-align:center; background:#FFFBFD}
+.roster-empty .re-emoji{font-size:30px; line-height:1}
+.roster-empty p{margin:12px auto 0; max-width:34ch; font-size:13.5px; color:#8A7180; line-height:1.9}
+.roster-empty b{color:var(--pink-ink)}
 .roster-badge{
   display:inline-block; margin-left:6px; padding:2px 8px; border-radius:999px; vertical-align:2px;
   font-size:10.5px; letter-spacing:.02em; white-space:nowrap;
@@ -468,7 +591,6 @@ table.roster td{padding:14px 20px; vertical-align:middle; color:#4B3742}
   background:linear-gradient(135deg,#F6A8C9,#E07FAE); border-color:transparent; color:#fff; font-weight:700;
   box-shadow:0 4px 10px -4px rgba(224,127,174,.8);
 }
-.roster-badge.ex{border-style:dashed; border-color:rgba(178,154,166,.5); background:#FBF8FA; color:#A2919B}
 tr.is-mine{background:#FFF6FB}
 tr.is-mine:hover{background:#FFEEF7}
 .roster-del{
@@ -477,10 +599,6 @@ tr.is-mine:hover{background:#FFEEF7}
   font-size:13px; line-height:1; cursor:pointer; vertical-align:1px; transition:.15s;
 }
 .roster-del:hover{background:#FDE7F1; border-color:#E07FAE; color:#C0508A}
-tr.is-vacant td{color:#B29AA6}
-tr.is-vacant .vacant{
-  display:inline-block; padding:3px 12px; border:1px dashed rgba(178,154,166,.7); border-radius:999px; font-size:12px; color:#A88E9B;
-}
 .roster-note{padding:14px 22px 20px; font-size:12px; color:#9A7F8D; line-height:1.8; background:#FFFBFD; border-top:1px dashed rgba(214,150,182,.3)}
 .roster-note b{color:var(--pink-ink)}
 
@@ -813,14 +931,36 @@ tr.is-vacant .vacant{
 }
 @media (max-width:760px){
   body{font-size:15.5px}
-  .sec{scroll-margin-top:118px}
-  .topbar-in{flex-wrap:wrap; min-height:60px; gap:8px 12px; padding-top:9px; padding-bottom:7px}
+  .sec{scroll-margin-top:112px}
+  .topbar-in{min-height:56px; gap:10px; padding-top:7px; padding-bottom:6px}
+  .brand img{width:34px; height:34px}
+  .brand-txt b{font-size:14.5px}
   .brand-txt span{display:none}
-  .nav{order:3; width:100%; margin:0 -4px; padding-bottom:4px; gap:0;
-    -webkit-mask-image:linear-gradient(90deg,#000 88%,rgba(0,0,0,.15) 100%);
-    mask-image:linear-gradient(90deg,#000 88%,rgba(0,0,0,.15) 100%)}
-  .nav a{padding:7px 11px; font-size:12.5px}
-  .logout{order:2; padding:7px 12px; font-size:12px}
+  .gnb-year{display:none}
+  .gnb-in{-webkit-mask-image:linear-gradient(90deg,#000 86%,rgba(0,0,0,.25) 100%);
+    mask-image:linear-gradient(90deg,#000 86%,rgba(0,0,0,.25) 100%)}
+  .gnb a{flex:0 0 auto; padding:11px 13px; font-size:12.5px}
+  .gnb a + a::before{display:none}
+  .logout{padding:7px 11px; font-size:12px}
+  .streak-badge{font-size:11px; padding:4px 9px}
+  .hs{padding-top:12px}
+  .hs-slide{height:clamp(210px,56vw,300px)}
+  .hs-viewport{border-radius:20px}
+  .hs-copy{padding:18px 18px 26px; gap:6px; max-width:100%}
+  .hs-title{font-size:clamp(20px,6.2vw,27px)}
+  .hs-sub{font-size:12px; max-width:32ch}
+  .hs-cta{padding:8px 15px; font-size:11.5px}
+  .hs-nav{width:34px; height:34px; font-size:16px}
+  .hs-nav.prev{left:8px} .hs-nav.next{right:8px}
+  .hs-count{top:10px; right:10px; font-size:9.5px; padding:3px 9px}
+  .hs-dots{bottom:10px; gap:6px}
+  .board-grid{grid-template-columns:1fr}
+  .board li{padding:11px 16px; gap:9px}
+  .board .ttl{font-size:13px}
+  .board .date{font-size:10.5px}
+  .board-head{padding:15px 16px 12px}
+  .acad-host{scroll-margin-top:112px}
+  .board-foot{padding:10px 16px 12px}
   .hero{min-height:auto; padding-top:clamp(22px,5vw,40px)}
   .kiosk-body{padding:18px 16px 14px}
   .kiosk-head{padding:13px 16px; gap:9px}
@@ -865,13 +1005,15 @@ tr.is-vacant .vacant{
   table.roster td:nth-child(3){width:100%}
   table.roster td:nth-child(2){position:absolute; top:11px; right:14px}
   table.roster td:nth-child(3){font-family:'Gowun Batang',var(--serif); font-size:17px; color:#3B2933; margin:3px 0 2px}
-  table.roster td:nth-child(4){font-size:12px; color:#7A6472}
-  table.roster td:nth-child(4) .role{font-size:12px}
-  table.roster tr.is-vacant{background:#FFFBFD}
-  table.roster tr.is-vacant td:nth-child(3){font-size:14px}
   table.roster td:nth-child(3) .roster-badge{font-size:10px; padding:2px 7px; margin-left:4px}
   table.roster td:nth-child(3) .roster-del{vertical-align:0}
-  .roster-head{padding:14px 16px; gap:10px}
+  .roster-head{padding:14px 16px; gap:12px}
+  .roster-filters{width:100%}
+  .filters{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:2px;
+    -webkit-mask-image:linear-gradient(90deg,#000 88%,rgba(0,0,0,.2) 100%);
+    mask-image:linear-gradient(90deg,#000 88%,rgba(0,0,0,.2) 100%)}
+  .filters::-webkit-scrollbar{display:none}
+  .roster-tools{width:100%; justify-content:space-between}
   .next-banner .dday{margin-left:0}
   .club-grid{grid-template-columns:1fr}
   .sec-title{font-size:clamp(25px,7vw,34px)}
@@ -1012,24 +1154,84 @@ tr.is-vacant .vacant{
 <template id="siteTpl">
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="#home" aria-label="연화예술고등학교 홈">
-        <img src="emblem-sm.webp" alt="" width="38" height="38">
-        <span class="brand-txt"><b>연화예술고등학교</b><span>Yeonhwa High</span></span>
+      <a class="brand" href="#" aria-label="연화예술고등학교 홈">
+        <img src="emblem-sm.webp" alt="" width="40" height="40">
+        <span class="brand-txt"><b>연화예술고등학교</b><span>Yeonhwa High School of Arts</span></span>
       </a>
-      <nav class="nav" aria-label="주요 섹션">
-        <a href="#home">홈</a>
-        <a href="#student-id">학생증</a>
-        <a href="#greeting">인사말</a>
-        <a href="#symbol">상징</a>
-        <a href="#clubs">동아리</a>
-        <a href="#roster">임관표</a>
-        <a href="#calendar">학사일정</a>
-        <a href="#life">학교생활</a>
-      </nav>
-      <span class="streak-badge" id="streakBadge" hidden>🔥 <b>1</b>일</span>
-      <button class="logout" id="logoutBtn" type="button" aria-label="로그아웃">로그아웃</button>
+      <div class="gnb-util">
+        <span class="gnb-year">2026학년도</span>
+        <span class="streak-badge" id="streakBadge" hidden>🔥 <b>1</b>일</span>
+        <button class="logout" id="logoutBtn" type="button" aria-label="로그아웃">로그아웃</button>
+      </div>
     </div>
+    <nav class="gnb" aria-label="주요 메뉴">
+      <div class="wrap gnb-in">
+        <a href="#intro">학교소개</a>
+        <a href="#notices">공지사항</a>
+        <a href="#academics">학사공지</a>
+        <a href="#schedule">일정표</a>
+        <a href="#cafeteria">급식·매점</a>
+        <a href="#roster">임관표</a>
+        <a href="#student-id">학생증 발급</a>
+        <a href="../yeonhee-gram/" target="_blank" rel="noopener">연화스타그램<span class="ext" aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
   </header>
+
+  <!-- 상단 배너 슬라이드 -->
+  <section class="hs" id="banner" aria-label="학교 소식 배너">
+    <div class="wrap">
+      <div class="hs-viewport" id="hsViewport" role="region" aria-roledescription="캐러셀" aria-label="학교 소식 슬라이드" tabindex="0">
+        <div class="hs-track" id="hsTrack">
+          <article class="hs-slide" aria-roledescription="슬라이드" aria-label="1 / 4">
+            <img src="banner-art-main.webp" alt="연화예술고등학교 예술 배너" width="1344" height="756" decoding="async">
+            <div class="hs-copy">
+              <p class="hs-eyebrow">Yeonhwa High School of Arts</p>
+              <h2 class="hs-title">진심으로 빛나라,<br>예술로 답하라</h2>
+              <p class="hs-sub">춤과 노래, 연기와 그림. 여섯 개의 전공이 한 교정에서 피어납니다.</p>
+              <a class="hs-cta" href="#intro">학교소개 보기 →</a>
+            </div>
+          </article>
+          <article class="hs-slide" aria-roledescription="슬라이드" aria-label="2 / 4">
+            <img src="classroom.webp" alt="벚꽃이 보이는 연화고 교실" width="1344" height="756" loading="lazy" decoding="async">
+            <div class="hs-copy">
+              <p class="hs-eyebrow">Campus</p>
+              <h2 class="hs-title">여섯 개의 무대가<br>한 교실에서 시작됩니다</h2>
+              <p class="hs-sub">전공 수업부터 합동 쇼케이스까지, 2026학년도 학사일정을 한눈에 확인하세요.</p>
+              <a class="hs-cta" href="#schedule">일정표 보기 →</a>
+            </div>
+          </article>
+          <article class="hs-slide" aria-roledescription="슬라이드" aria-label="3 / 4">
+            <img src="club-band.webp" alt="연화고 음악 연습실" width="800" height="600" loading="lazy" decoding="async">
+            <div class="hs-copy">
+              <p class="hs-eyebrow">Practice Room</p>
+              <h2 class="hs-title">연습실의 불빛이<br>무대의 조명이 됩니다</h2>
+              <p class="hs-sub">댄스·보컬·연기·밴드·미술·방송, 여섯 동아리가 함께 만드는 하루.</p>
+              <a class="hs-cta" href="#clubs">동아리 둘러보기 →</a>
+            </div>
+          </article>
+          <article class="hs-slide" aria-roledescription="슬라이드" aria-label="4 / 4">
+            <img src="cafeteria.webp" alt="연화고 매점" width="1344" height="756" loading="lazy" decoding="async">
+            <div class="hs-copy">
+              <p class="hs-eyebrow">School Life</p>
+              <h2 class="hs-title">점심시간,<br>매점에서 만나요</h2>
+              <p class="hs-sub">연화 매점 인기 메뉴와 교칙을 한 번에. 연습 끝에 하나 어때요?</p>
+              <a class="hs-cta" href="#cafeteria">급식·매점 보기 →</a>
+            </div>
+          </article>
+        </div>
+        <button class="hs-nav prev" id="hsPrev" type="button" aria-label="이전 배너">‹</button>
+        <button class="hs-nav next" id="hsNext" type="button" aria-label="다음 배너">›</button>
+        <p class="hs-count" aria-hidden="true"><b id="hsNow">1</b> / <span id="hsTotal">4</span></p>
+        <div class="hs-dots" role="tablist" aria-label="배너 선택">
+          <button class="hs-dot" type="button" role="tab" aria-selected="true" aria-label="1번 배너" data-i="0"></button>
+          <button class="hs-dot" type="button" role="tab" aria-selected="false" aria-label="2번 배너" data-i="1"></button>
+          <button class="hs-dot" type="button" role="tab" aria-selected="false" aria-label="3번 배너" data-i="2"></button>
+          <button class="hs-dot" type="button" role="tab" aria-selected="false" aria-label="4번 배너" data-i="3"></button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <div class="id-banner" id="idBanner" hidden>
     <div class="wrap id-banner-in">
@@ -1051,8 +1253,8 @@ tr.is-vacant .vacant{
           <p class="hero-motto">진심으로 빛나라, 예술로 답하라</p>
           <p class="hero-lead">춤과 노래, 연기와 그림. 여섯 개의 무대가 한 교정에서 피어나는 곳.<br>오늘의 서툰 첫걸음이 내일의 가장 빛나는 장면이 됩니다.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#greeting">입학식 인사말 읽기</a>
-            <a class="btn btn-ghost" href="#calendar">학사일정 보기</a>
+            <a class="btn btn-primary" href="#intro">학교소개 보기</a>
+            <a class="btn btn-ghost" href="#schedule">일정표 보기</a>
           </div>
           <div class="hero-stats">
             <div><b>6</b><span>전공 · 동아리</span></div>
@@ -1080,6 +1282,44 @@ tr.is-vacant .vacant{
       <p class="scroll-cue" aria-hidden="true">Scroll</p>
     </section>
 
+    <!-- 공지사항 · 학사공지 -->
+    <section class="sec" id="notices">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Notice</p>
+          <h2 class="sec-title">공지사항</h2>
+          <p class="sec-lead">교무실과 학생회가 함께 올리는 학교 소식. 새 소식은 디코 <b>#📢｜공지사항</b>에도 같은 날 올라옵니다.</p>
+        </div>
+
+        <div class="board-grid">
+          <div class="board" data-reveal>
+            <div class="board-head"><h3>📢 공지사항</h3><span class="bh-sub">Notice Board</span></div>
+            <ul>
+              <li><span class="tag hot">중요</span><span class="ttl">12/18(금) 윈터 갈라쇼 — 연화관 대강당 18:30, 관람 안내</span><span class="date">12.15</span></li>
+              <li><span class="tag">안내</span><span class="ttl">학생증 발급하면 임관표에 자동 등록됩니다 (구글 시트 연동)</span><span class="date">12.15</span></li>
+              <li><span class="tag">안내</span><span class="ttl">2학기 연습실 배정표 · 개인 연습 신청 시간 공지</span><span class="date">12.11</span></li>
+              <li><span class="tag">행사</span><span class="ttl">연화예술제 사진 아카이브 공개 — 출연·스태프 확인</span><span class="date">12.05</span></li>
+              <li><span class="tag">안내</span><span class="ttl">겨울 방학 중 연화관 음향 공사 일정 안내</span><span class="date">12.02</span></li>
+            </ul>
+            <p class="board-foot">문의는 디코 <b>#🧑‍🏫｜교무실</b>로. 게시는 <b>교무실</b>에서 합니다.</p>
+          </div>
+
+          <div id="academics" class="acad-host" data-reveal>
+            <div class="board">
+              <div class="board-head"><h3>🎓 학사공지</h3><span class="bh-sub">Academics</span></div>
+              <ul>
+                <li><span class="tag">평가</span><span class="ttl">2학기 기말 실기평가 (12/14~12/19) 전공별 시간표</span><span class="date">12.12</span></li>
+                <li><span class="tag">신청</span><span class="ttl">2027학년도 전공 배정 신청 (12/22~12/26)</span><span class="date">12.10</span></li>
+                <li><span class="tag">신청</span><span class="ttl">겨울 방학 보충수업 · 개인연습실 신청 (12/29 마감)</span><span class="date">12.08</span></li>
+                <li><span class="tag">행사</span><span class="ttl">졸업생 무대 '마지막 박수' 참가 신청 (1/8까지)</span><span class="date">12.04</span></li>
+              </ul>
+              <p class="board-foot">전체 일정은 <b>일정표</b>에서 확인할 수 있어요.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 학생증 발급 & 디코 입학 연동 -->
     <section class="sec" id="student-id">
       <div class="wrap">
@@ -1096,7 +1336,7 @@ tr.is-vacant .vacant{
 
             <div class="field" style="margin-top:0">
               <label class="f-label" for="stuName">캐릭터 이름</label>
-              <input class="text-input" id="stuName" type="text" maxlength="12" autocomplete="off" placeholder="예: 서하린">
+              <input class="text-input" id="stuName" type="text" maxlength="12" autocomplete="off" placeholder="예: 하늘">
               <p class="field-hint">실명 대신 활동명·캐릭터 이름을 써 주세요 (2~12자).</p>
             </div>
 
@@ -1119,20 +1359,6 @@ tr.is-vacant .vacant{
                 <button class="opt" type="button" data-club="미술부" aria-pressed="false">미술부</button>
                 <button class="opt" type="button" data-club="방송부" aria-pressed="false">방송부</button>
               </div>
-            </div>
-
-            <div class="field">
-              <label class="f-label" for="stuRole">임관표 역할</label>
-              <select class="text-input" id="stuRole">
-                <option value="재학생" selected>재학생 (기본)</option>
-                <option value="부원">부원</option>
-                <option value="부장">부장</option>
-                <option value="부부장">부부장</option>
-                <option value="학생회장">학생회장</option>
-                <option value="부회장">부회장</option>
-                <option value="기타">기타</option>
-              </select>
-              <p class="field-hint">여기서 고른 역할이 <b>임관표</b>에 그대로 올라가요. 나중에 바꾸면 임관표도 같이 바뀝니다.</p>
             </div>
 
             <div class="field">
@@ -1214,7 +1440,7 @@ tr.is-vacant .vacant{
     </section>
 
     <!-- 입학식 · 학과장 인사말 -->
-    <section class="sec" id="greeting">
+    <section class="sec" id="intro">
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <p class="eyebrow">2026 Entrance Ceremony</p>
@@ -1443,53 +1669,57 @@ tr.is-vacant .vacant{
         <div class="sec-head" data-reveal>
           <p class="eyebrow">Student Roster</p>
           <h2 class="sec-title">임관표</h2>
-          <p class="sec-lead">학년과 전공, 그리고 이번 학기 역할까지 한눈에. <b>학생증을 발급하면 내 이름이 맨 위에 ✨ 내 학생증 배지로 자동 등록</b>되고, 새로 들어온 학생은 자기소개를 남기면 빈자리에 차례로 이름이 올라갑니다.</p>
+          <p class="sec-lead">학생증을 발급하면 이 표에 <b>자동으로 이름이 올라가요</b>. 구글 시트와 실시간으로 연결돼서 다른 기기에서 발급한 친구도 함께 보입니다.</p>
         </div>
 
         <div class="roster-card card" data-reveal>
           <div class="roster-head">
-            <div class="filters" role="group" aria-label="학년 필터">
-              <button class="chip-btn" type="button" data-grade="all" aria-pressed="true">전체</button>
-              <button class="chip-btn" type="button" data-grade="1" aria-pressed="false">1학년</button>
-              <button class="chip-btn" type="button" data-grade="2" aria-pressed="false">2학년</button>
-              <button class="chip-btn" type="button" data-grade="3" aria-pressed="false">3학년</button>
+            <div class="roster-filters">
+              <div class="filters" role="group" aria-label="학년 필터">
+                <span class="f-label" aria-hidden="true">학년</span>
+                <button class="chip-btn" type="button" data-grade="all" aria-pressed="true">전체 <b class="chip-n" data-n="grade:all">0</b></button>
+                <button class="chip-btn" type="button" data-grade="1" aria-pressed="false">1학년 <b class="chip-n" data-n="grade:1">0</b></button>
+                <button class="chip-btn" type="button" data-grade="2" aria-pressed="false">2학년 <b class="chip-n" data-n="grade:2">0</b></button>
+                <button class="chip-btn" type="button" data-grade="3" aria-pressed="false">3학년 <b class="chip-n" data-n="grade:3">0</b></button>
+              </div>
+              <div class="filters" role="group" aria-label="동아리 필터">
+                <span class="f-label" aria-hidden="true">동아리</span>
+                <button class="chip-btn" type="button" data-club="all" aria-pressed="true">전체 동아리 <b class="chip-n" data-n="club:all">0</b></button>
+                <button class="chip-btn" type="button" data-club="댄스부" aria-pressed="false">댄스부 <b class="chip-n" data-n="club:댄스부">0</b></button>
+                <button class="chip-btn" type="button" data-club="보컬부" aria-pressed="false">보컬부 <b class="chip-n" data-n="club:보컬부">0</b></button>
+                <button class="chip-btn" type="button" data-club="연기부" aria-pressed="false">연기부 <b class="chip-n" data-n="club:연기부">0</b></button>
+                <button class="chip-btn" type="button" data-club="밴드부" aria-pressed="false">밴드부 <b class="chip-n" data-n="club:밴드부">0</b></button>
+                <button class="chip-btn" type="button" data-club="미술부" aria-pressed="false">미술부 <b class="chip-n" data-n="club:미술부">0</b></button>
+                <button class="chip-btn" type="button" data-club="방송부" aria-pressed="false">방송부 <b class="chip-n" data-n="club:방송부">0</b></button>
+              </div>
             </div>
-            <p class="roster-count" id="rosterCount">총 <b>17</b>자리 · 공석 <b>4</b>자리</p>
+            <div class="roster-tools">
+              <p class="roster-sync" id="rosterSync"><i aria-hidden="true"></i><span>시트 확인 중…</span></p>
+              <p class="roster-count" id="rosterCount">등록 <b>0</b>명</p>
+              <button class="roster-refresh" id="rosterRefresh" type="button"><span class="ic" aria-hidden="true">🔄</span> 새로고침</button>
+            </div>
           </div>
 
-          <table class="roster">
-            <caption class="sr-only">연화예술고등학교 학생 임관표 — 학년, 전공, 이름, 역할</caption>
+          <table class="roster" id="rosterTable" hidden>
+            <caption class="sr-only">연화예술고등학교 학생 임관표 — 학년, 전공, 이름</caption>
             <thead>
-              <tr><th scope="col">학년</th><th scope="col">전공</th><th scope="col">이름</th><th scope="col">역할</th></tr>
+              <tr><th scope="col">학년</th><th scope="col">전공</th><th scope="col">이름</th></tr>
             </thead>
-            <tbody id="rosterBody">
-              <tr data-grade="1"><td data-label="학년"><span class="grade-badge"><b>1</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="댄스부"><span class="dot"></span>댄스부</span></td><td data-label="이름">서하린</td><td data-label="역할"><span class="role">부원</span></td></tr>
-              <tr data-grade="1"><td data-label="학년"><span class="grade-badge"><b>1</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="보컬부"><span class="dot"></span>보컬부</span></td><td data-label="이름">문채원</td><td data-label="역할"><span class="role">부원</span></td></tr>
-              <tr data-grade="1"><td data-label="학년"><span class="grade-badge"><b>1</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="연기부"><span class="dot"></span>연기부</span></td><td data-label="이름">임도윤</td><td data-label="역할"><span class="role">부원</span></td></tr>
-              <tr data-grade="1"><td data-label="학년"><span class="grade-badge"><b>1</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="미술부"><span class="dot"></span>미술부</span></td><td data-label="이름">강예서</td><td data-label="역할"><span class="role">부원</span></td></tr>
-              <tr data-grade="1" class="is-vacant"><td data-label="학년"><span class="grade-badge"><b>1</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="방송부"><span class="dot"></span>방송부</span></td><td data-label="이름"><span class="vacant">공석</span></td><td data-label="역할"><span class="role">모집 중</span></td></tr>
-              <tr data-grade="1" class="is-vacant"><td data-label="학년"><span class="grade-badge"><b>1</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="밴드부"><span class="dot"></span>밴드부</span></td><td data-label="이름"><span class="vacant">공석</span></td><td data-label="역할"><span class="role">모집 중</span></td></tr>
-              <tr data-grade="2"><td data-label="학년"><span class="grade-badge"><b>2</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="댄스부"><span class="dot"></span>댄스부</span></td><td data-label="이름">백시온</td><td data-label="역할"><span class="role lead">부장</span></td></tr>
-              <tr data-grade="2"><td data-label="학년"><span class="grade-badge"><b>2</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="보컬부"><span class="dot"></span>보컬부</span></td><td data-label="이름">오하람</td><td data-label="역할"><span class="role lead">부부장</span></td></tr>
-              <tr data-grade="2"><td data-label="학년"><span class="grade-badge"><b>2</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="밴드부"><span class="dot"></span>밴드부</span></td><td data-label="이름">한지우</td><td data-label="역할"><span class="role">기타</span></td></tr>
-              <tr data-grade="2"><td data-label="학년"><span class="grade-badge"><b>2</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="방송부"><span class="dot"></span>방송부</span></td><td data-label="이름">윤서아</td><td data-label="역할"><span class="role">아나운서</span></td></tr>
-              <tr data-grade="2" class="is-vacant"><td data-label="학년"><span class="grade-badge"><b>2</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="연기부"><span class="dot"></span>연기부</span></td><td data-label="이름"><span class="vacant">공석</span></td><td data-label="역할"><span class="role">모집 중</span></td></tr>
-              <tr data-grade="3"><td data-label="학년"><span class="grade-badge"><b>3</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="미술부"><span class="dot"></span>미술부</span></td><td data-label="이름">김도연</td><td data-label="역할"><span class="role lead">부장</span></td></tr>
-              <tr data-grade="3"><td data-label="학년"><span class="grade-badge"><b>3</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="연기부"><span class="dot"></span>연기부</span></td><td data-label="이름">이서준</td><td data-label="역할"><span class="role lead">부장</span></td></tr>
-              <tr data-grade="3"><td data-label="학년"><span class="grade-badge"><b>3</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="방송부"><span class="dot"></span>방송부</span></td><td data-label="이름">정하윤</td><td data-label="역할"><span class="role lead">부장</span></td></tr>
-              <tr data-grade="3"><td data-label="학년"><span class="grade-badge"><b>3</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="밴드부"><span class="dot"></span>밴드부</span></td><td data-label="이름">최유진</td><td data-label="역할"><span class="role">보컬</span></td></tr>
-              <tr data-grade="3"><td data-label="학년"><span class="grade-badge"><b>3</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="보컬부"><span class="dot"></span>보컬부</span></td><td data-label="이름">서지안</td><td data-label="역할"><span class="role council">학생회장</span></td></tr>
-              <tr data-grade="3" class="is-vacant"><td data-label="학년"><span class="grade-badge"><b>3</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="댄스부"><span class="dot"></span>댄스부</span></td><td data-label="이름"><span class="vacant">공석</span></td><td data-label="역할"><span class="role">모집 중</span></td></tr>
-            </tbody>
+            <tbody id="rosterBody"></tbody>
           </table>
 
-          <p class="roster-note">※ 학생증을 발급하거나 친구 학생증 QR을 스캔하면 <b>임관표 맨 위에 자동으로 등록</b>돼요. 잘못 넣었으면 이름 옆 <b>×</b>로 지울 수 있습니다.<br>※ 회색 <b>예시</b> 행은 예시 임관표이고, <b>공석 · 입학 대기</b>는 아직 주인이 없는 자리예요.<br>※ 실명·연락처 같은 개인정보는 이 표에 올리지 않습니다.</p>
+          <div class="roster-empty" id="rosterEmpty">
+            <p class="re-emoji" aria-hidden="true">🌸</p>
+            <p id="rosterEmptyMsg">아직 등록된 학생이 없어요. 학생증을 발급하면 여기에 자동으로 올라갑니다 🌸</p>
+          </div>
+
+          <p class="roster-note">※ 학생증을 만들면 <b>구글 시트</b>와 이 임관표에 함께 올라가고, 다른 기기에서도 <b>새로고침</b>으로 불러올 수 있어요. 내 행은 <b>✨ 내 학생증</b>으로 표시되고 <b>×</b>로 내릴 수 있습니다.<br>※ 실명·연락처 같은 개인정보는 이 표에 올리지 않습니다.</p>
         </div>
       </div>
     </section>
 
     <!-- 연간 학사일정 -->
-    <section class="sec" id="calendar">
+    <section class="sec" id="schedule">
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <p class="eyebrow">School Calendar · 2026</p>
@@ -1568,7 +1798,7 @@ tr.is-vacant .vacant{
     </section>
 
     <!-- 매점 · 교칙 · 바로가기 -->
-    <section class="sec" id="life">
+    <section class="sec" id="cafeteria">
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <p class="eyebrow">School Life</p>
@@ -1669,6 +1899,9 @@ tr.is-vacant .vacant{
   var SEQ_KEY    = 'yeonhwa.seq.v1';
   var ROSTER_KEY = 'yeonhwa.roster.v1';
   var ROSTER_SKIP_KEY = 'yeonhwa.roster.skip.v1';
+  var ROSTER_GONE_KEY = 'yeonhwa.roster.gone.v1';
+  var SHEET_API = 'https://script.google.com/macros/s/AKfycbzht05gHn9bH38eYWIpWMhOH06yRZRHHlCyCqpGHivbZg04RYr7e3BzUGxi6A60ppo2_A/exec';
+  var SHEET_TIMEOUT = 9000;
   var CODE_SHA   = 'd4a0af7bf8b998b6d582ef93b6e561d4964c91e252a2ae81c51d2b6d75a569ae';
   var CODE_DJB2  = 3523716736;
   var MAX_FAILS  = 5;
@@ -1780,8 +2013,12 @@ tr.is-vacant .vacant{
   function readBio() { var b = lsJSON(BIO_KEY, null); return (b && b.type) ? b : null; }
   function hasAuth() { return lsGet(AUTH_KEY) === 'granted'; }
 
-  /* ========== roster (임관표) ========== */
+  /* ========== roster (임관표) · 구글 시트 실시간 연동 ========== */
   var rosterGrade = 'all';
+  var rosterClub = 'all';
+  var sheetRows = [];        /* 구글 시트에서 마지막으로 불러온 명단 */
+  var sheetState = 'idle';   /* idle | loading | ok | off */
+  var pushTimer = null;
 
   function newRosterId() {
     return 'r' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
@@ -1814,10 +2051,55 @@ tr.is-vacant .vacant{
   function readSkip() { return lsGet(ROSTER_SKIP_KEY) || ''; }
   function setSkip(v) { if (v) { lsSetRaw(ROSTER_SKIP_KEY, v); } else { lsDel(ROSTER_SKIP_KEY); } }
 
-  function roleClass(role) {
-    if (role === '학생회장' || role === '부회장') { return ' council'; }
-    if (role === '부장' || role === '부부장') { return ' lead'; }
-    return '';
+  /* 시트에서 지운 행이 새로고침 때 다시 나타나지 않도록 남겨 두는 표시 */
+  function readGoneList() {
+    var l = lsJSON(ROSTER_GONE_KEY, []);
+    if (!Array.isArray(l)) { return []; }
+    return l.filter(function (c) { return typeof c === 'string' && c; });
+  }
+  function addGoneCode(code) {
+    if (!code) { return; }
+    var c = String(code).toUpperCase(), l = readGoneList();
+    if (l.indexOf(c) < 0) { l.push(c); lsSetJSON(ROSTER_GONE_KEY, l); }
+  }
+  function setGoneList(l) { lsSetJSON(ROSTER_GONE_KEY, l); }
+
+  function sheetKey(s) {
+    return s.code ? 'c:' + String(s.code).toUpperCase() : 'n:' + s.name + '|' + s.grade + '|' + s.club;
+  }
+  function isMyCardRow(s) {
+    if (!card || !card.code || !s || !s.code) { return false; }
+    return String(s.code).toUpperCase() === String(card.code).toUpperCase();
+  }
+  function normSheetRow(r) {
+    if (!r) { return null; }
+    var name = String(r.name == null ? '' : r.name).trim().slice(0, 12);
+    var grade = String(r.grade == null ? '' : r.grade).trim();
+    var club = String(r.club == null ? '' : r.club).trim();
+    if (!name || !/^[1-3]$/.test(grade) || CLUBS.indexOf(club) < 0) { return null; }
+    var code = String(r.code == null ? '' : r.code).trim().toUpperCase();
+    var at = Date.parse(r.at);
+    return { id: 's:' + (code || (name + grade + club)), code: code, name: name, grade: grade, club: club, at: isNaN(at) ? 0 : at };
+  }
+
+  /* 이 브라우저에 저장된 행 + 시트에서 불러온 행을 하나로 합친다 */
+  function mergedRoster() {
+    var out = [], seen = {};
+    var tomb = readGoneList();
+    readRoster().forEach(function (s) {
+      var k = sheetKey(s);
+      if (seen[k]) { return; }
+      seen[k] = 1;
+      out.push({ id: s.id, code: s.code, name: s.name, grade: s.grade, club: s.club, mine: !!s.mine || isMyCardRow(s), at: s.at || 0 });
+    });
+    sheetRows.forEach(function (s) {
+      if (s.code && tomb.indexOf(String(s.code).toUpperCase()) >= 0) { return; }
+      var k = sheetKey(s);
+      if (seen[k]) { return; }
+      seen[k] = 1;
+      out.push({ id: s.id, code: s.code, name: s.name, grade: s.grade, club: s.club, mine: isMyCardRow(s), at: s.at || 0 });
+    });
+    return out;
   }
 
   /* 학생증 발급·스캔 정보를 임관표에 저장(같은 학번/같은 사람이면 갱신) */
@@ -1844,14 +2126,24 @@ tr.is-vacant .vacant{
     }
     saveRoster(list);
     renderRosterRows();
+    if (mine) { schedulePush(); }
   }
 
   function removeRoster(id) {
-    var list = readRoster();
-    var gone = null;
+    var list = readRoster(), gone = null, fromSheet = null;
     list.forEach(function (s) { if (s.id === id) { gone = s; } });
-    if (gone && gone.mine) { setSkip(rosterSig(gone)); }
-    saveRoster(list.filter(function (s) { return s.id !== id; }));
+    if (!gone) { sheetRows.forEach(function (s) { if (s.id === id) { fromSheet = s; } }); }
+    var target = gone || fromSheet;
+    if (!target) { return; }
+    if (gone) { saveRoster(list.filter(function (s) { return s.id !== id; })); }
+    if (fromSheet) { sheetRows = sheetRows.filter(function (s) { return s.id !== id; }); }
+    if (target.code) {
+      addGoneCode(target.code);
+      sheetPost({ action: 'delete', code: target.code }).then(function () {
+        loadSheet(false);
+      }).catch(function () {});
+    }
+    if (target.mine) { setSkip(rosterSig(target)); }
     renderRosterRows();
   }
 
@@ -1874,56 +2166,172 @@ tr.is-vacant .vacant{
       '<td data-label="학년"><span class="grade-badge"><b>' + esc(s.grade) + '</b>학년</span></td>' +
       '<td data-label="전공"><span class="dept" data-dept="' + esc(s.club) + '"><span class="dot"></span>' + esc(s.club) + '</span></td>' +
       '<td data-label="이름">' + esc(s.name) +
-        (s.mine ? ' <span class="roster-badge mine">✨ 내 학생증</span>' : ' <span class="roster-badge">내가 등록</span>') +
-        ' <button class="roster-del" type="button" data-id="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 임관표에서 삭제" title="임관표에서 삭제">×</button>' +
-      '</td>' +
-      '<td data-label="역할"><span class="role' + roleClass(s.role) + '">' + esc(s.role) + '</span></td>';
+        (s.mine
+          ? ' <span class="roster-badge mine">✨ 내 학생증</span> <button class="roster-del" type="button" data-id="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 임관표에서 삭제" title="임관표에서 삭제">×</button>'
+          : '') +
+      '</td>';
     return tr;
   }
 
-  /* 예시 행에 '예시' 배지, 빈자리는 '공석 · 입학 대기'로 표시 (최초 1회) */
-  function markExampleRows() {
-    $$('#rosterBody tr:not([data-dynamic])').forEach(function (tr) {
-      tr.setAttribute('data-example', '1');
-      var nameTd = tr.children[2];
-      if (!nameTd || nameTd.querySelector('.roster-badge')) { return; }
-      if (tr.classList.contains('is-vacant')) {
-        nameTd.insertAdjacentHTML('beforeend', ' <span class="roster-badge ex">입학 대기</span>');
-      } else {
-        nameTd.insertAdjacentHTML('beforeend', ' <span class="roster-badge ex">예시</span>');
-      }
-    });
+  function setChipCount(key, n) {
+    var el = document.querySelector('.chip-n[data-n="' + key + '"]');
+    if (el) { el.textContent = String(n); }
   }
 
   function updateRosterCount() {
     var count = $('#rosterCount');
-    if (!count) { return; }
-    var shown = 0, vacant = 0;
-    $$('#rosterBody tr').forEach(function (row) {
-      var ok = (rosterGrade === 'all' || row.getAttribute('data-grade') === rosterGrade);
-      row.hidden = !ok;
-      if (ok) { shown++; if (row.classList.contains('is-vacant')) { vacant++; } }
+    var rows = $$('#rosterBody tr');
+    var total = rows.length, shown = 0;
+    var byGrade = { '1': 0, '2': 0, '3': 0 }, byClub = {};
+    CLUBS.forEach(function (c) { byClub[c] = 0; });
+    rows.forEach(function (row) {
+      var g = row.getAttribute('data-grade');
+      var clubEl = row.querySelector('.dept');
+      var c = clubEl ? clubEl.getAttribute('data-dept') : '';
+      var gradeOk = (rosterGrade === 'all' || g === rosterGrade);
+      var clubOk = (rosterClub === 'all' || c === rosterClub);
+      /* 학년 칩 숫자: 지금 고른 동아리 기준 / 동아리 칩 숫자: 지금 고른 학년 기준 */
+      if (clubOk && byGrade[g] != null) { byGrade[g]++; }
+      if (gradeOk && byClub[c] != null) { byClub[c]++; }
+      if (gradeOk && clubOk) { row.hidden = false; shown++; } else { row.hidden = true; }
     });
-    count.innerHTML = '총 <b>' + shown + '</b>자리 · 공석 <b>' + vacant + '</b>자리';
+    var gradeAll = byGrade['1'] + byGrade['2'] + byGrade['3'];
+    setChipCount('grade:all', gradeAll);
+    setChipCount('grade:1', byGrade['1']); setChipCount('grade:2', byGrade['2']); setChipCount('grade:3', byGrade['3']);
+    var clubAll = 0;
+    CLUBS.forEach(function (c) { clubAll += byClub[c]; });
+    setChipCount('club:all', clubAll);
+    CLUBS.forEach(function (c) { setChipCount('club:' + c, byClub[c]); });
+    if (count) {
+      count.innerHTML = '등록 <b>' + shown + '</b>명';
+    }
+    var table = $('#rosterTable'), empty = $('#rosterEmpty'), msg = $('#rosterEmptyMsg');
+    var noneShown = (total === 0 || shown === 0);
+    if (table) { table.hidden = noneShown; }
+    if (empty) { empty.hidden = !noneShown; }
+    if (msg) {
+      msg.textContent = (total === 0)
+        ? '아직 등록된 학생이 없어요. 학생증을 발급하면 여기에 자동으로 올라갑니다 🌸'
+        : '이 조건에는 아직 등록된 학생이 없어요. 다른 학년·동아리를 눌러 보세요 🌸';
+    }
   }
 
   function renderRosterRows() {
     var body = $('#rosterBody');
     if (!body) { return; }
-    $$('#rosterBody tr[data-dynamic]').forEach(function (tr) { tr.parentNode.removeChild(tr); });
-    var list = readRoster().sort(function (a, b) {
-      return (b.mine ? 1 : 0) - (a.mine ? 1 : 0) || (a.at - b.at);
+    body.innerHTML = '';
+    var list = mergedRoster().sort(function (a, b) {
+      return (b.mine ? 1 : 0) - (a.mine ? 1 : 0) ||
+        (parseInt(a.grade, 10) - parseInt(b.grade, 10)) ||
+        (a.at - b.at) ||
+        a.name.localeCompare(b.name);
     });
     var frag = document.createDocumentFragment();
     list.forEach(function (s) { frag.appendChild(rosterRow(s)); });
-    body.insertBefore(frag, body.firstChild);
+    body.appendChild(frag);
     updateRosterCount();
+  }
+
+  /* ---------- 구글 시트 연동 ---------- */
+  function paintSync() {
+    var el = $('#rosterSync');
+    if (!el) { return; }
+    el.classList.remove('is-ok', 'is-off');
+    var txt = '시트 확인 중…';
+    if (sheetState === 'ok') { el.classList.add('is-ok'); txt = '구글 시트 연결됨'; }
+    else if (sheetState === 'off') { el.classList.add('is-off'); txt = '이 브라우저에만 저장'; }
+    else if (sheetState === 'idle') { txt = '시트 확인 전'; }
+    var span = el.querySelector('span');
+    if (!span) { span = document.createElement('span'); el.appendChild(span); }
+    span.textContent = txt;
+  }
+
+  function sheetGet() {
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var done = false;
+    var to = setTimeout(function () { done = true; if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, SHEET_TIMEOUT);
+    var opts = { method: 'GET', cache: 'no-store', redirect: 'follow' };
+    if (ctrl) { opts.signal = ctrl.signal; }
+    return fetch(SHEET_API + '?t=' + Date.now(), opts).then(function (res) {
+      return res.text();
+    }).then(function (txt) {
+      clearTimeout(to);
+      var data = JSON.parse(txt);
+      if (!data || data.ok !== true || !Array.isArray(data.roster)) { throw new Error('bad payload'); }
+      return data.roster;
+    }).catch(function (err) {
+      clearTimeout(to);
+      throw err;
+    });
+  }
+
+  function sheetPost(payload) {
+    return fetch(SHEET_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow',
+      cache: 'no-store'
+    }).then(function (res) {
+      return res.text();
+    }).then(function (txt) {
+      var d = null;
+      try { d = JSON.parse(txt); } catch (e) { d = null; }
+      return !!(d && d.ok);
+    });
+  }
+
+  function applySheet(list) {
+    var gone = readGoneList();
+    var rows = (list || []).map(normSheetRow).filter(Boolean);
+    var present = {};
+    rows.forEach(function (r) { if (r.code) { present[r.code.toUpperCase()] = 1; } });
+    var keepGone = gone.filter(function (c) { return present[c]; });
+    if (keepGone.length !== gone.length) { setGoneList(keepGone); }
+    sheetRows = rows.filter(function (r) { return !(r.code && keepGone.indexOf(r.code.toUpperCase()) >= 0); });
+  }
+
+  function loadSheet(manual) {
+    if (!$('#rosterBody')) { return Promise.resolve(); }
+    sheetState = 'loading';
+    paintSync();
+    var btn = $('#rosterRefresh');
+    if (btn) { btn.classList.add('is-busy'); }
+    return sheetGet().then(function (list) {
+      applySheet(list);
+      sheetState = 'ok';
+      if (manual) { toast('임관표를 새로 불러왔어요 · 등록 ' + mergedRoster().length + '명'); }
+    }).catch(function () {
+      sheetState = 'off';
+      if (manual) { toast('시트에 연결하지 못했어요. 이 브라우저에 저장된 명단으로 보여드려요.'); }
+    }).then(function () {
+      if (btn) { btn.classList.remove('is-busy'); }
+      paintSync();
+      renderRosterRows();
+    });
+  }
+
+  /* 내 학생증을 시트에 올린다(이름을 다 입력한 뒤 잠깐 기다렸다가 한 번만) */
+  function pushMine() {
+    if (!cardComplete() || !card.code || (card.name || '').length < 2) { return; }
+    sheetPost({
+      code: card.code, name: card.name, grade: card.grade, club: card.club, role: '재학생'
+    }).then(function (ok) {
+      if (ok && readGoneList().indexOf(String(card.code).toUpperCase()) >= 0) {
+        var l = readGoneList().filter(function (c) { return c !== String(card.code).toUpperCase(); });
+        setGoneList(l);
+      }
+    }).catch(function () {});
+  }
+  function schedulePush() {
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(pushMine, 1200);
   }
 
   function initRoster() {
     if (!$('#rosterBody')) { return; }
-    markExampleRows();
     renderRosterRows();
+    paintSync();
     var buttons = $$('.filters [data-grade]');
     buttons.forEach(function (btn) {
       on(btn, 'click', function () {
@@ -1932,13 +2340,23 @@ tr.is-vacant .vacant{
         updateRosterCount();
       });
     });
+    var clubButtons = $$('.filters [data-club]');
+    clubButtons.forEach(function (btn) {
+      on(btn, 'click', function () {
+        rosterClub = btn.getAttribute('data-club');
+        clubButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        updateRosterCount();
+      });
+    });
     on($('#rosterBody'), 'click', function (e) {
       var btn = e.target && e.target.closest ? e.target.closest('.roster-del') : null;
       if (!btn) { return; }
-      var id = btn.getAttribute('data-id');
-      removeRoster(id);
-      toast('임관표에서 삭제했어요.');
+      removeRoster(btn.getAttribute('data-id'));
+      toast('임관표에서 내 학생증을 내렸어요.');
     });
+    var refresh = $('#rosterRefresh');
+    if (refresh) { on(refresh, 'click', function () { loadSheet(true); }); }
+    loadSheet(false);
   }
 
   /* ========== toast ========== */
@@ -2636,21 +3054,12 @@ tr.is-vacant .vacant{
         toast('증명사진을 지웠어요.');
       });
     }
-    var roleEl = $('#stuRole');
-    if (roleEl) {
-      roleEl.value = card.role || '재학생';
-      on(roleEl, 'change', function () {
-        card.role = roleEl.value || '재학생';
-        renderCard();
-      });
-    }
     on($('#resetCard'), 'click', function () {
       var oldCode = card.code;
       card = { name: '', grade: '', club: '', code: '', role: '재학생', issuedAt: 0 };
       nameEl.value = '';
       saveCard();
       syncOpts();
-      if (roleEl) { roleEl.value = '재학생'; }
       demoteRoster(oldCode);
       renderCard();
       toast('학생증을 초기화했어요. 다시 입력하면 새 학번이 발급됩니다.');
@@ -3029,6 +3438,7 @@ tr.is-vacant .vacant{
     renderBioSetup();
     initRoster();
     initCard();
+    initSlider();
 
     var logoutBtn = $('#logoutBtn');
     if (logoutBtn) { on(logoutBtn, 'click', logout); }
@@ -3057,8 +3467,9 @@ tr.is-vacant .vacant{
     }
 
     /* nav */
-    var navLinks = $$('.nav a');
-    var sections = navLinks.map(function (l) { return document.querySelector(l.getAttribute('href')); }).filter(Boolean);
+    var navLinks = $$('.gnb a[href^="#"]');
+    var sections = navLinks.map(function (l) { return document.getElementById(l.getAttribute('href').slice(1)); })
+      .filter(function (el) { return el && !el.classList.contains('acad-host'); });
     function setActive(id) {
       navLinks.forEach(function (l) {
         var on = l.getAttribute('href') === '#' + id;
@@ -3148,6 +3559,74 @@ tr.is-vacant .vacant{
     }
   }
 
+  /* ========== 상단 배너 캐러셀 ========== */
+  function initSlider() {
+    var track = $('#hsTrack');
+    if (!track) { return; }
+    var slides = $$('.hs-slide', track);
+    var dots = $$('.hs-dot');
+    var prev = $('#hsPrev'), next = $('#hsNext');
+    var nowEl = $('#hsNow'), totalEl = $('#hsTotal');
+    var viewport = $('#hsViewport');
+    if (totalEl) { totalEl.textContent = String(slides.length); }
+    var idx = 0, auto = null, hovered = false;
+
+    function paint() {
+      track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+      slides.forEach(function (sl, i) { sl.setAttribute('aria-hidden', i === idx ? 'false' : 'true'); });
+      dots.forEach(function (d, i) { d.setAttribute('aria-selected', i === idx ? 'true' : 'false'); });
+      if (nowEl) { nowEl.textContent = String(idx + 1); }
+    }
+    function go(n) {
+      if (!slides.length) { return; }
+      idx = ((n % slides.length) + slides.length) % slides.length;
+      paint();
+    }
+    function stop() { if (auto) { clearInterval(auto); auto = null; } }
+    function start() {
+      stop();
+      if (prefersReduced() || slides.length < 2 || document.hidden || hovered) { return; }
+      auto = setInterval(function () { go(idx + 1); }, 4000);
+    }
+    function reset() { stop(); start(); }
+
+    if (prev) { on(prev, 'click', function () { go(idx - 1); reset(); }); }
+    if (next) { on(next, 'click', function () { go(idx + 1); reset(); }); }
+    dots.forEach(function (d) {
+      on(d, 'click', function () { go(parseInt(d.getAttribute('data-i'), 10) || 0); reset(); });
+    });
+    if (viewport) {
+      on(viewport, 'mouseenter', function () { hovered = true; stop(); });
+      on(viewport, 'mouseleave', function () { hovered = false; start(); });
+      on(viewport, 'focusin', function () { stop(); });
+      on(viewport, 'focusout', function () { start(); });
+      on(viewport, 'keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); reset(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); reset(); }
+      });
+      var sx = 0, sy = 0, tracking = false;
+      on(viewport, 'touchstart', function (e) {
+        var t = e.touches && e.touches[0];
+        if (!t) { return; }
+        sx = t.clientX; sy = t.clientY; tracking = true; stop();
+      }, { passive: true });
+      on(viewport, 'touchend', function (e) {
+        if (!tracking) { return; }
+        tracking = false;
+        var t = e.changedTouches && e.changedTouches[0];
+        if (t) {
+          var dx = t.clientX - sx, dy = t.clientY - sy;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) { go(idx + (dx < 0 ? 1 : -1)); }
+        }
+        start();
+      }, { passive: true });
+    }
+    on(document, 'visibilitychange', function () { if (document.hidden) { stop(); } else { start(); } });
+
+    paint();
+    start();
+  }
+
   function initPetals() {
     var box = $('#petals');
     if (!box || prefersReduced()) { return; }
@@ -3191,7 +3670,7 @@ tr.is-vacant .vacant{
 
   /* 테스트/디버그용 최소 노출 (입장 코드는 포함하지 않음) */
   window.__yeonhwa = {
-    version: '1.2.0',
+    version: '1.3.0',
     isUnlocked: function () { return hasAuth(); },
     cardComplete: cardComplete,
     getCard: function () { return { name: card.name, grade: card.grade, club: card.club, code: card.code }; },
