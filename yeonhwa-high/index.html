@@ -290,6 +290,159 @@ p{margin:0}
 .board-foot b{color:var(--pink-ink)}
 .acad-host{scroll-margin-top:126px; min-width:0}
 
+/* 공지 행(클릭 → 상세 모달) */
+.board li.nl-li{padding:0; gap:0}
+.board li.nl-li:hover{background:none}
+.board li.nl-li:last-child{border-bottom:0}
+.nl-btn{
+  display:flex; align-items:center; gap:11px; width:100%; min-width:0;
+  padding:12px 22px; border:0; background:none; font-family:inherit; text-align:left; color:inherit;
+  cursor:pointer; transition:background .18s ease, box-shadow .18s ease;
+}
+.nl-btn:hover{background:#FFF1F8; box-shadow:inset 3px 0 0 var(--pink)}
+.nl-btn:focus-visible{outline:none; background:#FFEAF5; box-shadow:inset 3px 0 0 var(--pink-deep)}
+.nl-btn .ttl{text-decoration:none}
+.nl-btn:hover .ttl{color:var(--pink-ink)}
+.nl-read{
+  flex:0 0 auto; font-size:9.5px; font-weight:700; letter-spacing:.01em; padding:2px 7px; border-radius:999px;
+  color:#35704F; background:#F1FAF4; border:1px solid rgba(111,185,139,.5); white-space:nowrap;
+}
+.nl-btn.is-read .ttl{color:#8A7480}
+
+/* 공지 열람 진행 안내 */
+.notice-gate{
+  margin-top:clamp(14px,2.2vw,20px); padding:14px 18px 15px; border-radius:18px;
+  border:1px solid rgba(214,150,182,.45); background:linear-gradient(120deg,#FFF7FC,#FFFDF6);
+  box-shadow:0 14px 30px -26px rgba(160,90,130,.8);
+}
+.ng-top{display:flex; align-items:flex-start; gap:11px; min-width:0}
+.ng-ico{flex:0 0 auto; font-size:19px; line-height:1.25}
+.ng-txt{flex:1 1 auto; min-width:0}
+.ng-txt b{display:block; font-size:13px; color:#5C2F4A; letter-spacing:-.01em; line-height:1.65}
+.ng-txt p{font-size:11.5px; color:#8A6E7C; line-height:1.75; margin-top:3px}
+.ng-txt p b{display:inline; font-size:11.5px; color:var(--pink-ink)}
+.ng-pct{flex:0 0 auto; font-family:var(--serif); font-size:15px; font-weight:700; color:var(--pink-deep); font-variant-numeric:tabular-nums; line-height:1.5}
+.ng-bar{margin-top:10px; height:8px; border-radius:999px; background:#FBE4F0; overflow:hidden; box-shadow:inset 0 1px 2px rgba(160,90,130,.18)}
+.ng-bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#F7A8D0,#E58AAE 60%,#C9A15C); transition:width .45s cubic-bezier(.2,.8,.25,1)}
+.ng-tip{margin-top:9px; font-size:11px; color:#9A7F8D; line-height:1.7}
+.notice-gate.is-done{border-color:rgba(111,185,139,.5); background:linear-gradient(120deg,#F4FBF6,#FFFDF7)}
+.notice-gate.is-done .ng-ico{animation:ngPop 2.6s ease-in-out infinite}
+.notice-gate.is-done .ng-txt b{color:#35704F}
+.notice-gate.is-done .ng-pct{color:#35704F}
+.notice-gate.is-done .ng-bar i{background:linear-gradient(90deg,#8FD3A8,#5FAE83)}
+@keyframes ngPop{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+
+/* 포털 준비 체크리스트 */
+.todo-card{
+  margin-top:12px; border-radius:18px; border:1px solid var(--line);
+  background:linear-gradient(180deg,#FFFDFC,#FFF8FC); box-shadow:var(--shadow-soft); overflow:hidden;
+}
+.todo-head{display:flex; align-items:center; gap:9px; padding:12px 18px 10px; border-bottom:1px solid rgba(214,150,182,.26); background:linear-gradient(180deg,#FFF8FC,#FFFDFB)}
+.todo-head b{font-size:12.5px; color:#432E3B; letter-spacing:-.01em}
+.todo-head span{margin-left:auto; font-size:10.5px; font-weight:700; color:#B0688F; background:#FFF3F9; border:1px solid rgba(214,150,182,.45); border-radius:999px; padding:3px 9px; white-space:nowrap}
+.todo-card.is-done .todo-head span{color:#35704F; background:#F1FAF4; border-color:rgba(111,185,139,.45)}
+.todo-list{list-style:none; margin:0; padding:5px 0 3px}
+.todo-item{display:flex; align-items:center; gap:10px; padding:9px 18px; min-width:0}
+.todo-item + .todo-item{border-top:1px dashed rgba(214,150,182,.22)}
+.todo-mark{flex:0 0 auto; width:19px; height:19px; border-radius:50%; display:grid; place-items:center; font-size:10.5px; font-weight:700; color:#fff; background:#D9C6CF}
+.todo-item.is-ok .todo-mark{background:linear-gradient(135deg,#8FD3A8,#5FAE83)}
+.todo-item.is-miss .todo-mark{background:linear-gradient(135deg,#F0B27A,#E08A4C)}
+.todo-txt{flex:1 1 auto; min-width:0}
+.todo-txt b{display:block; font-size:12px; color:#4B3742; line-height:1.5}
+.todo-txt p{font-size:10.8px; color:#9A7F8D; line-height:1.6; margin-top:1px}
+.todo-item.is-miss .todo-txt p{color:#B4661F}
+.todo-go{flex:0 0 auto; font-family:inherit; font-size:10.8px; font-weight:700; color:var(--pink-deep); background:#FFF3F9; border:1px solid rgba(214,150,182,.5); border-radius:999px; padding:5px 9px; cursor:pointer; transition:border-color .18s, background .18s}
+.todo-go:hover,.todo-go:focus-visible{border-color:var(--pink); background:#FFE9F5}
+.todo-item.is-ok .todo-go{display:none}
+.todo-tip{padding:9px 18px 12px; font-size:11px; color:#B4661F; background:#FFFBF4; border-top:1px solid rgba(214,150,182,.2); line-height:1.75}
+.todo-card.is-done .todo-tip{color:#35704F; background:#F6FBF7}
+
+/* 서약 조항 동의 */
+.agree-box{
+  display:flex; align-items:flex-start; gap:9px; margin:12px 0 0; padding:11px 13px; border-radius:13px;
+  border:1px solid rgba(214,150,182,.45); background:#FFFBFD; cursor:pointer;
+  transition:border-color .18s, background .18s;
+}
+.agree-box:hover{border-color:var(--pink)}
+.agree-box input{flex:0 0 auto; width:17px; height:17px; margin:2px 0 0; accent-color:#D2699B; cursor:pointer}
+.agree-box input:disabled{cursor:default}
+.agree-txt{font-size:11.5px; line-height:1.7; color:#6E5765}
+.agree-txt b{color:#432E3B}
+.agree-txt em{font-style:normal; color:#C05C8C; font-weight:700}
+.agree-box.is-on{border-color:rgba(111,185,139,.55); background:#F7FCF8}
+.agree-box.is-on .agree-txt b{color:#35704F}
+.agree-box.is-miss{border-color:#E7A96E; background:#FFF8F0; animation:agreeShake .42s}
+@keyframes agreeShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
+.sign-warn{margin-top:9px; font-size:11.5px; font-weight:700; color:#B4661F; line-height:1.7}
+.sign-warn[hidden]{display:none}
+
+/* 공지 열람 전 섹션 잠금 */
+.sec-lock{
+  position:absolute; inset:0; z-index:12; display:grid; align-items:start; justify-items:center;
+  padding:clamp(20px,4vw,46px) clamp(12px,3vw,24px);
+  background:rgba(255,247,251,.74); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.sec-lock[hidden]{display:none !important}
+.sl-card{
+  max-width:470px; width:100%; text-align:center; padding:clamp(18px,3vw,26px) clamp(16px,3vw,24px); border-radius:20px;
+  background:linear-gradient(180deg,#FFFDFC,#FFF6FB); border:1px solid rgba(214,150,182,.55);
+  box-shadow:0 28px 54px -32px rgba(120,50,90,.62);
+}
+.sl-ico{display:block; font-size:26px; line-height:1; margin-bottom:9px}
+.sl-card b{display:block; font-size:13.5px; color:#5C2F4A; line-height:1.7; letter-spacing:-.01em}
+.sl-card p{font-size:11.5px; color:#8A6E7C; line-height:1.8; margin-top:6px}
+.sl-card p b{display:inline; font-size:11.5px; color:var(--pink-ink)}
+.sl-card .btn{margin-top:13px}
+
+/* 공지 상세 모달 */
+.nt-modal{position:fixed; inset:0; z-index:170; display:grid; place-items:center; padding:clamp(10px,3vw,30px)}
+.nt-modal[hidden]{display:none !important}
+.nt-back{position:absolute; inset:0; background:rgba(52,26,40,.5); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
+.nt-card{
+  position:relative; display:flex; flex-direction:column; width:min(740px,100%); max-height:88vh; min-width:0; overflow:hidden;
+  border-radius:22px; border:1px solid rgba(214,150,182,.52);
+  background:radial-gradient(120% 60% at 100% 0%, #FDF1DC 0%, rgba(253,241,220,0) 48%), linear-gradient(180deg,#FFFDFC,#FFF7FB);
+  box-shadow:0 46px 88px -44px rgba(60,20,40,.78);
+  animation:ntIn .32s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes ntIn{from{opacity:0; transform:translateY(18px) scale(.985)}to{opacity:1; transform:none}}
+.nt-head{display:flex; align-items:center; gap:10px; padding:13px 16px 11px; border-bottom:1px solid rgba(214,150,182,.32); background:linear-gradient(180deg,#FFF6FB,#FFFBFD)}
+.nt-brand{display:flex; align-items:center; gap:9px; min-width:0}
+.nt-brand img{width:26px; height:26px; flex:0 0 auto}
+.nt-brand b{display:block; font-size:12px; color:#432E3B; letter-spacing:.01em; line-height:1.35}
+.nt-brand em{display:block; font-style:normal; font-family:var(--serif); font-size:8px; letter-spacing:.22em; color:#B08B62; text-transform:uppercase}
+.nt-cat{margin-left:auto; flex:0 0 auto; font-size:10.5px; font-weight:700; letter-spacing:.02em; color:#9E3D6B; background:#FFF0F7; border:1px solid rgba(214,150,182,.55); border-radius:999px; padding:5px 11px; white-space:nowrap}
+.nt-cat.is-acad{color:#8A6420; background:#FFF9EC; border-color:rgba(201,161,92,.55)}
+.nt-x{flex:0 0 auto; width:30px; height:30px; border-radius:50%; border:1px solid rgba(214,150,182,.55); background:#fff; color:#8A6E7C; font-size:12px; cursor:pointer; line-height:1}
+.nt-x:hover,.nt-x:focus-visible{border-color:var(--pink); color:var(--pink-ink)}
+.nt-scroll{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:clamp(15px,2.6vw,22px) clamp(16px,2.8vw,26px) 10px}
+.nt-scroll:focus-visible{outline:none}
+.nt-kicker{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.nt-tag{font-size:10.5px; font-weight:700; letter-spacing:.02em; padding:3px 9px; border-radius:999px; color:#B0688F; background:#FFF6FB; border:1px solid rgba(214,150,182,.55)}
+.nt-tag.hot{background:linear-gradient(135deg,#F49AC6,#D2699B); color:#fff; border-color:transparent}
+.nt-no{font-family:var(--serif); font-size:9px; letter-spacing:.14em; color:#B08B62; text-transform:uppercase}
+.nt-title{margin:9px 0 0; font-size:clamp(17px,2.5vw,22px); line-height:1.45; color:#3E2A35; letter-spacing:-.01em}
+.nt-meta{display:flex; flex-wrap:wrap; gap:5px 16px; margin:11px 0 0; padding:10px 13px; border-radius:11px; background:#FFFBFD; border:1px dashed rgba(214,150,182,.45); font-size:11.5px; color:#8A6E7C}
+.nt-meta div{display:flex; gap:5px; min-width:0}
+.nt-meta dt{color:#A88E9B; white-space:nowrap}
+.nt-meta dd{margin:0; color:#5C4453; font-weight:600}
+.nt-body{margin-top:14px; font-family:var(--sans); font-size:12.8px; line-height:2; color:#4A3540}
+.nt-body p{margin:0 0 11px}
+.nt-body p:last-child{margin-bottom:0}
+.nt-guide{margin-top:12px; padding:13px 15px 14px; border-radius:13px; border:1px solid rgba(214,150,182,.42); background:#FFFCFE}
+.nt-guide>p{font-size:11.5px; font-weight:700; color:#9E3D6B; margin:0 0 7px; letter-spacing:.01em}
+.nt-guide ul{margin:0; padding:0; list-style:none; display:grid; gap:6px}
+.nt-guide li{position:relative; padding-left:15px; font-size:11.8px; line-height:1.75; color:#5C4453}
+.nt-guide li::before{content:""; position:absolute; left:3px; top:.62em; width:5px; height:5px; border-radius:50%; background:linear-gradient(135deg,#F49AC6,#C9A15C)}
+.nt-note{margin-top:11px; font-size:10.8px; color:#A88E9B; line-height:1.7}
+.nt-foot{flex:0 0 auto; padding:12px clamp(16px,2.8vw,26px) 14px; border-top:1px solid rgba(214,150,182,.3); background:#FFFBFD}
+.nt-links{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:9px}
+.nt-link{font-family:inherit; font-size:11.5px; font-weight:700; color:var(--pink-deep); background:#FFF3F9; border:1px solid rgba(214,150,182,.5); border-radius:999px; padding:7px 12px; cursor:pointer; transition:border-color .18s, background .18s}
+.nt-link:hover,.nt-link:focus-visible{border-color:var(--pink); background:#FFE9F5}
+.nt-actions{display:flex; gap:8px; flex-wrap:wrap}
+.nt-actions .btn{flex:1 1 auto; justify-content:center; font-size:12.5px; padding:11px 14px}
+.nt-left{margin-top:8px; font-size:10.8px; color:#9A7F8D; text-align:center; line-height:1.7}
+
 /* ---------- hero ---------- */
 .hero{
   position:relative; overflow:hidden; border-bottom:1px solid rgba(214,150,182,.18);
@@ -921,6 +1074,16 @@ tr.is-mine:hover{background:#FFEEF7}
 .daily-streak{display:inline-flex; align-items:center; gap:6px; margin-top:12px; font-size:11.5px; color:#9A6E4E; background:#FFF7EC; border:1px solid rgba(201,161,92,.35); border-radius:999px; padding:4px 12px}
 .streak-badge{display:inline-flex; align-items:center; gap:3px; font-size:11.5px; color:#9A6E4E; background:#FFF7EC; border:1px solid rgba(201,161,92,.35); border-radius:999px; padding:5px 10px; white-space:nowrap}
 .streak-badge[hidden]{display:none}
+.todo-chip{
+  display:inline-flex; align-items:center; gap:5px; font-family:inherit; font-size:11px; font-weight:700;
+  color:#8E3E63; background:#FFF1F8; border:1px solid rgba(214,150,182,.55); border-radius:999px;
+  padding:5px 11px; cursor:pointer; white-space:nowrap; transition:border-color .18s, background .18s;
+}
+.todo-chip:hover{border-color:var(--pink); background:#FFE7F3}
+.todo-chip[hidden]{display:none}
+.todo-chip.is-done{color:#35704F; background:#F1FAF4; border-color:rgba(111,185,139,.5)}
+.todo-chip.is-alert{animation:chipPulse 2.6s ease-in-out infinite}
+@keyframes chipPulse{0%,100%{box-shadow:0 0 0 0 rgba(226,92,148,0)}50%{box-shadow:0 0 0 4px rgba(226,92,148,.13)}}
 
 /* ---------- student id ---------- */
 .id-banner{background:linear-gradient(120deg,#FDE7F2,#FFF4FA 58%,#FCEEDF); border-bottom:1px solid var(--line)}
@@ -1302,6 +1465,27 @@ tr.is-mine:hover{background:#FFEEF7}
   .doc-paper{font-size:11.5px; padding:13px 13px 15px; max-height:44vh}
   .dm-actions .btn{flex:1 1 100%}
   .doc-card{padding:13px 13px 12px 16px}
+  .notice-gate{padding:12px 14px 13px; border-radius:16px}
+  .ng-txt b{font-size:12.2px}
+  .ng-txt p{font-size:11px}
+  .ng-pct{font-size:13.5px}
+  .nt-modal{padding:8px}
+  .nt-card{max-height:93vh; border-radius:18px}
+  .nt-head{padding:11px 13px 10px}
+  .nt-brand b{font-size:11px}
+  .nt-brand em{font-size:7px; letter-spacing:.18em}
+  .nt-cat{font-size:10px; padding:4px 9px}
+  .nt-scroll{padding:14px 14px 8px}
+  .nt-title{font-size:16px}
+  .nt-meta{font-size:11px; gap:4px 12px; padding:9px 11px}
+  .nt-body{font-size:12.2px; line-height:1.95}
+  .nt-guide{padding:11px 12px 12px}
+  .nt-guide li{font-size:11.3px}
+  .nt-foot{padding:10px 14px 12px}
+  .nt-link{font-size:11px; padding:7px 10px}
+  .nt-actions .btn{flex:1 1 100%; font-size:12px; padding:10px 12px}
+  .sl-card{padding:16px 14px}
+  .sl-card b{font-size:12.5px}
 }
 
 /* ---------- responsive ---------- */
@@ -1333,6 +1517,7 @@ tr.is-mine:hover{background:#FFEEF7}
   .gnb a + a::before{display:none}
   .logout{padding:7px 11px; font-size:12px}
   .streak-badge{font-size:11px; padding:4px 9px}
+  .todo-chip{font-size:10.5px; padding:4px 9px}
   .hs{padding-top:12px}
   .hs-slide{height:clamp(210px,56vw,300px)}
   .hs-viewport{border-radius:20px}
@@ -1346,6 +1531,8 @@ tr.is-mine:hover{background:#FFEEF7}
   .hs-dots{bottom:10px; gap:6px}
   .board-grid{grid-template-columns:1fr}
   .board li{padding:11px 16px; gap:9px}
+  .board li.nl-li{padding:0; gap:0}
+  .nl-btn{padding:11px 16px; gap:9px}
   .board .ttl{font-size:13px}
   .board .date{font-size:10.5px}
   .board-head{padding:15px 16px 12px}
@@ -1419,6 +1606,13 @@ tr.is-mine:hover{background:#FFEEF7}
   .hero h1{font-size:clamp(32px,10vw,44px)}
   .hero-stats{gap:16px}
   .letter p{font-size:14.5px}
+}
+@media (max-width:430px){
+  .topbar-in{gap:8px}
+  .gnb-util{gap:6px}
+  .streak-badge{display:none}
+  .todo-chip{font-size:10px; padding:4px 7px}
+  .logout{padding:7px 9px; font-size:11.5px}
 }
 </style>
 </head>
@@ -1588,6 +1782,7 @@ tr.is-mine:hover{background:#FFEEF7}
       <div class="gnb-util">
         <span class="gnb-year">2026학년도</span>
         <span class="streak-badge" id="streakBadge" hidden>🔥 <b>1</b>일</span>
+        <button class="todo-chip" id="todoChip" type="button" aria-live="polite" title="포털 준비 체크리스트 보기"><span id="todoChipTxt">⏳ 남은 준비 3</span></button>
         <button class="logout" id="logoutBtn" type="button" aria-label="로그아웃">로그아웃</button>
       </div>
     </div>
@@ -1734,15 +1929,34 @@ tr.is-mine:hover{background:#FFEEF7}
           <p class="sec-lead">교무실과 학생회가 함께 올리는 학교 소식. 새 소식은 디코 <b>#📢｜공지사항</b>에도 같은 날 올라옵니다.</p>
         </div>
 
+        <div class="notice-gate" id="noticeGate" data-reveal>
+          <div class="ng-top">
+            <span class="ng-ico" id="ngIco" aria-hidden="true">📌</span>
+            <div class="ng-txt">
+              <b id="ngTitle">학생증 인증 후 공지사항·학사공지를 전부 다 꼼꼼히 읽어야 열립니다!</b>
+              <p id="ngDesc">각 글을 열어 <b>확인 완료</b>를 누르면 읽음으로 기록돼요. 열람 진행률 <b id="ngCount">0 / 9건</b>.</p>
+            </div>
+            <span class="ng-pct" id="ngPct">0%</span>
+          </div>
+          <div class="ng-bar" id="ngBar" role="progressbar" aria-labelledby="ngTitle" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-valuetext="0 / 9건 읽음"><i id="ngFill"></i></div>
+          <p class="ng-tip" id="ngTip">🔒 9건을 더 읽으면 아래 학생증 발급·서약서·임관표·일정표·매점 메뉴가 열립니다.</p>
+        </div>
+
+        <div class="todo-card" id="todoCard" data-reveal>
+          <div class="todo-head"><b>🎒 포털 준비 체크리스트</b><span id="todoCount">3개 남음</span></div>
+          <ul class="todo-list" id="todoList"></ul>
+          <p class="todo-tip" id="todoTip">⚠️ 아직 [공지 9건 열람]이(가) 빠져 있어요!</p>
+        </div>
+
         <div class="board-grid">
           <div class="board" data-reveal>
             <div class="board-head"><h3>📢 공지사항</h3><span class="bh-sub">Notice Board</span></div>
             <ul>
-              <li><span class="tag hot">중요</span><span class="ttl">12/18(금) 윈터 갈라쇼 — 연화관 대강당 18:30, 관람 안내</span><span class="date">12.15</span></li>
-              <li><span class="tag">안내</span><span class="ttl">학생증 발급하면 임관표에 자동 등록됩니다 (구글 시트 연동)</span><span class="date">12.15</span></li>
-              <li><span class="tag">안내</span><span class="ttl">2학기 연습실 배정표 · 개인 연습 신청 시간 공지</span><span class="date">12.11</span></li>
-              <li><span class="tag">행사</span><span class="ttl">연화예술제 사진 아카이브 공개 — 출연·스태프 확인</span><span class="date">12.05</span></li>
-              <li><span class="tag">안내</span><span class="ttl">겨울 방학 중 연화관 음향 공사 일정 안내</span><span class="date">12.02</span></li>
+              <li class="nl-li"><button class="nl-btn" type="button" data-notice="n1" aria-haspopup="dialog"><span class="tag hot">중요</span><span class="ttl">12/18(금) 윈터 갈라쇼 — 연화관 대강당 18:30, 관람 안내</span><span class="date">12.15</span></button></li>
+              <li class="nl-li"><button class="nl-btn" type="button" data-notice="n2" aria-haspopup="dialog"><span class="tag">안내</span><span class="ttl">학생증 발급하면 임관표에 자동 등록됩니다 (구글 시트 연동)</span><span class="date">12.15</span></button></li>
+              <li class="nl-li"><button class="nl-btn" type="button" data-notice="n3" aria-haspopup="dialog"><span class="tag">안내</span><span class="ttl">2학기 연습실 배정표 · 개인 연습 신청 시간 공지</span><span class="date">12.11</span></button></li>
+              <li class="nl-li"><button class="nl-btn" type="button" data-notice="n4" aria-haspopup="dialog"><span class="tag">행사</span><span class="ttl">연화예술제 사진 아카이브 공개 — 출연·스태프 확인</span><span class="date">12.05</span></button></li>
+              <li class="nl-li"><button class="nl-btn" type="button" data-notice="n5" aria-haspopup="dialog"><span class="tag">안내</span><span class="ttl">겨울 방학 중 연화관 음향 공사 일정 안내</span><span class="date">12.02</span></button></li>
             </ul>
             <p class="board-foot">문의는 디코 <b>#🧑‍🏫｜교무실</b>로. 게시는 <b>교무실</b>에서 합니다.</p>
           </div>
@@ -1751,10 +1965,10 @@ tr.is-mine:hover{background:#FFEEF7}
             <div class="board">
               <div class="board-head"><h3>🎓 학사공지</h3><span class="bh-sub">Academics</span></div>
               <ul>
-                <li><span class="tag">평가</span><span class="ttl">2학기 기말 실기평가 (12/14~12/19) 전공별 시간표</span><span class="date">12.12</span></li>
-                <li><span class="tag">신청</span><span class="ttl">2027학년도 전공 배정 신청 (12/22~12/26)</span><span class="date">12.10</span></li>
-                <li><span class="tag">신청</span><span class="ttl">겨울 방학 보충수업 · 개인연습실 신청 (12/29 마감)</span><span class="date">12.08</span></li>
-                <li><span class="tag">행사</span><span class="ttl">졸업생 무대 '마지막 박수' 참가 신청 (1/8까지)</span><span class="date">12.04</span></li>
+                <li class="nl-li"><button class="nl-btn" type="button" data-notice="a1" aria-haspopup="dialog"><span class="tag">평가</span><span class="ttl">2학기 기말 실기평가 (12/14~12/19) 전공별 시간표</span><span class="date">12.12</span></button></li>
+                <li class="nl-li"><button class="nl-btn" type="button" data-notice="a2" aria-haspopup="dialog"><span class="tag">신청</span><span class="ttl">2027학년도 전공 배정 신청 (12/22~12/26)</span><span class="date">12.10</span></button></li>
+                <li class="nl-li"><button class="nl-btn" type="button" data-notice="a3" aria-haspopup="dialog"><span class="tag">신청</span><span class="ttl">겨울 방학 보충수업 · 개인연습실 신청 (12/29 마감)</span><span class="date">12.08</span></button></li>
+                <li class="nl-li"><button class="nl-btn" type="button" data-notice="a4" aria-haspopup="dialog"><span class="tag">행사</span><span class="ttl">졸업생 무대 '마지막 박수' 참가 신청 (1/8까지)</span><span class="date">12.04</span></button></li>
               </ul>
               <p class="board-foot">전체 일정은 <b>일정표</b>에서 확인할 수 있어요.</p>
             </div>
@@ -1966,6 +2180,12 @@ tr.is-mine:hover{background:#FFEEF7}
               <p class="cs-eyebrow">E-Signature Pad</p>
               <h3 id="signTitle">전자서명 패드</h3>
               <p class="sign-lead">애플펜슬 · 손가락 · 마우스 무엇이든 좋아요. 아래 칸에 이름을 싸인해 주세요. 종이로 출력할 필요 없이 100% 전자서명이에요.</p>
+
+              <label class="agree-box" id="agreeBox" for="pledgeAgree">
+                <input type="checkbox" id="pledgeAgree">
+                <span class="agree-txt" id="agreeTxt"><b>서약 조항 전체 동의</b> <em>(필수)</em><br>제1조~제4조를 모두 읽고 이에 동의합니다.</span>
+              </label>
+              <p class="sign-warn" id="agreeWarn" hidden></p>
 
               <div class="sign-pad-wrap" id="signPadWrap">
                 <canvas class="sign-pad" id="signPad" aria-label="서명 입력란 — 손가락이나 펜으로 서명하세요"></canvas>
@@ -2473,6 +2693,42 @@ tr.is-mine:hover{background:#FFEEF7}
       <button class="btn btn-ghost" id="docClose2" type="button">닫기</button>
     </div>
     <p class="dm-tip">복사한 양식은 디코 채널에 붙여 넣고 <b>[ ]</b> 안만 채워 주세요.</p>
+  </div>
+</div>
+
+<div class="nt-modal" id="noticeModal" hidden>
+  <div class="nt-back" id="ntBack" aria-hidden="true"></div>
+  <div class="nt-card" role="dialog" aria-modal="true" aria-labelledby="ntTitle">
+    <div class="nt-head">
+      <div class="nt-brand">
+        <img src="emblem-sm.webp" alt="" width="26" height="26">
+        <span><b>연화예술고등학교</b><em>Yeonhwa Notice</em></span>
+      </div>
+      <span class="nt-cat" id="ntCat">공지사항</span>
+      <button class="nt-x" id="ntClose" type="button" aria-label="공지 닫기">✕</button>
+    </div>
+    <div class="nt-scroll" id="ntScroll" tabindex="0">
+      <div class="nt-kicker">
+        <span class="nt-tag" id="ntTag">[중요]</span>
+        <span class="nt-no" id="ntNo">연화 2026-1215-01호</span>
+      </div>
+      <h3 class="nt-title" id="ntTitle">공지 제목</h3>
+      <dl class="nt-meta" id="ntMeta"></dl>
+      <div class="nt-body" id="ntBody"></div>
+      <div class="nt-guide">
+        <p>📌 꼭 확인해 주세요</p>
+        <ul id="ntList"></ul>
+      </div>
+      <p class="nt-note" id="ntNote"></p>
+    </div>
+    <div class="nt-foot">
+      <div class="nt-links" id="ntLinks"></div>
+      <div class="nt-actions">
+        <button class="btn btn-primary" id="ntDone" type="button">✓ 확인 완료 · 닫기</button>
+        <button class="btn btn-ghost" id="ntClose2" type="button">그냥 닫기</button>
+      </div>
+      <p class="nt-left" id="ntLeft"></p>
+    </div>
   </div>
 </div>
 </template>
@@ -3697,6 +3953,7 @@ tr.is-mine:hover{background:#FFEEF7}
     if (complete) {
       upsertRoster({ name: card.name, grade: card.grade, club: card.club, code: card.code, role: card.role }, true);
     }
+    refreshTodo();
   }
   function initCard() {
     var nameEl = $('#stuName');
@@ -3788,7 +4045,7 @@ tr.is-mine:hover{background:#FFEEF7}
   }
 
   function copyIntro() {
-    if (!cardComplete()) { toast('이름·학년·전공을 먼저 모두 골라 주세요.'); return; }
+    if (!cardComplete()) { toast(cardMissingMsg() + '\n학생증 정보를 먼저 모두 채워 주세요.'); return; }
     var text = [
       '🌸 연화예술고등학교 학생증 🌸',
       '이름: ' + card.name,
@@ -4118,7 +4375,7 @@ tr.is-mine:hover{background:#FFEEF7}
     });
   }
   function downloadCard() {
-    if (!cardComplete()) { toast('이름·학년·전공을 먼저 모두 골라 주세요.'); return; }
+    if (!cardComplete()) { toast(cardMissingMsg() + '\n학생증 정보를 먼저 모두 채워 주세요.'); return; }
     var btn = $('#saveCard');
     var old = btn.textContent;
     btn.disabled = true;
@@ -4216,6 +4473,22 @@ tr.is-mine:hover{background:#FFEEF7}
     if (confirmBtn) { on(confirmBtn, 'click', pledgeConfirm); }
     if (againBtn) { on(againBtn, 'click', pledgeResign); }
     if (saveBtn) { on(saveBtn, 'click', downloadPledge); }
+    var agreeEl = $('#pledgeAgree');
+    if (agreeEl) {
+      on(agreeEl, 'change', function () {
+        var box = $('#agreeBox'), warn = $('#agreeWarn');
+        if (box) { box.classList.remove('is-miss'); box.classList.toggle('is-on', agreeEl.checked); }
+        if (warn) { warn.hidden = true; warn.textContent = ''; }
+        if (agreeEl.checked) {
+          var st = $('#signStatus');
+          if (st && st.classList.contains('warn') && st.textContent.indexOf('동의') >= 0) {
+            setSignStatus(PAD.strokes.length ? '' : '서명하면 이 브라우저에만 저장돼요.', '');
+          }
+        }
+        paintSignUi();
+        refreshTodo();
+      });
+    }
     $$('[data-pledge-go]').forEach(function (a) { on(a, 'click', pledgeDoong); });
 
     renderPledgeSheet();
@@ -4448,6 +4721,12 @@ tr.is-mine:hover{background:#FFEEF7}
     if (again) { again.hidden = (!signed || mode === 'resign'); }
     if (box) { box.hidden = !signed; }
     if (wrap) { wrap.classList.toggle('is-locked', mode === 'signed'); }
+    var agree = $('#pledgeAgree'), agreeBox = $('#agreeBox');
+    if (agree) {
+      if (signed) { agree.checked = true; agree.disabled = true; }
+      else { agree.disabled = false; }
+      if (agreeBox) { agreeBox.classList.toggle('is-on', agree.checked); }
+    }
     if (st) {
       if (mode === 'signed') {
         st.className = 'sign-status ok';
@@ -4460,6 +4739,7 @@ tr.is-mine:hover{background:#FFEEF7}
         st.textContent = '서명하면 이 브라우저에만 저장돼요.';
       }
     }
+    refreshTodo();
   }
   function renderPledgeSheet() {
     var sheet = $('#pledgeSheet');
@@ -4509,7 +4789,29 @@ tr.is-mine:hover{background:#FFEEF7}
       toast('이미 서명이 완료됐어요. 다시 쓰려면 [다시 서명하기]를 눌러 주세요.');
       return;
     }
-    if (!PAD.strokes.length || padInk() < 55) {
+    if (!pledgeAgreed()) {
+      setSignStatus('⚠️ 서약 조항 동의 체크를 해 주세요', 'warn');
+      var ab = $('#agreeBox');
+      if (ab) {
+        ab.classList.add('is-miss');
+        setTimeout(function () { ab.classList.remove('is-miss'); }, 1400);
+        try { ab.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+      }
+      toast('⚠️ 서약 조항 동의 체크를 해 주세요', 3200);
+      return;
+    }
+    if (!PAD.strokes.length) {
+      setSignStatus('⚠️ 서명란이 비어 있어요 — 서명 패드에 이름을 싸인해 주세요', 'warn');
+      var w0 = $('#signPadWrap');
+      if (w0) {
+        w0.style.borderColor = 'rgba(231,169,110,.95)';
+        setTimeout(function () { w0.style.borderColor = ''; }, 1200);
+        try { w0.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'center' }); } catch (e) {}
+      }
+      toast('⚠️ 서명란이 비어 있어요', 3000);
+      return;
+    }
+    if (padInk() < 55) {
       setSignStatus('싸인이 조금 짧아요. 조금 더 크게 그려 주세요.', 'warn');
       var wrap = $('#signPadWrap');
       if (wrap) {
@@ -4525,6 +4827,7 @@ tr.is-mine:hover{background:#FFEEF7}
       sig: sig,
       date: kstDate(),
       signedAt: Date.now(),
+      agree: true,
       name: card.name || '',
       grade: card.grade || '',
       club: card.club || '',
@@ -5056,6 +5359,587 @@ tr.is-mine:hover{background:#FFEEF7}
     renderPledgeSheet();
   }
 
+  /* ========== 공지 상세 모달 · 전체 열람 잠금 ========== */
+  var NOTICE_KEY = 'yeonhwa.notices.read.v1';
+  var NOTICE_IDS = ['n1', 'n2', 'n3', 'n4', 'n5', 'a1', 'a2', 'a3', 'a4'];
+  var NOTICES = {
+    n1: {
+      board: '공지사항', acad: false, tag: '중요', hot: true,
+      dept: '교무부 · 공연기획', date: '2026.12.15', views: '1,284', no: '연화 2026-1215-01호',
+      title: '12/18(금) 윈터 갈라쇼 — 연화관 대강당 18:30, 관람 안내',
+      body: [
+        '12월 18일 금요일 오후 6시 30분, 연화관 대강당에서 2026학년도 윈터 갈라쇼가 열립니다. 한 해를 닫는 마지막 무대인 만큼 여섯 전공이 모두 참여하고, 1부는 전공별 무대, 2부는 전공 합동 갈라와 시상식으로 꾸립니다.',
+        '관람은 전 학년 자유 관람이며, 가족·지인 초대는 1인 2매까지 가능합니다. 초대 인원은 12월 16일 수요일까지 #🧑‍🏫｜교무실에 이름과 인원을 남겨 주시면 접수 순서대로 좌석을 배정해 드립니다.',
+        '입장은 18시부터 시작하고 18시 25분 이후에는 무대 집중을 위해 입장이 제한될 수 있습니다. 공연 중 이동은 곡과 곡 사이에만, 촬영은 플래시를 끄고 짧은 사진만 부탁드립니다. 무대 전체 영상 촬영은 공연기획 스태프만 가능합니다.'
+      ],
+      list: [
+        '입장 18:00 · 개막 18:30 — 연화관 대강당 1층 로비에서 학생증 또는 키오스크 인증 확인',
+        '출연 학생은 17:30까지 연화관 3층 대기실에서 의상·소품 최종 점검',
+        '관람 매너: 이름을 외치는 호명 대신 박스와 환호로 응원해 주세요',
+        '공연 종료 후 무대 뒷정리와 분실물 확인까지 마치고 귀가'
+      ],
+      note: '문의: 디코 #🧑‍🏫｜교무실 · 공연 당일은 연화관 1층 로비 안내데스크',
+      links: [{ t: '📅 일정표에서 보기', h: '#schedule' }, { t: '🎭 전공·동아리 소개', h: '#clubs' }]
+    },
+    n2: {
+      board: '공지사항', acad: false, tag: '안내', hot: false,
+      dept: '행정실 · 학적담당', date: '2026.12.15', views: '962', no: '연화 2026-1215-02호',
+      title: '학생증 발급하면 임관표에 자동 등록됩니다 (구글 시트 연동)',
+      body: [
+        '학생증을 발급하면 임관표에 이름이 자동으로 올라갑니다. 캐릭터 이름·학년·전공을 입력하고 증명사진(선택)을 올린 뒤 학생증을 저장하면, 구글 시트로 연결된 임관표에 같은 내용이 바로 반영됩니다.',
+        '임관표는 학년·동아리 필터로 좁혀 볼 수 있고 다른 기기에서 발급한 친구도 함께 보입니다. 이름이 보이지 않는다면 브라우저 저장이 꺼져 있거나 입력이 끝나지 않은 경우이니, 학생증 발급 화면에서 저장 상태를 한 번 확인해 주세요.',
+        '학생증과 설정은 이 브라우저에만 저장됩니다. 실명 대신 활동명·캐릭터 이름을 쓰는 것을 권장하고, 증명사진을 올리지 않으면 교표 이니셜 배지로 발급됩니다.',
+        '발급 후에는 자기소개 양식을 복사해 #📝｜자기소개에 올리기 전에, 디코 서버 상단 채널 및 역할에서 학년·동아리를 먼저 선택해 주세요. 역할을 먼저 골라야 자동 등급이 바로 올라갑니다.'
+      ],
+      list: [
+        '이름은 실명 대신 활동명·캐릭터 이름(2~12자)으로 입력',
+        '발급 순서: 학생증 정보 입력 → 저장 → 디코 채널 및 역할 선택 → #📝｜자기소개 작성',
+        '이름·전공을 바꾸면 임관표에도 바뀐 내용으로 다시 반영됩니다',
+        '문의: 디코 #🧑‍🏫｜교무실 (학적 담당)'
+      ],
+      note: '임관표는 학생증 발급 화면 아래에서 바로 확인할 수 있어요.',
+      links: [{ t: '🪪 학생증 발급으로 가기', h: '#student-id' }, { t: '📋 임관표 확인', h: '#roster' }]
+    },
+    n3: {
+      board: '공지사항', acad: false, tag: '안내', hot: false,
+      dept: '교무부 · 전공지도', date: '2026.12.11', views: '745', no: '연화 2026-1211-01호',
+      title: '2학기 연습실 배정표 · 개인 연습 신청 시간 공지',
+      body: [
+        '2학기 연습실 배정표와 개인 연습 신청 시간을 공지합니다. 전공별 정규 연습은 기존 시간표대로 유지되고, 개인 연습은 남는 시간대에 신청제로 운영합니다.',
+        '신청표는 매주 일요일 20시에 다음 주 몫이 열리고, 1인 주 3회·회당 90분까지 신청할 수 있습니다. 합동 무대를 준비하는 팀은 함께 연습하는 인원을 적어 주시면 우선 배정합니다.',
+        '연화관 3층 A·B·C실은 방과 후 18시부터 21시 30분까지 사용할 수 있습니다. 21시 이후에는 소리를 줄여 주시고, 사용 후 조명·음향 전원과 거울 정리까지가 연습의 마무리입니다.'
+      ],
+      list: [
+        '배정표 게시: 연화관 3층 게시판 · 디코 #🎤｜연습실 고정 글',
+        '야간 사용은 연습실 야간 사용 신청서를 작성해 제출',
+        '음향·조명 장비는 사용 전후 상태를 지도교사에게 확인',
+        '다른 팀 사용 시간 10분 전에는 정리 시작'
+      ],
+      note: '문의: 교무부 전공지도 · 디코 #🎤｜연습실',
+      links: [{ t: '📄 연습실 야간 사용 신청서', h: '#documents' }, { t: '🎭 동아리 연습 요일', h: '#clubs' }]
+    },
+    n4: {
+      board: '공지사항', acad: false, tag: '행사', hot: false,
+      dept: '학생회 · 미디어팀', date: '2026.12.05', views: '1,103', no: '연화 2026-1205-01호',
+      title: '연화예술제 사진 아카이브 공개 — 출연·스태프 확인',
+      body: [
+        '9월 연화예술제의 사진 아카이브를 공개합니다. 야외 무대·동아리 부스·연꽃 조명까지 하루의 기록을 12개 앨범으로 나눠 정리했습니다.',
+        '출연자와 스태프는 자신이 나온 사진을 내려받아 자유롭게 사용할 수 있습니다. 다른 친구의 사진을 서버 밖에 올릴 때는 얼굴이 나온 사람의 동의를 먼저 받아 주세요.',
+        '아카이브는 이번 학기 말까지 열려 있으며, 촬영을 도와주신 학부모님과 선생님의 사진도 함께 정리해 두었습니다. 크레딧 정정이 필요한 사진은 학생회로 알려 주세요.'
+      ],
+      list: [
+        '앨범 링크: 디코 #📸｜사진방 고정 글',
+        '원본 요청은 촬영 스태프에게 (해상도가 큰 원본은 별도 보관)',
+        '서버 밖 공유 시 인물 동의 · 촬영자 크레딧 표기',
+        '삭제를 원하는 사진은 학생회 DM으로 요청'
+      ],
+      note: '문의: 학생회 · 디코 #📸｜사진방',
+      links: [{ t: '🎭 동아리 부스 다시 보기', h: '#clubs' }, { t: '📅 예술제 일정', h: '#schedule' }]
+    },
+    n5: {
+      board: '공지사항', acad: false, tag: '안내', hot: false,
+      dept: '행정실 · 시설담당', date: '2026.12.02', views: '610', no: '연화 2026-1202-01호',
+      title: '겨울 방학 중 연화관 음향 공사 일정 안내',
+      body: [
+        '겨울 방학 기간(2027.1.4~1.23) 동안 연화관 대강당과 3층 연습실의 음향 설비를 교체합니다. 노후 스피커와 마이크 라인을 새로 깔고, 대강당에는 무대 모니터를 추가로 설치합니다.',
+        '공사 기간에는 연화관 출입이 제한되고 개인연습실 신청도 받지 않습니다. 방학 중 연습이 필요한 동아리는 미술관 1층 다목적실을 대체 공간으로 쓸 수 있으니 교무실로 미리 알려 주세요.',
+        '공사는 1월 23일까지 마치고 2월 2일부터 새 음향으로 정상 운영합니다. 2월 첫 합동 연습 때 장비 사용법을 한 번 더 안내드립니다.'
+      ],
+      list: [
+        '공사 기간: 2027.1.4(월)~1.23(토) · 연화관 전체 출입 제한',
+        '대체 연습 공간: 미술관 1층 다목적실 (교무실 사전 신청)',
+        '공사 중 소음·분진이 있을 수 있어 연화관 주변 통행 시 주의',
+        '문의: 행정실 시설담당 · 디코 #🧑‍🏫｜교무실'
+      ],
+      note: '방학 중 연습 공간은 자리가 한정되어 미리 신청을 받습니다.',
+      links: [{ t: '📅 학사일정 보기', h: '#schedule' }, { t: '📄 연습실 신청서 양식', h: '#documents' }]
+    },
+    a1: {
+      board: '학사공지', acad: true, tag: '평가', hot: true,
+      dept: '교무부 · 학사담당', date: '2026.12.12', views: '1,540', no: '연화 2026-1212-01호',
+      title: '2학기 기말 실기평가 (12/14~12/19) 전공별 시간표',
+      body: [
+        '2학기 기말 실기평가는 12월 14일 월요일부터 12월 19일 토요일까지 전공별 시간표로 진행됩니다. 평가는 자유곡 1곡(미술은 자유 작품 1점)과 지정 과제로 구성되며, 지정 과제 범위는 지난주에 지도교사가 공지한 그대로입니다.',
+        '평가장은 전공별로 다릅니다. 댄스·연기는 연화관 대강당, 보컬·밴드는 3층 음악실, 미술은 미술관 2층 전시실, 방송은 방송 스튜디오입니다. 대기실에는 다음 순서 학생만 들어갈 수 있습니다.',
+        '결과는 점수와 함께 다음 무대를 위한 개별 피드백으로 돌아갑니다. 평가 중 촬영은 지도교사 기록용으로만 하고 학생 간 촬영은 금지합니다.',
+        '평가 당일 지각은 감점 사유가 되니 시작 20분 전까지 도착해 주세요. 몸 상태가 좋지 않으면 시작 전에 지도교사에게 알리면 순서를 조정할 수 있습니다.'
+      ],
+      list: [
+        '전공별 시간표: 디코 #🎓｜학사공지 고정 글에서 확인',
+        '준비물: 악보·음원 파일·작품·의상 (전공별 안내 참고)',
+        '평가장 입장은 시작 10분 전, 대기 중 소리 내어 연습 금지',
+        '지각·결석이 예상되면 시작 전까지 지도교사에게 연락'
+      ],
+      note: '문의: 교무부 학사담당 · 디코 #🎓｜학사공지',
+      links: [{ t: '📅 일정표에서 보기', h: '#schedule' }, { t: '🎼 전공 실기 평가표 양식', h: '#documents' }]
+    },
+    a2: {
+      board: '학사공지', acad: true, tag: '신청', hot: false,
+      dept: '교무부 · 입학학적', date: '2026.12.10', views: '876', no: '연화 2026-1210-01호',
+      title: '2027학년도 전공 배정 신청 (12/22~12/26)',
+      body: [
+        '2027학년도 전공 배정 신청을 12월 22일 화요일부터 12월 26일 토요일까지 받습니다. 1학년은 희망 전공 1·2지망을, 2학년은 전공 변경을 원하는 경우에만 신청서를 내면 됩니다.',
+        '배정은 1학기 실기평가와 2학기 기말평가, 출석, 지도교사 의견을 함께 반영합니다. 정원은 전공별 20명이고, 지원이 몰리면 2지망과 면담으로 조정합니다.',
+        '신청서는 교내 서류함의 전공 배정 신청서 양식을 복사해 #🎓｜학사공지로 제출해 주세요. 마감 이후에는 접수가 어려우니 기간을 꼭 확인해 주세요.'
+      ],
+      list: [
+        '신청 기간: 12/22(화)~12/26(토) · 제출처 #🎓｜학사공지',
+        '전공별 정원 20명 · 1지망·2지망 모두 적어 주세요',
+        '면담: 1/6~1/8 (희망자 개별 안내)',
+        '결과 발표: 1/15 · 임관표와 함께 공지'
+      ],
+      note: '문의: 교무부 입학학적 · 디코 #🎓｜학사공지',
+      links: [{ t: '📄 서류함에서 신청서 보기', h: '#documents' }, { t: '🎭 전공·동아리 소개', h: '#clubs' }]
+    },
+    a3: {
+      board: '학사공지', acad: true, tag: '신청', hot: false,
+      dept: '교무부 · 학사담당', date: '2026.12.08', views: '693', no: '연화 2026-1208-01호',
+      title: '겨울 방학 보충수업 · 개인연습실 신청 (12/29 마감)',
+      body: [
+        '겨울 방학 보충수업과 개인연습실 신청을 12월 29일 화요일까지 받습니다. 보충수업은 1월 5일부터 1월 16일까지 2주간 전공별 4회씩 진행되고, 기말평가 피드백을 바탕으로 반을 나눕니다.',
+        '개인연습실은 연화관 음향 공사로 이번 방학에는 미술관 1층 다목적실과 2층 연습실만 엽니다. 시간은 오전 10시~12시, 오후 2시~5시 두 타임입니다.',
+        '신청은 학생증을 발급한 학생에 한해 받고 1인 주 2회까지 가능합니다. 방학 중 등교는 교문 키오스크 인증 후 출입 명부에 이름을 남겨 주세요.'
+      ],
+      list: [
+        '신청 마감: 12/29(화) 23:59 · #🎓｜학사공지',
+        '보충수업: 1/5~1/16 · 전공별 4회',
+        '개인연습실: 미술관 1층 다목적실 · 2층 연습실 (오전·오후 두 타임)',
+        '1인 주 2회까지 · 등교 시 키오스크 인증과 출입 명부 작성'
+      ],
+      note: '문의: 교무부 학사담당 · 디코 #🎓｜학사공지',
+      links: [{ t: '📄 연습실 신청서 양식', h: '#documents' }, { t: '📅 일정표에서 보기', h: '#schedule' }]
+    },
+    a4: {
+      board: '학사공지', acad: true, tag: '행사', hot: false,
+      dept: '학생회 · 공연기획', date: '2026.12.04', views: '1,022', no: '연화 2026-1204-01호',
+      title: "졸업생 무대 '마지막 박수' 참가 신청 (1/8까지)",
+      body: [
+        "3학년을 보내는 졸업생 무대 '마지막 박수' 참가 신청을 1월 8일 금요일까지 받습니다. 2월 12일 금요일 오후 6시 연화관 대강당에서 열리는 무대이고, 1·2학년이 후배의 마음을 담아 준비합니다.",
+        '참가 형태는 합동 무대와 개인·팀 무대로 나뉩니다. 합동 무대는 전공별 1팀씩 8분 이내, 개인·팀 무대는 자유롭게 5분 이내로 제한합니다.',
+        "무대에 오르는 3학년에게는 졸업 기념 리본과 함께 '마지막 박수' 영상이 전달됩니다. 영상에 넣을 한 줄 인사도 신청서에 함께 적어 주세요."
+      ],
+      list: [
+        '신청 마감: 1/8(금) · #🎓｜학사공지 또는 학생회 DM',
+        '무대: 2/12(금) 18:00 · 연화관 대강당',
+        '합동 무대 8분 이내 · 개인·팀 무대 5분 이내',
+        '리허설: 2/9~2/11 (팀별 시간 추후 공지)'
+      ],
+      note: '문의: 학생회 · 공연기획 · 디코 #🎬｜무대-준비',
+      links: [{ t: '📅 일정표에서 보기', h: '#schedule' }, { t: '🎭 동아리별 무대', h: '#clubs' }]
+    }
+  };
+
+  var TODO_ITEMS = [
+    { id: 'notices', icon: '📢', title: '공지사항·학사공지 열람', go: '#notices' },
+    { id: 'card', icon: '🪪', title: '학생증 발급', go: '#student-id' },
+    { id: 'agree', icon: '☑️', title: '서약 조항 동의', go: '#documents' },
+    { id: 'pledge', icon: '📜', title: '입학 서약서 전자서명', go: '#documents' }
+  ];
+  var NT_OPEN = null;
+  var lockPairs = [];
+  var noticeToastDone = false;
+
+  function noticeReadIds() {
+    var a = lsJSON(NOTICE_KEY, []);
+    if (!Array.isArray(a)) { return []; }
+    return a.filter(function (id) { return NOTICE_IDS.indexOf(id) >= 0; });
+  }
+  function noticeIsRead(id) { return noticeReadIds().indexOf(id) >= 0; }
+  function noticesAllRead() { return noticeReadIds().length >= NOTICE_IDS.length; }
+  function noticesUnread() { return Math.max(0, NOTICE_IDS.length - noticeReadIds().length); }
+  function noticeSaveRead(id) {
+    var a = noticeReadIds();
+    if (a.indexOf(id) < 0) { a.push(id); }
+    lsSetJSON(NOTICE_KEY, a);
+  }
+  function lockedSec(sec) {
+    if (!sec) { return false; }
+    for (var i = 0; i < lockPairs.length; i++) {
+      if (lockPairs[i].sec === sec) { return true; }
+    }
+    return false;
+  }
+  function scrollToNotices() {
+    var g = $('#noticeGate') || $('#notices');
+    if (!g) { return; }
+    try { g.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'center' }); }
+    catch (e) { try { g.scrollIntoView(); } catch (e2) {} }
+    try { g.focus({ preventScroll: true }); } catch (e3) {}
+  }
+
+  /* ---- 포문 준비 상태 (체크리스트) ---- */
+  function pledgeAgreed() {
+    if (pledge) { return true; }
+    var cb = $('#pledgeAgree');
+    return !!(cb && cb.checked);
+  }
+  function cardMissingFields() {
+    var m = [];
+    if (!card.name) { m.push('이름'); }
+    if (!card.grade) { m.push('학년'); }
+    if (!card.club) { m.push('전공'); }
+    return m;
+  }
+  function cardMissingMsg() {
+    var m = cardMissingFields();
+    if (!m.length) { return '⚠️ 학생증 학번이 아직 발급되지 않았어요!'; }
+    return '⚠️ 학생증 ' + m.join('·') + '이(가) 비어 있어요!';
+  }
+  function todoStates() {
+    var un = noticesUnread();
+    var miss = cardMissingFields();
+    var signed = !!pledge;
+    var agree = pledgeAgreed();
+    return {
+      notices: {
+        ok: un === 0,
+        desc: un === 0 ? NOTICE_IDS.length + '건 모두 읽음' : (NOTICE_IDS.length - un) + '건 읽음 · ' + un + '건 남음'
+      },
+      card: {
+        ok: miss.length === 0,
+        desc: miss.length ? miss.join('·') + '이(가) 비어 있어요' : (card.name + ' · ' + card.grade + '학년 · ' + card.club)
+      },
+      agree: {
+        ok: agree,
+        desc: agree ? '제1조~제4조 동의 완료' : '아직 동의 체크를 하지 않았어요'
+      },
+      pledge: {
+        ok: signed,
+        desc: signed ? prettyDate(pledge.date) + ' 서명 완료' : '아직 서명 전이에요'
+      }
+    };
+  }
+  function todoMissingLabels() {
+    var s = todoStates(), out = [];
+    if (!s.notices.ok) { out.push('공지 ' + noticesUnread() + '건 열람'); }
+    if (!s.card.ok) { out.push('학생증 ' + cardMissingFields().join('·') + ' 입력'); }
+    if (!s.agree.ok) { out.push('서약 조항 동의'); }
+    if (!s.pledge.ok) { out.push('입학 서약서 전자서명'); }
+    return out;
+  }
+  function missingMsg() {
+    var l = todoMissingLabels();
+    return l.length ? '아직 [' + l.join(' / ') + ']이(가) 빠져 있어요!' : '준비를 모두 마쳤어요!';
+  }
+  function todoFirstGo() {
+    var s = todoStates();
+    if (!s.notices.ok) { return '#notices'; }
+    if (!s.card.ok) { return '#student-id'; }
+    if (!s.agree.ok || !s.pledge.ok) { return '#documents'; }
+    return '#notices';
+  }
+
+  function goToSection(href) {
+    var t = null;
+    try { t = document.querySelector(href); } catch (e) { t = null; }
+    if (!t) { return; }
+    var sec = t.closest ? t.closest('section.sec') : null;
+    if (sec && lockedSec(sec) && !noticesAllRead()) {
+      toast('🔒 ' + missingMsg() + '\n공지사항·학사공지를 모두 읽으면 열려요.', 4400);
+      scrollToNotices();
+      return;
+    }
+    try { t.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' }); }
+    catch (e2) { try { t.scrollIntoView(); } catch (e3) {} }
+  }
+
+  function refreshTodo() {
+    if (!document.getElementById('todoCard')) { return; }
+    var st = todoStates();
+    var miss = todoMissingLabels();
+    var list = $('#todoList');
+    if (list) {
+      list.innerHTML = TODO_ITEMS.map(function (it) {
+        var s = st[it.id];
+        return '<li class="todo-item ' + (s.ok ? 'is-ok' : 'is-miss') + '">' +
+          '<span class="todo-mark" aria-hidden="true">' + (s.ok ? '✓' : '!') + '</span>' +
+          '<span class="todo-txt"><b>' + esc(it.icon) + ' ' + esc(it.title) + '</b><p>' + esc(s.desc) + '</p></span>' +
+          '<button class="todo-go" type="button" data-todo-go="' + esc(it.go) + '">' + (s.ok ? '보기' : '바로 가기') + '</button>' +
+          '</li>';
+      }).join('');
+    }
+    var cardEl = $('#todoCard');
+    if (cardEl) { cardEl.classList.toggle('is-done', miss.length === 0); }
+    setText('#todoCount', miss.length ? miss.length + '개 남음' : '모두 완료');
+    setText('#todoTip', (miss.length ? '⚠️ ' : '✅ ') + missingMsg());
+    var chip = $('#todoChip');
+    if (chip) {
+      chip.classList.toggle('is-done', miss.length === 0);
+      chip.classList.toggle('is-alert', miss.length > 0);
+      setText('#todoChipTxt', todoChipLabel(miss.length));
+    }
+  }
+  function todoChipLabel(n) {
+    var narrow = !!(window.matchMedia && window.matchMedia('(max-width: 430px)').matches);
+    if (!n) { return narrow ? '✅' : '✅ 준비 완료'; }
+    return narrow ? '⏳ ' + n : '⏳ 남은 준비 ' + n;
+  }
+
+  function initTodo() {
+    var chip = $('#todoChip');
+    if (chip) {
+      on(chip, 'click', function () {
+        if (!noticesAllRead()) {
+          toast('📢 ' + missingMsg() + '\n공지를 먼저 모두 읽어 주세요.', 4400);
+          scrollToNotices();
+          return;
+        }
+        goToSection(todoFirstGo());
+      });
+    }
+    var list = $('#todoList');
+    if (list) {
+      on(list, 'click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('[data-todo-go]') : null;
+        if (b) { goToSection(b.getAttribute('data-todo-go')); }
+      });
+    }
+    on(window, 'resize', refreshTodo);
+    refreshTodo();
+  }
+
+  function applyNoticeLock() {
+    var locked = !noticesAllRead();
+    var read = noticeReadIds().length;
+    for (var i = 0; i < lockPairs.length; i++) {
+      var p = lockPairs[i];
+      p.veil.hidden = !locked;
+      if (locked) { p.wrap.setAttribute('inert', ''); }
+      else { p.wrap.removeAttribute('inert'); }
+      var t = p.veil.querySelector('.sl-title');
+      if (t) { t.textContent = locked ? '🔒 이 메뉴는 아직 잠겨 있어요!' : ''; }
+      var sub = p.veil.querySelector('.sl-sub');
+      if (sub) { sub.textContent = locked ? '⚠️ ' + missingMsg() : ''; }
+    }
+  }
+
+  function updateNoticeUi(celebrate) {
+    var done = noticesAllRead();
+    var read = noticeReadIds().length;
+    var total = NOTICE_IDS.length;
+    var left = total - read;
+    $$('[data-notice]').forEach(function (b) {
+      var r = noticeIsRead(b.getAttribute('data-notice'));
+      b.classList.toggle('is-read', r);
+      var badge = b.querySelector('.nl-read');
+      if (badge) { badge.hidden = !r; }
+    });
+    var gate = $('#noticeGate');
+    if (gate) {
+      gate.classList.toggle('is-done', done);
+      setText('#ngIco', done ? '🎉' : '📌');
+      setText('#ngTitle', done
+        ? '🎉 공지사항·학사공지 전부 열람 완료!'
+        : '학생증 인증 후 공지사항·학사공지를 전부 다 꼼꼼히 읽어야 열립니다!');
+      var desc = $('#ngDesc');
+      if (desc) {
+        desc.innerHTML = done
+          ? '<b>🔓 모든 공지 열람 완료!</b> 이제 모든 메뉴를 이용할 수 있습니다.'
+          : '각 글을 열어 <b>확인 완료</b>를 누르면 읽음으로 기록돼요. 열람 진행률 <b id="ngCount">' + read + ' / ' + total + '건</b>.';
+      }
+      setText('#ngPct', Math.round(read / total * 100) + '%');
+      var bar = $('#ngBar');
+      if (bar) {
+        bar.setAttribute('aria-valuenow', String(read));
+        bar.setAttribute('aria-valuemax', String(total));
+        bar.setAttribute('aria-valuetext', read + ' / ' + total + '건 읽음');
+      }
+      var fill = $('#ngFill');
+      if (fill) { fill.style.width = (read / total * 100) + '%'; }
+      setText('#ngTip', done
+        ? '필요한 공지는 언제든 다시 열어 볼 수 있어요. 남은 준비는 아래 체크리스트에서 확인하세요.'
+        : '🔒 ' + left + '건을 더 읽으면 아래 학생증 발급·서약서·임관표·일정표·매점 메뉴가 열립니다.');
+    }
+    applyNoticeLock();
+    refreshTodo();
+    if (celebrate && done && !noticeToastDone) {
+      noticeToastDone = true;
+      toast('🎉 공지사항·학사공지 전부 열람 완료!\n이제 모든 메뉴를 이용할 수 있어요.', 4200);
+    }
+  }
+
+  function openNotice(id) {
+    var d = NOTICES[id];
+    var m = $('#noticeModal');
+    if (!d || !m) { return; }
+    NT_OPEN = id;
+    var cat = $('#ntCat');
+    if (cat) { cat.textContent = d.board; cat.className = 'nt-cat' + (d.acad ? ' is-acad' : ''); }
+    var tag = $('#ntTag');
+    if (tag) { tag.textContent = '[' + d.tag + ']'; tag.className = 'nt-tag' + (d.hot ? ' hot' : ''); }
+    setText('#ntNo', d.no);
+    setText('#ntTitle', d.title);
+    var meta = $('#ntMeta');
+    if (meta) {
+      meta.innerHTML = '<div><dt>분류</dt><dd>' + esc(d.board) + '</dd></div>' +
+        '<div><dt>작성</dt><dd>' + esc(d.dept) + '</dd></div>' +
+        '<div><dt>게시일</dt><dd>' + esc(d.date) + '</dd></div>' +
+        '<div><dt>조회</dt><dd>' + esc(d.views) + '</dd></div>';
+    }
+    var body = $('#ntBody');
+    if (body) { body.innerHTML = d.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join(''); }
+    var guide = $('#ntList');
+    if (guide) { guide.innerHTML = d.list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); }
+    setText('#ntNote', d.note || '');
+    var links = $('#ntLinks');
+    if (links) {
+      links.innerHTML = (d.links || []).map(function (x) {
+        return '<button class="nt-link" type="button" data-go="' + esc(x.h) + '">' + esc(x.t) + '</button>';
+      }).join('');
+    }
+    var remainAfter = noticesUnread() - (noticeIsRead(id) ? 0 : 1);
+    setText('#ntLeft', remainAfter <= 0
+      ? '🎉 이 글까지 읽으면 공지사항·학사공지 전부 열람 완료!'
+      : '확인 완료를 눌러야 읽음으로 기록돼요 · 남은 공지 ' + remainAfter + '건');
+    m.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var sc = $('#ntScroll');
+    if (sc) { sc.scrollTop = 0; try { sc.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function closeNotice(restore) {
+    var m = $('#noticeModal');
+    if (!m || m.hidden) { return; }
+    m.hidden = true;
+    document.body.style.overflow = '';
+    var id = NT_OPEN;
+    NT_OPEN = null;
+    if (restore && id) {
+      var b = document.querySelector('[data-notice="' + id + '"]');
+      if (b) { try { b.focus({ preventScroll: true }); } catch (e) {} }
+    }
+  }
+
+  function doneNotice() {
+    var id = NT_OPEN;
+    if (!id || !NOTICES[id]) { return; }
+    var wasDone = noticesAllRead();
+    noticeSaveRead(id);
+    closeNotice(false);
+    updateNoticeUi(!wasDone && noticesAllRead());
+    var left = noticesUnread();
+    if (left > 0) { toast('✓ 읽음 처리했어요 · 남은 공지 ' + left + '건', 2600); }
+  }
+
+  function goFromNotice(href) {
+    closeNotice(false);
+    var t = null;
+    try { t = document.querySelector(href); } catch (e) { t = null; }
+    if (!t) { return; }
+    var sec = t.closest ? t.closest('section.sec') : null;
+    if (sec && lockedSec(sec) && !noticesAllRead()) {
+      toast('🔒 남은 공지 ' + noticesUnread() + '건을 먼저 모두 읽어 주세요!', 3400);
+      scrollToNotices();
+      return;
+    }
+    window.setTimeout(function () {
+      try { t.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' }); }
+      catch (e) { try { t.scrollIntoView(); } catch (e2) {} }
+    }, 30);
+  }
+
+  function trapInModal(e, root) {
+    var f = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', root).filter(function (el) {
+      return !el.disabled && el.offsetParent !== null;
+    });
+    if (!f.length) { return; }
+    var first = f[0], last = f[f.length - 1];
+    if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  }
+
+  function initNoticeModal() {
+    var m = $('#noticeModal');
+    if (!m) { return; }
+    $$('[data-notice]').forEach(function (b) {
+      if (!b.querySelector('.nl-read')) {
+        var badge = document.createElement('span');
+        badge.className = 'nl-read';
+        badge.textContent = '✓ 읽음';
+        badge.hidden = true;
+        b.appendChild(badge);
+      }
+      on(b, 'click', function () { openNotice(b.getAttribute('data-notice')); });
+    });
+    ['#ntClose', '#ntClose2', '#ntBack'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) { on(el, 'click', function () { closeNotice(true); }); }
+    });
+    on(m, 'click', function (e) { if (e.target === m) { closeNotice(true); } });
+    var dn = $('#ntDone');
+    if (dn) { on(dn, 'click', doneNotice); }
+    var lk = $('#ntLinks');
+    if (lk) {
+      on(lk, 'click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('[data-go]') : null;
+        if (b) { goFromNotice(b.getAttribute('data-go')); }
+      });
+    }
+    on(document, 'keydown', function (e) {
+      if (m.hidden) { return; }
+      if (e.key === 'Escape') { e.preventDefault(); closeNotice(true); return; }
+      if (e.key === 'Tab') { trapInModal(e, m.querySelector('.nt-card') || m); }
+    });
+  }
+
+  function initNoticeLock() {
+    $$('#site section.sec').forEach(function (sec) {
+      if (!sec.id || sec.id === 'notices' || sec.id === 'home') { return; }
+      var wrap = sec.querySelector('.wrap');
+      if (!wrap) { return; }
+      var veil = document.createElement('div');
+      veil.className = 'sec-lock';
+      veil.hidden = true;
+      veil.innerHTML = '<div class="sl-card">' +
+        '<span class="sl-ico" aria-hidden="true">🔒</span>' +
+        '<b class="sl-title"></b>' +
+        '<p class="sl-sub"></p>' +
+        '<p>학생증 인증 후 공지사항과 학사공지의 모든 글을 열어 <b>확인 완료</b>를 누르면 이 메뉴가 열립니다.</p>' +
+        '<button class="btn btn-primary btn-sm" type="button" data-lock-go>📢 공지 읽으러 가기</button>' +
+        '</div>';
+      sec.appendChild(veil);
+      lockPairs.push({ sec: sec, veil: veil, wrap: wrap });
+      var go = veil.querySelector('[data-lock-go]');
+      if (go) {
+        on(go, 'click', function (e) {
+          e.preventDefault();
+          scrollToNotices();
+          toast('📢 남은 공지 ' + noticesUnread() + '건을 열어 확인 완료를 눌러 주세요.', 3400);
+        });
+      }
+    });
+
+    /* 잠긴 섹션으로 가는 링크(상단 메뉴·배너·버튼) 차단 */
+    on(document, 'click', function (e) {
+      if (noticesAllRead()) { return; }
+      var el = e.target;
+      var a = el && el.closest ? el.closest('a[href^="#"]') : null;
+      if (!a) { return; }
+      var href = a.getAttribute('href') || '';
+      if (href.length < 2) { return; }
+      var target = null;
+      try { target = document.querySelector(href); } catch (err) { target = null; }
+      if (!target) { return; }
+      var sec = target.closest ? target.closest('section.sec') : null;
+      if (sec && lockedSec(sec)) {
+        e.preventDefault();
+        e.stopPropagation();
+        scrollToNotices();
+        toast('🔒 ' + missingMsg() + '\n공지사항·학사공지를 모두 읽으면 열려요.', 4400);
+      }
+    }, true);
+
+    /* 주소에 잠긴 섹션이 붙어 들어온 경우 공지로 안내 */
+    if (location.hash && location.hash.length > 1) {
+      var t0 = null;
+      try { t0 = document.querySelector(location.hash); } catch (e0) { t0 = null; }
+      var s0 = t0 && t0.closest ? t0.closest('section.sec') : null;
+      if (s0 && lockedSec(s0) && !noticesAllRead()) {
+        window.setTimeout(scrollToNotices, 80);
+      }
+    }
+  }
+
   /* ========== site init ========== */
   function initSite() {
     renderBioSetup();
@@ -5063,6 +5947,10 @@ tr.is-mine:hover{background:#FFEEF7}
     initCard();
     initPledge();
     initDocFolder();
+    initNoticeModal();
+    initNoticeLock();
+    initTodo();
+    updateNoticeUi(false);
     initSlider();
 
     var logoutBtn = $('#logoutBtn');
@@ -5375,7 +6263,7 @@ tr.is-mine:hover{background:#FFEEF7}
 
   /* 테스트/디버그용 최소 노출 (입장 코드는 포함하지 않음) */
   window.__yeonhwa = {
-    version: '1.5.0',
+    version: '1.7.0',
     isUnlocked: function () { return hasAuth(); },
     cardComplete: cardComplete,
     getCard: function () { return { name: card.name, grade: card.grade, club: card.club, code: card.code }; },
@@ -5383,7 +6271,20 @@ tr.is-mine:hover{background:#FFEEF7}
     photoBytes: function () { return card.photo ? card.photo.length : 0; },
     today: function () { return kstDate(); },
     pledge: function () { return pledge ? { date: pledge.date, name: pledge.name, sigBytes: pledge.sig.length } : null; },
-    docCount: function () { return Object.keys(DOCS).length; }
+    docCount: function () { return Object.keys(DOCS).length; },
+    notices: function () {
+      return {
+        total: NOTICE_IDS.length,
+        read: noticeReadIds().length,
+        unread: noticesUnread(),
+        done: noticesAllRead(),
+        locked: !noticesAllRead() && mounted
+      };
+    },
+    todo: function () {
+      return { cards: todoStates(), missing: todoMissingLabels(), message: missingMsg() };
+    },
+    pledgeAgreed: function () { return pledgeAgreed(); }
   };
 
   boot();
