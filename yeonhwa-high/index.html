@@ -766,8 +766,8 @@ tr.is-mine:hover{background:#FFEEF7}
 .kiosk-foot{margin-top:16px; padding-top:12px; border-top:1px dashed rgba(214,150,182,.4); font-family:var(--serif); font-size:11px; color:#A88E9B; letter-spacing:.04em; text-align:center}
 
 /* scan drop */
-.scan-drop{display:block; position:relative; border:1.5px dashed rgba(214,150,182,.75); border-radius:22px; background:linear-gradient(180deg,#FFFCFD,#FFF3F9); padding:22px 16px; text-align:center; cursor:pointer; transition:.2s}
-.scan-drop:hover,.scan-drop.drag{border-color:var(--pink); background:#FFF6FB; transform:translateY(-1px)}
+.scan-drop{display:block; position:relative; border:1.5px solid rgba(214,150,182,.55); border-radius:22px; background:linear-gradient(180deg,#FFFCFD,#FFF4FA); padding:12px 12px 16px; text-align:center; cursor:pointer; transition:.2s; box-shadow:0 18px 32px -28px rgba(150,90,120,.95), inset 0 1px 0 #fff}
+.scan-drop:hover,.scan-drop.drag{border-color:var(--pink); background:#FFF6FB; transform:translateY(-1px); box-shadow:0 22px 34px -26px rgba(150,90,120,1), inset 0 1px 0 #fff}
 .scan-icon{display:block; font-size:30px; margin-bottom:6px}
 .scan-title{display:block; font-size:14px; font-weight:700; color:#4B3742}
 .scan-desc{display:block; font-size:11.5px; color:#9A7F8D; margin-top:4px; line-height:1.6}
@@ -775,6 +775,74 @@ tr.is-mine:hover{background:#FFEEF7}
 .scan-drop.busy{opacity:.6; pointer-events:none}
 .scan-note{font-size:11.5px; color:#9A7F8D; margin-top:12px; text-align:center; line-height:1.7}
 .linklike{background:none; border:0; color:var(--pink-deep); text-decoration:underline; text-underline-offset:2px; font-size:inherit; cursor:pointer; padding:0; font-family:inherit}
+
+/* ---------- gate terminal frame (YH-GATE) ---------- */
+.term-bar{display:flex; align-items:center; gap:9px; padding:8px 14px 8px 18px;
+  background:linear-gradient(180deg,#342C38,#241E2A 58%,#1C1721);
+  border-bottom:1px solid rgba(0,0,0,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(255,255,255,.03)}
+.term-led{width:11px; height:11px; border-radius:50%; flex:0 0 auto; transition:box-shadow .2s;
+  background:radial-gradient(circle at 35% 30%,#FFEFA8,#DDA62A 68%);
+  box-shadow:0 0 9px 1px rgba(226,172,48,.85), inset 0 -1px 1px rgba(0,0,0,.4)}
+.term-led[data-st="read"]{background:radial-gradient(circle at 35% 30%,#CFEDFF,#2C8AD4 68%);
+  box-shadow:0 0 12px 2px rgba(70,160,230,.95); animation:ledPulse .85s ease-in-out infinite}
+.term-led[data-st="pass"]{background:radial-gradient(circle at 35% 30%,#CFFFE4,#2FC074 68%);
+  box-shadow:0 0 14px 3px rgba(64,222,142,.95); animation:ledFlashOk .38s steps(1,end) 3}
+.term-led[data-st="fail"]{background:radial-gradient(circle at 35% 30%,#FFD2D2,#D22F45 68%);
+  box-shadow:0 0 14px 3px rgba(228,62,84,.95); animation:ledFlashBad .3s steps(1,end) 4}
+@keyframes ledPulse{0%,100%{opacity:1} 50%{opacity:.45}}
+@keyframes ledFlashOk{
+  0%{box-shadow:0 0 17px 5px rgba(64,222,142,1)}
+  50%{box-shadow:0 0 3px 0 rgba(64,222,142,.35)}
+  100%{box-shadow:0 0 17px 5px rgba(64,222,142,1)}}
+@keyframes ledFlashBad{
+  0%{box-shadow:0 0 17px 5px rgba(228,62,84,1)}
+  50%{box-shadow:0 0 3px 0 rgba(228,62,84,.35)}
+  100%{box-shadow:0 0 17px 5px rgba(228,62,84,1)}}
+.term-st{font-size:11.5px; font-weight:700; color:#F4E9F0; letter-spacing:.01em;
+  text-shadow:0 1px 1px rgba(0,0,0,.55); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.term-brand{margin-left:auto; font-size:8.5px; letter-spacing:.18em; color:#9C8C97; text-transform:uppercase; white-space:nowrap}
+.term-snd{display:inline-flex; align-items:center; gap:4px; flex:0 0 auto; margin-left:8px;
+  border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.08); color:#F0E6EC;
+  border-radius:999px; padding:3px 9px 3px 7px; font-size:10.5px; font-weight:700; font-family:inherit; cursor:pointer; transition:.16s}
+.term-snd:hover{background:rgba(255,255,255,.18)}
+.term-snd:active{transform:scale(.97)}
+.term-snd[aria-pressed="false"]{color:#A595A0; background:rgba(255,255,255,.02); border-color:rgba(255,255,255,.09)}
+.term-snd .ts-ico{font-size:12px; line-height:1}
+
+/* scan window: glass + laser beam */
+.scan-view{position:relative; display:block; height:104px; border-radius:15px; overflow:hidden; margin:0 0 13px;
+  background:radial-gradient(130% 150% at 50% -20%,#3A3141,#201A26 72%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07), inset 0 10px 26px -10px rgba(0,0,0,.9)}
+.scan-view::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(158deg,rgba(255,255,255,.12),rgba(255,255,255,0) 42%)}
+.sv-corner{position:absolute; width:13px; height:13px; border:2px solid rgba(110,230,196,.5); border-radius:3px; z-index:2}
+.sv-corner.tl{top:8px; left:9px; border-right:0; border-bottom:0}
+.sv-corner.tr{top:8px; right:9px; border-left:0; border-bottom:0}
+.sv-corner.bl{bottom:8px; left:9px; border-right:0; border-top:0}
+.sv-corner.br{bottom:8px; right:9px; border-left:0; border-top:0}
+.sv-marks{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:3px; opacity:.45}
+.sv-marks i{display:block; width:2px; border-radius:1px; background:rgba(255,255,255,.34)}
+.sv-marks i:nth-child(3n+1){height:32px}
+.sv-marks i:nth-child(3n+2){height:20px}
+.sv-marks i:nth-child(3n){height:42px}
+.laser-beam{position:absolute; left:7%; right:7%; top:14%; height:2px; border-radius:2px; z-index:3;
+  background:linear-gradient(90deg,rgba(95,240,192,0),#5FF0C0 16%,#E6FFF8 50%,#5FF0C0 84%,rgba(95,240,192,0));
+  box-shadow:0 0 9px 2px rgba(95,240,192,.55), 0 0 22px 7px rgba(95,240,192,.22);
+  animation:laserSweep 2.8s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes laserSweep{0%{top:14%} 50%{top:84%} 100%{top:14%}}
+.sv-hint{position:absolute; left:0; right:0; bottom:8px; z-index:3; text-align:center;
+  font-size:8.5px; letter-spacing:.26em; color:rgba(150,240,210,.7); text-transform:uppercase}
+.scan-view[data-st="read"]{box-shadow:inset 0 0 0 1px rgba(90,180,240,.55), inset 0 10px 26px -10px rgba(0,0,0,.9)}
+.scan-view[data-st="read"] .laser-beam{animation-duration:1.1s}
+.scan-view[data-st="pass"]{box-shadow:inset 0 0 0 2px rgba(86,222,150,.75), inset 0 10px 26px -10px rgba(0,0,0,.9)}
+.scan-view[data-st="pass"] .laser-beam{background:linear-gradient(90deg,rgba(110,255,190,0),#7BFFC8 20%,#F0FFF8 50%,#7BFFC8 80%,rgba(110,255,190,0)); animation-duration:2.8s}
+.scan-view[data-st="fail"]{box-shadow:inset 0 0 0 2px rgba(232,90,110,.7), inset 0 10px 26px -10px rgba(0,0,0,.9)}
+.scan-view[data-st="fail"] .laser-beam{display:none}
+@media (prefers-reduced-motion:reduce){
+  .laser-beam{animation:none; top:50%}
+  .term-led[data-st="read"],.term-led[data-st="pass"],.term-led[data-st="fail"]{animation:none}
+}
 
 /* kiosk flash */
 .kiosk-flash{position:absolute; inset:0; z-index:8; display:grid; place-items:center; text-align:center; padding:26px; background:rgba(255,250,253,.98); opacity:0; visibility:hidden; transition:.25s}
@@ -824,7 +892,9 @@ tr.is-mine:hover{background:#FFEEF7}
 .daily-hello b{color:var(--pink-ink)}
 .daily-sub{font-size:12px; color:#8A7180; margin-top:6px; line-height:1.7}
 .daily-methods{display:grid; gap:10px; margin-top:16px}
-.daily-methods .scan-drop{padding:16px 14px}
+.daily-methods .scan-drop{padding:10px 10px 14px}
+.daily-methods .scan-view{height:76px; margin-bottom:11px}
+.daily-methods .sv-hint{font-size:8px; letter-spacing:.22em}
 .daily-methods .scan-icon{font-size:24px; margin-bottom:4px}
 .daily-bio{display:flex; align-items:center; justify-content:center; gap:8px; border:1px solid rgba(214,150,182,.6); background:#fff; border-radius:18px; padding:13px; font-size:13px; font-weight:700; color:var(--pink-ink); cursor:pointer; transition:.18s; font-family:inherit}
 .daily-bio:hover{background:#FFF6FB}
@@ -963,6 +1033,12 @@ tr.is-mine:hover{background:#FFEEF7}
   .board-foot{padding:10px 16px 12px}
   .hero{min-height:auto; padding-top:clamp(22px,5vw,40px)}
   .kiosk-body{padding:18px 16px 14px}
+  .term-bar{padding:7px 11px 7px 13px; gap:7px}
+  .term-brand{display:none}
+  .term-snd{margin-left:auto}
+  .term-st{font-size:11px}
+  .scan-view{height:86px; margin-bottom:11px}
+  .sv-hint{font-size:8px; letter-spacing:.2em}
   .kiosk-head{padding:13px 16px; gap:9px}
   .k-name{font-size:13.5px}
   .k-sub{font-size:7.5px; letter-spacing:.14em}
@@ -1052,6 +1128,15 @@ tr.is-mine:hover{background:#FFEEF7}
       <div class="kiosk-clock"><b id="kioskTime">--:--</b><span id="kioskDate">2026. 12. 17</span></div>
     </div>
 
+    <div class="term-bar" role="group" aria-label="교문 단말기 상태">
+      <span class="term-led" id="termLed" data-st="idle" aria-hidden="true"></span>
+      <span class="term-st" id="termStatus" role="status" aria-live="polite">스캔 대기</span>
+      <span class="term-brand" aria-hidden="true">YH-GATE 2000 · QR/BAR</span>
+      <button type="button" class="term-snd" id="termSound" aria-pressed="true" aria-label="효과음 끄기">
+        <span class="ts-ico" aria-hidden="true">🔊</span><span class="ts-txt">효과음 켬</span>
+      </button>
+    </div>
+
     <div class="kiosk-body">
       <h1 class="kiosk-title" id="gateTitle">학생 인증</h1>
       <p class="kiosk-desc">학생증을 찍거나 입학 코드를 입력하면 교문이 열립니다. 인증 정보는 이 브라우저에만 저장돼요.</p>
@@ -1072,6 +1157,13 @@ tr.is-mine:hover{background:#FFEEF7}
       <!-- 1) 학생증 이미지 스캔 -->
       <div class="kiosk-panel" id="panel-scan" role="tabpanel" aria-labelledby="tab-scan">
         <label class="scan-drop" id="scanDrop" for="idFile">
+          <span class="scan-view" id="scanView" data-st="idle" aria-hidden="true">
+            <span class="sv-corner tl"></span><span class="sv-corner tr"></span>
+            <span class="sv-corner bl"></span><span class="sv-corner br"></span>
+            <span class="sv-marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="laser-beam"></span>
+            <span class="sv-hint" id="scanHint">SCAN ID CARD</span>
+          </span>
           <span class="scan-icon" aria-hidden="true">📸</span>
           <span class="scan-title">학생증 이미지 찍고 등교하기</span>
           <span class="scan-desc">저장해 둔 학생증 PNG를 불러오면 QR 코드로 본인 확인을 해요.</span>
@@ -1130,11 +1222,26 @@ tr.is-mine:hover{background:#FFEEF7}
       <span class="dh-t" id="dailyTitle">오늘의 등교 인증</span>
       <span class="dh-date" id="dailyDate">2026. 12. 18</span>
     </div>
+    <div class="term-bar" role="group" aria-label="교문 단말기 상태">
+      <span class="term-led" id="dTermLed" data-st="idle" aria-hidden="true"></span>
+      <span class="term-st" id="dTermStatus" role="status" aria-live="polite">스캔 대기</span>
+      <span class="term-brand" aria-hidden="true">YH-GATE 2000 · QR/BAR</span>
+      <button type="button" class="term-snd" id="dTermSound" aria-pressed="true" aria-label="효과음 끄기">
+        <span class="ts-ico" aria-hidden="true">🔊</span><span class="ts-txt">효과음 켬</span>
+      </button>
+    </div>
     <div class="daily-body">
       <p class="daily-hello" id="dailyHello">좋은 아침이에요, <b>학생</b>님.</p>
       <p class="daily-sub">오늘 하루도 연화에서 만나요. 학생증 이미지나 지문으로 등교를 인증해 주세요.</p>
       <div class="daily-methods">
         <label class="scan-drop" for="dailyFile">
+          <span class="scan-view" id="dScanView" data-st="idle" aria-hidden="true">
+            <span class="sv-corner tl"></span><span class="sv-corner tr"></span>
+            <span class="sv-corner bl"></span><span class="sv-corner br"></span>
+            <span class="sv-marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="laser-beam"></span>
+            <span class="sv-hint" id="dScanHint">SCAN ID CARD</span>
+          </span>
           <span class="scan-icon" aria-hidden="true">📸</span>
           <span class="scan-title">학생증 이미지 찍고 등교</span>
           <span class="scan-btn">이미지 불러오기</span>
@@ -1984,6 +2091,101 @@ tr.is-mine:hover{background:#FFEEF7}
   var dailyError = $('#dailyError');
   var dFlash = $('#dailyFlash');
   var toastEl = $('#toast');
+  var termLed = $('#termLed'), termStatus = $('#termStatus');
+  var dTermLed = $('#dTermLed'), dTermStatus = $('#dTermStatus');
+  var scanView = $('#scanView'), scanHint = $('#scanHint');
+  var dScanView = $('#dScanView'), dScanHint = $('#dScanHint');
+
+  /* ========== terminal: status LED · laser · beep ========== */
+  var SOUND_KEY = 'yeonhwa.sound.off.v1';
+  var TERM_TXT = { idle: '스캔 대기', read: '판독 중…', pass: '등교 승인 · PASS!', fail: '인식 실패' };
+  var TERM_HINT = { idle: 'SCAN ID CARD', read: 'READING QR…', pass: 'ACCESS GRANTED', fail: 'SCAN FAILED' };
+
+  function termRefs(mode) {
+    return mode === 'daily'
+      ? { led: dTermLed, st: dTermStatus, view: dScanView, hint: dScanHint }
+      : { led: termLed, st: termStatus, view: scanView, hint: scanHint };
+  }
+  function setTerm(mode, state) {
+    var r = termRefs(mode);
+    if (!r.led) { return; }
+    r.led.setAttribute('data-st', state);
+    r.led.style.animation = 'none';
+    void r.led.offsetWidth;
+    r.led.style.animation = '';
+    if (r.st) { r.st.textContent = TERM_TXT[state] || TERM_TXT.idle; }
+    if (r.view) {
+      r.view.setAttribute('data-st', state);
+      if (r.hint) { r.hint.textContent = TERM_HINT[state] || TERM_HINT.idle; }
+    }
+  }
+  function soundEnabled() { return lsGet(SOUND_KEY) !== '1'; }
+  var AC_CTX = null;
+  function audioCtx() {
+    if (AC_CTX) { return AC_CTX; }
+    var C = window.AudioContext || window.webkitAudioContext;
+    if (!C) { return null; }
+    try { AC_CTX = new C(); } catch (e) { AC_CTX = null; }
+    return AC_CTX;
+  }
+  function beepTone(ctx, freq, at, dur, vol) {
+    var osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(freq, at);
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.linearRampToValueAtTime(vol, at + 0.006);
+    gain.gain.setValueAtTime(vol, at + Math.max(0.014, dur - 0.02));
+    gain.gain.linearRampToValueAtTime(0.0001, at + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(at);
+    osc.stop(at + dur + 0.02);
+  }
+  function beep(kind) {
+    if (!soundEnabled()) { return; }
+    var ctx = audioCtx();
+    if (!ctx) { return; }
+    var play = function () {
+      var t = ctx.currentTime + 0.02;
+      if (kind === 'ok') {
+        beepTone(ctx, 1200, t, 0.07, 0.055);
+        beepTone(ctx, 1600, t + 0.10, 0.12, 0.05);
+      } else if (kind === 'bad') {
+        beepTone(ctx, 340, t, 0.22, 0.075);
+      } else if (kind === 'tick') {
+        beepTone(ctx, 1800, t, 0.035, 0.03);
+      }
+    };
+    if (ctx.state === 'suspended' && ctx.resume) {
+      ctx.resume().then(play, function () {});
+    } else {
+      play();
+    }
+  }
+  function renderSound() {
+    var on = soundEnabled();
+    $$('.term-snd').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? '효과음 끄기' : '효과음 켜기');
+      var ico = btn.querySelector('.ts-ico'), txt = btn.querySelector('.ts-txt');
+      if (ico) { ico.textContent = on ? '🔊' : '🔇'; }
+      if (txt) { txt.textContent = on ? '효과음 켬' : '효과음 끔'; }
+    });
+  }
+  function toggleSound() {
+    var next = !soundEnabled();
+    if (next) { lsDel(SOUND_KEY); } else { lsSetRaw(SOUND_KEY, '1'); }
+    renderSound();
+    beep('tick');
+  }
+  $$('.term-snd').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleSound();
+    });
+  });
+  renderSound();
 
   var gateState = lsJSON(GATE_KEY, { fails: 0, until: 0 });
   if (!gateState || typeof gateState !== 'object') { gateState = { fails: 0, until: 0 }; }
@@ -2489,7 +2691,9 @@ tr.is-mine:hover{background:#FFEEF7}
         codeInput.value = '';
         gateError.classList.remove('show');
         markAttendance();
-        enterSite(true);
+        setTerm('main', 'pass');
+        beep('ok');
+        setTimeout(function () { enterSite(true); }, 420);
       } else {
         failCode();
       }
@@ -2576,6 +2780,7 @@ tr.is-mine:hover{background:#FFEEF7}
       return;
     }
     setScanBusy(mode, true);
+    setTerm(mode, 'read');
     decodeImageFile(file).then(function (text) {
       var info = parsePayload(text);
       if (!info) { throw new Error('invalid'); }
@@ -2591,9 +2796,13 @@ tr.is-mine:hover{background:#FFEEF7}
         role: isMine ? (card.role || '재학생') : '재학생'
       }, isMine);
       var streak = markAttendance();
-      if (mode === 'daily') { showDailyFlash(info, streak); }
-      else { showMainFlash(info, streak); }
-      setTimeout(function () { enterSite(true); }, 1650);
+      setTerm(mode, 'pass');
+      beep('ok');
+      setTimeout(function () {
+        if (mode === 'daily') { showDailyFlash(info, streak); }
+        else { showMainFlash(info, streak); }
+      }, 440);
+      setTimeout(function () { enterSite(true); }, 1840);
     }).catch(function (err) {
       var noqr = err && err.message === 'noqr';
       var msg = noqr
@@ -2601,7 +2810,10 @@ tr.is-mine:hover{background:#FFEEF7}
         : (err && err.message === 'decoder' ? 'QR 인식 모듈을 불러오지 못했어요. 새로고침 후 다시 시도해 주세요.'
           : '연화예고 학생증이 아니에요. QR과 체크섬이 맞지 않습니다.');
       errEl.textContent = msg;
-      showBadFlash(noqr ? 'QR을 찾지 못했어요' : '학생증 확인 실패');
+      setTerm(mode, 'fail');
+      beep('bad');
+      setTimeout(function () { showBadFlash(noqr ? 'QR을 찾지 못했어요' : '학생증 확인 실패'); }, 380);
+      setTimeout(function () { setTerm(mode, 'idle'); }, 2600);
     }).then(function () { setScanBusy(mode, false); });
   }
 
@@ -2752,6 +2964,8 @@ tr.is-mine:hover{background:#FFEEF7}
       if (res) {
         gateBio.classList.add('done');
         markAttendance();
+        setTerm('main', 'pass');
+        beep('ok');
         setTimeout(function () { enterSite(true); }, 380);
       }
     }).catch(function () {
@@ -2798,6 +3012,8 @@ tr.is-mine:hover{background:#FFEEF7}
     startHold(gateBio, 1500, function () {
       bioError.textContent = '';
       markAttendance();
+      setTerm('main', 'pass');
+      beep('ok');
       setTimeout(function () { enterSite(true); }, 400);
     });
   });
@@ -2806,7 +3022,7 @@ tr.is-mine:hover{background:#FFEEF7}
     e.preventDefault();
     var bio = readBio();
     if (bio && bio.type === 'webauthn') { bioLogin(); }
-    else if (bio && bio.type === 'hold') { startHold(gateBio, 1500, function () { markAttendance(); enterSite(true); }); }
+    else if (bio && bio.type === 'hold') { startHold(gateBio, 1500, function () { markAttendance(); setTerm('main', 'pass'); beep('ok'); setTimeout(function () { enterSite(true); }, 360); }); }
     else { bioError.textContent = '등록된 지문이 없어요. 입학 코드로 입장해 주세요.'; }
   });
 
@@ -2828,6 +3044,7 @@ tr.is-mine:hover{background:#FFEEF7}
     }
     dailyError.textContent = '';
     dailyGate.hidden = false;
+    setTerm('daily', 'idle');
     gate.classList.add('is-out');
     gate.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = 'hidden';
@@ -2840,6 +3057,8 @@ tr.is-mine:hover{background:#FFEEF7}
       e.preventDefault();
       startHold(dailyBioEl, 1500, function () {
         var streak = markAttendance();
+        setTerm('daily', 'pass');
+        beep('ok');
         showDailyOk(streak);
         setTimeout(function () { enterSite(true); }, 1500);
       });
@@ -2860,8 +3079,10 @@ tr.is-mine:hover{background:#FFEEF7}
       }).then(function (res) {
         if (res) {
           var streak = markAttendance();
+          setTerm('daily', 'pass');
+          beep('ok');
           showDailyOk(streak);
-          setTimeout(function () { enterSite(true); }, 1000);
+          setTimeout(function () { enterSite(true); }, 1200);
         }
       }).catch(function () {
         dailyError.textContent = '지문 인증이 취소됐어요. 학생증 이미지로 인증해 주세요.';
@@ -2917,6 +3138,7 @@ tr.is-mine:hover{background:#FFEEF7}
     gate.removeAttribute('aria-hidden');
     gateError.classList.remove('show');
     gateError.textContent = '';
+    setTerm('main', 'idle');
     showTab(cardComplete() ? 'scan' : 'code');
     toast('로그아웃되었어요. 다음 날 다시 열면 오늘의 등교 인증을 먼저 해요.');
   }
@@ -3670,7 +3892,7 @@ tr.is-mine:hover{background:#FFEEF7}
 
   /* 테스트/디버그용 최소 노출 (입장 코드는 포함하지 않음) */
   window.__yeonhwa = {
-    version: '1.3.0',
+    version: '1.4.0',
     isUnlocked: function () { return hasAuth(); },
     cardComplete: cardComplete,
     getCard: function () { return { name: card.name, grade: card.grade, club: card.club, code: card.code }; },
