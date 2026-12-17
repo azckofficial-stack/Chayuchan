@@ -192,10 +192,28 @@ p{margin:0}
 .hs-viewport{
   position:relative; overflow:hidden; border-radius:26px; background:#F2DFE9;
   border:1px solid rgba(214,150,182,.28); box-shadow:0 26px 54px -34px rgba(150,80,115,.7);
+  touch-action:pan-y;
 }
 .hs-track{display:flex; transition:transform .72s cubic-bezier(.22,.8,.25,1)}
 .hs-slide{position:relative; flex:0 0 100%; height:clamp(238px,33vw,404px); overflow:hidden}
 .hs-slide img{width:100%; height:100%; object-fit:cover}
+/* 홍보 영상 슬라이드 */
+.hs-slide.is-video{padding:0; background:#2C1020}
+.hs-slide.is-video::before{
+  content:""; position:absolute; inset:-16%; background:url('banner-welcome.webp') center/cover;
+  filter:blur(26px) saturate(1.15) brightness(.66); transform:scale(1.06);
+}
+.hs-slide.is-video::after{display:none}
+.hs-video{
+  position:absolute; z-index:1; left:0; top:0; display:block; width:100%; height:calc(100% - 26px);
+  object-fit:contain; background:transparent;
+}
+.hs-video-tag{
+  position:absolute; z-index:3; left:14px; top:12px; margin:0; display:inline-flex; align-items:center; gap:6px;
+  padding:5px 11px; border-radius:999px; font-size:10.5px; letter-spacing:.04em; color:#FFF3F8;
+  background:rgba(52,16,34,.52); border:1px solid rgba(255,255,255,.34);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); pointer-events:none;
+}
 .hs-slide::after{
   content:""; position:absolute; inset:0;
   background:linear-gradient(100deg,rgba(52,16,34,.74) 0%,rgba(58,20,38,.44) 44%,rgba(58,20,38,.04) 76%);
@@ -984,6 +1002,308 @@ tr.is-mine:hover{background:#FFEEF7}
 .ns-warn b{color:#B4661F}
 .ns-warn span{display:block; margin-top:2px; font-size:11.5px; color:#A2764C}
 
+/* ---------- 입학 서약서 · 교내 서류함 ---------- */
+.pledge-banner{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(120% 190% at 6% 12%, #FFF4DE 0%, rgba(255,244,222,0) 58%),
+    linear-gradient(100deg,#FCE0EE 0%,#FBD7E9 42%,#F8E4C8 100%);
+  border-bottom:1px solid rgba(201,161,92,.5);
+}
+.pledge-banner::before{
+  content:""; position:absolute; inset:-2px; pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.82) 46%,rgba(255,255,255,.2) 54%,transparent 66%);
+  transform:translateX(-110%); animation:pbSweep 5.2s ease-in-out infinite;
+}
+@keyframes pbSweep{0%{transform:translateX(-110%)}52%,100%{transform:translateX(112%)}}
+.pledge-banner-in{position:relative; display:flex; align-items:center; gap:14px; padding:13px clamp(18px,4vw,28px); flex-wrap:wrap; font-size:12.5px; color:#6D4A5C}
+.pb-burst{
+  flex:0 0 auto; font-size:21px; line-height:1;
+  filter:drop-shadow(0 3px 7px rgba(160,90,120,.4));
+  animation:pbPop 2.8s ease-in-out infinite;
+}
+@keyframes pbPop{0%,62%,100%{transform:scale(1) rotate(-5deg)}70%{transform:scale(1.22) rotate(7deg)}79%{transform:scale(1) rotate(-5deg)}}
+.pb-txt{flex:1 1 280px; min-width:0}
+.pb-eyebrow{font-family:var(--serif); font-size:9px; letter-spacing:.34em; color:#A2703C; text-transform:uppercase; margin-bottom:2px}
+.pb-txt b{color:var(--pink-ink)}
+.pledge-banner .btn{flex:0 0 auto}
+
+.sec-docs{background:linear-gradient(180deg,#FFF9FC 0%,#FFF6EF 54%,#FFF9FC 100%)}
+.pledge-stage{position:relative; margin-bottom:clamp(30px,4.6vw,52px)}
+.pledge-stage::before{
+  content:""; position:absolute; inset:-6% -2% 8%; pointer-events:none; border-radius:40px;
+  background:radial-gradient(60% 60% at 50% 20%, rgba(255,238,210,.9) 0%, rgba(255,238,210,0) 70%);
+  opacity:.75;
+}
+.pledge-grid{position:relative; display:grid; grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr); gap:clamp(16px,2.2vw,26px); align-items:start}
+
+/* 서약서 종이 */
+.pledge-sheet{
+  position:relative; overflow:hidden; border-radius:18px;
+  padding:clamp(22px,3vw,36px) clamp(18px,2.8vw,34px) clamp(22px,3.2vw,32px);
+  background:
+    radial-gradient(120% 90% at 100% 0%, #FDF2DD 0%, rgba(253,242,221,0) 48%),
+    radial-gradient(90% 80% at 0% 100%, #FDEAF2 0%, rgba(253,234,242,0) 52%),
+    linear-gradient(180deg,#FFFDF9 0%,#FFFAF2 62%,#FFF7EF 100%);
+  border:1px solid rgba(201,161,92,.55);
+  box-shadow:0 32px 62px -36px rgba(160,100,130,.62), inset 0 0 0 1px rgba(255,255,255,.9);
+  color:#4A3540;
+}
+.pledge-sheet::before{content:""; position:absolute; inset:9px; border:2px solid rgba(201,161,92,.42); border-radius:10px; pointer-events:none}
+.pledge-sheet::after{content:""; position:absolute; inset:14px; border:1px solid rgba(201,161,92,.24); border-radius:7px; pointer-events:none}
+.pledge-sheet > *{position:relative; z-index:1}
+.ps-shine{
+  position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0;
+  background:linear-gradient(105deg,transparent 36%,rgba(255,243,210,.9) 47%,rgba(255,255,255,.95) 52%,transparent 64%);
+  transform:translateX(-120%);
+}
+.pledge-sheet.is-signed .ps-shine{animation:psShine 1.6s ease-out .12s 1 both}
+@keyframes psShine{0%{transform:translateX(-120%); opacity:0}18%{opacity:.95}100%{transform:translateX(120%); opacity:0}}
+.pledge-sheet.is-doong{animation:doongIn 1.15s cubic-bezier(.16,.9,.24,1) both}
+@keyframes doongIn{
+  0%{transform:scale(.93) translateY(16px); opacity:.25; filter:blur(4px)}
+  46%{transform:scale(1.014) translateY(0); opacity:1; filter:blur(0)}
+  72%{transform:scale(.999)}
+  100%{transform:scale(1)}
+}
+
+.ps-head{display:flex; align-items:center; gap:11px; padding-bottom:13px; border-bottom:1px dashed rgba(201,161,92,.5)}
+.ps-emblem{width:44px; height:44px; border-radius:50%; object-fit:cover; background:#fff; border:1px solid rgba(201,161,92,.5); box-shadow:0 6px 14px -10px rgba(160,100,130,.6)}
+.ps-school{font-family:'Gowun Batang',var(--serif); font-size:14px; font-weight:700; letter-spacing:.16em; color:#5B3E4C; line-height:1.3}
+.ps-school-en{font-family:var(--serif); font-size:8px; letter-spacing:.26em; color:#B08B62; text-transform:uppercase; margin-top:2px}
+.ps-no{margin-left:auto; font-family:var(--serif); font-size:9.5px; letter-spacing:.12em; color:#A2856B; white-space:nowrap}
+.ps-no b{color:#7A5F45; letter-spacing:.08em; font-size:10.5px}
+.ps-title{margin:16px 0 3px; text-align:center; font-family:'Gowun Batang',var(--serif); font-size:clamp(25px,3.4vw,33px); letter-spacing:.32em; text-indent:.32em; color:#3E2A35}
+.ps-sub{text-align:center; font-family:var(--serif); font-size:9px; letter-spacing:.28em; color:#B08B62; text-transform:uppercase}
+.ps-meta{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:7px 16px; margin:14px 0 0;
+  padding:10px 12px; border-radius:12px; background:rgba(255,252,246,.92);
+  border:1px solid rgba(201,161,92,.32); font-size:11px; color:#8A6E5C;
+}
+.ps-meta span{display:inline-flex; align-items:baseline; gap:5px}
+.ps-meta b{font-family:'Gowun Batang',var(--serif); font-size:13px; font-weight:700; color:#4A3340; min-width:30px; text-align:center; border-bottom:1px solid rgba(201,161,92,.5); padding:0 6px 1px}
+.ps-open{margin:13px 0 0; font-size:12.5px; line-height:1.95; color:#6B5462; text-align:justify}
+.ps-articles{list-style:none; margin:13px 0 0; padding:0; display:grid; gap:9px; counter-reset:none}
+.ps-articles li{display:grid; grid-template-columns:56px 1fr; gap:9px; align-items:start; padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.66); border:1px solid rgba(214,150,182,.26)}
+.ps-articles .a-no{font-family:'Gowun Batang',var(--serif); font-size:11px; font-weight:700; letter-spacing:.04em; color:#B5793F; padding-top:1px}
+.ps-articles b{display:block; font-size:12.5px; color:#4A2F3E; letter-spacing:-.01em}
+.ps-articles p{font-size:11.5px; line-height:1.85; color:#775F6C; margin-top:3px}
+.ps-close{margin:13px 0 0; font-size:11.5px; line-height:1.85; color:#7A6270}
+.ps-sign{position:relative; margin-top:17px; padding-top:14px; border-top:1px dashed rgba(201,161,92,.5)}
+.ps-date{font-family:'Gowun Batang',var(--serif); font-size:13px; color:#5C4451; letter-spacing:.04em}
+.ps-date b{display:inline-block; min-width:26px; text-align:center; color:#3E2A35; border-bottom:1px solid rgba(201,161,92,.55); padding:0 6px 1px}
+.ps-sign-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:12px; flex-wrap:wrap}
+.ps-who{flex:1 1 200px; min-width:0}
+.ps-sign-label{font-family:var(--serif); font-size:9px; letter-spacing:.22em; color:#B08B62; text-transform:uppercase}
+.ps-sign-box{position:relative; display:flex; align-items:flex-end; justify-content:center; height:62px; margin-top:4px; border-bottom:1.5px solid rgba(90,58,72,.42)}
+.ps-sign-box img{max-height:56px; max-width:100%; width:auto; object-fit:contain}
+.ps-sign-blank{font-size:10.5px; color:#BBA6B2; margin-bottom:5px; text-align:center}
+.ps-who-name{margin-top:7px; font-size:11px; color:#8A6E7C}
+.ps-who-name b{font-family:'Gowun Batang',var(--serif); font-size:13px; color:#432E3B; border-bottom:1px solid rgba(201,161,92,.5); padding:0 8px 1px}
+.ps-seal-wrap{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; gap:4px; padding-bottom:2px}
+.ps-seal{width:86px; height:86px; color:#BF3E66; transform:rotate(-9deg); opacity:.42; transition:opacity .5s ease}
+.pledge-sheet.is-signed .ps-seal{opacity:.95; animation:sealStamp .62s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes sealStamp{
+  0%{transform:rotate(-24deg) scale(2.3); opacity:0}
+  62%{transform:rotate(-7deg) scale(.96); opacity:1}
+  100%{transform:rotate(-9deg) scale(1); opacity:.95}
+}
+.ps-seal .seal-ring{font-family:'Gowun Batang',serif; font-size:9.2px; letter-spacing:2px; fill:currentColor}
+.ps-seal .seal-in{font-family:'Gowun Batang',serif; font-size:25px; font-weight:700; fill:currentColor}
+.ps-seal .seal-sub{font-family:'Gowun Batang',serif; font-size:7.5px; letter-spacing:.1em; fill:currentColor}
+.ps-seal-note{font-size:8px; letter-spacing:.1em; color:#B08B62}
+
+/* 두둥! 연출 */
+.doong{
+  position:absolute; left:50%; top:-14px; transform:translate(-50%,0) scale(.6); z-index:6;
+  font-family:'Gowun Batang',serif; font-size:clamp(26px,4vw,42px); font-weight:700; letter-spacing:.04em;
+  color:#C05C8C; text-shadow:0 3px 0 #fff, 0 8px 20px rgba(192,92,140,.45);
+  opacity:0; pointer-events:none; white-space:nowrap;
+}
+.pledge-stage.doong-on .doong{animation:doongWord 1.5s cubic-bezier(.22,1.3,.36,1) both}
+@keyframes doongWord{
+  0%{opacity:0; transform:translate(-50%,10px) scale(.5) rotate(-10deg)}
+  22%{opacity:1; transform:translate(-50%,-30px) scale(1.16) rotate(3deg)}
+  38%{transform:translate(-50%,-26px) scale(1) rotate(-2deg)}
+  80%{opacity:1}
+  100%{opacity:0; transform:translate(-50%,-46px) scale(1.02)}
+}
+
+/* 서명 콘솔 */
+.sign-console{
+  position:relative; overflow:hidden; border-radius:20px; padding:clamp(17px,2.2vw,23px);
+  background:linear-gradient(180deg,#FFFCFF 0%,#FFF6FB 100%);
+  border:1px solid rgba(214,150,182,.45);
+  box-shadow:0 24px 46px -32px rgba(160,90,130,.62), inset 0 1px 0 #fff;
+}
+.sign-console::after{content:""; position:absolute; left:0; right:0; top:0; height:4px; background:linear-gradient(90deg,#F7A8D0,#EBD9B4,#F7A8D0)}
+.cs-eyebrow{font-family:var(--serif); font-size:9px; letter-spacing:.34em; color:var(--pink-deep); text-transform:uppercase}
+.sign-console h3{font-size:19px; margin:3px 0 4px; color:#3E2A35}
+.sign-lead{font-size:12px; color:#8A6E7C; line-height:1.8}
+.sign-pad-wrap{
+  position:relative; margin-top:12px; border-radius:16px; overflow:hidden; background:#FFFDFB;
+  border:1.5px dashed rgba(214,150,182,.8);
+  box-shadow:inset 0 3px 14px -8px rgba(160,100,130,.55);
+  transition:border-color .2s, background .2s;
+}
+.sign-pad-wrap:focus-within{border-color:var(--pink); background:#FFFBFE}
+.sign-pad-wrap.is-locked{border-style:solid; border-color:rgba(111,185,139,.55); background:#FFFDFB}
+.sign-pad{display:block; width:100%; height:178px; touch-action:none; cursor:crosshair; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
+.sign-pad-wrap.is-locked .sign-pad{cursor:default}
+.sign-guide{position:absolute; left:0; right:0; bottom:46px; border-bottom:1px dashed rgba(214,150,182,.72); pointer-events:none}
+.sign-guide::after{content:"✕"; position:absolute; left:14px; bottom:2px; font-size:11px; color:#D9B6C8}
+.sign-pad-label{position:absolute; right:13px; bottom:8px; font-family:var(--serif); font-size:9px; letter-spacing:.24em; color:#C9ADBB; pointer-events:none}
+.sign-ph{position:absolute; inset:0; display:grid; place-items:center; font-size:13px; color:#C9ADBB; pointer-events:none; transition:opacity .25s}
+.sign-pad-wrap.has-ink .sign-ph, .sign-pad-wrap.is-locked .sign-ph{opacity:0}
+.sign-tools{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
+.sign-tools .btn{flex:1 1 auto; justify-content:center; font-size:12.5px; padding:11px 14px}
+.sign-status{display:flex; align-items:center; gap:6px; margin-top:10px; font-size:11.5px; color:#9A7F8D; min-height:16px; line-height:1.6}
+.sign-status::before{content:""; flex:0 0 auto; width:6px; height:6px; border-radius:50%; background:#D8BFCB}
+.sign-status.ok{color:#3F7A5C}
+.sign-status.ok::before{background:#6FB98B; box-shadow:0 0 0 3px rgba(111,185,139,.2)}
+.sign-status.warn{color:#B4661F}
+.sign-status.warn::before{background:#E7A96E}
+.sign-signed{margin-top:12px; padding:12px 13px; border-radius:14px; background:linear-gradient(120deg,#F1FAF3,#FFFDF7); border:1px solid rgba(111,185,139,.42)}
+.ss-title{font-size:12.5px; font-weight:700; color:#35704F}
+.ss-title b{font-family:'Gowun Batang',var(--serif); color:#2A5E42}
+.ss-desc{font-size:11.5px; color:#5E7F6C; line-height:1.7; margin-top:3px}
+.ss-actions{display:flex; flex-direction:column; gap:7px; margin-top:10px}
+.ss-actions .btn{justify-content:center; font-size:12.5px; padding:11px 14px}
+.ss-actions .btn-sm{padding:8px 12px; font-size:11.5px}
+.sign-tip{margin-top:10px; font-size:10.5px; color:#B29AA6; text-align:center; line-height:1.7}
+
+/* 학생증 섹션 서약서 안내 */
+.pledge-cta{
+  display:flex; align-items:center; gap:11px; flex-wrap:wrap;
+  padding:12px 14px; border-radius:18px;
+  background:linear-gradient(120deg,#FDE9F3,#FFF6E8);
+  border:1px solid rgba(201,161,92,.55);
+  box-shadow:0 14px 28px -24px rgba(160,90,130,.85);
+}
+.pledge-cta .pc-ico{font-size:19px; line-height:1; animation:pbPop 3.4s ease-in-out infinite}
+.pc-txt{flex:1 1 190px; min-width:0}
+.pc-txt b{display:block; font-size:12.5px; color:var(--pink-ink)}
+.pc-txt span{display:block; font-size:11px; color:#8A6E7C; line-height:1.7; margin-top:1px}
+.pledge-cta .btn{flex:0 0 auto}
+.pledge-cta.is-signed{background:linear-gradient(120deg,#F1FAF3,#FBFDF6); border-color:rgba(111,185,139,.5)}
+.pledge-cta.is-signed .pc-ico{animation:none}
+.pledge-cta.is-signed .pc-txt b{color:#35704F}
+
+/* 교내 서류함 */
+.docfolder{margin-top:4px; padding:clamp(17px,2.4vw,26px); border-radius:24px; background:linear-gradient(180deg,#FFFDFB,#FFF8FC)}
+.df-head{display:flex; align-items:flex-start; gap:14px; flex-wrap:wrap}
+.df-head h3{font-size:clamp(20px,2.6vw,26px); color:#3E2A35}
+.df-lead{font-size:12.5px; color:var(--muted); line-height:1.8; margin-top:5px; max-width:60ch}
+.df-count{margin-left:auto; flex:0 0 auto; font-family:var(--serif); font-size:9.5px; letter-spacing:.16em; color:#9A7130; background:#FFFDF8; border:1px solid rgba(201,161,92,.45); border-radius:999px; padding:5px 12px; white-space:nowrap}
+.df-tabs{display:flex; gap:6px; margin:15px 0 13px; padding:5px; border-radius:999px; background:#FBEDF4; border:1px solid rgba(214,150,182,.42)}
+.df-tab{
+  flex:1 1 0; border:0; background:none; cursor:pointer; border-radius:999px; padding:11px 14px;
+  font-family:inherit; font-size:13px; color:#8A6E7C;
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; transition:background .2s, color .2s, box-shadow .2s;
+}
+.df-tab em{font-style:normal; font-size:10px; padding:1px 7px; border-radius:999px; background:rgba(214,150,182,.3); color:#8E3E63}
+.df-tab[aria-selected="true"]{background:#fff; color:var(--pink-ink); font-weight:700; box-shadow:0 10px 22px -16px rgba(160,90,130,.75)}
+.df-tab[aria-selected="true"] em{background:rgba(247,168,208,.5)}
+.df-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px}
+.doc-card{
+  position:relative; overflow:hidden; text-align:left; cursor:pointer; font-family:inherit; color:inherit;
+  display:flex; flex-direction:column; gap:3px; padding:15px 15px 13px 18px; border-radius:16px;
+  border:1px solid rgba(214,150,182,.35); background:linear-gradient(180deg,#FFFDFB,#FFF7FC);
+  transition:transform .18s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.doc-card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:linear-gradient(180deg,#F7A8D0,#EBD9B4)}
+.doc-card:nth-child(2)::before{background:linear-gradient(180deg,#EBD9B4,#F7A8D0)}
+.doc-card:nth-child(3)::before{background:linear-gradient(180deg,#F7A8D0,#C9A15C)}
+.doc-card:hover,.doc-card:focus-visible{transform:translateY(-2px); border-color:var(--pink); box-shadow:0 18px 32px -24px rgba(160,90,130,.8)}
+.doc-card .dc-ico{font-size:19px; line-height:1}
+.doc-card .dc-tag{font-family:var(--serif); font-size:8px; letter-spacing:.16em; color:#B08B62; text-transform:uppercase}
+.doc-card b{font-size:13.5px; color:#432E3B; letter-spacing:-.01em; line-height:1.45}
+.doc-card .dc-sub{font-size:10.5px; color:#9A7F8D; line-height:1.6}
+.doc-card .dc-go{margin-top:7px; font-size:11px; font-weight:700; color:var(--pink-deep)}
+
+/* 서류 미리보기 */
+.doc-modal{position:fixed; inset:0; z-index:150; display:grid; place-items:center; padding:clamp(12px,3vw,32px)}
+.doc-modal[hidden]{display:none !important}
+.doc-modal-back{position:absolute; inset:0; background:rgba(52,26,40,.52); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px)}
+.doc-modal-card{
+  position:relative; width:min(680px,100%); max-height:88vh; overflow-y:auto; border-radius:22px;
+  padding:clamp(19px,3vw,30px);
+  background:
+    radial-gradient(120% 70% at 100% 0%, #FDF1DC 0%, rgba(253,241,220,0) 52%),
+    linear-gradient(180deg,#FFFDFA,#FFF8F1);
+  border:1px solid rgba(201,161,92,.55);
+  box-shadow:0 44px 84px -42px rgba(60,20,40,.75);
+  animation:docIn .32s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes docIn{from{opacity:0; transform:translateY(16px) scale(.985)}to{opacity:1; transform:none}}
+.doc-modal-x{position:absolute; top:11px; right:11px; width:32px; height:32px; border-radius:50%; border:1px solid rgba(214,150,182,.55); background:#fff; color:#8A6E7C; font-size:12px; cursor:pointer}
+.doc-modal-x:hover{border-color:var(--pink); color:var(--pink-ink)}
+.dm-who{display:inline-flex; align-items:center; gap:6px; font-family:var(--serif); font-size:9px; letter-spacing:.2em; color:#B08B62; text-transform:uppercase}
+.dm-title{font-size:clamp(18px,2.6vw,23px); margin:5px 0 3px; color:#3E2A35; padding-right:30px}
+.dm-meta{font-size:11.5px; color:#9A7F8D}
+.doc-paper{
+  margin:13px 0 0; padding:15px 16px 17px; border-radius:12px; max-height:46vh; overflow:auto;
+  font-family:'Gowun Dodum',var(--sans); font-size:12px; line-height:1.95; color:#4A3540;
+  white-space:pre-wrap; word-break:break-word;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 22px, rgba(214,150,182,.15) 22px 23px),
+    #FFFDFB;
+  border:1px solid rgba(214,150,182,.4); box-shadow:inset 0 0 0 1px #fff;
+}
+.dm-actions{display:flex; gap:8px; margin-top:13px; flex-wrap:wrap}
+.dm-actions .btn{flex:1 1 auto; justify-content:center; font-size:13px; padding:12px 16px}
+.dm-tip{margin-top:9px; font-size:11px; color:#A88E9B; text-align:center; line-height:1.7}
+
+@media (max-width:1080px){
+  .gnb a{font-size:12.8px; padding:13px 5px}
+}
+@media (max-width:900px){
+  .gnb a{flex:0 0 auto; padding:12px 14px; font-size:13px}
+}
+@media (max-width:980px){
+  .pledge-grid{grid-template-columns:1fr}
+  .sign-console{max-width:520px; width:100%}
+  .df-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .pledge-banner-in{gap:9px; padding:11px 16px}
+  .hs-slide.is-video{padding-bottom:0}
+  .hs-video{height:calc(100% - 22px)}
+  .hs-video-tag{left:10px; top:9px; font-size:9.5px; padding:4px 9px}
+  .pb-burst{font-size:18px}
+  .pb-txt{flex:1 1 100%; font-size:12px}
+  .pledge-banner .btn{width:100%; justify-content:center; padding:10px 14px; font-size:12.5px}
+  .pledge-sheet{padding:19px 15px 21px; border-radius:15px}
+  .pledge-sheet::before{inset:7px} .pledge-sheet::after{inset:11px}
+  .ps-head{gap:9px; padding-bottom:11px}
+  .ps-emblem{width:38px; height:38px}
+  .ps-school{font-size:12.5px; letter-spacing:.1em}
+  .ps-school-en{font-size:7px; letter-spacing:.18em}
+  .ps-title{font-size:23px; letter-spacing:.24em; text-indent:.24em; margin-top:13px}
+  .ps-meta{font-size:10.5px; gap:5px 11px; padding:9px 10px}
+  .ps-meta b{font-size:12px; min-width:24px}
+  .ps-open,.ps-close{font-size:11.5px}
+  .ps-articles li{grid-template-columns:46px 1fr; padding:9px 10px; gap:7px}
+  .ps-articles .a-no{font-size:10.5px}
+  .ps-articles b{font-size:12px}
+  .ps-articles p{font-size:11px; line-height:1.8}
+  .ps-seal{width:70px; height:70px}
+  .ps-sign-box{height:54px}
+  .ps-sign-box img{max-height:48px}
+  .sign-pad{height:152px}
+  .ss-actions .btn{font-size:12px; padding:10px 12px}
+  .df-tabs{gap:4px; padding:4px}
+  .df-tab{font-size:11.5px; padding:10px 6px; gap:4px}
+  .df-tab em{display:none}
+  .df-grid{grid-template-columns:1fr}
+  .df-count{margin-left:0; font-size:9px; padding:4px 10px}
+  .doc-modal{padding:9px}
+  .doc-modal-card{max-height:92vh; padding:17px 14px}
+  .doc-paper{font-size:11.5px; padding:13px 13px 15px; max-height:44vh}
+  .dm-actions .btn{flex:1 1 100%}
+  .doc-card{padding:13px 13px 12px 16px}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .id-grid{grid-template-columns:1fr}
@@ -1280,6 +1600,7 @@ tr.is-mine:hover{background:#FFEEF7}
         <a href="#cafeteria">급식·매점</a>
         <a href="#roster">임관표</a>
         <a href="#student-id">학생증 발급</a>
+        <a href="#documents">서약서·서류함</a>
         <a href="../yeonhee-gram/" target="_blank" rel="noopener">연화스타그램<span class="ext" aria-hidden="true">↗</span></a>
       </div>
     </nav>
@@ -1290,6 +1611,10 @@ tr.is-mine:hover{background:#FFEEF7}
     <div class="wrap">
       <div class="hs-viewport" id="hsViewport" role="region" aria-roledescription="캐러셀" aria-label="학교 소식 슬라이드" tabindex="0">
         <div class="hs-track" id="hsTrack">
+          <article class="hs-slide is-video" aria-roledescription="슬라이드" aria-label="홍보 영상">
+            <video class="hs-video" id="hsVideo" src="./welcome.mp4" poster="banner-welcome.webp" autoplay muted loop playsinline controls preload="auto" aria-label="연화예술고등학교 홍보 영상 — 자막과 배경음악이 포함되어 있어요"></video>
+            <p class="hs-video-tag"><span aria-hidden="true">🎬</span> 연화고 홍보 영상 · 자막 · BGM</p>
+          </article>
           <article class="hs-slide" aria-roledescription="슬라이드" aria-label="1 / 4">
             <img src="banner-art-main.webp" alt="연화예술고등학교 예술 배너" width="1344" height="756" decoding="async">
             <div class="hs-copy">
@@ -1345,6 +1670,17 @@ tr.is-mine:hover{background:#FFEEF7}
       <span class="ib-emoji" aria-hidden="true">🎓</span>
       <p><b>학생증을 아직 만들지 않았어요.</b> 이름·학년·전공을 고르면 고유 학번과 QR이 박힌 학생증이 바로 발급돼요.</p>
       <a class="btn btn-primary btn-sm" href="#student-id">학생증 만들기</a>
+    </div>
+  </div>
+
+  <div class="pledge-banner" id="pledgeBanner" hidden>
+    <div class="wrap pledge-banner-in">
+      <span class="pb-burst" aria-hidden="true">📜</span>
+      <div class="pb-txt">
+        <p class="pb-eyebrow">Admission Pledge</p>
+        <p><b>두둥!</b> 아직 입학 서약서에 서명하지 않았어요. 손가락·애플펜슬·마우스로 싸인하면 <b>연화예술고등학교 직인</b>이 찍힌 서약서가 완성돼요.</p>
+      </div>
+      <a class="btn btn-primary btn-sm" href="#documents" data-pledge-go>📜 입학 서약서 서명하러 가기</a>
     </div>
   </div>
 
@@ -1527,6 +1863,15 @@ tr.is-mine:hover{background:#FFEEF7}
               <button class="btn btn-ghost" id="resetCard" type="button">초기화</button>
             </div>
 
+            <div class="pledge-cta" id="pledgeCta">
+              <span class="pc-ico" aria-hidden="true">📜</span>
+              <div class="pc-txt">
+                <b id="pcTitle">아직 입학 서약서에 서명하지 않았어요.</b>
+                <span id="pcDesc">두둥! 직인 찍히는 전자서명 패드에서 싸인하면 입학 서약서 PNG까지 받아 갈 수 있어요.</span>
+              </div>
+              <a class="btn btn-primary btn-sm" id="pcBtn" href="#documents" data-pledge-go>📜 서명하러 가기</a>
+            </div>
+
             <div class="next-step">
               <p class="ns-title">✅ 다음 단계</p>
               <p>디코 <b>연화고</b> 서버 상단의 <b>채널 및 역할</b>에서 방금 고른 <b>학년·동아리를 똑같이</b> 눌러 주세요!</p>
@@ -1542,6 +1887,135 @@ tr.is-mine:hover{background:#FFEEF7}
             <p class="id-tip">학생증과 설정은 이 브라우저에만 저장되며, 어디에도 전송되지 않아요.</p>
             <p class="id-tip" id="dailyTip">🌅 다음 날 다시 열면 <b>오늘의 등교 인증</b>으로 학생증 스캔 또는 지문 인증을 한 번 거쳐요.</p>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 입학 서약서 · 교내 서류함 -->
+    <section class="sec sec-docs" id="documents">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Pledge &amp; Documents</p>
+          <h2 class="sec-title">입학 서약서 · 교내 서류함</h2>
+          <p class="sec-lead">두둥! 교문을 지나온 예비 예술인에게 가장 먼저 건네는 종이. 손가락·애플펜슬·마우스로 직접 싸인하면 학교 직인이 찍힌 <b>입학 서약서</b>가 완성돼요. 그 아래 <b>교내 서류함</b>에서는 학생·교무실 서류 양식을 복사해 디코에 바로 붙여 넣을 수 있습니다.</p>
+        </div>
+
+        <div class="pledge-stage" id="pledgeStage" data-reveal>
+          <span class="doong" aria-hidden="true">두둥!</span>
+          <div class="pledge-grid">
+            <article class="pledge-sheet" id="pledgeSheet" aria-labelledby="pledgeTitle">
+              <span class="ps-shine" aria-hidden="true"></span>
+              <header class="ps-head">
+                <img class="ps-emblem" src="emblem-sm.webp" alt="" width="44" height="44">
+                <div>
+                  <p class="ps-school">연화예술고등학교</p>
+                  <p class="ps-school-en">Yeonhwa High School of Arts</p>
+                </div>
+                <p class="ps-no">No. <b id="psNo">2026-0-0000</b></p>
+              </header>
+
+              <h3 class="ps-title" id="pledgeTitle">입학 서약서</h3>
+              <p class="ps-sub">Admission Pledge · 2026학년도 신입생</p>
+
+              <div class="ps-meta">
+                <span>성명 <b id="psName">－</b></span>
+                <span>학년 <b id="psGrade">－</b></span>
+                <span>전공 <b id="psClub">－</b></span>
+              </div>
+
+              <p class="ps-open">본인은 연화예술고등학교의 학생으로서, 예술인으로서의 품격과 학교의 명예를 지키기 위하여 아래 네 가지 조항을 스스로 읽고 지킬 것을 엄숙히 서약합니다.</p>
+
+              <ol class="ps-articles">
+                <li><span class="a-no">제1조</span><div><b>예술인의 품격과 예의</b><p>무대 위에서도 채팅방에서도 서로를 존중합니다. 조롱·비방·비하 표현은 쓰지 않고, 평가는 작품에, 예의는 사람에게 향하게 합니다.</p></div></li>
+                <li><span class="a-no">제2조</span><div><b>성실한 등교 및 전공 실기 참여</b><p>매일 교문에서 등교 인증을 하고, 전공 수업과 합동 연습에 성실히 참여합니다. 연습실 사용 시간과 규칙을 지키고 뒷정리까지 스스로 합니다.</p></div></li>
+                <li><span class="a-no">제3조</span><div><b>교칙 준수 및 사담·상황극 채널 분리</b><p>공지·학사·출석 채널은 학교 공지 용도로 쓰고, 사담과 상황극은 정해진 채널에서만 나눕니다. 교내 상벌점과 교무실 안내를 따릅니다.</p></div></li>
+                <li><span class="a-no">제4조</span><div><b>임의 닉네임·프사 변경 금지 및 상호 존중</b><p>학년·전공·이름이 서로에게 보이도록 교무실이 정한 형식의 닉네임과 프사를 사용합니다. 설정과 관계를 존중하고, 갑작스러운 설정 변경은 미리 알립니다.</p></div></li>
+              </ol>
+
+              <p class="ps-close">본인은 위 4개 조항을 모두 읽고 이해하였으며, 이를 어겼을 때에는 교내 규정에 따른 지도와 안내를 받을 것을 확인합니다.</p>
+
+              <div class="ps-sign">
+                <p class="ps-date"><span>2026년</span> <b id="psMonth">12</b> <span>월</span> <b id="psDay">17</b> <span>일</span></p>
+                <div class="ps-sign-row">
+                  <div class="ps-who">
+                    <p class="ps-sign-label">신입생 서명 · Signature</p>
+                    <div class="ps-sign-box">
+                      <img id="psSignImg" alt="내 전자서명" hidden>
+                      <span class="ps-sign-blank" id="psSignBlank">전자서명 패드에서 싸인해 주세요</span>
+                    </div>
+                    <p class="ps-who-name">연화예술고등학교 신입생 <b id="psWhoName">－</b></p>
+                  </div>
+                  <div class="ps-seal-wrap">
+                    <svg class="ps-seal" viewBox="0 0 120 120" role="img" aria-label="연화예술고등학교 직인">
+                      <defs>
+                        <path id="sealArc" d="M60,60 m-49.5,0 a49.5,49.5 0 1,1 99,0 a49.5,49.5 0 1,1 -99,0" fill="none"></path>
+                      </defs>
+                      <circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3.4"></circle>
+                      <circle cx="60" cy="60" r="41" fill="none" stroke="currentColor" stroke-width="1.1"></circle>
+                      <text class="seal-ring"><textPath href="#sealArc" startOffset="25%" text-anchor="middle">연 화 예 술 고 등 학 교</textPath></text>
+                      <text class="seal-in" x="60" y="65" text-anchor="middle">인</text>
+                      <text class="seal-sub" x="60" y="85" text-anchor="middle">직인</text>
+                    </svg>
+                    <span class="ps-seal-note">연화예술고등학교 직인</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <aside class="sign-console" aria-labelledby="signTitle">
+              <p class="cs-eyebrow">E-Signature Pad</p>
+              <h3 id="signTitle">전자서명 패드</h3>
+              <p class="sign-lead">애플펜슬 · 손가락 · 마우스 무엇이든 좋아요. 아래 칸에 이름을 싸인해 주세요. 종이로 출력할 필요 없이 100% 전자서명이에요.</p>
+
+              <div class="sign-pad-wrap" id="signPadWrap">
+                <canvas class="sign-pad" id="signPad" aria-label="서명 입력란 — 손가락이나 펜으로 서명하세요"></canvas>
+                <span class="sign-guide" aria-hidden="true"></span>
+                <span class="sign-pad-label" aria-hidden="true">Signature</span>
+                <p class="sign-ph" id="signPh">여기에 싸인 ✍️</p>
+              </div>
+
+              <div class="sign-tools">
+                <button class="btn btn-ghost" id="signClear" type="button">🧽 다시 쓰기</button>
+                <button class="btn btn-primary" id="signConfirm" type="button">✍️ 서약서 서명 확정하기</button>
+              </div>
+
+              <p class="sign-status" id="signStatus">서명하면 이 브라우저에만 저장돼요.</p>
+
+              <div class="sign-signed" id="signSigned" hidden>
+                <p class="ss-title">✅ 서명 완료 · <b id="ssDate">2026. 12. 17.</b></p>
+                <p class="ss-desc">직인이 찍힌 서약서가 완성됐어요. 이미지로 저장해 두면 학생증 PNG와 함께 보관할 수 있어요.</p>
+                <div class="ss-actions">
+                  <button class="btn btn-primary" id="pledgeSave" type="button">💾 내 서명 서약서 이미지(PNG) 저장하기</button>
+                  <button class="btn btn-ghost btn-sm" id="signAgain" type="button">다시 서명하기</button>
+                </div>
+              </div>
+
+              <p class="sign-tip">서명과 서약서는 이 브라우저에만 저장되고 어디에도 전송되지 않아요.</p>
+            </aside>
+          </div>
+        </div>
+
+        <div class="docfolder card" data-reveal>
+          <div class="df-head">
+            <div>
+              <p class="eyebrow">School Documents</p>
+              <h3>📁 교내 서류함</h3>
+              <p class="df-lead">필요한 서류를 누르면 양식이 열려요. <b>📋 양식 복사하기</b>로 복사해서 디코 채널에 그대로 붙여 넣고, 대괄호 <b>[ ]</b> 안만 채워 주세요.</p>
+            </div>
+            <span class="df-count">6종 · 디코 붙여넣기용</span>
+          </div>
+
+          <div class="df-tabs" role="tablist" aria-label="서류함 구분">
+            <button class="df-tab" type="button" role="tab" id="dfTabStu" aria-selected="true" aria-controls="dfPanelStu" data-folder="stu"><span aria-hidden="true">🎒</span> 학생 서류 <em>3</em></button>
+            <button class="df-tab" type="button" role="tab" id="dfTabTea" aria-selected="false" aria-controls="dfPanelTea" data-folder="tea"><span aria-hidden="true">👩‍🏫</span> 선생님(교무실) 서류 <em>3</em></button>
+          </div>
+
+          <div class="df-panel" id="dfPanelStu" role="tabpanel" aria-labelledby="dfTabStu">
+            <div class="df-grid" id="dfGridStu"></div>
+          </div>
+          <div class="df-panel" id="dfPanelTea" role="tabpanel" aria-labelledby="dfTabTea" hidden>
+            <div class="df-grid" id="dfGridTea"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1985,6 +2459,22 @@ tr.is-mine:hover{background:#FFEEF7}
       <small>© 2026 YEONHWA HIGH SCHOOL OF ARTS · 학생 전용 페이지<br>입장 코드는 서버 #📢｜공지사항에서 안내됩니다.</small>
     </div>
   </footer>
+
+<div class="doc-modal" id="docModal" hidden>
+  <div class="doc-modal-back" id="docBack" aria-hidden="true"></div>
+  <div class="doc-modal-card" role="dialog" aria-modal="true" aria-labelledby="docTitle">
+    <button class="doc-modal-x" id="docClose" type="button" aria-label="닫기">✕</button>
+    <p class="dm-who" id="docWho">🎒 학생 서류</p>
+    <h3 class="dm-title" id="docTitle">서류 양식</h3>
+    <p class="dm-meta" id="docMeta"></p>
+    <pre class="doc-paper" id="docPreview" tabindex="0"></pre>
+    <div class="dm-actions">
+      <button class="btn btn-primary" id="docCopy" type="button">📋 양식 복사하기</button>
+      <button class="btn btn-ghost" id="docClose2" type="button">닫기</button>
+    </div>
+    <p class="dm-tip">복사한 양식은 디코 채널에 붙여 넣고 <b>[ ]</b> 안만 채워 주세요.</p>
+  </div>
+</div>
 </template>
 
 <button class="to-top" id="toTop" type="button" aria-label="맨 위로">↑</button>
@@ -3203,6 +3693,7 @@ tr.is-mine:hover{background:#FFEEF7}
     if (banner) { banner.hidden = complete; }
     renderBioSetup();
     saveCard();
+    syncPledgeMeta();
     if (complete) {
       upsertRoster({ name: card.name, grade: card.grade, club: card.club, code: card.code, role: card.role }, true);
     }
@@ -3655,11 +4146,923 @@ tr.is-mine:hover{background:#FFEEF7}
     });
   }
 
+  /* ========== 입학 서약서 (전자서명) ========== */
+  var PLEDGE_KEY = 'yeonhwa.pledge.v1';
+  var PLEDGE_ARTICLES = [
+    { no: '제1조', title: '예술인의 품격과 예의',
+      body: '무대 위에서도 채팅방에서도 서로를 존중합니다. 조롱·비방·비하 표현은 쓰지 않으며, 평가는 작품에, 예의는 사람에게 향하게 합니다.' },
+    { no: '제2조', title: '성실한 등교 및 전공 실기 참여',
+      body: '매일 교문에서 등교 인증을 하고, 전공 수업과 합동 연습에 성실히 참여합니다. 연습실 사용 시간과 규칙을 지키고 뒷정리까지 스스로 합니다.' },
+    { no: '제3조', title: '교칙 준수 및 사담·상황극 채널 분리',
+      body: '공지·학사·출석 채널은 학교 공지 용도로 쓰고, 사담과 상황극은 정해진 채널에서만 나눕니다. 교내 상벌점과 교무실 안내를 따릅니다.' },
+    { no: '제4조', title: '임의 닉네임·프사 변경 금지 및 상호 존중',
+      body: '학년·전공·이름이 서로에게 보이도록 교무실이 정한 형식의 닉네임과 프사를 사용합니다. 설정과 관계를 존중하고 갑작스러운 설정 변경은 미리 알립니다.' }
+  ];
+  var PLEDGE_OPEN = '본인은 연화예술고등학교의 학생으로서, 예술인으로서의 품격과 학교의 명예를 지키기 위하여 아래 네 가지 조항을 스스로 읽고 지킬 것을 엄숙히 서약합니다.';
+  var PLEDGE_CLOSE = '본인은 위 4개 조항을 모두 읽고 이해하였으며, 이를 어겼을 때에는 교내 규정에 따른 지도와 안내를 받을 것을 확인합니다.';
+
+  var pledge = readPledge();
+  function readPledge() {
+    var p = lsJSON(PLEDGE_KEY, null);
+    if (!p || typeof p !== 'object') { return null; }
+    if (typeof p.sig !== 'string' || p.sig.length < 40) { return null; }
+    return p;
+  }
+  function savePledge(p) {
+    try { localStorage.setItem(PLEDGE_KEY, JSON.stringify(p)); pledge = p; return true; }
+    catch (e) { return false; }
+  }
+  function prettyDate(d) {
+    var parts = String(d || '').split('-');
+    if (parts.length !== 3) { return kstDate().replace(/-/g, '. ') + '.'; }
+    return parts[0] + '. ' + parseInt(parts[1], 10) + '. ' + parseInt(parts[2], 10) + '.';
+  }
+  function setText(sel, val) { var el = $(sel); if (el) { el.textContent = val; } }
+
+  /* ---- 서명 패드 상태 ---- */
+  var PAD = {
+    cv: null, cx: null, dpr: 1, w: 0, h: 0,
+    strokes: [], cur: null, drawing: false, pointer: null,
+    baseImg: null, mode: 'empty'
+  };
+
+  function initPledge() {
+    var sheet = $('#pledgeSheet');
+    if (!sheet) { return; }
+    var cv = $('#signPad');
+    if (cv) {
+      PAD.cv = cv;
+      PAD.mode = pledge ? 'signed' : 'empty';
+      padResize();
+      cv.addEventListener('pointerdown', padDown);
+      cv.addEventListener('pointermove', padMove);
+      cv.addEventListener('pointerup', padUp);
+      cv.addEventListener('pointercancel', padUp);
+      cv.addEventListener('pointerleave', function (e) {
+        if (PAD.drawing && (e.pointerType === 'mouse' || e.buttons === 0)) { padUp(e); }
+      });
+      cv.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      on(window, 'resize', padResize);
+      if (window.ResizeObserver) {
+        var ro = new ResizeObserver(function () { padResize(); });
+        try { ro.observe(cv); } catch (e) {}
+        cleanup.push(function () { ro.disconnect(); });
+      }
+      padLoadStored();
+    }
+
+    var clearBtn = $('#signClear'), confirmBtn = $('#signConfirm'), againBtn = $('#signAgain'), saveBtn = $('#pledgeSave');
+    if (clearBtn) { on(clearBtn, 'click', padClear); }
+    if (confirmBtn) { on(confirmBtn, 'click', pledgeConfirm); }
+    if (againBtn) { on(againBtn, 'click', pledgeResign); }
+    if (saveBtn) { on(saveBtn, 'click', downloadPledge); }
+    $$('[data-pledge-go]').forEach(function (a) { on(a, 'click', pledgeDoong); });
+
+    renderPledgeSheet();
+    updatePledgeNudge();
+  }
+
+  /* ---- 두둥! 연출 ---- */
+  function pledgeDoong() {
+    var stage = $('#pledgeStage'), sheet = $('#pledgeSheet');
+    if (!stage || !sheet) { return; }
+    stage.classList.remove('doong-on');
+    sheet.classList.remove('is-doong');
+    void stage.offsetWidth;
+    stage.classList.add('doong-on');
+    sheet.classList.add('is-doong');
+    pledgeSting();
+    setTimeout(function () {
+      stage.classList.remove('doong-on');
+      sheet.classList.remove('is-doong');
+    }, 1600);
+  }
+  function softTone(ctx, freq, at, dur, vol, type) {
+    var osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = type || 'triangle';
+    osc.frequency.setValueAtTime(freq, at);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.linearRampToValueAtTime(vol, at + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(at); osc.stop(at + dur + 0.05);
+  }
+  function withAudio(fn) {
+    if (!soundEnabled()) { return; }
+    var ctx = audioCtx();
+    if (!ctx) { return; }
+    if (ctx.state === 'suspended' && ctx.resume) { ctx.resume().then(fn, function () {}); }
+    else { fn(); }
+  }
+  function pledgeSting() {
+    withAudio(function () {
+      var ctx = AC_CTX; if (!ctx) { return; }
+      var t = ctx.currentTime + 0.02;
+      var osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(190, t);
+      osc.frequency.exponentialRampToValueAtTime(72, t + 0.36);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.15, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.6);
+      softTone(ctx, 1046.5, t + 0.2, 0.5, 0.055);
+      softTone(ctx, 1568.0, t + 0.33, 0.55, 0.04);
+    });
+  }
+  function pledgeChime() {
+    withAudio(function () {
+      var ctx = AC_CTX; if (!ctx) { return; }
+      var t = ctx.currentTime + 0.02;
+      softTone(ctx, 659.3, t, 0.36, 0.06);
+      softTone(ctx, 830.6, t + 0.11, 0.42, 0.055);
+      softTone(ctx, 987.8, t + 0.22, 0.6, 0.05);
+    });
+  }
+
+  /* ---- 캔버스 (DPR · PointerEvent) ---- */
+  function padResize() {
+    var cv = PAD.cv;
+    if (!cv) { return; }
+    var rect = cv.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) { return; }
+    if (PAD.w && Math.abs(rect.width - PAD.w) < 1 && PAD.cx) { return; }
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    PAD.dpr = dpr;
+    PAD.w = rect.width;
+    PAD.h = rect.height;
+    cv.width = Math.round(rect.width * dpr);
+    cv.height = Math.round(rect.height * dpr);
+    PAD.cx = cv.getContext('2d');
+    PAD.cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    padRedraw();
+  }
+  function padPos(e) {
+    var r = PAD.cv.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    x = Math.max(0, Math.min(r.width, x));
+    y = Math.max(0, Math.min(r.height, y));
+    return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+  }
+  function padDown(e) {
+    if (!PAD.cv || PAD.mode === 'signed') { return; }
+    if (e.pointerType === 'mouse' && e.button !== 0) { return; }
+    if (PAD.drawing) { return; }
+    e.preventDefault();
+    PAD.drawing = true;
+    PAD.pointer = e.pointerId;
+    try { PAD.cv.setPointerCapture(e.pointerId); } catch (err) {}
+    PAD.cur = [padPos(e)];
+    PAD.strokes.push(PAD.cur);
+    var wrap = $('#signPadWrap');
+    if (wrap) { wrap.classList.add('has-ink'); }
+    padRedraw();
+    setSignStatus('', '');
+  }
+  function padMove(e) {
+    if (!PAD.drawing || !PAD.cur || !PAD.cv) { return; }
+    if (e.pointerId !== PAD.pointer) { return; }
+    e.preventDefault();
+    var list = [];
+    if (e.getCoalescedEvents) { try { list = e.getCoalescedEvents(); } catch (err) { list = []; } }
+    if (!list.length) { list = [e]; }
+    for (var i = 0; i < list.length; i++) {
+      var p = padPos(list[i]);
+      var last = PAD.cur[PAD.cur.length - 1];
+      if (!last || Math.abs(p.x - last.x) + Math.abs(p.y - last.y) >= 0.7) { PAD.cur.push(p); }
+    }
+    padRedraw();
+  }
+  function padUp(e) {
+    if (e && PAD.pointer != null && e.pointerId != null && e.pointerId !== PAD.pointer) { return; }
+    if (!PAD.drawing) { return; }
+    PAD.drawing = false;
+    PAD.cur = null;
+    PAD.pointer = null;
+    if (PAD.cv) { try { PAD.cv.releasePointerCapture(e && e.pointerId); } catch (err) {} }
+    padRedraw();
+  }
+  function padStroke(c, pts) {
+    if (!pts || !pts.length) { return; }
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.strokeStyle = '#3A2433';
+    c.fillStyle = '#3A2433';
+    c.lineWidth = 2.7;
+    if (pts.length === 1) {
+      c.beginPath(); c.arc(pts[0].x, pts[0].y, 1.4, 0, Math.PI * 2); c.fill();
+      return;
+    }
+    c.beginPath();
+    c.moveTo(pts[0].x, pts[0].y);
+    for (var i = 1; i < pts.length - 1; i++) {
+      var mx = (pts[i].x + pts[i + 1].x) / 2, my = (pts[i].y + pts[i + 1].y) / 2;
+      c.quadraticCurveTo(pts[i].x, pts[i].y, mx, my);
+    }
+    var last = pts[pts.length - 1];
+    c.lineTo(last.x, last.y);
+    c.stroke();
+  }
+  function padRedraw() {
+    var c = PAD.cx;
+    if (!c) { return; }
+    c.clearRect(0, 0, PAD.w, PAD.h);
+    if (PAD.baseImg && !PAD.strokes.length) {
+      var iw = PAD.baseImg.naturalWidth || PAD.baseImg.width;
+      var ih = PAD.baseImg.naturalHeight || PAD.baseImg.height;
+      if (iw && ih) {
+        var sc = Math.min((PAD.w - 34) / iw, (PAD.h - 34) / ih);
+        var dw = iw * sc, dh = ih * sc;
+        c.drawImage(PAD.baseImg, (PAD.w - dw) / 2, (PAD.h - dh) / 2, dw, dh);
+      }
+    }
+    for (var i = 0; i < PAD.strokes.length; i++) { padStroke(c, PAD.strokes[i]); }
+  }
+  function padLoadStored() {
+    if (!pledge || !pledge.sig) { PAD.baseImg = null; padRedraw(); return; }
+    loadImg(pledge.sig).then(function (img) {
+      PAD.baseImg = img;
+      padRedraw();
+    }).catch(function () { PAD.baseImg = null; padRedraw(); });
+  }
+  function padClear() {
+    if (PAD.mode === 'signed') { return; }
+    PAD.strokes = [];
+    PAD.baseImg = null;
+    padRedraw();
+    var wrap = $('#signPadWrap');
+    if (wrap) { wrap.classList.remove('has-ink'); }
+    setSignStatus('', '');
+  }
+  function padInk() {
+    var len = 0;
+    for (var s = 0; s < PAD.strokes.length; s++) {
+      var p = PAD.strokes[s];
+      for (var i = 1; i < p.length; i++) {
+        var dx = p[i].x - p[i - 1].x, dy = p[i].y - p[i - 1].y;
+        len += Math.sqrt(dx * dx + dy * dy);
+      }
+    }
+    return len;
+  }
+  function sigCanvas(scale) {
+    var b = { x1: 1e9, y1: 1e9, x2: -1e9, y2: -1e9 };
+    PAD.strokes.forEach(function (p) {
+      p.forEach(function (q) {
+        if (q.x < b.x1) { b.x1 = q.x; }
+        if (q.y < b.y1) { b.y1 = q.y; }
+        if (q.x > b.x2) { b.x2 = q.x; }
+        if (q.y > b.y2) { b.y2 = q.y; }
+      });
+    });
+    if (b.x1 > b.x2) { return null; }
+    var pad = 9;
+    var bw = b.x2 - b.x1 + pad * 2, bh = b.y2 - b.y1 + pad * 2;
+    var sc = scale || 3;
+    var cv = document.createElement('canvas');
+    cv.width = Math.max(24, Math.round(bw * sc));
+    cv.height = Math.max(24, Math.round(bh * sc));
+    var c = cv.getContext('2d');
+    c.setTransform(sc, 0, 0, sc, 0, 0);
+    c.translate(-b.x1 + pad, -b.y1 + pad);
+    PAD.strokes.forEach(function (p) { padStroke(c, p); });
+    return cv;
+  }
+
+  /* ---- 서약서 상태 ---- */
+  function setSignStatus(msg, kind) {
+    var el = $('#signStatus');
+    if (!el) { return; }
+    el.className = 'sign-status' + (kind ? ' ' + kind : '');
+    if (msg) { el.textContent = msg; }
+  }
+  function paintSignUi() {
+    var signed = !!pledge;
+    var mode = PAD.mode || (signed ? 'signed' : 'empty');
+    var conf = $('#signConfirm'), clear = $('#signClear'), save = $('#pledgeSave'), again = $('#signAgain');
+    var box = $('#signSigned'), st = $('#signStatus'), wrap = $('#signPadWrap');
+    if (conf) { conf.hidden = (mode === 'signed'); }
+    if (clear) { clear.hidden = (mode === 'signed'); clear.disabled = (mode === 'signed'); }
+    if (save) { save.hidden = !signed; }
+    if (again) { again.hidden = (!signed || mode === 'resign'); }
+    if (box) { box.hidden = !signed; }
+    if (wrap) { wrap.classList.toggle('is-locked', mode === 'signed'); }
+    if (st) {
+      if (mode === 'signed') {
+        st.className = 'sign-status ok';
+        st.textContent = prettyDate(pledge.date) + ' 서명 확정 · 이 브라우저에만 저장됨';
+      } else if (mode === 'resign') {
+        st.className = 'sign-status';
+        st.textContent = '새로 싸인하고 [서약서 서명 확정하기]를 누르면 기존 서명을 덮어써요.';
+      } else if (!PAD.strokes.length) {
+        st.className = 'sign-status';
+        st.textContent = '서명하면 이 브라우저에만 저장돼요.';
+      }
+    }
+  }
+  function renderPledgeSheet() {
+    var sheet = $('#pledgeSheet');
+    if (!sheet) { return; }
+    var signed = !!pledge;
+    var nm = (signed && pledge.name) || card.name || '';
+    var gr = (signed && pledge.grade) || card.grade || '';
+    var cl = (signed && pledge.club) || card.club || '';
+    var code = (signed && pledge.code) || card.code || '';
+    var d = (signed && pledge.date) || kstDate();
+    var parts = d.split('-');
+    setText('#psName', nm || '－');
+    setText('#psGrade', gr ? gr + '학년' : '－');
+    setText('#psClub', cl || '－');
+    setText('#psNo', code || '2026-0-0000');
+    setText('#psWhoName', nm || '－');
+    setText('#psMonth', String(parseInt(parts[1], 10) || ''));
+    setText('#psDay', String(parseInt(parts[2], 10) || ''));
+    setText('#ssDate', prettyDate(d));
+    var img = $('#psSignImg'), blank = $('#psSignBlank');
+    if (img) {
+      if (signed && pledge.sig) { img.src = pledge.sig; img.hidden = false; }
+      else { img.removeAttribute('src'); img.hidden = true; }
+    }
+    if (blank) { blank.hidden = signed; }
+    sheet.classList.toggle('is-signed', signed);
+    paintSignUi();
+  }
+  function updatePledgeNudge() {
+    var signed = !!pledge;
+    var banner = $('#pledgeBanner');
+    if (banner) { banner.hidden = signed; }
+    var cta = $('#pledgeCta');
+    if (!cta) { return; }
+    cta.classList.toggle('is-signed', signed);
+    var t = $('#pcTitle'), d = $('#pcDesc'), b = $('#pcBtn');
+    if (t) { t.textContent = signed ? '✅ 입학 서약서 서명 완료' : '아직 입학 서약서에 서명하지 않았어요.'; }
+    if (d) {
+      d.textContent = signed
+        ? prettyDate(pledge.date) + ' 서명 · 직인이 찍힌 내 서약서를 다시 보거나 PNG로 저장할 수 있어요.'
+        : '두둥! 직인 찍히는 전자서명 패드에서 싸인하면 입학 서약서 PNG까지 받아 갈 수 있어요.';
+    }
+    if (b) { b.textContent = signed ? '📜 내 서약서 보기' : '📜 서명하러 가기'; }
+  }
+  function pledgeConfirm() {
+    if (PAD.mode === 'signed') {
+      toast('이미 서명이 완료됐어요. 다시 쓰려면 [다시 서명하기]를 눌러 주세요.');
+      return;
+    }
+    if (!PAD.strokes.length || padInk() < 55) {
+      setSignStatus('싸인이 조금 짧아요. 조금 더 크게 그려 주세요.', 'warn');
+      var wrap = $('#signPadWrap');
+      if (wrap) {
+        wrap.style.borderColor = 'rgba(231,169,110,.95)';
+        setTimeout(function () { wrap.style.borderColor = ''; }, 1200);
+      }
+      return;
+    }
+    var cv = sigCanvas(3);
+    var sig = cv ? cv.toDataURL('image/png') : '';
+    if (!sig) { setSignStatus('서명을 읽지 못했어요. 다시 그려 주세요.', 'warn'); return; }
+    var p = {
+      sig: sig,
+      date: kstDate(),
+      signedAt: Date.now(),
+      name: card.name || '',
+      grade: card.grade || '',
+      club: card.club || '',
+      code: card.code || '',
+      form: '2026학년도 입학 서약서 v1'
+    };
+    if (!savePledge(p)) {
+      setSignStatus('서명을 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.', 'warn');
+      return;
+    }
+    PAD.mode = 'signed';
+    PAD.baseImg = cv;
+    PAD.strokes = [];
+    padRedraw();
+    renderPledgeSheet();
+    updatePledgeNudge();
+    pledgeChime();
+    toast('🎉 입학 서약서 서명 완료! 이제 연화예고의 진짜 학생이에요 ✨\n💾 [내 서명 서약서 이미지]로 PNG도 저장해 보세요!', 6500);
+  }
+  function pledgeResign() {
+    if (!pledge) { return; }
+    PAD.mode = 'resign';
+    PAD.strokes = [];
+    PAD.baseImg = null;
+    padRedraw();
+    var wrap = $('#signPadWrap');
+    if (wrap) { wrap.classList.remove('has-ink'); }
+    renderPledgeSheet();
+    var conf = $('#signConfirm');
+    if (conf) { conf.hidden = false; }
+    setSignStatus('새로 싸인하고 [서약서 서명 확정하기]를 누르면 기존 서명을 덮어써요.', '');
+    var cv = $('#signPad');
+    if (cv && cv.scrollIntoView) { cv.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'center' }); }
+  }
+
+  /* ---- 서약서 PNG ---- */
+  function spacedText(c, text, cx, y, sp) {
+    var chars = String(text).split('');
+    var widths = chars.map(function (ch) { return c.measureText(ch).width; });
+    var total = widths.reduce(function (a, b) { return a + b; }, 0) + sp * Math.max(0, chars.length - 1);
+    var acc = cx - total / 2;
+    var prev = c.textAlign;
+    c.textAlign = 'left';
+    for (var i = 0; i < chars.length; i++) {
+      c.fillText(chars[i], acc, y);
+      acc += widths[i] + sp;
+    }
+    c.textAlign = prev;
+  }
+  function wrapLines(c, text, maxW) {
+    var words = String(text).split(' ');
+    var lines = [], line = '';
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (c.measureText(test).width > maxW && line) { lines.push(line); line = words[i]; }
+      else { line = test; }
+    }
+    if (line) { lines.push(line); }
+    return lines;
+  }
+  function drawSeal(c, cx, cy, r) {
+    c.save();
+    c.translate(cx, cy);
+    c.rotate(-9 * Math.PI / 180);
+    c.globalAlpha = 0.86;
+    var col = 'rgba(188,56,94,.95)';
+    c.strokeStyle = col;
+    c.fillStyle = col;
+    c.lineWidth = Math.max(2, r * 0.062);
+    c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.stroke();
+    c.lineWidth = Math.max(0.8, r * 0.018);
+    c.beginPath(); c.arc(0, 0, r * 0.745, 0, Math.PI * 2); c.stroke();
+    var txt = '연화예술고등학교';
+    var n = txt.length;
+    var span = Math.PI * 0.68;
+    c.font = '600 ' + Math.round(r * 0.215) + 'px "Gowun Batang", serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI / 2 - span / 2 + (span / Math.max(1, n - 1)) * i;
+      c.save();
+      c.rotate(a + Math.PI / 2);
+      c.fillText(txt.charAt(i), 0, -r * 0.855);
+      c.restore();
+    }
+    c.font = '700 ' + Math.round(r * 0.46) + 'px "Gowun Batang", serif';
+    c.fillText('인', 0, -r * 0.04);
+    c.font = '400 ' + Math.round(r * 0.15) + 'px "Gowun Batang", serif';
+    c.fillText('직인', 0, r * 0.42);
+    c.restore();
+  }
+  function drawPledgeDoc(c, W, H, emblem, signImg) {
+    var INK = '#3E2A35', BODY = '#5F4A56', MUTED = '#A2856B', GOLD = 'rgba(201,161,92,';
+    c.fillStyle = '#FFFCF7';
+    c.fillRect(0, 0, W, H);
+    var g1 = c.createRadialGradient(W, 0, 0, W, 0, 640);
+    g1.addColorStop(0, 'rgba(252,235,214,.9)');
+    g1.addColorStop(1, 'rgba(252,235,214,0)');
+    c.fillStyle = g1; c.fillRect(0, 0, W, H);
+    var g2 = c.createRadialGradient(0, H, 0, 0, H, 640);
+    g2.addColorStop(0, 'rgba(253,231,242,.85)');
+    g2.addColorStop(1, 'rgba(253,231,242,0)');
+    c.fillStyle = g2; c.fillRect(0, 0, W, H);
+
+    if (emblem) {
+      c.save();
+      c.globalAlpha = 0.05;
+      c.translate(W / 2, H / 2);
+      c.rotate(-8 * Math.PI / 180);
+      c.drawImage(emblem, -320, -320, 640, 640);
+      c.restore();
+    }
+
+    c.strokeStyle = GOLD + '.75)'; c.lineWidth = 3;
+    roundRect(c, 46, 46, W - 92, H - 92, 10); c.stroke();
+    c.strokeStyle = GOLD + '.42)'; c.lineWidth = 1.2;
+    roundRect(c, 60, 60, W - 120, H - 120, 8); c.stroke();
+    [[60, 60], [W - 60, 60], [60, H - 60], [W - 60, H - 60]].forEach(function (p) {
+      c.save(); c.translate(p[0], p[1]); c.rotate(Math.PI / 4);
+      c.fillStyle = GOLD + '.85)'; c.fillRect(-5, -5, 10, 10);
+      c.restore();
+    });
+
+    var cx = W / 2;
+    if (emblem) {
+      c.save();
+      c.beginPath(); c.arc(cx, 150, 54, 0, Math.PI * 2); c.closePath();
+      c.fillStyle = '#FFFDF9'; c.fill();
+      c.clip();
+      c.drawImage(emblem, cx - 54, 96, 108, 108);
+      c.restore();
+      c.beginPath(); c.arc(cx, 150, 54, 0, Math.PI * 2);
+      c.strokeStyle = GOLD + '.7)'; c.lineWidth = 2; c.stroke();
+    }
+    c.textBaseline = 'alphabetic';
+    c.textAlign = 'center';
+    c.fillStyle = INK;
+    c.font = '700 34px "Gowun Batang", serif';
+    spacedText(c, '연화예술고등학교', cx, 248, 9);
+    c.fillStyle = MUTED;
+    c.font = '400 13px "Cormorant Garamond", "Gowun Dodum", serif';
+    spacedText(c, 'YEONHWA HIGH SCHOOL OF ARTS', cx, 274, 5.4);
+
+    c.strokeStyle = GOLD + '.5)'; c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(cx - 250, 302); c.lineTo(cx - 24, 302);
+    c.moveTo(cx + 24, 302); c.lineTo(cx + 250, 302);
+    c.stroke();
+    c.save(); c.translate(cx, 302); c.rotate(Math.PI / 4);
+    c.fillStyle = GOLD + '.8)'; c.fillRect(-3.5, -3.5, 7, 7);
+    c.restore();
+
+    c.fillStyle = INK;
+    c.font = '700 62px "Gowun Batang", serif';
+    spacedText(c, '입학 서약서', cx, 402, 16);
+    c.fillStyle = MUTED;
+    c.font = '400 14px "Cormorant Garamond", "Gowun Dodum", serif';
+    spacedText(c, 'ADMISSION PLEDGE · 2026학년도 신입생', cx, 436, 3.2);
+
+    /* 신상 카드 */
+    var mbx = 150, mby = 466, mbw = W - 300, mbh = 64;
+    roundRect(c, mbx, mby, mbw, mbh, 10);
+    c.fillStyle = 'rgba(255,252,246,.96)'; c.fill();
+    c.strokeStyle = GOLD + '.4)'; c.lineWidth = 1; c.stroke();
+    var nm = (pledge && pledge.name) || card.name || '－';
+    var gr = (pledge && pledge.grade) || card.grade || '';
+    var cl = (!pledge || !pledge.club) ? (card.club || '－') : pledge.club;
+    var code = ((pledge && pledge.code) || card.code) || '2026-0-0000';
+    var fields = [['성명', nm], ['학년', gr ? gr + '학년' : '－'], ['전공', cl], ['학번', code]];
+    var colW = mbw / fields.length;
+    c.textAlign = 'left';
+    fields.forEach(function (f, i) {
+      var fx = mbx + 22 + colW * i;
+      c.fillStyle = MUTED;
+      c.font = '400 12px "Gowun Dodum", sans-serif';
+      c.fillText(f[0], fx, mby + 26);
+      c.fillStyle = '#402C38';
+      c.font = '700 17px "Gowun Batang", serif';
+      c.fillText(String(f[1]), fx + 34, mby + 27);
+      c.strokeStyle = GOLD + '.35)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(fx + 34, mby + 35); c.lineTo(fx + colW - 26, mby + 35); c.stroke();
+    });
+
+    /* 서약 전문 */
+    c.textAlign = 'left';
+    c.fillStyle = BODY;
+    c.font = '400 17px "Gowun Dodum", sans-serif';
+    var py = 578;
+    wrapLines(c, PLEDGE_OPEN, W - 260).forEach(function (line) {
+      c.fillText(line, 130, py);
+      py += 30;
+    });
+
+    /* 조항 */
+    var ay = 662;
+    PLEDGE_ARTICLES.forEach(function (a) {
+      var lines = wrapLines(c, a.body, 820);
+      var h = 44 + lines.length * 27 + 12;
+      roundRect(c, 130, ay, W - 260, h, 12);
+      c.fillStyle = 'rgba(255,255,255,.74)'; c.fill();
+      c.strokeStyle = 'rgba(214,150,182,.38)'; c.lineWidth = 1; c.stroke();
+      c.fillStyle = '#B5793F';
+      c.font = '700 16px "Gowun Batang", serif';
+      c.fillText(a.no, 158, ay + 33);
+      c.fillStyle = INK;
+      c.font = '700 18px "Gowun Batang", serif';
+      c.fillText(a.title, 236, ay + 33);
+      c.fillStyle = BODY;
+      c.font = '400 16px "Gowun Dodum", sans-serif';
+      var ty = ay + 63;
+      lines.forEach(function (l) { c.fillText(l, 236, ty); ty += 27; });
+      ay += h + 13;
+    });
+
+    /* 맺음말 */
+    c.fillStyle = '#6B5462';
+    c.font = '400 15px "Gowun Dodum", sans-serif';
+    var cy2 = ay + 22;
+    wrapLines(c, PLEDGE_CLOSE, W - 260).forEach(function (line) {
+      c.fillText(line, 130, cy2);
+      cy2 += 27;
+    });
+
+    /* 날짜 */
+    var dparts = String((pledge && pledge.date) || kstDate()).split('-');
+    c.textAlign = 'center';
+    c.fillStyle = '#5C4451';
+    c.font = '400 21px "Gowun Batang", serif';
+    c.fillText('2026년 ' + parseInt(dparts[1], 10) + '월 ' + parseInt(dparts[2], 10) + '일', cx, 1276);
+
+    /* 서명 */
+    c.strokeStyle = 'rgba(90,58,72,.5)'; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(520, 1412); c.lineTo(950, 1412); c.stroke();
+    c.textAlign = 'left';
+    c.fillStyle = MUTED;
+    c.font = '400 12px "Cormorant Garamond", "Gowun Dodum", serif';
+    c.fillText('신입생 서명  ·  SIGNATURE', 520, 1436);
+    c.fillStyle = '#6B4C5C';
+    c.font = '400 15px "Gowun Batang", serif';
+    c.fillText('성명  ' + nm, 520, 1470);
+    if (signImg) {
+      var iw = signImg.naturalWidth || signImg.width;
+      var ih = signImg.naturalHeight || signImg.height;
+      if (iw && ih) {
+        var sc = Math.min(390 / iw, 92 / ih);
+        var dw = iw * sc, dh = ih * sc;
+        c.drawImage(signImg, 735 - dw / 2, 1402 - dh, dw, dh);
+      }
+    }
+
+    /* 직인 */
+    drawSeal(c, 1062, 1322, 72);
+
+    /* 하단 */
+    c.strokeStyle = GOLD + '.45)'; c.lineWidth = 1;
+    c.beginPath(); c.moveTo(cx - 320, 1606); c.lineTo(cx + 320, 1606); c.stroke();
+    c.textAlign = 'center';
+    c.fillStyle = '#8B5E76';
+    c.font = '400 14px "Gowun Batang", serif';
+    c.fillText('연화예술고등학교 교무실  ·  진심으로 빛나라, 예술로 답하라', cx, 1642);
+    c.fillStyle = '#B29AA6';
+    c.font = '400 11px "Gowun Dodum", sans-serif';
+    c.fillText('본 서약서는 연화예술고등학교 학생 포털에서 전자서명으로 작성되었습니다.', cx, 1672);
+    c.fillText('No. ' + code + '  ·  서명일 ' + ((pledge && pledge.date) || kstDate()), cx, 1696);
+  }
+  function buildPledgeCanvas() {
+    var W = 1240, H = 1754;
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function () {}) : Promise.resolve();
+    return fontsReady.then(function () {
+      return loadImg('emblem-sm.webp').catch(function () { return null; });
+    }).then(function (emblem) {
+      return loadImg((pledge && pledge.sig) || '').then(function (sign) {
+        return { emblem: emblem, sign: sign };
+      }, function () {
+        return { emblem: emblem, sign: null };
+      });
+    }).then(function (res) {
+      var cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      drawPledgeDoc(cv.getContext('2d'), W, H, res.emblem, res.sign);
+      return cv;
+    });
+  }
+  function downloadPledge() {
+    if (!pledge || !pledge.sig) { toast('먼저 서약서에 서명해 주세요.'); return; }
+    var btn = $('#pledgeSave');
+    var old = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '서약서 이미지 만드는 중…'; }
+    buildPledgeCanvas().then(function (cv) {
+      return new Promise(function (res, rej) {
+        cv.toBlob(function (b) { b ? res(b) : rej(new Error('blob')); }, 'image/png');
+      });
+    }).then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '연화입학서약서_' + ((pledge && pledge.name) || '학생') + '.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+      toast('💾 서명이 박힌 입학 서약서를 저장했어요!\n학생증 PNG와 함께 보관해 주세요 📜');
+    }).catch(function () {
+      toast('서약서 이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요.');
+    }).then(function () {
+      if (btn) { btn.disabled = false; btn.textContent = old || '💾 내 서명 서약서 이미지(PNG) 저장하기'; }
+    });
+  }
+
+  /* ========== 교내 서류함 (👩‍🏫 교무실 · 🎒 학생) ========== */
+  var DOCS = {
+    'club-join': {
+      folder: 'stu', ico: '🎭', tag: '학생 · 신청', sub: '#🎭｜동아리 신청 에 제출',
+      title: '전공 동아리 가입 신청서',
+      meta: '제출처: #🎭｜동아리 신청 · 확인: 담임 · 동아리 지도교사',
+      body: [
+        '# 🎭 전공 동아리 가입 신청서',
+        '연화예술고등학교 · 2026학년도',
+        '',
+        '▪ 이름 / 학년: [이름] / [1·2·3]학년',
+        '▪ 희망 동아리: [댄스부 · 보컬부 · 연기부 · 밴드부 · 미술부 · 방송부]',
+        '▪ 지원 동기: [한두 줄로 적어 주세요]',
+        '▪ 연습 가능한 요일: [예: 화·목 18:30~21:00]',
+        '▪ 올해 꼭 서 보고 싶은 무대: [예: 윈터 갈라쇼 합동 무대]',
+        '▪ 각오 한 줄: [ ]',
+        '',
+        '위 학생은 위 동아리 가입을 신청합니다.',
+        '2026. [ ] . [ ]',
+        '',
+        '※ 올리기 전에 서버 상단 [채널 및 역할]에서 학년·동아리 역할을 먼저 골라 주세요!'
+      ].join('\n')
+    },
+    'leave-note': {
+      folder: 'stu', ico: '📄', tag: '학생 · 사유서', sub: '#🧑‍🏫｜교무실 에 제출',
+      title: '조퇴 · 결석 사유서',
+      meta: '제출처: #🧑‍🏫｜교무실 · 확인: 담임 선생님',
+      body: [
+        '# 📄 조퇴 · 결석 사유서',
+        '연화예술고등학교 · 2026학년도',
+        '',
+        '▪ 이름 / 학년 / 전공: [ ] / [ ]학년 / [ ]',
+        '▪ 해당 날짜: 2026. [ ] . [ ] ( [ ]요일 )',
+        '▪ 구분: [결석 · 지각 · 조퇴 · 공결]',
+        '▪ 조퇴 시각: [ ]시 [ ]분  (결석·지각이면 비워 두세요)',
+        '▪ 사유: [예: 감기 몸살로 병원 진료 / 가족 일정]',
+        '▪ 증빙 서류: [진료확인서 · 없음]',
+        '▪ 보호자 확인: [확인함]',
+        '',
+        '위와 같은 사유로 [결석 · 지각 · 조퇴]를 신청합니다.',
+        '제출일: 2026. [ ] . [ ]',
+        '',
+        '담임 선생님 확인: [ ] (교무실)'
+      ].join('\n')
+    },
+    'studio-night': {
+      folder: 'stu', ico: '🌙', tag: '학생 · 신청', sub: '#🎤｜연습실 에 제출',
+      title: '연습실 야간 사용 신청서',
+      meta: '제출처: #🎤｜연습실 · 확인: 동아리 지도교사 · 교무실',
+      body: [
+        '# 🌙 연습실 야간 사용 신청서',
+        '연화예술고등학교 · 2026학년도',
+        '',
+        '▪ 신청자 / 전공: [ ] / [ ]',
+        '▪ 사용 날짜: 2026. [ ] . [ ] ( [ ]요일 )',
+        '▪ 사용 시간: [18:30] ~ [21:00]  (최대 21:30까지)',
+        '▪ 사용 연습실: [연화관 3층 A실 · B실 · C실]',
+        '▪ 함께 연습하는 인원: [ ]명 (이름: [ ])',
+        '▪ 사용 목적: [예: 윈터 갈라쇼 합동 안무 연습]',
+        '▪ 사용 장비: [음향 · 조명 · 마이크 · 없음]',
+        '▪ 지도교사 확인: [ ]',
+        '▪ 귀가 안전 확인: [대중교통 · 보호자 차량]',
+        '',
+        '위와 같이 연습실 야간 사용을 신청합니다.',
+        '2026. [ ] . [ ]',
+        '',
+        '※ 사용 후 조명·음향 전원과 뒷정리까지 확인해 주세요!'
+      ].join('\n')
+    },
+    'class-journal': {
+      folder: 'tea', ico: '🗓️', tag: '교무실 · 일지', sub: '교무실 보관 · 담임 작성',
+      title: '학급 출석 · 생활 지도 일지',
+      meta: '보관: 교무실 · 작성: 담임 · 공유: #🗓️｜출석-체크',
+      body: [
+        '# 🗓️ 학급 출석 · 생활 지도 일지',
+        '연화예술고등학교 교무실 · 2026학년도',
+        '',
+        '▪ 반 / 담임: [ ]학년 [ ]반 / [ ]',
+        '▪ 날짜: 2026. [ ] . [ ] ( [ ]요일 )',
+        '▪ 재적 / 출석: [ ]명 / [ ]명',
+        '▪ 지각 [ ]명 · 조퇴 [ ]명 · 결석 [ ]명 · 공결 [ ]명',
+        '▪ 결석 사유: [ ]',
+        '▪ 생활 지도 내용: [예: 연습실 야간 사용 안내, 교복·명찰 확인]',
+        '▪ 특이사항 · 전달사항: [ ]',
+        '▪ 다음 날 확인할 일: [ ]',
+        '',
+        '작성자: [ ]  (인)',
+        '',
+        '※ 출석 집계는 #🗓️｜출석-체크 채널의 오늘 날짜 글과 함께 확인해 주세요.'
+      ].join('\n')
+    },
+    'skills-eval': {
+      folder: 'tea', ico: '🎼', tag: '교무실 · 평가', sub: '전공 실기평가 · 지도교사 작성',
+      title: '전공 실기 평가표',
+      meta: '보관: 교무실 · 작성: 전공 지도교사 · 공유: #🎓｜학사공지',
+      body: [
+        '# 🎼 전공 실기 평가표',
+        '연화예술고등학교 · 2026학년도 2학기',
+        '',
+        '▪ 평가일: 2026. [ ] . [ ]   ▪ 전공: [ ]   ▪ 지도교사: [ ]',
+        '▪ 평가 과제: [예: 자유곡 1곡 + 지정 안무]',
+        '▪ 평가 기준: 발성·호흡 20 / 박자·리듬 20 / 표현력 20 / 무대 태도 20 / 성장도 20 (총 100점)',
+        '',
+        '▪ [1] 이름: [ ]   점수: [ ] / 100   총평: [ ]',
+        '▪ [2] 이름: [ ]   점수: [ ] / 100   총평: [ ]',
+        '▪ [3] 이름: [ ]   점수: [ ] / 100   총평: [ ]',
+        '▪ [4] 이름: [ ]   점수: [ ] / 100   총평: [ ]',
+        '▪ [5] 이름: [ ]   점수: [ ] / 100   총평: [ ]',
+        '',
+        '▪ 전공 총평: [ ]',
+        '▪ 다음 학기 보완점: [ ]',
+        '',
+        '작성일: 2026. [ ] . [ ]   지도교사: [ ]  (인)'
+      ].join('\n')
+    },
+    'reward-letter': {
+      folder: 'tea', ico: '📜', tag: '교무실 · 공문', sub: '상벌점·가정 통신문 양식',
+      title: '교내 상벌점 · 안내 공문 양식',
+      meta: '보관: 교무실 · 발신: 연화예술고등학교 교무실',
+      body: [
+        '# 📜 교내 상벌점 · 안내 공문',
+        '문서번호: 연화 2026 - [ ]호',
+        '시행일: 2026. [ ] . [ ]',
+        '',
+        '수신: [학부모님 · 학생]',
+        '제목: [ 학급 상벌점 및 생활 안내 ]',
+        '',
+        '1. 내용: [ 안내드릴 사항을 한 줄로 적어 주세요 ]',
+        '2. 상점 내역: [ ]점   (사유: [ ])',
+        '3. 벌점 내역: [ ]점   (사유: [ ])',
+        '4. 안내 사항: [ 예: 12/18 윈터 갈라쇼 참석, 연습실 야간 사용 규정 ]',
+        '5. 문의: 디코 #🧑‍🏫｜교무실',
+        '',
+        '발신: 연화예술고등학교 교무실',
+        '담당: [ ]   (직인)',
+        '',
+        '※ 학생에게는 #📢｜공지사항, 학부모님께는 가정 통신문으로 함께 안내해 주세요.'
+      ].join('\n')
+    }
+  };
+
+  function initDocFolder() {
+    var stu = $('#dfGridStu'), tea = $('#dfGridTea');
+    if (!stu || !tea) { return; }
+    Object.keys(DOCS).forEach(function (id) {
+      var d = DOCS[id];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'doc-card';
+      b.setAttribute('data-doc', id);
+      b.innerHTML = '<span class="dc-ico" aria-hidden="true">' + esc(d.ico) + '</span>' +
+        '<span class="dc-tag">' + esc(d.tag) + '</span>' +
+        '<b>' + esc(d.title) + '</b>' +
+        '<span class="dc-sub">' + esc(d.sub) + '</span>' +
+        '<span class="dc-go">양식 보기 →</span>';
+      b.addEventListener('click', function () { openDoc(id); });
+      (d.folder === 'stu' ? stu : tea).appendChild(b);
+    });
+
+    var tabs = $$('.df-tab');
+    tabs.forEach(function (t) {
+      on(t, 'click', function () {
+        var f = t.getAttribute('data-folder');
+        tabs.forEach(function (x) { x.setAttribute('aria-selected', String(x === t)); });
+        var ps = $('#dfPanelStu'), pt = $('#dfPanelTea');
+        if (ps) { ps.hidden = (f !== 'stu'); }
+        if (pt) { pt.hidden = (f !== 'tea'); }
+      });
+    });
+
+    var modal = $('#docModal');
+    if (modal) {
+      ['#docClose', '#docClose2', '#docBack'].forEach(function (sel) {
+        var el = $(sel);
+        if (el) { on(el, 'click', closeDoc); }
+      });
+      var cp = $('#docCopy');
+      if (cp) { on(cp, 'click', copyDoc); }
+      on(modal, 'click', function (e) { if (e.target === modal) { closeDoc(); } });
+      on(document, 'keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) { closeDoc(); }
+      });
+    }
+  }
+  var DOC_OPEN = null;
+  function openDoc(id) {
+    var d = DOCS[id];
+    if (!d) { return; }
+    DOC_OPEN = id;
+    var m = $('#docModal');
+    if (!m) { return; }
+    setText('#docWho', d.folder === 'stu' ? '🎒 학생 서류' : '👩‍🏫 선생님(교무실) 서류');
+    setText('#docTitle', d.title);
+    setText('#docMeta', d.meta);
+    var pv = $('#docPreview');
+    if (pv) { pv.textContent = d.body; pv.scrollTop = 0; }
+    m.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var x = $('#docClose');
+    if (x) { try { x.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function closeDoc() {
+    var m = $('#docModal');
+    if (!m || m.hidden) { return; }
+    m.hidden = true;
+    document.body.style.overflow = '';
+    var el = DOC_OPEN ? document.querySelector('.doc-card[data-doc="' + DOC_OPEN + '"]') : null;
+    if (el) { try { el.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function copyDoc() {
+    var d = DOCS[DOC_OPEN];
+    if (!d) { return; }
+    copyText(d.body).then(function (ok) {
+      if (ok) { toast('📋 [' + d.title + '] 양식을 복사했어요!\n디코 채널에 붙여 넣고 [ ] 안만 채워 주세요.', 5600); }
+      else { toast('복사가 막혔어요. 브라우저 권한을 허용해 주세요.'); }
+    });
+  }
+  function syncPledgeMeta() {
+    if (!document.getElementById('pledgeSheet')) { return; }
+    renderPledgeSheet();
+  }
+
   /* ========== site init ========== */
   function initSite() {
     renderBioSetup();
     initRoster();
     initCard();
+    initPledge();
+    initDocFolder();
     initSlider();
 
     var logoutBtn = $('#logoutBtn');
@@ -3786,29 +5189,76 @@ tr.is-mine:hover{background:#FFEEF7}
     var track = $('#hsTrack');
     if (!track) { return; }
     var slides = $$('.hs-slide', track);
+    var dotsWrap = $('.hs-dots');
+    if (dotsWrap) {
+      var haveDots = $$('.hs-dot', dotsWrap);
+      if (haveDots.length !== slides.length) {
+        dotsWrap.innerHTML = '';
+        for (var di = 0; di < slides.length; di++) {
+          var db = document.createElement('button');
+          db.type = 'button';
+          db.className = 'hs-dot';
+          db.setAttribute('role', 'tab');
+          db.setAttribute('aria-selected', di === 0 ? 'true' : 'false');
+          db.setAttribute('aria-label', (di + 1) + '번 배너');
+          db.setAttribute('data-i', String(di));
+          dotsWrap.appendChild(db);
+        }
+      }
+    }
     var dots = $$('.hs-dot');
     var prev = $('#hsPrev'), next = $('#hsNext');
     var nowEl = $('#hsNow'), totalEl = $('#hsTotal');
     var viewport = $('#hsViewport');
+    var video = $('.hs-video', track);
+    var videoIdx = -1;
+    slides.forEach(function (sl, i) { if (video && sl.contains(video)) { videoIdx = i; } });
+    slides.forEach(function (sl, i) { sl.setAttribute('aria-label', (i + 1) + ' / ' + slides.length); });
     if (totalEl) { totalEl.textContent = String(slides.length); }
-    var idx = 0, auto = null, hovered = false;
+    var idx = 0, auto = null, hovered = false, holdTimer = null, holdUntil = 0, prevIdx = -1, videoHoldAt = 0;
 
     function paint() {
       track.style.transform = 'translateX(' + (-idx * 100) + '%)';
       slides.forEach(function (sl, i) { sl.setAttribute('aria-hidden', i === idx ? 'false' : 'true'); });
       dots.forEach(function (d, i) { d.setAttribute('aria-selected', i === idx ? 'true' : 'false'); });
       if (nowEl) { nowEl.textContent = String(idx + 1); }
+      if (video) {
+        if (idx === videoIdx && prevIdx !== idx) {
+          videoHoldAt = 0;
+          var pr = video.play();
+          if (pr && pr.catch) { pr.catch(function () {}); }
+        } else if (idx !== videoIdx && !video.paused) {
+          video.pause();
+        }
+      }
+      prevIdx = idx;
     }
     function go(n) {
       if (!slides.length) { return; }
       idx = ((n % slides.length) + slides.length) % slides.length;
       paint();
     }
-    function stop() { if (auto) { clearInterval(auto); auto = null; } }
+    function stop() {
+      if (auto) { clearInterval(auto); auto = null; }
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    }
     function start() {
       stop();
-      if (prefersReduced() || slides.length < 2 || document.hidden || hovered) { return; }
-      auto = setInterval(function () { go(idx + 1); }, 4000);
+      if (prefersReduced() || slides.length < 2 || document.hidden || hovered || drag) { return; }
+      var wait = holdUntil > Date.now() ? holdUntil - Date.now() : 0;
+      if (wait > 0) {
+        holdTimer = setTimeout(function () { holdTimer = null; start(); }, wait);
+        return;
+      }
+      auto = setInterval(function () {
+        if (video && idx === videoIdx && !video.paused && !video.ended) {
+          /* 영상 재생 중엔 잠깐 멈췄다가(최대 9초) 넘어감 */
+          if (!videoHoldAt) { videoHoldAt = Date.now(); }
+          if (Date.now() - videoHoldAt < 9000) { return; }
+        }
+        videoHoldAt = 0;
+        go(idx + 1);
+      }, 4000);
     }
     function reset() { stop(); start(); }
 
@@ -3826,22 +5276,55 @@ tr.is-mine:hover{background:#FFEEF7}
         if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); reset(); }
         else if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); reset(); }
       });
-      var sx = 0, sy = 0, tracking = false;
-      on(viewport, 'touchstart', function (e) {
-        var t = e.touches && e.touches[0];
-        if (!t) { return; }
-        sx = t.clientX; sy = t.clientY; tracking = true; stop();
-      }, { passive: true });
-      on(viewport, 'touchend', function (e) {
-        if (!tracking) { return; }
-        tracking = false;
-        var t = e.changedTouches && e.changedTouches[0];
-        if (t) {
-          var dx = t.clientX - sx, dy = t.clientY - sy;
-          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) { go(idx + (dx < 0 ? 1 : -1)); }
+      /* 좌우 스와이프 — 손가락·마우스·펜 모두 (영상 컨트롤바는 건드리지 않음) */
+      var drag = null, swallowClick = false;
+      on(viewport, 'pointerdown', function (e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) { return; }
+        var t = e.target;
+        if (t && t.closest && t.closest('a, button')) { return; }
+        if (video && t === video) {
+          var vr = video.getBoundingClientRect();
+          if (e.clientY > vr.bottom - 64) { return; }   /* 네이티브 컨트롤바 영역 */
+        }
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+        stop();
+      });
+      on(viewport, 'pointermove', function (e) {
+        if (!drag || e.pointerId !== drag.id) { return; }
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.moved && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { drag.moved = true; }
+        if (drag.moved) {
+          track.style.transition = 'none';
+          track.style.transform = 'translateX(calc(' + (-idx * 100) + '% + ' + Math.round(dx * 0.62) + 'px))';
+        }
+      });
+      function endDrag(e) {
+        if (!drag) { return; }
+        var dx = (e && e.clientX != null) ? e.clientX - drag.x : 0;
+        var moved = drag.moved;
+        drag = null;
+        track.style.transition = '';
+        if (moved && Math.abs(dx) > 46) {
+          go(idx + (dx < 0 ? 1 : -1));
+          holdUntil = Date.now() + 9000;   /* 스와이프 직후 9초는 자동 넘김 쉼 */
+          swallowClick = true;
+          setTimeout(function () { swallowClick = false; }, 400);
+        } else if (moved) {
+          paint();
+          swallowClick = true;
+          setTimeout(function () { swallowClick = false; }, 400);
         }
         start();
-      }, { passive: true });
+      }
+      on(viewport, 'pointerup', endDrag);
+      on(viewport, 'pointercancel', endDrag);
+      on(viewport, 'click', function (e) {
+        if (swallowClick) { swallowClick = false; e.preventDefault(); e.stopPropagation(); }
+      }, true);
+    }
+    if (video) {
+      on(video, 'play', function () { if (idx === videoIdx) { stop(); } });
+      on(video, 'pause', function () { if (idx === videoIdx) { start(); } });
     }
     on(document, 'visibilitychange', function () { if (document.hidden) { stop(); } else { start(); } });
 
@@ -3892,13 +5375,15 @@ tr.is-mine:hover{background:#FFEEF7}
 
   /* 테스트/디버그용 최소 노출 (입장 코드는 포함하지 않음) */
   window.__yeonhwa = {
-    version: '1.4.0',
+    version: '1.5.0',
     isUnlocked: function () { return hasAuth(); },
     cardComplete: cardComplete,
     getCard: function () { return { name: card.name, grade: card.grade, club: card.club, code: card.code }; },
     hasPhoto: function () { return !!card.photo; },
     photoBytes: function () { return card.photo ? card.photo.length : 0; },
-    today: function () { return kstDate(); }
+    today: function () { return kstDate(); },
+    pledge: function () { return pledge ? { date: pledge.date, name: pledge.name, sigBytes: pledge.sig.length } : null; },
+    docCount: function () { return Object.keys(DOCS).length; }
   };
 
   boot();
