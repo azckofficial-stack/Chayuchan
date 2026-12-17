@@ -459,6 +459,24 @@ table.roster td{padding:14px 20px; vertical-align:middle; color:#4B3742}
 .role{font-size:12.5px; color:#6D5665}
 .role.lead{color:var(--pink-ink); font-weight:700}
 .role.council{color:#9A6E4E; font-weight:700}
+.roster-badge{
+  display:inline-block; margin-left:6px; padding:2px 8px; border-radius:999px; vertical-align:2px;
+  font-size:10.5px; letter-spacing:.02em; white-space:nowrap;
+  border:1px solid rgba(214,150,182,.45); background:#FFF4F9; color:#B0688F;
+}
+.roster-badge.mine{
+  background:linear-gradient(135deg,#F6A8C9,#E07FAE); border-color:transparent; color:#fff; font-weight:700;
+  box-shadow:0 4px 10px -4px rgba(224,127,174,.8);
+}
+.roster-badge.ex{border-style:dashed; border-color:rgba(178,154,166,.5); background:#FBF8FA; color:#A2919B}
+tr.is-mine{background:#FFF6FB}
+tr.is-mine:hover{background:#FFEEF7}
+.roster-del{
+  appearance:none; -webkit-appearance:none; width:20px; height:20px; margin-left:6px; padding:0;
+  border-radius:50%; border:1px solid rgba(214,150,182,.45); background:#fff; color:#B0688F;
+  font-size:13px; line-height:1; cursor:pointer; vertical-align:1px; transition:.15s;
+}
+.roster-del:hover{background:#FDE7F1; border-color:#E07FAE; color:#C0508A}
 tr.is-vacant td{color:#B29AA6}
 tr.is-vacant .vacant{
   display:inline-block; padding:3px 12px; border:1px dashed rgba(178,154,166,.7); border-radius:999px; font-size:12px; color:#A88E9B;
@@ -599,8 +617,8 @@ tr.is-vacant .vacant{
 .to-top.show{opacity:1; visibility:visible}
 .toast{
   position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px); z-index:130;
-  background:rgba(64,46,56,.93); color:#fff; font-size:12.5px; padding:10px 16px; border-radius:18px; width:max-content;
-  opacity:0; visibility:hidden; transition:.3s; box-shadow:0 16px 30px -16px rgba(0,0,0,.5); max-width:90vw; text-align:center;
+  background:rgba(64,46,56,.93); color:#fff; font-size:12.5px; line-height:1.65; padding:10px 16px; border-radius:18px; width:max-content;
+  opacity:0; visibility:hidden; transition:.3s; box-shadow:0 16px 30px -16px rgba(0,0,0,.5); max-width:min(92vw,520px); text-align:center; white-space:pre-line;
 }
 .toast.show{opacity:1; visibility:visible; transform:translate(-50%,0)}
 
@@ -755,6 +773,12 @@ tr.is-vacant .vacant{
 .next-step p{font-size:12.5px; color:#6D5665; line-height:1.75}
 .next-step ol{margin:10px 0 0; padding-left:18px; font-size:12px; color:#7A6472; line-height:1.95}
 .next-step ol b{color:#4B3742}
+.ns-warn{
+  margin-top:10px; padding:10px 12px; border-radius:14px; background:#FFF6E9;
+  border:1px solid rgba(231,169,110,.65); color:#8A5A2B; font-size:12px; line-height:1.7;
+}
+.ns-warn b{color:#B4661F}
+.ns-warn span{display:block; margin-top:2px; font-size:11.5px; color:#A2764C}
 
 /* ---------- responsive ---------- */
 @media (max-width:980px){
@@ -822,12 +846,15 @@ tr.is-vacant .vacant{
   table.roster td{padding:0; text-align:left}
   table.roster td::before{display:none}
   table.roster td:nth-child(1){font-size:11px; letter-spacing:.02em}
+  table.roster td:nth-child(3){width:100%}
   table.roster td:nth-child(2){position:absolute; top:11px; right:14px}
   table.roster td:nth-child(3){font-family:'Gowun Batang',var(--serif); font-size:17px; color:#3B2933; margin:3px 0 2px}
   table.roster td:nth-child(4){font-size:12px; color:#7A6472}
   table.roster td:nth-child(4) .role{font-size:12px}
   table.roster tr.is-vacant{background:#FFFBFD}
   table.roster tr.is-vacant td:nth-child(3){font-size:14px}
+  table.roster td:nth-child(3) .roster-badge{font-size:10px; padding:2px 7px; margin-left:4px}
+  table.roster td:nth-child(3) .roster-del{vertical-align:0}
   .roster-head{padding:14px 16px; gap:10px}
   .next-banner .dday{margin-left:0}
   .club-grid{grid-template-columns:1fr}
@@ -1036,7 +1063,7 @@ tr.is-vacant .vacant{
         <div class="sec-head" data-reveal>
           <p class="eyebrow">Student ID &amp; Discord</p>
           <h2 class="sec-title">학생증 발급 · 디코 입학 연동</h2>
-          <p class="sec-lead">이름과 학년, 전공을 고르면 연화예고 학생증이 바로 발급됩니다. 학생증 아래 <b>자기소개 양식</b>을 복사해 디코에 붙여 넣고, 서버 상단 <b>채널 및 역할</b>에서 방금 고른 학년·동아리를 똑같이 눌러 주세요.</p>
+          <p class="sec-lead">이름과 학년, 전공을 고르면 연화예고 학생증이 바로 발급됩니다. 학생증 아래 <b>자기소개 양식</b>을 복사해 디코에 붙여 넣기 <b>전에</b>, 서버 상단 <b>채널 및 역할</b>에서 방금 고른 학년·동아리를 똑같이 먼저 눌러 주세요.</p>
         </div>
 
         <div class="id-grid">
@@ -1069,6 +1096,20 @@ tr.is-vacant .vacant{
                 <button class="opt" type="button" data-club="미술부" aria-pressed="false">미술부</button>
                 <button class="opt" type="button" data-club="방송부" aria-pressed="false">방송부</button>
               </div>
+            </div>
+
+            <div class="field">
+              <label class="f-label" for="stuRole">임관표 역할</label>
+              <select class="text-input" id="stuRole">
+                <option value="재학생" selected>재학생 (기본)</option>
+                <option value="부원">부원</option>
+                <option value="부장">부장</option>
+                <option value="부부장">부부장</option>
+                <option value="학생회장">학생회장</option>
+                <option value="부회장">부회장</option>
+                <option value="기타">기타</option>
+              </select>
+              <p class="field-hint">여기서 고른 역할이 <b>임관표</b>에 그대로 올라가요. 나중에 바꾸면 임관표도 같이 바뀝니다.</p>
             </div>
 
             <p class="id-status" id="idStatus"><span class="dot-ok"></span><span>학생증은 이 브라우저에 자동 저장돼요.</span></p>
@@ -1122,10 +1163,11 @@ tr.is-vacant .vacant{
             <div class="next-step">
               <p class="ns-title">✅ 다음 단계</p>
               <p>디코 <b>연화고</b> 서버 상단의 <b>채널 및 역할</b>에서 방금 고른 <b>학년·동아리를 똑같이</b> 눌러 주세요!</p>
+              <p class="ns-warn">⚠️ <b>꼭 먼저</b> 디코 <b>연화고</b> 상단 <b>채널 및 역할</b>에서 <b>학년·동아리 역할을 고른 뒤에</b> <b>#📝｜자기소개</b>에 올려 주세요!<span>(역할을 먼저 정해야 자동 등급이 바로 올라가요!)</span></p>
               <ol>
-                <li>서버 이름 옆 <b>▾</b> → <b>채널 및 역할</b></li>
+                <li><b>먼저!</b> 서버 이름 옆 <b>▾</b> → <b>채널 및 역할</b>에서 학년·동아리 역할 고르기</li>
                 <li>학년 선택 → 동아리 선택</li>
-                <li><b>#📝｜자기소개</b>에 복사한 양식 붙여넣기</li>
+                <li>역할을 다 골랐으면 <b>#📝｜자기소개</b>에 복사한 양식 붙여넣기</li>
               </ol>
             </div>
             <p class="id-tip">QR이 박힌 학생증은 <b>이미지로 저장</b>했을 때 완성돼요. 저장한 PNG를 다음 등교 때 키오스크에 올려 주세요.</p>
@@ -1366,7 +1408,7 @@ tr.is-vacant .vacant{
         <div class="sec-head" data-reveal>
           <p class="eyebrow">Student Roster</p>
           <h2 class="sec-title">임관표</h2>
-          <p class="sec-lead">학년과 전공, 그리고 이번 학기 역할까지 한눈에. 새로 들어온 학생은 자기소개를 남기면 빈자리에 차례로 이름이 올라갑니다.</p>
+          <p class="sec-lead">학년과 전공, 그리고 이번 학기 역할까지 한눈에. <b>학생증을 발급하면 내 이름이 맨 위에 ✨ 내 학생증 배지로 자동 등록</b>되고, 새로 들어온 학생은 자기소개를 남기면 빈자리에 차례로 이름이 올라갑니다.</p>
         </div>
 
         <div class="roster-card card" data-reveal>
@@ -1406,7 +1448,7 @@ tr.is-vacant .vacant{
             </tbody>
           </table>
 
-          <p class="roster-note">※ 위 명단은 <b>예시 임관표</b>입니다. 서버 <b>#📝｜자기소개</b>에 이름·전공·한 줄 소개를 남기면 빈자리에 차례로 등록돼요.<br>※ 실명·연락처 같은 개인정보는 이 표에 올리지 않습니다.</p>
+          <p class="roster-note">※ 학생증을 발급하거나 친구 학생증 QR을 스캔하면 <b>임관표 맨 위에 자동으로 등록</b>돼요. 잘못 넣었으면 이름 옆 <b>×</b>로 지울 수 있습니다.<br>※ 회색 <b>예시</b> 행은 예시 임관표이고, <b>공석 · 입학 대기</b>는 아직 주인이 없는 자리예요.<br>※ 실명·연락처 같은 개인정보는 이 표에 올리지 않습니다.</p>
         </div>
       </div>
     </section>
@@ -1590,6 +1632,8 @@ tr.is-vacant .vacant{
   var BIO_KEY    = 'yeonhwa.bio.v1';
   var ATT_KEY    = 'yeonhwa.attendance.v1';
   var SEQ_KEY    = 'yeonhwa.seq.v1';
+  var ROSTER_KEY = 'yeonhwa.roster.v1';
+  var ROSTER_SKIP_KEY = 'yeonhwa.roster.skip.v1';
   var CODE_SHA   = 'd4a0af7bf8b998b6d582ef93b6e561d4964c91e252a2ae81c51d2b6d75a569ae';
   var CODE_DJB2  = 3523716736;
   var MAX_FAILS  = 5;
@@ -1684,11 +1728,12 @@ tr.is-vacant .vacant{
   /* ========== storage models ========== */
   function loadCard() {
     var c = lsJSON(CARD_KEY, null);
-    if (!c || typeof c !== 'object') { c = { name: '', grade: '', club: '', code: '', issuedAt: 0 }; }
+    if (!c || typeof c !== 'object') { c = { name: '', grade: '', club: '', code: '', role: '재학생', issuedAt: 0 }; }
     c.name = typeof c.name === 'string' ? c.name : '';
     c.grade = String(c.grade || '');
     c.club = typeof c.club === 'string' ? c.club : '';
     c.code = typeof c.code === 'string' ? c.code : '';
+    c.role = typeof c.role === 'string' && c.role ? c.role : '재학생';
     return c;
   }
   function saveCard() { lsSetJSON(CARD_KEY, card); }
@@ -1696,14 +1741,175 @@ tr.is-vacant .vacant{
   function readBio() { var b = lsJSON(BIO_KEY, null); return (b && b.type) ? b : null; }
   function hasAuth() { return lsGet(AUTH_KEY) === 'granted'; }
 
+  /* ========== roster (임관표) ========== */
+  var rosterGrade = 'all';
+
+  function newRosterId() {
+    return 'r' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
+  }
+  function readRoster() {
+    var list = lsJSON(ROSTER_KEY, []);
+    if (!Array.isArray(list)) { return []; }
+    return list.filter(function (s) {
+      return s && typeof s.name === 'string' && s.name &&
+        /^[1-3]$/.test(String(s.grade)) && CLUBS.indexOf(s.club) >= 0;
+    }).map(function (s) {
+      return {
+        id: typeof s.id === 'string' && s.id ? s.id : newRosterId(),
+        code: typeof s.code === 'string' ? s.code : '',
+        name: s.name.slice(0, 12),
+        grade: String(s.grade),
+        club: s.club,
+        role: typeof s.role === 'string' && s.role ? s.role.slice(0, 10) : '재학생',
+        mine: !!s.mine,
+        at: typeof s.at === 'number' ? s.at : Date.now()
+      };
+    });
+  }
+  function saveRoster(list) { lsSetJSON(ROSTER_KEY, list); }
+
+  /* 내 학생증 행을 지우면, 카드 내용이 바뀌기 전까지 같은 내용이 다시 올라오지 않게 한다 */
+  function rosterSig(s) {
+    return [s.code || '', s.name, s.grade, s.club, s.role || '재학생'].join('|');
+  }
+  function readSkip() { return lsGet(ROSTER_SKIP_KEY) || ''; }
+  function setSkip(v) { if (v) { lsSetRaw(ROSTER_SKIP_KEY, v); } else { lsDel(ROSTER_SKIP_KEY); } }
+
+  function roleClass(role) {
+    if (role === '학생회장' || role === '부회장') { return ' council'; }
+    if (role === '부장' || role === '부부장') { return ' lead'; }
+    return '';
+  }
+
+  /* 학생증 발급·스캔 정보를 임관표에 저장(같은 학번/같은 사람이면 갱신) */
+  function upsertRoster(info, mine) {
+    if (!info || !info.name) { return; }
+    var grade = String(info.grade || ''), club = info.club || '', name = String(info.name).slice(0, 12);
+    if (!/^[1-3]$/.test(grade) || CLUBS.indexOf(club) < 0 || !name) { return; }
+    var code = info.code ? String(info.code).toUpperCase() : '';
+    var role = (typeof info.role === 'string' && info.role) ? info.role.slice(0, 10) : '재학생';
+    if (mine && readSkip() === rosterSig({ code: code, name: name, grade: grade, club: club, role: role })) { return; }
+    var list = readRoster();
+    var hit = null;
+    list.forEach(function (s) {
+      if (hit) { return; }
+      if (code && s.code && s.code.toUpperCase() === code) { hit = s; return; }
+      if (s.name === name && s.grade === grade && s.club === club) { hit = s; }
+    });
+    if (hit) {
+      hit.name = name; hit.grade = grade; hit.club = club; hit.role = role;
+      if (code) { hit.code = code; }
+      if (mine) { hit.mine = true; }
+    } else {
+      list.push({ id: newRosterId(), code: code, name: name, grade: grade, club: club, role: role, mine: !!mine, at: Date.now() });
+    }
+    saveRoster(list);
+    renderRosterRows();
+  }
+
+  function removeRoster(id) {
+    var list = readRoster();
+    var gone = null;
+    list.forEach(function (s) { if (s.id === id) { gone = s; } });
+    if (gone && gone.mine) { setSkip(rosterSig(gone)); }
+    saveRoster(list.filter(function (s) { return s.id !== id; }));
+    renderRosterRows();
+  }
+
+  /* 학생증 초기화 시 해당 행의 '내 학생증' 표시만 거둔다(기록은 남김) */
+  function demoteRoster(code) {
+    if (!code) { return; }
+    var list = readRoster(), changed = false;
+    list.forEach(function (s) {
+      if (s.code && s.code.toUpperCase() === String(code).toUpperCase()) { s.mine = false; changed = true; }
+    });
+    if (changed) { saveRoster(list); renderRosterRows(); }
+  }
+
+  function rosterRow(s) {
+    var tr = document.createElement('tr');
+    tr.className = 'is-dynamic' + (s.mine ? ' is-mine' : '');
+    tr.setAttribute('data-dynamic', '1');
+    tr.setAttribute('data-grade', s.grade);
+    tr.innerHTML =
+      '<td data-label="학년"><span class="grade-badge"><b>' + esc(s.grade) + '</b>학년</span></td>' +
+      '<td data-label="전공"><span class="dept" data-dept="' + esc(s.club) + '"><span class="dot"></span>' + esc(s.club) + '</span></td>' +
+      '<td data-label="이름">' + esc(s.name) +
+        (s.mine ? ' <span class="roster-badge mine">✨ 내 학생증</span>' : ' <span class="roster-badge">내가 등록</span>') +
+        ' <button class="roster-del" type="button" data-id="' + esc(s.id) + '" aria-label="' + esc(s.name) + ' 임관표에서 삭제" title="임관표에서 삭제">×</button>' +
+      '</td>' +
+      '<td data-label="역할"><span class="role' + roleClass(s.role) + '">' + esc(s.role) + '</span></td>';
+    return tr;
+  }
+
+  /* 예시 행에 '예시' 배지, 빈자리는 '공석 · 입학 대기'로 표시 (최초 1회) */
+  function markExampleRows() {
+    $$('#rosterBody tr:not([data-dynamic])').forEach(function (tr) {
+      tr.setAttribute('data-example', '1');
+      var nameTd = tr.children[2];
+      if (!nameTd || nameTd.querySelector('.roster-badge')) { return; }
+      if (tr.classList.contains('is-vacant')) {
+        nameTd.insertAdjacentHTML('beforeend', ' <span class="roster-badge ex">입학 대기</span>');
+      } else {
+        nameTd.insertAdjacentHTML('beforeend', ' <span class="roster-badge ex">예시</span>');
+      }
+    });
+  }
+
+  function updateRosterCount() {
+    var count = $('#rosterCount');
+    if (!count) { return; }
+    var shown = 0, vacant = 0;
+    $$('#rosterBody tr').forEach(function (row) {
+      var ok = (rosterGrade === 'all' || row.getAttribute('data-grade') === rosterGrade);
+      row.hidden = !ok;
+      if (ok) { shown++; if (row.classList.contains('is-vacant')) { vacant++; } }
+    });
+    count.innerHTML = '총 <b>' + shown + '</b>자리 · 공석 <b>' + vacant + '</b>자리';
+  }
+
+  function renderRosterRows() {
+    var body = $('#rosterBody');
+    if (!body) { return; }
+    $$('#rosterBody tr[data-dynamic]').forEach(function (tr) { tr.parentNode.removeChild(tr); });
+    var list = readRoster().sort(function (a, b) {
+      return (b.mine ? 1 : 0) - (a.mine ? 1 : 0) || (a.at - b.at);
+    });
+    var frag = document.createDocumentFragment();
+    list.forEach(function (s) { frag.appendChild(rosterRow(s)); });
+    body.insertBefore(frag, body.firstChild);
+    updateRosterCount();
+  }
+
+  function initRoster() {
+    if (!$('#rosterBody')) { return; }
+    markExampleRows();
+    renderRosterRows();
+    var buttons = $$('.filters [data-grade]');
+    buttons.forEach(function (btn) {
+      on(btn, 'click', function () {
+        rosterGrade = btn.getAttribute('data-grade');
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        updateRosterCount();
+      });
+    });
+    on($('#rosterBody'), 'click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.roster-del') : null;
+      if (!btn) { return; }
+      var id = btn.getAttribute('data-id');
+      removeRoster(id);
+      toast('임관표에서 삭제했어요.');
+    });
+  }
+
   /* ========== toast ========== */
   var toastTimer = null;
-  function toast(msg) {
+  function toast(msg, ms) {
     if (!toastEl) { return; }
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ms || 3200);
   }
 
   /* ========== kiosk clock ========== */
@@ -1916,10 +2122,17 @@ tr.is-vacant .vacant{
     decodeImageFile(file).then(function (text) {
       var info = parsePayload(text);
       if (!info) { throw new Error('invalid'); }
+      var isMine = !!(card.code && card.code.toUpperCase() === info.code.toUpperCase());
       if (!card.code) {
-        card = { name: info.name, grade: info.grade, club: info.club, code: info.code, issuedAt: Date.now() };
+        card = { name: info.name, grade: info.grade, club: info.club, code: info.code, role: '재학생', issuedAt: Date.now() };
         saveCard();
+        isMine = true;
       }
+      upsertRoster({
+        name: info.name, grade: info.grade, club: info.club, code: info.code,
+        role: isMine ? (card.role || '재학생') : '재학생'
+      }, isMine);
+      setSkip('');
       var streak = markAttendance();
       if (mode === 'daily') { showDailyFlash(info, streak); }
       else { showMainFlash(info, streak); }
@@ -2310,6 +2523,9 @@ tr.is-vacant .vacant{
     if (banner) { banner.hidden = complete; }
     renderBioSetup();
     saveCard();
+    if (complete) {
+      upsertRoster({ name: card.name, grade: card.grade, club: card.club, code: card.code, role: card.role }, true);
+    }
   }
   function initCard() {
     var nameEl = $('#stuName');
@@ -2341,11 +2557,23 @@ tr.is-vacant .vacant{
     });
     on($('#saveCard'), 'click', downloadCard);
     on($('#copyForm'), 'click', copyIntro);
+    var roleEl = $('#stuRole');
+    if (roleEl) {
+      roleEl.value = card.role || '재학생';
+      on(roleEl, 'change', function () {
+        card.role = roleEl.value || '재학생';
+        renderCard();
+      });
+    }
     on($('#resetCard'), 'click', function () {
-      card = { name: '', grade: '', club: '', code: '', issuedAt: 0 };
+      var oldCode = card.code;
+      card = { name: '', grade: '', club: '', code: '', role: '재학생', issuedAt: 0 };
       nameEl.value = '';
       saveCard();
-      syncOpts(); renderCard();
+      syncOpts();
+      if (roleEl) { roleEl.value = '재학생'; }
+      demoteRoster(oldCode);
+      renderCard();
       toast('학생증을 초기화했어요. 다시 입력하면 새 학번이 발급됩니다.');
     });
     on($('#bioRegister'), 'click', registerBio);
@@ -2372,7 +2600,13 @@ tr.is-vacant .vacant{
       '#연화예술고등학교 #연화고 #' + card.club
     ].join('\n');
     copyText(text).then(function (ok) {
-      toast(ok ? '자기소개 양식을 복사했어요! 디코 #📝｜자기소개에 붙여넣기 해 주세요.' : '복사가 막혔어요. 브라우저 권한을 허용해 주세요.');
+      if (ok) {
+        toast('📋 자기소개 양식을 복사했어요!\n' +
+          '⚠️ 올리기 전에 꼭! 디코 [연화고] 상단 [채널 및 역할]에서 학년·동아리 역할을 먼저 골라 주세요!\n' +
+          '(역할을 먼저 정해야 자동 등급이 바로 올라가요!)', 7000);
+      } else {
+        toast('복사가 막혔어요. 브라우저 권한을 허용해 주세요.');
+      }
     });
   }
   function copyText(text) {
@@ -2588,6 +2822,7 @@ tr.is-vacant .vacant{
   /* ========== site init ========== */
   function initSite() {
     renderBioSetup();
+    initRoster();
     initCard();
 
     var logoutBtn = $('#logoutBtn');
@@ -2636,22 +2871,7 @@ tr.is-vacant .vacant{
     if (navLinks[0]) { navLinks[0].classList.add('active'); }
 
     /* roster filter */
-    var rosterButtons = $$('.filters [data-grade]');
-    var rosterRows = $$('#rosterBody tr');
-    var rosterCount = $('#rosterCount');
-    rosterButtons.forEach(function (btn) {
-      on(btn, 'click', function () {
-        var g = btn.getAttribute('data-grade');
-        rosterButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-        var shown = 0, vacant = 0;
-        rosterRows.forEach(function (row) {
-          var ok = (g === 'all' || row.getAttribute('data-grade') === g);
-          row.hidden = !ok;
-          if (ok) { shown++; if (row.classList.contains('is-vacant')) { vacant++; } }
-        });
-        if (rosterCount) { rosterCount.innerHTML = '총 <b>' + shown + '</b>자리 · 공석 <b>' + vacant + '</b>자리'; }
-      });
-    });
+    /* 임관표 필터·인원수는 initRoster()에서 처리(동적 행 포함) */
 
     /* menu */
     var menuButtons = $$('.store-tools [data-cat]');
