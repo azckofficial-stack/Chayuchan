@@ -5675,6 +5675,11 @@ tr.is-mine:hover{background:#FFEEF7}
     return narrow ? '⏳ ' + n : '⏳ 남은 준비 ' + n;
   }
 
+  function lockNudge() {
+    toast('🔒 ' + missingMsg() + '\n공지사항·학사공지를 모두 읽으면 열려요.', 4400);
+    scrollToNotices();
+  }
+
   function initTodo() {
     var chip = $('#todoChip');
     if (chip) {
@@ -5787,10 +5792,15 @@ tr.is-mine:hover{background:#FFEEF7}
         return '<button class="nt-link" type="button" data-go="' + esc(x.h) + '">' + esc(x.t) + '</button>';
       }).join('');
     }
-    var remainAfter = noticesUnread() - (noticeIsRead(id) ? 0 : 1);
-    setText('#ntLeft', remainAfter <= 0
-      ? '🎉 이 글까지 읽으면 공지사항·학사공지 전부 열람 완료!'
-      : '확인 완료를 눌러야 읽음으로 기록돼요 · 남은 공지 ' + remainAfter + '건');
+    var already = noticeIsRead(id);
+    var remainAfter = noticesUnread() - (already ? 0 : 1);
+    setText('#ntLeft', already
+      ? (noticesAllRead()
+        ? '✓ 이미 읽음 처리된 공지예요 · 모든 공지 열람 완료!'
+        : '✓ 이미 읽음 처리된 공지예요 · 남은 공지 ' + noticesUnread() + '건')
+      : (remainAfter <= 0
+        ? '🎉 이 글까지 읽으면 공지사항·학사공지 전부 열람 완료!'
+        : '확인 완료를 눌러야 읽음으로 기록돼요 · 남은 공지 ' + remainAfter + '건'));
     m.hidden = false;
     document.body.style.overflow = 'hidden';
     var sc = $('#ntScroll');
@@ -5903,10 +5913,12 @@ tr.is-mine:hover{background:#FFEEF7}
       if (go) {
         on(go, 'click', function (e) {
           e.preventDefault();
-          scrollToNotices();
-          toast('📢 남은 공지 ' + noticesUnread() + '건을 열어 확인 완료를 눌러 주세요.', 3400);
+          lockNudge();
         });
       }
+      on(veil, 'click', function (e) {
+        if (e.target === veil) { lockNudge(); }
+      });
     });
 
     /* 잠긴 섹션으로 가는 링크(상단 메뉴·배너·버튼) 차단 */
