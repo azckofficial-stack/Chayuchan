@@ -1721,6 +1721,210 @@ tr.is-mine:hover{background:#FFEEF7}
   .logout{padding:7px 9px; font-size:11.5px}
   .reset-student{padding:7px 9px; font-size:11.5px}
 }
+
+/* ---------- card key access · club room doors ---------- */
+html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 방지 (가로 스크롤 0) */
+.ck-panel{
+  position:relative; border-radius:26px; margin-bottom:clamp(16px,2.4vw,24px);
+  padding:clamp(15px,2.4vw,22px) clamp(14px,2.4vw,22px) clamp(16px,2.4vw,20px);
+  background:linear-gradient(165deg,#FFFDFB 0%,#FDF2F8 62%,#FDF5EE 100%);
+  border:1px solid var(--line); box-shadow:var(--shadow-soft);
+}
+.ck-top{display:flex; align-items:flex-start; gap:11px; margin-bottom:12px}
+.ck-em{font-size:25px; line-height:1.1; flex:0 0 auto; margin-top:2px}
+.ck-tt{min-width:0}
+.ck-tt h3{font-size:clamp(18px,2.4vw,22px); color:#3E2A35}
+.ck-tt p{font-size:12.2px; color:#8A7180; line-height:1.75; margin-top:4px}
+.ck-tt p b{color:var(--pink-ink)}
+.ck-en{display:block; font-family:var(--serif); font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:#B08B62; margin-bottom:3px}
+.ck-term{border-radius:14px; overflow:hidden; flex-wrap:wrap}
+.ck-my{display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-top:10px; font-size:12px; color:#6E5765; line-height:1.6}
+.ck-my b{color:var(--pink-ink)}
+.ck-my .ck-code{color:#9A7F8D; font-size:11px; letter-spacing:.02em}
+.ck-chip{display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:3px 10px; font-size:11px; font-weight:700;
+  background:#FDEFF6; border:1px solid rgba(214,150,182,.55); color:#8E3E63}
+.ck-chip.warn{background:#FFF6E6; border-color:rgba(224,179,106,.65); color:#8A6A32}
+.ck-note{margin-top:9px; padding-top:9px; border-top:1px dashed rgba(214,150,182,.42); font-size:11px; color:#9A7F8D; line-height:1.8}
+.ck-note b{color:#8E3E63}
+.ck-go{display:inline-flex; align-items:center; gap:5px; border:1px solid rgba(214,150,182,.6); background:#fff; color:var(--pink-deep);
+  border-radius:999px; padding:4px 11px; font-size:11px; font-weight:700; cursor:pointer; font-family:inherit}
+.ck-go:hover{background:var(--pink-mist); border-color:var(--pink)}
+
+/* door unit on each club card */
+.door{position:relative; display:flex; align-items:center; gap:9px; margin-top:12px; padding:9px 11px; border-radius:15px; overflow:hidden;
+  background:linear-gradient(158deg,#3B313D,#241E28);
+  border:1px solid rgba(0,0,0,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 10px 20px -16px rgba(60,20,40,.75);
+  transition:border-color .2s, box-shadow .2s}
+.door-led{width:10px; height:10px; border-radius:50%; flex:0 0 auto;
+  background:radial-gradient(circle at 35% 30%,#FFEFA8,#DDA62A 68%);
+  box-shadow:0 0 9px 1px rgba(226,172,48,.85)}
+.door[data-st="open"]{border-color:rgba(86,222,150,.55); box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 0 0 1px rgba(86,222,150,.3), 0 12px 24px -18px rgba(24,120,70,.9)}
+.door[data-st="open"] .door-led{background:radial-gradient(circle at 35% 30%,#CFFFE4,#2FC074 68%);
+  box-shadow:0 0 13px 3px rgba(64,222,142,.95); animation:ledFlashOk .38s steps(1,end) 3}
+.door[data-st="deny"]{border-color:rgba(232,90,110,.55)}
+.door[data-st="deny"] .door-led{background:radial-gradient(circle at 35% 30%,#FFD2D2,#D22F45 68%);
+  box-shadow:0 0 13px 3px rgba(228,62,84,.95); animation:ledFlashBad .3s steps(1,end) 4}
+.door-txt{min-width:0; flex:1 1 auto}
+.door-state{display:block; font-size:11.5px; font-weight:700; color:#F3E8EF; letter-spacing:-.01em}
+.door-sub{display:block; font-size:8.8px; letter-spacing:.11em; text-transform:uppercase; color:#A5939F;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:1px}
+.door-tag{flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(158deg,rgba(247,168,208,.3),rgba(247,168,208,.14)); color:#FFF2F9;
+  border-radius:999px; padding:6px 11px; font-size:11px; font-weight:700; font-family:inherit; cursor:pointer;
+  white-space:nowrap; transition:.16s}
+.door-tag:hover{background:rgba(247,168,208,.42); border-color:rgba(255,214,235,.62)}
+.door-tag:active{transform:scale(.97)}
+.door-tag.is-busy{opacity:.62; pointer-events:none}
+.door-beam{position:absolute; inset:0; opacity:0; pointer-events:none; z-index:3;
+  background:linear-gradient(100deg,rgba(95,240,192,0) 0%,rgba(95,240,192,.26) 45%,rgba(236,255,250,.55) 50%,rgba(95,240,192,.26) 55%,rgba(95,240,192,0) 100%)}
+.door.is-tagging .door-beam{animation:doorSweep .56s ease-out 1}
+.door.is-tagging{animation:doorKnock .42s ease-out 1}
+@keyframes doorSweep{0%{opacity:0; transform:translateX(-42%)}28%{opacity:1}100%{opacity:0; transform:translateX(42%)}}
+@keyframes doorKnock{0%,100%{transform:translateX(0)}24%{transform:translateX(-3px)}58%{transform:translateX(3px)}}
+
+/* cafeteria card key reader */
+.cafe-tag{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:11px;
+  border:0; border-radius:16px; padding:14px 16px; font-family:inherit; font-size:14px; font-weight:700; color:#fff;
+  background:linear-gradient(135deg,#E890B9,#C05C8C); box-shadow:0 16px 28px -18px rgba(190,80,130,.95);
+  cursor:pointer; transition:transform .16s, box-shadow .16s}
+.cafe-tag:hover{transform:translateY(-1px); box-shadow:0 20px 30px -18px rgba(190,80,130,1)}
+.cafe-tag:active{transform:scale(.99)}
+.cafe-tag.is-busy{opacity:.72; pointer-events:none}
+.cafe-tag.is-open{background:linear-gradient(135deg,#7FCFA5,#3E9E74); box-shadow:0 16px 28px -18px rgba(40,130,90,.9)}
+.cafe-wrap{position:relative; border-radius:18px}
+.cafe-lock{position:absolute; inset:0; z-index:6; display:grid; place-items:center; text-align:center; padding:16px;
+  border-radius:inherit; background:rgba(255,247,252,.9); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
+.cafe-lock[hidden]{display:none !important}
+.cafe-lock-in{max-width:320px}
+.cafe-lock-in .cl-ico{display:block; font-size:22px; line-height:1; margin-bottom:7px}
+.cafe-lock-in b{display:block; font-size:12.5px; color:#5C2F4A; line-height:1.7}
+.cafe-lock-in p{font-size:11px; color:#8A7180; line-height:1.75; margin-top:5px}
+.cafe-lock-in .btn{margin-top:10px}
+
+/* today's lunch */
+.lunch-card{position:relative; border-radius:26px; overflow:hidden; margin-bottom:clamp(16px,2.4vw,22px);
+  background:#FFFDFB; border:1px solid var(--line); box-shadow:var(--shadow-soft)}
+.lunch-head{display:flex; align-items:center; gap:9px; padding:13px 18px;
+  background:linear-gradient(115deg,#FFF7EA,#FDF0F7); border-bottom:1px solid rgba(214,150,182,.26)}
+.lunch-head h3{font-size:17px}
+.lunch-head .lh-en{font-family:var(--serif); font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:#B08B62}
+.lunch-date{margin-left:auto; font-size:11px; font-weight:700; color:#8A6A32; white-space:nowrap}
+.lunch-body{position:relative; padding:14px 18px 16px}
+.lunch-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(122px,1fr)); gap:8px}
+.lunch-item{display:flex; align-items:center; gap:7px; min-width:0; padding:8px 10px; border-radius:12px;
+  background:#FFFCF7; border:1px solid rgba(224,179,106,.32); font-size:12.5px; color:#4B3742}
+.lunch-item i{font-style:normal; font-size:15px; line-height:1; flex:0 0 auto}
+.lunch-item span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.lunch-meta{margin-top:10px; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:11px; color:#9A7F8D}
+.lunch-meta b{color:#8A6A32}
+.lunch-close{margin-top:10px; font-size:11px; color:#9A7F8D}
+
+/* menu as orderable cards */
+.menu.is-clickable{cursor:pointer; border-color:rgba(247,168,208,.55)}
+.menu.is-clickable::after{content:"🧾"; margin-left:6px; font-size:11px; opacity:.55; flex:0 0 auto}
+.menu.is-clickable:hover::after{opacity:1}
+.menu.is-clickable:focus-visible{outline:2px solid var(--pink); outline-offset:2px}
+
+/* club room modal */
+.room-modal{position:fixed; inset:0; z-index:162; display:grid; place-items:center; padding:clamp(9px,3vw,26px)}
+.room-modal[hidden]{display:none !important}
+.room-back{position:absolute; inset:0; background:rgba(46,22,36,.58); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px)}
+.room-card{position:relative; width:min(556px,100%); max-height:88vh; display:flex; flex-direction:column; overflow:hidden;
+  border-radius:24px; background:#FFFDFB; border:1px solid rgba(214,150,182,.55);
+  box-shadow:0 44px 84px -40px rgba(50,15,35,.82); animation:docIn .3s cubic-bezier(.2,.8,.25,1) both}
+.room-top{position:relative; min-height:116px; display:flex; align-items:flex-end; gap:8px; padding:12px 14px;
+  background-color:#3A2A34; background-size:cover; background-position:center 42%; background-repeat:no-repeat}
+.room-top::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(38,18,30,.12) 0%,rgba(38,18,30,.74) 100%)}
+.room-badge{position:relative; z-index:2; display:inline-flex; align-items:center; gap:5px; border-radius:999px;
+  padding:4px 11px; font-size:10px; font-weight:700; letter-spacing:.08em; color:#0E2A1E;
+  background:linear-gradient(160deg,#D9FFEA,#8FF2C0); box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.room-no{position:relative; z-index:2; margin-left:auto; font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.85)}
+.room-x{position:absolute; top:10px; right:10px; z-index:3; width:30px; height:30px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.5); background:rgba(30,16,24,.4); color:#fff; font-size:11px; cursor:pointer}
+.room-x:hover{background:rgba(30,16,24,.72)}
+.room-head{padding:14px 18px 12px; border-bottom:1px dashed rgba(214,150,182,.45); background:linear-gradient(180deg,#FFF9FC,#FFFDFB)}
+.room-head h3{font-size:clamp(19px,2.6vw,23px); color:#3E2A35}
+.room-sub{font-size:11.5px; color:#8A7180; margin-top:3px; line-height:1.65}
+.room-tagline{font-family:var(--serif); font-style:italic; font-size:12px; color:var(--pink-deep); margin-top:6px}
+.room-body{padding:14px 18px 16px; overflow-y:auto; display:grid; gap:15px}
+.room-sec-t{display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#5C2F4A; margin-bottom:7px}
+.room-sec-t span{font-size:10.5px; font-weight:400; color:#9A7F8D}
+.room-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.room-list li{display:flex; align-items:center; gap:6px; min-width:0; padding:6px 9px; border-radius:11px;
+  background:#FFFBFD; border:1px solid rgba(214,150,182,.3); font-size:12.5px; color:#4B3742}
+.room-list li .rg{flex:0 0 auto; font-size:10px; font-weight:700; color:#B08B62}
+.room-list li .rn{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.room-list li.me{background:#FDEFF6; border-color:rgba(247,168,208,.85)}
+.room-list li.me .rn{font-weight:700; color:#8E3E63}
+.room-empty{font-size:12px; color:#9A7F8D; line-height:1.8; padding:12px 14px; border-radius:12px;
+  background:#FFFBFD; border:1px dashed rgba(214,150,182,.5)}
+.room-memo{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+.room-memo li{position:relative; padding-left:13px; font-size:12px; color:#6D5665; line-height:1.75}
+.room-memo li::before{content:"·"; position:absolute; left:3px; color:var(--pink); font-weight:700}
+.room-act{font-size:12px; color:#6D5665; line-height:1.8; padding:11px 13px; border-radius:12px;
+  background:#FDF5FA; border:1px solid rgba(214,150,182,.32)}
+.room-act b{color:#8E3E63}
+.room-foot{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:11px 18px 14px;
+  border-top:1px solid rgba(214,150,182,.3); background:#FFF9FC}
+.room-foot p{flex:1 1 160px; min-width:0; font-size:11px; color:#8A7180; line-height:1.65}
+.room-foot p b{color:#3E7A5B}
+
+/* receipt / meal ticket */
+.rc-modal{position:fixed; inset:0; z-index:164; display:grid; place-items:center; padding:clamp(9px,3vw,26px)}
+.rc-modal[hidden]{display:none !important}
+.rc-back{position:absolute; inset:0; background:rgba(46,22,36,.55); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px)}
+.rc-card{position:relative; width:min(336px,100%); max-height:88vh; overflow-y:auto; border-radius:18px;
+  padding:18px 18px 20px;
+  background:
+    repeating-linear-gradient(180deg,transparent 0 25px,rgba(180,150,120,.09) 25px 26px),
+    linear-gradient(180deg,#FFFDF7,#FFF8EF);
+  border:1px solid rgba(201,161,92,.55); box-shadow:0 40px 76px -38px rgba(50,20,35,.85);
+  animation:docIn .28s ease both}
+.rc-head{position:relative; z-index:1; text-align:center; padding-bottom:10px; border-bottom:2px dashed rgba(201,161,92,.5)}
+.rc-card .doc-modal-x{z-index:3}
+.rc-brand{font-family:var(--serif); font-size:15px; letter-spacing:.12em; color:#7A5A2E}
+.rc-kind{display:block; margin-top:5px; font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:#A8885A}
+.rc-no{margin-top:6px; font-size:10.5px; letter-spacing:.06em; color:#9A7F6A}
+.rc-item{position:relative; z-index:1; display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  margin-top:13px; padding-bottom:11px; border-bottom:1px dashed rgba(201,161,92,.42)}
+.rc-item .ri-name{font-size:15px; font-weight:700; color:#3E2A35; min-width:0}
+.rc-item .ri-name em{display:block; font-style:normal; font-size:10.5px; font-weight:400; color:#A8885A; margin-top:2px}
+.rc-item .ri-price{font-family:var(--serif); font-size:16px; font-weight:600; color:#8E3E63; white-space:nowrap}
+.rc-rows{position:relative; z-index:1; margin-top:11px; display:grid; gap:5px; font-size:11.5px}
+.rc-row{display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+  padding-bottom:4px; border-bottom:1px dotted rgba(201,161,92,.35)}
+.rc-row span{flex:0 0 auto; color:#9A7F6A}
+.rc-row b{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#4B3742; font-weight:700; text-align:right}
+.rc-total{position:relative; z-index:1; display:flex; align-items:baseline; justify-content:space-between; margin-top:11px; padding-top:9px; border-top:2px solid rgba(201,161,92,.55)}
+.rc-total span{font-size:11px; letter-spacing:.1em; color:#9A7F6A}
+.rc-total b{font-family:var(--serif); font-size:19px; color:#7A3550}
+.rc-stamp{position:absolute; z-index:0; right:2px; top:132px; width:86px; height:86px; border-radius:50%;
+  border:2px solid rgba(190,80,120,.55); color:rgba(190,80,120,.7); display:grid; place-items:center;
+  text-align:center; font-size:9px; font-weight:700; line-height:1.35; letter-spacing:.03em; transform:rotate(-13deg);
+  opacity:.3}
+.rc-foot{position:relative; z-index:1; display:flex; gap:8px; flex-wrap:wrap; margin-top:15px}
+.rc-foot .btn{flex:1 1 120px; justify-content:center}
+.rc-note{position:relative; z-index:1; margin-top:10px; text-align:center; font-size:10px; color:#A8885A; line-height:1.7}
+
+@media (max-width:520px){
+  .room-list{grid-template-columns:1fr}
+  .room-card{max-height:90vh}
+  .ck-term .term-brand{display:none}
+}
+@media (max-width:420px){
+  .door-tag{padding:5px 9px; font-size:10.5px}
+  .door-sub{display:none}
+  .ck-tt p{font-size:11.5px}
+  .lunch-head{padding:11px 14px; flex-wrap:wrap}
+  .lunch-date{margin-left:0; width:100%}
+  .lunch-body{padding:12px 14px 14px}
+  .lunch-grid{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .door.is-tagging, .door.is-tagging .door-beam{animation:none}
+  .door[data-st="open"] .door-led, .door[data-st="deny"] .door-led{animation:none}
+}
 </style>
 </head>
 <body>
@@ -2509,6 +2713,27 @@ tr.is-mine:hover{background:#FFEEF7}
           <p class="sec-lead">여섯 개의 전공, 여섯 개의 무대. 각 전공은 매주 정해진 연습실에서 만나고, 학기마다 한 번씩 자신의 언어로 증명합니다.</p>
         </div>
 
+        <div class="ck-panel card" data-reveal>
+          <div class="ck-top">
+            <span class="ck-em" aria-hidden="true">🔐</span>
+            <div class="ck-tt">
+              <span class="ck-en">Club Card Key · YH-LOCK 3000</span>
+              <h3>동아리실 카드키 도어록</h3>
+              <p>학생증 카드키를 <b>띡!</b> 대면 <b>내 동아리 부실 문</b>이 열립니다. 다른 부서 문에는 카드키가 먹히지 않아요.</p>
+            </div>
+          </div>
+          <div class="term-bar ck-term" role="group" aria-label="동아리실 카드키 도어록 단말기 상태">
+            <span class="term-led" id="clubLockLed" data-st="idle" aria-hidden="true"></span>
+            <span class="term-st" id="clubLockStatus" role="status" aria-live="polite">카드키 대기</span>
+            <span class="term-brand" aria-hidden="true">YH-CLUB LOCK · NFC</span>
+            <button type="button" class="term-snd" id="clubLockSound" aria-pressed="true" aria-label="효과음 끄기">
+              <span class="ts-ico" aria-hidden="true">🔊</span><span class="ts-txt">효과음 켬</span>
+            </button>
+          </div>
+          <p class="ck-my" id="clubMyCard">🪪 내 카드키: 확인 중…</p>
+          <p class="ck-note">※ 아래 각 동아리 카드의 <b>🪪 카드키 태그 (띡!)</b>를 눌러 보세요. 본인 동아리면 부실 문이 열리고 <b>부원 명단·연습실 메모</b>까지 보여요.</p>
+        </div>
+
         <div class="club-grid">
           <article class="club" data-reveal>
             <div class="club-photo" style="background-image:url('club-dance.webp')">
@@ -2523,6 +2748,15 @@ tr.is-mine:hover{background:#FFEEF7}
                 <span><b>정기 무대</b> 벚꽃 버스킹 · 연화예술제</span>
               </div>
               <div class="club-tags"><i>#안무창작</i><i>#커버댄스</i><i>#합동무대</i></div>
+              <div class="door" data-door="댄스부" data-st="locked">
+                <span class="door-led" aria-hidden="true"></span>
+                <div class="door-txt">
+                  <b class="door-state">🔒 잠금</b>
+                  <span class="door-sub">DANCE ROOM · 연화관 3F-A</span>
+                </div>
+                <button class="door-tag" type="button" data-tag="댄스부">🪪 카드키 태그 (띡!)</button>
+                <span class="door-beam" aria-hidden="true"></span>
+              </div>
             </div>
           </article>
 
@@ -2539,6 +2773,15 @@ tr.is-mine:hover{background:#FFEEF7}
                 <span><b>정기 무대</b> 전공 합동 쇼케이스 · 윈터 갈라쇼</span>
               </div>
               <div class="club-tags"><i>#발성</i><i>#합창</i><i>#가창평가</i></div>
+              <div class="door" data-door="보컬부" data-st="locked">
+                <span class="door-led" aria-hidden="true"></span>
+                <div class="door-txt">
+                  <b class="door-state">🔒 잠금</b>
+                  <span class="door-sub">VOCAL ROOM · 음악관 2F</span>
+                </div>
+                <button class="door-tag" type="button" data-tag="보컬부">🪪 카드키 태그 (띡!)</button>
+                <span class="door-beam" aria-hidden="true"></span>
+              </div>
             </div>
           </article>
 
@@ -2555,6 +2798,15 @@ tr.is-mine:hover{background:#FFEEF7}
                 <span><b>정기 무대</b> 학년별 정기 발표회 · 연화예술제</span>
               </div>
               <div class="club-tags"><i>#독백</i><i>#즉흥연기</i><i>#소극장</i></div>
+              <div class="door" data-door="연기부" data-st="locked">
+                <span class="door-led" aria-hidden="true"></span>
+                <div class="door-txt">
+                  <b class="door-state">🔒 잠금</b>
+                  <span class="door-sub">BLACK BOX · 예술관 B1</span>
+                </div>
+                <button class="door-tag" type="button" data-tag="연기부">🪪 카드키 태그 (띡!)</button>
+                <span class="door-beam" aria-hidden="true"></span>
+              </div>
             </div>
           </article>
 
@@ -2571,6 +2823,15 @@ tr.is-mine:hover{background:#FFEEF7}
                 <span><b>정기 무대</b> 벚꽃 버스킹 · 윈터 갈라쇼</span>
               </div>
               <div class="club-tags"><i>#합주</i><i>#편곡</i><i>#라이브</i></div>
+              <div class="door" data-door="밴드부" data-st="locked">
+                <span class="door-led" aria-hidden="true"></span>
+                <div class="door-txt">
+                  <b class="door-state">🔒 잠금</b>
+                  <span class="door-sub">BAND ROOM · 음악관 1F</span>
+                </div>
+                <button class="door-tag" type="button" data-tag="밴드부">🪪 카드키 태그 (띡!)</button>
+                <span class="door-beam" aria-hidden="true"></span>
+              </div>
             </div>
           </article>
 
@@ -2587,6 +2848,15 @@ tr.is-mine:hover{background:#FFEEF7}
                 <span><b>정기 무대</b> 연화예술제 전시 · 정기 발표회</span>
               </div>
               <div class="club-tags"><i>#드로잉</i><i>#디지털</i><i>#전시</i></div>
+              <div class="door" data-door="미술부" data-st="locked">
+                <span class="door-led" aria-hidden="true"></span>
+                <div class="door-txt">
+                  <b class="door-state">🔒 잠금</b>
+                  <span class="door-sub">ART STUDIO · 예술관 2F</span>
+                </div>
+                <button class="door-tag" type="button" data-tag="미술부">🪪 카드키 태그 (띡!)</button>
+                <span class="door-beam" aria-hidden="true"></span>
+              </div>
             </div>
           </article>
 
@@ -2603,6 +2873,15 @@ tr.is-mine:hover{background:#FFEEF7}
                 <span><b>정기 무대</b> 전 공연 중계 · 연화 브리핑</span>
               </div>
               <div class="club-tags"><i>#촬영</i><i>#편집</i><i>#아나운싱</i></div>
+              <div class="door" data-door="방송부" data-st="locked">
+                <span class="door-led" aria-hidden="true"></span>
+                <div class="door-txt">
+                  <b class="door-state">🔒 잠금</b>
+                  <span class="door-sub">ON AIR · 본관 4F</span>
+                </div>
+                <button class="door-tag" type="button" data-tag="방송부">🪪 카드키 태그 (띡!)</button>
+                <span class="door-beam" aria-hidden="true"></span>
+              </div>
             </div>
           </article>
         </div>
@@ -2752,6 +3031,51 @@ tr.is-mine:hover{background:#FFEEF7}
           <p class="sec-lead">연습실 밖의 하루도 학교생활이니까. 우리가 지키는 약속과, 연습 끝에 허기진 날을 위한 매점 메뉴를 모았습니다.</p>
         </div>
 
+        <div class="ck-panel card" id="cafeKey" data-reveal>
+          <div class="ck-top">
+            <span class="ck-em" aria-hidden="true">🍱</span>
+            <div class="ck-tt">
+              <span class="ck-en">Cafeteria Card Key · YH-STORE 1200</span>
+              <h3>매점 · 급식실 카드키 출입</h3>
+              <p>학생증 카드키를 태그하면 <b>오늘의 급식표</b>와 <b>매점 메뉴 11종</b>, 이름·학번이 찍힌 <b>식권·주문 영수증</b>까지 바로 이용할 수 있어요.</p>
+            </div>
+          </div>
+          <div class="term-bar ck-term" role="group" aria-label="매점·급식실 카드키 리더기 상태">
+            <span class="term-led" id="cafeLed" data-st="idle" aria-hidden="true"></span>
+            <span class="term-st" id="cafeStatus" role="status" aria-live="polite">카드키 대기</span>
+            <span class="term-brand" aria-hidden="true">YH-STORE · NFC</span>
+            <button type="button" class="term-snd" id="cafeSound" aria-pressed="true" aria-label="효과음 끄기">
+              <span class="ts-ico" aria-hidden="true">🔊</span><span class="ts-txt">효과음 켬</span>
+            </button>
+          </div>
+          <button class="cafe-tag" id="cafeTag" type="button">💳 학생증 카드키 태그 (띡!)</button>
+          <p class="ck-my" id="cafeMyCard">🪪 내 카드키: 확인 중…</p>
+          <p class="ck-note">※ 태그하면 <b>3분간</b> 문이 열린 채로 유지되고, 그 사이 메뉴를 고르면 <b>식권 영수증</b>이 발행돼요. 실제 결제는 일어나지 않는 연출용 미리보기입니다.</p>
+        </div>
+
+        <div class="lunch-card card" data-reveal>
+          <div class="lunch-head">
+            <span aria-hidden="true" style="font-size:19px">🍚</span>
+            <div>
+              <span class="lh-en">Today's Lunch</span>
+              <h3>오늘의 급식표</h3>
+            </div>
+            <span class="lunch-date" id="lunchDate">오늘</span>
+          </div>
+          <div class="lunch-body cafe-wrap">
+            <div class="lunch-grid" id="lunchGrid"></div>
+            <p class="lunch-meta" id="lunchMeta"></p>
+            <div class="cafe-lock" id="lunchLock">
+              <div class="cafe-lock-in">
+                <span class="cl-ico" aria-hidden="true">🔒</span>
+                <b>급식실 문이 잠겨 있어요</b>
+                <p>위의 <b>💳 학생증 카드키 태그 (띡!)</b>로 문을 열면 오늘의 급식표가 열립니다.</p>
+                <button class="btn btn-primary btn-sm" type="button" data-cafe-tag>💳 카드키 태그하기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="life-grid">
           <div class="rule-card card" data-reveal>
             <h3>연화 교칙 요약</h3>
@@ -2774,7 +3098,7 @@ tr.is-mine:hover{background:#FFEEF7}
                 <h3>연화 매점</h3>
               </div>
             </div>
-            <div class="store-body">
+            <div class="store-body cafe-wrap">
               <div class="store-tools" role="group" aria-label="매점 카테고리 필터">
                 <button class="chip-btn" type="button" data-cat="all" aria-pressed="true">전체</button>
                 <button class="chip-btn" type="button" data-cat="음료" aria-pressed="false">음료</button>
@@ -2799,6 +3123,14 @@ tr.is-mine:hover{background:#FFEEF7}
 
               <div class="menu-pick" id="menuPick" aria-live="polite">🎲 버튼을 누르면 오늘의 메뉴를 골라 드려요.</div>
               <p class="store-note">가격은 서버 매점 기준이며, 학기마다 조금씩 달라질 수 있어요. 주문은 디코에서 <b>!매점</b> 또는 <b>/매점</b>으로.</p>
+              <div class="cafe-lock" id="storeLock">
+                <div class="cafe-lock-in">
+                  <span class="cl-ico" aria-hidden="true">🔒</span>
+                  <b>매점 셔터가 내려와 있어요</b>
+                  <p>학생증 카드키를 태그하면 오늘의 매점 메뉴 11종을 고르고 <b>식권 영수증</b>을 볼 수 있어요.</p>
+                  <button class="btn btn-primary btn-sm" type="button" data-cafe-tag>💳 카드키 태그하기</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -2824,6 +3156,71 @@ tr.is-mine:hover{background:#FFEEF7}
       <small>© 2026 YEONHWA HIGH SCHOOL OF ARTS · 학생 전용 페이지<br>입장 코드는 서버 #📢｜공지사항에서 안내됩니다.</small>
     </div>
   </footer>
+
+<!-- 동아리 부실 (카드키 인증 후 열림) -->
+<div class="room-modal" id="clubRoom" hidden>
+  <div class="room-back" data-room-close aria-hidden="true"></div>
+  <div class="room-card" role="dialog" aria-modal="true" aria-labelledby="roomTitle">
+    <div class="room-top" id="roomTop">
+      <span class="room-badge">🔓 OPEN</span>
+      <span class="room-no" id="roomNo">01 / DANCE</span>
+      <button class="room-x" type="button" data-room-close aria-label="부실 닫기">✕</button>
+    </div>
+    <div class="room-head">
+      <h3 id="roomTitle">동아리 부실</h3>
+      <p class="room-sub" id="roomSub"></p>
+      <p class="room-tagline" id="roomTagline"></p>
+    </div>
+    <div class="room-body">
+      <div>
+        <p class="room-sec-t">👥 부원 명단 <span id="roomCount">0명</span></p>
+        <ul class="room-list" id="roomMembers"></ul>
+      </div>
+      <div>
+        <p class="room-sec-t">📝 연습실 메모</p>
+        <ul class="room-memo" id="roomMemo"></ul>
+      </div>
+      <div>
+        <p class="room-sec-t">🎯 이번 주 활동</p>
+        <p class="room-act" id="roomAct"></p>
+      </div>
+    </div>
+    <div class="room-foot">
+      <p id="roomFootNote"></p>
+      <button class="btn btn-ghost btn-sm" type="button" data-room-close>문 닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 식권 · 주문 영수증 -->
+<div class="rc-modal" id="receipt" hidden>
+  <div class="rc-back" data-rc-close aria-hidden="true"></div>
+  <div class="rc-card" role="dialog" aria-modal="true" aria-labelledby="rcBrand">
+    <button class="doc-modal-x" id="rcClose" type="button" aria-label="영수증 닫기" style="background:#fff">✕</button>
+    <div class="rc-stamp" aria-hidden="true">YEONHWA<br>CAFETERIA<br>PAID</div>
+    <div class="rc-head">
+      <p class="rc-brand" id="rcBrand">연화예술고등학교 매점</p>
+      <span class="rc-kind" id="rcKind">Meal Ticket · 식권</span>
+      <p class="rc-no" id="rcNo">NO. YH-0000-0000</p>
+    </div>
+    <div class="rc-item">
+      <p class="ri-name" id="rcItem">메뉴<em id="rcItemSub"></em></p>
+      <p class="ri-price" id="rcPrice">0원</p>
+    </div>
+    <div class="rc-rows">
+      <div class="rc-row"><span>이름</span><b id="rcName">-</b></div>
+      <div class="rc-row"><span>학년 · 전공</span><b id="rcWho">-</b></div>
+      <div class="rc-row"><span>학번</span><b id="rcCode">-</b></div>
+      <div class="rc-row"><span>결제</span><b id="rcPay">학생증 카드키</b></div>
+      <div class="rc-row"><span>발행</span><b id="rcAt">-</b></div>
+    </div>
+    <div class="rc-total"><span>TOTAL</span><b id="rcTotal">0원</b></div>
+    <p class="rc-note">연출용 미리보기입니다 · 실제 결제는 일어나지 않아요</p>
+    <div class="rc-foot">
+      <button class="btn btn-ghost" data-rc-close type="button">닫기</button>
+    </div>
+  </div>
+</div>
 
 <div class="doc-modal" id="docModal" hidden>
   <div class="doc-modal-back" id="docBack" aria-hidden="true"></div>
@@ -4246,6 +4643,7 @@ tr.is-mine:hover{background:#FFEEF7}
     if (complete) {
       upsertRoster({ name: card.name, grade: card.grade, club: card.club, code: card.code, role: card.role }, true);
     }
+    renderKeyCards();
     refreshTodo();
   }
   function initCard() {
@@ -6254,6 +6652,468 @@ tr.is-mine:hover{background:#FFEEF7}
     }
   }
 
+  /* ========== 동아리실 카드키 도어록 · 매점·급식실 카드키 ========== */
+  var CLUB_ROOMS = {
+    '댄스부': {
+      no: '01 / DANCE', img: 'club-dance.webp', pos: 'center 42%',
+      room: '연화관 3층 A실', time: '월·수 18:00',
+      tagline: '“몸이 먼저 말을 거는 사람들”',
+      memo: ['거울 앞 워밍업 10분 — 발목·무릎부터 풀기',
+        '금요일 합동 안무는 큰 거울 앞에서 맞추기',
+        '스피커 케이블은 쓰고 나서 꼭 코일로 정리하기'],
+      act: '벚꽃 버스킹 두 번째 곡 합 맞추기 · 신입생 무대 1차 점검 (수 18:00)'
+    },
+    '보컬부': {
+      no: '02 / VOCAL', img: 'club-vocal.webp', pos: 'center 42%',
+      room: '음악관 2층 성악실', time: '화·목 17:30',
+      tagline: '“숨을 노래로 바꾸는 연습”',
+      memo: ['발성 전에 물 한 모금, 어깨 힘 빼기',
+        '1:1 트레이닝은 피아노 옆 자리부터',
+        '가창평가 녹음 파일은 공유 폴더에 올리기'],
+      act: '학기 말 가창평가 곡 정하기 · 합창 파트 나누기 (목 17:30)'
+    },
+    '연기부': {
+      no: '03 / ACTING', img: 'club-acting.webp', pos: 'center 42%',
+      room: '예술관 B1 블랙박스', time: '월·금 18:00',
+      tagline: '“다른 사람의 하루를 살아 보는 일”',
+      memo: ['블랙박스 조명은 쓰고 나서 원래 위치로',
+        '독백 대본은 무대 왼쪽 소품 선반에 두기',
+        '즉흥 연기 10분으로 몸풀기부터 시작'],
+      act: '자작 대본 낭독회 준비 · 소품 리스트 정리 (금 18:00)'
+    },
+    '밴드부': {
+      no: '04 / BAND', img: 'club-band.webp', pos: 'center 42%',
+      room: '음악관 1층 합주실', time: '수·토 16:00',
+      tagline: '“합이 맞는 순간, 소리가 된다”',
+      memo: ['드럼 앞 앰프 볼륨은 3 이하로',
+        '합주 끝나면 기타는 스탠드에 걸어 두기',
+        '새 곡 편곡은 화요일까지 파트별로 올리기'],
+      act: '윈터 갈라쇼 셋리스트 3곡 확정 · 편곡 회의 (토 16:00)'
+    },
+    '미술부': {
+      no: '05 / ART', img: 'club-art.webp', pos: 'center 42%',
+      room: '예술관 2층 미술실 2', time: '화·목 18:00',
+      tagline: '“보이지 않는 것을 꺼내 놓는 손”',
+      memo: ['유화 붓은 저녁 6시 전에 씻어 정리하기',
+        '마른 작품은 창가 건조대에 세워 두기',
+        '전시 작품 캬션은 세 줄 이내로'],
+      act: '연화예술제 전시 주제 투표 · 액자 주문 수량 확인 (목 18:00)'
+    },
+    '방송부': {
+      no: '06 / BROADCAST', img: 'club-broadcast.webp', pos: 'center 42%',
+      room: '본관 4층 방송실', time: '금 17:00 회의',
+      tagline: '“무대 뒤에서 무대를 만드는 사람들”',
+      memo: ['카메라 배터리는 쓰고 나서 충전기에 꿒기',
+        '생방송 전 마이크 레벨 3번 확인',
+        '편집본 업로드는 마감 하루 전까지'],
+      act: '윈터 갈라쇼 중계 카메라 3대 배치 · 연화 브리핑 12월호 편집 (금 17:00)'
+    }
+  };
+
+  var LUNCH = {
+    1: { kcal: '812 kcal', items: [['🍚', '현미밥'], ['🥣', '미역국'], ['🍗', '안동찜닭'], ['🥬', '상추겉절이'], ['🍊', '한라봉']] },
+    2: { kcal: '768 kcal', items: [['🍚', '보리밥'], ['🍲', '콩나물국'], ['🐟', '고등어구이'], ['🥕', '깍두기'], ['🥛', '요거트']] },
+    3: { kcal: '835 kcal', items: [['🍚', '흰쌀밥'], ['🥘', '돈코츠 라면'], ['🥚', '삶은 계란'], ['🥗', '양배추 샐러드'], ['🍮', '푸딩']] },
+    4: { kcal: '802 kcal', items: [['🍚', '콩밥'], ['🥣', '우육탕'], ['🍖', '제육볶음'], ['🥬', '열무김치'], ['🍰', '치즈케이크']] },
+    5: { kcal: '779 kcal', items: [['🍚', '현미밥'], ['🍜', '잔치국수'], ['🍤', '새우튀김'], ['🥒', '오이무침'], ['🍌', '바나나']] }
+  };
+
+  var doorTimers = {};
+  var cafeTimer = null;
+  var autoLockTimer = null;
+  var ROOM_OPEN = null;
+  var cafeOpen = false;
+
+  function cardReady() { return cardComplete(); }
+
+  function setLockLed(led, st) {
+    if (!led) { return; }
+    led.setAttribute('data-st', st);
+    led.style.animation = 'none';
+    void led.offsetWidth;
+    led.style.animation = '';
+    var bar = led.closest ? led.closest('.term-bar') : null;
+    if (bar) { bar.classList.toggle('is-wide', st !== 'idle'); }
+  }
+  function setClubStatus(st, msg) {
+    setLockLed($('#clubLockLed'), st);
+    var el = $('#clubLockStatus');
+    if (el) { el.textContent = msg; }
+  }
+  function setCafeStatus(st, msg) {
+    setLockLed($('#cafeLed'), st);
+    var el = $('#cafeStatus');
+    if (el) { el.textContent = msg; }
+  }
+
+  function renderKeyCards() {
+    var html;
+    if (cardReady()) {
+      html = '<span class="ck-chip">🪪 내 카드키</span> <b>' + esc(card.name) + '</b> · ' + esc(card.grade) + '학년 · <b>' + esc(card.club) + '</b>' +
+        ' <span class="ck-code">' + esc(card.code) + '</span>';
+    } else {
+      html = '<span class="ck-chip warn">🪪 학생증 미발급</span> 이름·학년·전공을 채우면 학생증이 발급되고 카드키가 생겨요. ' +
+        '<button class="ck-go" type="button" data-go-card>학생증 발급하러 가기 →</button>';
+    }
+    ['#clubMyCard', '#cafeMyCard'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) { el.innerHTML = html; }
+    });
+  }
+
+  function doorEl(club) {
+    return document.querySelector('.door[data-door="' + club + '"]');
+  }
+  function setDoor(club, st) {
+    var d = doorEl(club);
+    if (!d) { return; }
+    d.setAttribute('data-st', st);
+    var s = d.querySelector('.door-state');
+    if (s) { s.textContent = (st === 'open') ? '🔓 열림' : '🔒 잠김'; }
+  }
+
+  function needCardMsg() {
+    beep('bad');
+    toast('🔒 학생증 카드키를 먼저 발급해 주세요!\n학생증 섹션에서 이름·학년·전공을 채우면 카드키가 바로 발급돼요.', 4600);
+  }
+
+  function tagClub(btn) {
+    var club = btn.getAttribute('data-tag');
+    var door = btn.closest ? btn.closest('.door') : null;
+    if (!club || !door || door.classList.contains('is-tagging')) { return; }
+    clearTimeout(doorTimers[club]);
+
+    if (!cardReady()) {
+      setClubStatus('fail', '🔒 학생증 카드키를 먼저 발급해 주세요!');
+      setDoor(club, 'deny');
+      needCardMsg();
+      doorTimers[club] = setTimeout(function () { setDoor(club, 'locked'); }, 1600);
+      return;
+    }
+
+    var original = btn.innerHTML;
+    door.classList.add('is-tagging');
+    btn.classList.add('is-busy');
+    btn.innerHTML = '📡 인식 중…';
+    setClubStatus('read', '📡 카드키 인식 중… (' + club + '실)');
+
+    doorTimers[club] = setTimeout(function () {
+      door.classList.remove('is-tagging');
+      btn.classList.remove('is-busy');
+      btn.innerHTML = original;
+      if (card.club === club) {
+        beep('ok');
+        setDoor(club, 'open');
+        setClubStatus('pass', '✅ 삐빅! [' + club + '] 문이 열렸습니다!');
+        openClubRoom(club);
+      } else {
+        beep('bad');
+        setDoor(club, 'deny');
+        setClubStatus('fail', '🚫 삐—! 출입 권한 없음 (' + card.club + ' 카드키로는 ' + club + '실에 들어갈 수 없어요)');
+        doorTimers[club] = setTimeout(function () { setDoor(club, 'locked'); }, 1800);
+      }
+    }, prefersReduced() ? 140 : 640);
+  }
+
+  function renderRoomMembers(club) {
+    var list = $('#roomMembers'), cnt = $('#roomCount');
+    if (!list) { return; }
+    var rows = mergedRoster().filter(function (s) { return s.club === club; }).sort(function (a, b) {
+      return (b.mine ? 1 : 0) - (a.mine ? 1 : 0) ||
+        (parseInt(a.grade, 10) - parseInt(b.grade, 10)) ||
+        a.name.localeCompare(b.name);
+    });
+    if (cnt) { cnt.textContent = rows.length + '명'; }
+    list.innerHTML = '';
+    if (!rows.length) {
+      list.innerHTML = '<li class="room-empty" style="grid-column:1/-1">아직 이 부실 명단에 이름이 없어요. 임관표에 등록되면 자동으로 채워져요.</li>';
+      return;
+    }
+    rows.forEach(function (s) {
+      var li = document.createElement('li');
+      if (s.mine) { li.className = 'me'; }
+      li.innerHTML = '<span class="rg">' + esc(s.grade) + '학년</span><span class="rn">' + esc(s.name) + '</span>';
+      list.appendChild(li);
+    });
+  }
+
+  function openClubRoom(club) {
+    var d = CLUB_ROOMS[club], m = $('#clubRoom');
+    if (!d || !m) { return; }
+    ROOM_OPEN = club;
+    var top = $('#roomTop');
+    if (top) {
+      top.style.backgroundImage = 'url(\'' + d.img + '\')';
+      top.style.backgroundPosition = d.pos || 'center';
+    }
+    setText('#roomNo', d.no);
+    setText('#roomTitle', club + ' 부실');
+    setText('#roomSub', d.room + ' · ' + d.time);
+    setText('#roomTagline', d.tagline);
+    setText('#roomAct', d.act);
+    var memo = $('#roomMemo');
+    if (memo) {
+      memo.innerHTML = d.memo.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    }
+    var foot = $('#roomFootNote');
+    if (foot) { foot.innerHTML = '🔓 <b>' + esc(club) + '</b> 카드키 인증 완료 · 나가면 자동으로 잠겨요'; }
+    renderRoomMembers(club);
+    m.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var x = m.querySelector('.room-x');
+    if (x) { try { x.focus({ preventScroll: true }); } catch (e) {} }
+    clearTimeout(autoLockTimer);
+    autoLockTimer = setTimeout(function () {
+      Object.keys(CLUB_ROOMS).forEach(function (c) { setDoor(c, 'locked'); });
+      setClubStatus('idle', '🔒 부실 문이 모두 자동으로 잠겼습니다 · 다시 태그하면 열려요');
+    }, 180000);
+  }
+
+  function closeClubRoom() {
+    var m = $('#clubRoom');
+    if (!m || m.hidden) { return; }
+    var club = ROOM_OPEN;
+    m.hidden = true;
+    document.body.style.overflow = '';
+    ROOM_OPEN = null;
+    if (club && doorEl(club)) {
+      if (doorEl(club).getAttribute('data-st') === 'open') {
+        setClubStatus('pass', '🔓 [' + club + '] 문이 열려 있어요 · 3분 뒤 자동으로 잠겨요');
+      }
+    }
+    var btn = doorEl(club) ? doorEl(club).querySelector('.door-tag') : null;
+    if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function renderLunch() {
+    var grid = $('#lunchGrid'), meta = $('#lunchMeta'), dateEl = $('#lunchDate');
+    if (!grid) { return; }
+    var now = new Date();
+    var day = now.getDay();
+    if (dateEl) {
+      dateEl.textContent = now.getFullYear() + '. ' + (now.getMonth() + 1) + '. ' + now.getDate() +
+        ' (' + '일월화수목금토'.charAt(day) + ')';
+    }
+    var d = LUNCH[day];
+    if (!d) {
+      grid.innerHTML = '<div class="lunch-item" style="grid-column:1/-1"><i>🌙</i><span>오늘은 급식실 휴무 — 매점만 운영해요</span></div>';
+      if (meta) { meta.innerHTML = '<span>주말·공휴일에는 급식실을 열지 않아요</span>'; }
+      return;
+    }
+    grid.innerHTML = d.items.map(function (it) {
+      return '<div class="lunch-item"><i aria-hidden="true">' + it[0] + '</i><span>' + esc(it[1]) + '</span></div>';
+    }).join('');
+    if (meta) {
+      meta.innerHTML = '<span><b>' + esc(d.kcal) + '</b></span><span>급식실 12:20 ~ 13:10</span><span>알레르기 정보는 급식실 게시판 확인</span>';
+    }
+  }
+
+  function unlockCafe() {
+    cafeOpen = true;
+    ['#lunchLock', '#storeLock'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) { el.hidden = true; }
+    });
+    $$('#menuGrid .menu').forEach(function (m) {
+      m.classList.add('is-clickable');
+      m.setAttribute('role', 'button');
+      m.setAttribute('tabindex', '0');
+      m.setAttribute('title', '눌러서 식권·주문 영수증 보기');
+      var nm = m.querySelector('b');
+      if (nm) { m.setAttribute('aria-label', nm.textContent + ' 식권·주문 영수증 미리보기'); }
+    });
+    var pick = $('#menuPick');
+    if (pick) { pick.innerHTML = '🧾 마음에 드는 메뉴를 누르면 <b>내 이름·학번이 찍힌 식권</b>이 발행돼요.'; }
+  }
+
+  function lockCafe() {
+    cafeOpen = false;
+    ['#lunchLock', '#storeLock'].forEach(function (sel) {
+      var el = $(sel);
+      if (el) { el.hidden = false; }
+    });
+    $$('#menuGrid .menu').forEach(function (m) {
+      m.classList.remove('is-clickable');
+      m.removeAttribute('role');
+      m.removeAttribute('tabindex');
+      m.removeAttribute('title');
+      m.removeAttribute('aria-label');
+    });
+    var pick = $('#menuPick');
+    if (pick) { pick.textContent = '🎲 버튼을 누르면 오늘의 메뉴를 골라 드려요.'; }
+    var btn = $('#cafeTag');
+    if (btn) {
+      btn.classList.remove('is-open');
+      btn.textContent = '💳 학생증 카드키 태그 (띡!)';
+    }
+  }
+
+  function tagCafe() {
+    var btn = $('#cafeTag');
+    if (!cardReady()) {
+      setCafeStatus('fail', '🔒 학생증 카드키를 먼저 발급해 주세요!');
+      needCardMsg();
+      return;
+    }
+    if (btn && btn.classList.contains('is-busy')) { return; }
+    if (btn) {
+      btn.classList.add('is-busy');
+      btn.textContent = '📡 카드키 인식 중…';
+    }
+    setCafeStatus('read', '📡 카드키 인식 중… (급식실·매점 리더기)');
+
+    setTimeout(function () {
+      if (btn) {
+        btn.classList.remove('is-busy');
+        btn.classList.add('is-open');
+        btn.textContent = '💳 카드키 다시 태그 (띡!)';
+      }
+      beep('ok');
+      setCafeStatus('pass', '✅ 삐빅! ' + card.name + ' (' + card.grade + '학년 · ' + card.club + ') 확인 — 급식실·매점 문이 열렸습니다!');
+      unlockCafe();
+      clearTimeout(cafeTimer);
+      cafeTimer = setTimeout(function () {
+        lockCafe();
+        setCafeStatus('idle', '🔒 문이 자동으로 잠겼습니다 · 다시 태그하면 열려요');
+      }, 180000);
+    }, prefersReduced() ? 140 : 620);
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function commaNum(s) {
+    var t = String(s || '').replace(/[^0-9]/g, '');
+    return t.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function kstParts() {
+    var d = new Date();
+    try {
+      var fmt = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      });
+      var out = { y: '', mo: '', d: '', h: 0, mi: 0 };
+      fmt.formatToParts(d).forEach(function (p) {
+        if (p.type === 'year') { out.y = p.value; }
+        if (p.type === 'month') { out.mo = p.value; }
+        if (p.type === 'day') { out.d = p.value; }
+        if (p.type === 'hour') { out.h = parseInt(p.value, 10) % 24; }
+        if (p.type === 'minute') { out.mi = parseInt(p.value, 10); }
+      });
+      if (out.y && out.mo && out.d) { return out; }
+    } catch (e) {}
+    var t = new Date(d.getTime() + 9 * 3600000);
+    return { y: t.getUTCFullYear(), mo: t.getUTCMonth() + 1, d: t.getUTCDate(), h: t.getUTCHours(), mi: t.getUTCMinutes() };
+  }
+
+  function openReceipt(m) {
+    var mod = $('#receipt');
+    if (!mod || !cafeOpen) { return; }
+    var nm = m.querySelector('b');
+    var sub = m.querySelector('.m-txt span');
+    var priceEl = m.querySelector('.price');
+    var icoEl = m.querySelector('.ico');
+    var nameStr = nm ? nm.textContent : '메뉴';
+    var subStr = sub ? sub.textContent : '';
+    var priceRaw = priceEl ? priceEl.textContent.replace(/[^0-9]/g, '') : '0';
+    var parts = kstParts();
+    var dd = pad2(parts.mo) + pad2(parts.d);
+    var rnd = String(Math.floor(1000 + Math.random() * 9000));
+    var isDrink = m.getAttribute('data-cat') === '음료';
+
+    var item = $('#rcItem');
+    if (item) { item.innerHTML = esc(nameStr) + '<em>' + esc(subStr) + '</em>'; }
+    setText('#rcPrice', commaNum(priceRaw) + '원');
+    setText('#rcTotal', commaNum(priceRaw) + '원');
+    setText('#rcNo', (isDrink ? 'NO. YH-C' : 'NO. YH-M') + dd + '-' + rnd);
+    setText('#rcKind', isDrink ? 'Drink Ticket · 음료 식권' : 'Meal Ticket · 식권');
+    setText('#rcName', card.name);
+    setText('#rcWho', card.grade + '학년 · ' + card.club);
+    setText('#rcCode', card.code);
+    setText('#rcPay', '학생증 카드키');
+    setText('#rcAt', parts.y + '. ' + pad2(parts.mo) + '. ' + pad2(parts.d) +
+      ' ' + pad2(parts.h) + ':' + pad2(parts.mi));
+    mod.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var x = $('#rcClose');
+    if (x) { try { x.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function closeReceipt() {
+    var mod = $('#receipt');
+    if (!mod || mod.hidden) { return; }
+    mod.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function initCardKeys() {
+    var wrap = $('#clubs');
+    if (!wrap || !$('#clubMyCard')) { return; }
+
+    renderKeyCards();
+    renderLunch();
+    renderSound();
+
+    on($('#clubLockSound'), 'click', toggleSound);
+    on($('#cafeSound'), 'click', toggleSound);
+
+    $$('.door-tag').forEach(function (b) {
+      on(b, 'click', function () { tagClub(b); });
+    });
+
+    on($('#clubMyCard'), 'click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-go-card]') : null;
+      if (b) { goToSection('#student-id'); }
+    });
+    on($('#cafeMyCard'), 'click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-go-card]') : null;
+      if (b) { goToSection('#student-id'); }
+    });
+
+    ['#clubRoom', '#receipt'].forEach(function (sel) {
+      var mod = $(sel);
+      if (!mod) { return; }
+      var sel2 = (sel === '#clubRoom') ? '[data-room-close]' : '[data-rc-close]';
+      $$(sel2, mod).forEach(function (b) {
+        on(b, 'click', function () { if (sel === '#clubRoom') { closeClubRoom(); } else { closeReceipt(); } });
+      });
+      on(mod, 'click', function (e) {
+        if (e.target !== mod) { return; }
+        if (sel === '#clubRoom') { closeClubRoom(); } else { closeReceipt(); }
+      });
+    });
+    on($('#rcClose'), 'click', closeReceipt);
+    on(document, 'keydown', function (e) {
+      if (e.key !== 'Escape') { return; }
+      var room = $('#clubRoom'), rc = $('#receipt');
+      if (rc && !rc.hidden) { e.preventDefault(); closeReceipt(); return; }
+      if (room && !room.hidden) { e.preventDefault(); closeClubRoom(); }
+    });
+
+    if ($('#cafeTag')) { on($('#cafeTag'), 'click', tagCafe); }
+    $$('[data-cafe-tag]').forEach(function (b) { on(b, 'click', tagCafe); });
+
+    var grid = $('#menuGrid');
+    if (grid) {
+      function pick(e) {
+        var m = e.target && e.target.closest ? e.target.closest('.menu') : null;
+        if (!m) { return; }
+        if (!cafeOpen) {
+          toast('🔒 학생증 카드키를 먼저 태그해 주세요!\n위의 💳 카드키 태그 (띡!)를 누르면 문이 열려요.', 4000);
+          return;
+        }
+        openReceipt(m);
+      }
+      on(grid, 'click', pick);
+      on(grid, 'keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') { return; }
+        var m = e.target && e.target.closest ? e.target.closest('.menu') : null;
+        if (!m || !cafeOpen) { return; }
+        e.preventDefault();
+        openReceipt(m);
+      });
+    }
+  }
+
   /* ========== site init ========== */
   function initSite() {
     renderBioSetup();
@@ -6264,6 +7124,7 @@ tr.is-mine:hover{background:#FFEEF7}
     initNoticeModal();
     initNoticeLock();
     initTodo();
+    initCardKeys();
     updateNoticeUi(false);
     initSlider();
 
