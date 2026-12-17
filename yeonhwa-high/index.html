@@ -1225,6 +1225,8 @@ tr.is-mine:hover{background:#FFEEF7}
 .id-form .sub{font-family:var(--serif); font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--pink-deep); margin:4px 0 18px}
 .field{display:block; margin-top:16px}
 .f-label{display:block; font-size:12px; letter-spacing:.1em; color:var(--pink-ink); font-weight:700; margin-bottom:8px}
+.name-guard{margin:6px 0 0; font-size:11px; font-weight:700; color:#B4345F; line-height:1.55}
+.name-guard[hidden]{display:none}
 .text-input{width:100%; height:48px; border-radius:14px; border:1px solid var(--line); background:#fff; padding:0 16px; font-family:var(--sans); font-size:15px; color:var(--ink); transition:border-color .2s, box-shadow .2s}
 .text-input::placeholder{color:#BFA7B3}
 .text-input:focus{outline:none; border-color:var(--pink); box-shadow:0 0 0 4px rgba(247,168,208,.2)}
@@ -2052,7 +2054,7 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
           <button class="gate-btn" type="submit" id="gateSubmit">교문 열기 →</button>
           <p class="gate-error" id="gateError" role="alert" aria-live="polite"></p>
         </form>
-        <p class="gate-hint" id="gateHint">💡 입장 코드는 <b>대소문자·띄어쓰기가 달라도</b> 괜찮아요. 공지사항 글을 끝까지 내리면 스포일러 안에 코드가 있어요.<br>📱 모바일에서는 크롬·사파리로 열면 인증이 안정적으로 유지됩니다.<br><noscript>⚠️ 이 페이지는 자바스크립트가 필요해요. 브라우저 설정에서 자바스크립트를 켜 주세요.</noscript></p>
+        <p class="gate-hint" id="gateHint">💡 입장 코드는 <b>대소문자·띄어쓰기가 달라도</b> 괜찮아요. 공지사항 글을 끝까지 내리면 스포일러 안에 있어요.<br>🔐 <b>입학 코드는 서버 멤버에게만 별도 안내됩니다</b> — 외부에 공유하지 말아 주세요.<br>📱 모바일에서는 크롬·사파리로 열면 인증이 안정적으로 유지됩니다.<br><noscript>⚠️ 이 페이지는 자바스크립트가 필요해요. 브라우저 설정에서 자바스크립트를 켜 주세요.</noscript></p>
       </div>
 
       <!-- 3) 지문 · 생체인증 -->
@@ -2373,7 +2375,8 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
 
             <div class="field" style="margin-top:0">
               <label class="f-label" for="stuName">캐릭터 이름</label>
-              <input class="text-input" id="stuName" type="text" maxlength="12" autocomplete="off" placeholder="예: 하늘">
+              <input class="text-input" id="stuName" type="text" maxlength="12" autocomplete="off" placeholder="예: 김민정">
+              <p class="name-guard" id="nameGuard" role="alert" hidden>🚫 등록된 연화고 재학생 명단에 없는 이름입니다! 관리자에게 문의해 주세요.</p>
               <p class="field-hint">실명 대신 활동명·캐릭터 이름을 써 주세요 (2~12자).</p>
             </div>
 
@@ -3334,11 +3337,18 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
   var CARD_SAVED_KEY = 'yeonhwa.card.saved.v1';
   var SHEET_API = 'https://script.google.com/macros/s/AKfycbzht05gHn9bH38eYWIpWMhOH06yRZRHHlCyCqpGHivbZg04RYr7e3BzUGxi6A60ppo2_A/exec';
   var SHEET_TIMEOUT = 9000;
-  var CODE_SHA   = 'd4a0af7bf8b998b6d582ef93b6e561d4964c91e252a2ae81c51d2b6d75a569ae';
-  var CODE_DJB2  = 3523716736;
+  /* 입학 코드는 평문으로 저장하지 않고 해시만 둡니다 — 코드는 서버 멤버에게만 별도 안내돼요 */
+  var CODE_SHA   = 'db7a7623e1e828dd4adbb9443fe79642ac0843095d19ed2788ebd887b29886a9';
+  var CODE_DJB2  = 4080088272;
   var MAX_FAILS  = 5;
   var LOCK_MS    = 30000;
   var CLUBS      = ['댄스부', '보컬부', '연기부', '밴드부', '미술부', '방송부'];
+  /* 허용 학생 명단 — 이 이름(공백 제거 후 정확히 일치)만 학생증 발급·임관표 등록을 할 수 있어요 */
+  var ALLOWED_STUDENTS = ['정호석', '전정국', '김석진', '안유진', '김민정', '채수빈', '장원영'];
+  var NOT_ALLOWED_MSG = '🚫 등록된 연화고 재학생 명단에 없는 이름입니다! 관리자에게 문의해 주세요.';
+  function isAllowedStudent(name) {
+    return ALLOWED_STUDENTS.indexOf(String(name || '').trim()) >= 0;
+  }
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -3710,6 +3720,7 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
   /* 학생증 발급·스캔 정보를 임관표에 저장(같은 학번/같은 사람이면 갱신) */
   function upsertRoster(info, mine) {
     if (!info || !info.name) { return; }
+    if (mine && !isAllowedStudent(info.name)) { return; }   /* 허용 명단 밖 이름은 임관표에 올리지 않아요 */
     var grade = String(info.grade || ''), club = info.club || '', name = String(info.name).slice(0, 12);
     if (!/^[1-3]$/.test(grade) || CLUBS.indexOf(club) < 0 || !name) { return; }
     var code = info.code ? String(info.code).toUpperCase() : '';
@@ -3916,9 +3927,34 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
     });
   }
 
+  /* 임관표에 같은 이름·학년·동아리가 이미 있나 (중복 등록 방지) */
+  function rosterDuplicate(name, grade, club) {
+    var n = String(name || '').trim();
+    var g = String(grade || '');
+    var c = String(club || '');
+    if (!n || !g || !c) { return null; }
+    var hit = null;
+    mergedRoster().forEach(function (s) {
+      if (hit) { return; }
+      if (String(s.name || '').trim() === n && String(s.grade) === g && String(s.club) === c) { hit = s; }
+    });
+    return hit;
+  }
+  var ROSTER_DUP_MSG = 'ℹ️ 이미 임관표에 등록된 학생이에요! 중복 등록되지 않았습니다.';
+
   /* 내 학생증을 시트에 올린다(이름을 다 입력한 뒤 잠깐 기다렸다가 한 번만) */
   function pushMine() {
+    if (!hasAuth()) { return; }        /* 교문(입학 코드) 인증 전에는 시트에 올리지 않아요 */
     if (!cardComplete() || !card.code || (card.name || '').length < 2) { return; }
+    if (!isAllowedStudent(card.name)) {     /* 허용 명단 밖 이름 → 임관표 등록 차단 */
+      toast(NOT_ALLOWED_MSG, 4800);
+      return;
+    }
+    if (rosterDuplicate(card.name, card.grade, card.club)) {
+      /* 같은 이름·학년·동아리로 이미 등록된 학생 → 새로 POST하지 않는다 */
+      toast(ROSTER_DUP_MSG, 4200);
+      return;
+    }
     sheetPost({
       code: card.code, name: card.name, grade: card.grade, club: card.club, role: '재학생'
     }).then(function (ok) {
@@ -3979,8 +4015,9 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
     var t = $('#kioskTime'), d = $('#kioskDate');
     if (!t) { return; }
     var now = new Date();
-    var hh = String(now.getHours()).padStart(2, '0');
-    var mm = String(now.getMinutes()).padStart(2, '0');
+    var c = kstClockNow(now);          /* 기기 시간대와 상관없이 한국 시간으로 */
+    var hh = String(c.hour).padStart(2, '0');
+    var mm = String(c.minute).padStart(2, '0');
     t.textContent = hh + ':' + mm;
     d.textContent = kstPretty(now);
   }
@@ -4744,6 +4781,8 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
     }
     var banner = $('#idBanner');
     if (banner) { banner.hidden = complete; }
+    var guard = $('#nameGuard');
+    if (guard) { guard.hidden = !card.name || isAllowedStudent(card.name); }
     renderBioSetup();
     saveCard();
     syncPledgeMeta();
@@ -5173,10 +5212,18 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
     });
   }
   function downloadCard() {
+    if (!hasAuth()) {          /* 입학 코드 인증으로 교문이 열린 뒤에만 발급 */
+      toast('🔒 입학 코드 인증으로 교문이 열린 뒤에 학생증을 발급할 수 있어요.');
+      return;
+    }
     if (!cardComplete()) { toast(cardMissingMsg() + '\n학생증 정보를 먼저 모두 채워 주세요.'); return; }
+    if (!isAllowedStudent(card.name)) {     /* 허용 명단 밖 이름 → 학생증 발급 차단 */
+      toast(NOT_ALLOWED_MSG, 4800);
+      return;
+    }
     var btn = $('#saveCard');
     var old = btn.textContent;
-    btn.disabled = true;
+    btn.disabled = true;               /* 처리 중 중복 클릭 막기 */
     btn.textContent = '이미지 만드는 중…';
     buildCardCanvas().then(function (canvas) {
       if (!canvas) { throw new Error('canvas'); }
@@ -5194,7 +5241,11 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
       setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
       markCardSaved();
       try { refreshTodo(); } catch (e) {}
-      toast('💾 학생증 이미지를 저장했어요. 내일부터는 이 카드(QR 이미지)로만 등교가 승인돼요!', 5200);
+      if (rosterDuplicate(card.name, card.grade, card.club)) {
+        toast(ROSTER_DUP_MSG + '\n학생증 이미지는 그대로 저장했어요.', 4600);
+      } else {
+        toast('💾 학생증 이미지를 저장했어요. 내일부터는 이 카드(QR 이미지)로만 등교가 승인돼요!', 5200);
+      }
     }).catch(function () {
       toast('이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요.');
     }).then(function () {
@@ -6182,16 +6233,21 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
       links: [{ t: '📅 일정표에서 보기', h: '#schedule' }, { t: '🎭 전공·동아리 소개', h: '#clubs' }]
     },
     n2: {
-      board: '공지사항', acad: false, tag: '안내', hot: false,
-      dept: '행정실 · 학적담당', date: '2026.12.15', views: '962', no: '연화 2026-1215-02호',
-      title: '학생증 발급하면 임관표에 자동 등록됩니다 (구글 시트 연동)',
+      board: '공지사항', acad: false, tag: '중요', hot: true,
+      dept: '행정실 · 학적담당', date: '2026.12.15', views: '1,120', no: '연화 2026-1215-02호',
+      title: '학생증 발급하면 임관표에 자동 등록됩니다 — 1인 1등록 · 입학 코드 비공개',
       body: [
         '학생증을 발급하면 임관표에 이름이 자동으로 올라갑니다. 캐릭터 이름·학년·전공을 입력하고 증명사진(선택)을 올린 뒤 학생증을 저장하면, 구글 시트로 연결된 임관표에 같은 내용이 바로 반영됩니다.',
+        '⏰ 등교 시간 안내 — 매일 오전 9시(09:00) 전까지가 정시 등교입니다. 09:00 이후 인증은 지각 처리되고, 등교 인증은 오전 6시(06:00)부터 시작합니다. 지각해도 교문은 열리며 매점 용돈·경험치는 정시와 똑같이 지급됩니다.',
+        '🔒 비공개 입학 & 1인 1등록 원칙 — 입학 코드는 서버 멤버에게만 비공개로 안내됩니다. 외부 유출과 임의·중복 임관 등록은 금지되며, 같은 이름·학년·동아리로 이미 등록된 학생은 자동으로 차단되어 중복 등록되지 않습니다.',
         '임관표는 학년·동아리 필터로 좁혀 볼 수 있고 다른 기기에서 발급한 친구도 함께 보입니다. 이름이 보이지 않는다면 브라우저 저장이 꺼져 있거나 입력이 끝나지 않은 경우이니, 학생증 발급 화면에서 저장 상태를 한 번 확인해 주세요.',
         '학생증과 설정은 이 브라우저에만 저장됩니다. 실명 대신 활동명·캐릭터 이름을 쓰는 것을 권장하고, 증명사진을 올리지 않으면 교표 이니셜 배지로 발급됩니다.',
-        '발급 후에는 자기소개 양식을 복사해 #📝｜자기소개에 올리기 전에, 디코 서버 상단 채널 및 역할에서 학년·동아리를 먼저 선택해 주세요. 역할을 먼저 골라야 자동 등급이 바로 올라갑니다.'
+        '발급 후에는 자기소개 양식을 그대로 복사해 #📝｜자기소개에 올리기 전에, 디코 서버 상단 채널 및 역할에서 학년·동아리를 먼저 선택해 주세요. 역할을 먼저 골라야 자동 등급이 바로 올라갑니다.'
       ],
       list: [
+        '⏰ 등교 마감: 매일 오전 9시 전까지(09:00 이후 지각) · 등교 인증은 오전 6시부터',
+        '🔒 입학 코드는 서버 멤버에게만 별도 안내 — 외부 공유 금지',
+        '1인 1등록: 같은 이름·학년·동아리는 중복 등록되지 않아요 (자동 차단)',
         '이름은 실명 대신 활동명·캐릭터 이름(2~12자)으로 입력',
         '발급 순서: 학생증 정보 입력 → 저장 → 디코 채널 및 역할 선택 → #📝｜자기소개 작성',
         '이름·전공을 바꾸면 임관표에도 바뀐 내용으로 다시 반영됩니다',
@@ -7554,7 +7610,7 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
 
   /* 테스트/디버그용 최소 노출 (입장 코드는 포함하지 않음) */
   window.__yeonhwa = {
-    version: '1.9.0',
+    version: '1.9.1',
     isUnlocked: function () { return hasAuth(); },
     cardComplete: cardComplete,
     cardOnlyGate: cardOnlyGate,
