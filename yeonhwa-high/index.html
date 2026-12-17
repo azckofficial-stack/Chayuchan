@@ -974,9 +974,14 @@ tr.is-mine:hover{background:#FFEEF7}
 .kiosk-notice b{color:#B02E68}
 .kiosk-notice .kn-strong{display:block; font-size:13.5px; font-weight:800; color:#A82F63; letter-spacing:-.01em}
 .kiosk-notice .kn-em{display:block; margin-top:3px; font-style:normal; font-size:11.5px; color:#A82F63; opacity:.85}
+.kiosk-notice.rule-card{background:linear-gradient(120deg,#FFF6E8,#FFF1F7 62%,#FFF8FB); border-color:#E2A24C; box-shadow:0 12px 26px -20px rgba(176,120,42,.95)}
+.kiosk-notice.rule-card .kn-strong{color:#8A5A12}
+.kiosk-notice.rule-card b{color:#A9631A}
+.kiosk-notice.rule-card .kn-em{color:#8A5A12; opacity:.95}
 .kiosk-tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:5px; background:#FDEDF5; padding:5px; border-radius:999px; border:1px solid rgba(214,150,182,.3); margin-bottom:18px}
 .kiosk-tabs button{border:0; background:transparent; border-radius:999px; padding:9px 4px; font-size:12px; color:#8A7180; cursor:pointer; font-weight:700; transition:.18s; white-space:nowrap; font-family:inherit}
 .kiosk-tabs button[aria-selected="true"]{background:#fff; color:#B04E80; box-shadow:0 4px 12px -6px rgba(150,90,120,.55), inset 0 0 0 1px rgba(214,150,182,.45)}
+.kiosk-tabs button[disabled]{opacity:.4; cursor:not-allowed; text-decoration:line-through; text-decoration-color:rgba(176,78,128,.5)}
 .kiosk-panel[hidden]{display:none}
 .kiosk-foot{margin-top:16px; padding-top:12px; border-top:1px dashed rgba(214,150,182,.4); font-family:var(--serif); font-size:11px; color:#A88E9B; letter-spacing:.04em; text-align:center}
 
@@ -1115,6 +1120,10 @@ tr.is-mine:hover{background:#FFEEF7}
 .daily-bio:hover{background:#FFF6FB}
 .daily-bio.off{opacity:.5}
 .daily-alt{margin-top:14px; font-size:11.5px; color:#9A7F8D}
+.daily-lock{margin:14px 0 0; padding:12px 14px; border-radius:16px; background:linear-gradient(120deg,#FFF6E8,#FFF1F7); border:1.5px solid #E2A24C; box-shadow:0 10px 22px -18px rgba(176,120,42,.9); font-size:12px; color:#7A4A16; line-height:1.75; text-align:left}
+.daily-lock b{color:#A9631A}
+.daily-lock .dl-strong{display:block; margin-bottom:3px; font-size:12.8px; font-weight:800; color:#8A5A12; letter-spacing:-.01em}
+.daily-locked-bio{display:flex; align-items:center; justify-content:center; gap:7px; border:1px dashed rgba(214,150,182,.7); background:#FFF9FC; border-radius:18px; padding:12px; font-size:12px; font-weight:700; color:#A88E9B; line-height:1.5; text-align:center}
 .daily-streak{display:inline-flex; align-items:center; gap:6px; margin-top:12px; font-size:11.5px; color:#9A6E4E; background:#FFF7EC; border:1px solid rgba(201,161,92,.35); border-radius:999px; padding:4px 12px}
 .streak-badge{display:inline-flex; align-items:center; gap:3px; font-size:11.5px; color:#9A6E4E; background:#FFF7EC; border:1px solid rgba(201,161,92,.35); border-radius:999px; padding:5px 10px; white-space:nowrap}
 .streak-badge[hidden]{display:none}
@@ -1195,6 +1204,10 @@ tr.is-mine:hover{background:#FFEEF7}
 .sc-barcode{width:88px; height:26px; flex:0 0 auto; opacity:.75; border-radius:2px;
   background-image:repeating-linear-gradient(90deg,#5A3A48 0 2px,transparent 2px 4px,#5A3A48 4px 5px,transparent 5px 9px,#5A3A48 9px 12px,transparent 12px 14px)}
 .id-tip{font-size:11px; color:#A88E9B; text-align:center}
+.card-rule{margin:16px 0 0; padding:14px 16px; border-radius:18px; background:linear-gradient(120deg,#FFF6E8,#FFF1F7 62%,#FFF8FB); border:1.5px solid #E2A24C; box-shadow:0 14px 28px -24px rgba(176,120,42,.9); font-size:12.5px; color:#7A4A16; line-height:1.85; text-align:left}
+.card-rule b{color:#A9631A}
+.todo-rule{margin:10px 0 0; padding:10px 12px; border-radius:14px; background:#FFF6E8; border:1px dashed #E2A24C; font-size:11.3px; color:#7A4A16; line-height:1.7; text-align:left}
+.todo-rule b{color:#A9631A}
 .id-actions{display:flex; gap:8px; flex-wrap:wrap}
 .id-actions .btn{flex:1 1 auto; justify-content:center; padding:12px 16px; font-size:13px; text-align:center}
 .next-step{border-radius:20px; background:linear-gradient(120deg,#FDEFF6,#FFF7FB); border:1px solid rgba(247,168,208,.6); padding:16px 18px}
@@ -1698,13 +1711,22 @@ tr.is-mine:hover{background:#FFEEF7}
 
     <div class="kiosk-body">
       <h1 class="kiosk-title" id="gateTitle">학생 인증</h1>
-      <p class="kiosk-desc">학생증을 찍거나 입학 코드를 입력하면 교문이 열립니다. 인증 정보는 이 브라우저에만 저장돼요.</p>
+      <p class="kiosk-desc" id="gateDesc">학생증을 찍거나 입학 코드를 입력하면 교문이 열립니다. 인증 정보는 이 브라우저에만 저장돼요.</p>
 
-      <p class="kiosk-notice" role="note">
+      <p class="kiosk-notice" role="note" id="codeRuleNotice">
         <span class="kn-ico" aria-hidden="true">⚠️</span>
         <span><span class="kn-strong">입장 코드가 없으면 출입이 불가합니다!</span>
         반드시 <b>연화고</b> 디코 <b>#📢｜공지사항</b>을 <b>처음부터 끝까지</b> 읽어 주세요.
         <em class="kn-em">(입장 코드는 스포일러로 가려져 있습니다!)</em></span>
+      </p>
+
+      <p class="kiosk-notice rule-card" role="note" id="cardRuleNotice">
+        <span class="kn-ico" aria-hidden="true">🪪</span>
+        <span id="cardRuleBody">
+          <span class="kn-strong">오늘 학생증을 발급해 이미지로 저장해 두세요!</span>
+          내일부터는 <b>학생증 카드(QR 이미지)</b>가 없으면 등교 승인이 되지 않습니다.
+          <em class="kn-em">(입학 코드·지문으로는 등교할 수 없어요 — 학생증 섹션에서 💾 이미지 저장까지!)</em>
+        </span>
       </p>
 
       <div class="kiosk-tabs" role="tablist" aria-label="입장 방식">
@@ -1730,6 +1752,7 @@ tr.is-mine:hover{background:#FFEEF7}
           <input type="file" id="idFile" accept="image/*" class="sr-only">
         </label>
         <p class="scan-note" id="scanNote">학생증이 아직 없다면 <button type="button" class="linklike" data-goto="code">입학 코드로 먼저 발급</button>해 주세요.</p>
+        <p class="scan-note" id="scanNoteLock" hidden>🔒 저장하신 <b>학생증 카드(QR 이미지)</b>를 스캔해야 등교가 승인됩니다.</p>
         <p class="bio-error" id="scanError" role="alert" aria-live="polite"></p>
       </div>
 
@@ -1796,7 +1819,11 @@ tr.is-mine:hover{background:#FFEEF7}
     </div>
     <div class="daily-body">
       <p class="daily-hello" id="dailyHello">좋은 아침이에요, <b>학생</b>님.</p>
-      <p class="daily-sub">오늘 하루도 연화에서 만나요. 학생증 이미지나 지문으로 등교를 인증해 주세요.</p>
+      <p class="daily-sub">오늘 하루도 연화에서 만나요. 저장해 둔 <b>학생증 카드(QR 이미지)</b>로 등교를 인증해 주세요.</p>
+      <p class="daily-lock" id="dailyLock" role="note">
+        <span class="dl-strong">🔒 내일부터는 저장하신 학생증 카드(QR 이미지)를 스캔해야 등교가 승인됩니다!</span>
+        지문 인증·입학 코드로는 등교할 수 없어요. 카드 이미지를 잊었다면 아래 <b>🔄 초기화</b>로 새 학생으로 시작해 주세요.
+      </p>
       <div class="daily-methods">
         <label class="scan-drop" for="dailyFile">
           <span class="scan-view" id="dScanView" data-st="idle" aria-hidden="true">
@@ -1811,11 +1838,15 @@ tr.is-mine:hover{background:#FFEEF7}
           <span class="scan-btn">이미지 불러오기</span>
           <input type="file" id="dailyFile" accept="image/*" class="sr-only">
         </label>
-        <button class="daily-bio" id="dailyBio" type="button">👆 지문인식으로 등교</button>
+        <span class="daily-locked-bio">👆 지문 인증은 사용할 수 없어요 · 학생증 카드 필수</span>
       </div>
       <p class="bio-error" id="dailyError" role="alert" aria-live="polite"></p>
       <span class="daily-streak" id="dailyStreak">🔥 연속 1일차</span>
-      <p class="daily-alt">학생증도 지문도 없다면 <button type="button" class="linklike" id="dailyCode">입학 코드로 입장</button></p>
+      <p class="daily-alt">🔒 학생증 카드(QR 이미지)만 등교를 승인해요. 입학 코드·지문으로는 들어올 수 없습니다.</p>
+      <div class="gate-reset">
+        <button type="button" class="gate-reset-btn" id="dailyResetBtn" aria-label="초기화" title="이 기기에 저장된 학생증·서약서·공지 열람 기록을 지우고 새 학생으로 시작해요">🔄 초기화</button>
+        <p class="gate-reset-tip">카드 이미지를 잃어버렸을 때만 써 주세요. 새 학생으로 다시 시작해요.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -1997,6 +2028,7 @@ tr.is-mine:hover{background:#FFEEF7}
           <div class="todo-head"><b>🎒 포털 준비 체크리스트</b><span id="todoCount">3개 남음</span></div>
           <ul class="todo-list" id="todoList"></ul>
           <p class="todo-tip" id="todoTip">⚠️ 아직 [공지 9건 열람]이(가) 빠져 있어요!</p>
+          <p class="todo-rule" id="todoRule">🪪 <b>내일부터는 학생증 카드(QR 이미지)가 없으면 등교 승인이 되지 않아요!</b> 오늘 학생증을 발급하고 <b>💾 학생증 이미지 저장하기</b>로 PNG를 저장해 두세요. (지문·입학 코드로는 등교 불가)</p>
         </div>
 
         <div class="board-grid">
@@ -2036,6 +2068,11 @@ tr.is-mine:hover{background:#FFEEF7}
           <h2 class="sec-title">학생증 발급 · 디코 입학 연동</h2>
           <p class="sec-lead">이름과 학년, 전공을 고르면 연화예고 학생증이 바로 발급됩니다. 학생증 아래 <b>자기소개 양식</b>을 복사해 디코에 붙여 넣기 <b>전에</b>, 서버 상단 <b>채널 및 역할</b>에서 방금 고른 학년·동아리를 똑같이 먼저 눌러 주세요.</p>
         </div>
+
+        <p class="card-rule" id="cardRulePortal" role="note">
+          🪪 <b>오늘 학생증을 발급해 이미지로 저장해 두세요! 내일부터는 학생증 카드(QR 이미지)가 없으면 등교 승인이 되지 않습니다.</b><br>
+          학생증을 만든 뒤 <b>💾 학생증 이미지 저장하기</b>로 PNG를 사진첩에 보관해 두세요. 지문·입학 코드로는 등교할 수 없어요.
+        </p>
 
         <div class="id-grid">
           <div class="id-form card" data-reveal>
@@ -2155,7 +2192,7 @@ tr.is-mine:hover{background:#FFEEF7}
             <p class="id-tip">QR이 박힌 학생증은 <b>이미지로 저장</b>했을 때 완성돼요. 저장한 PNG를 다음 등교 때 키오스크에 올려 주세요.</p>
             <p class="id-tip">증명사진은 <b>선택</b>이에요. 올리지 않으면 교표 이니셜 배지로 발급되고, 올린 사진은 이 브라우저에만 저장돼요.</p>
             <p class="id-tip">학생증과 설정은 이 브라우저에만 저장되며, 어디에도 전송되지 않아요.</p>
-            <p class="id-tip" id="dailyTip">🌅 다음 날 다시 열면 <b>오늘의 등교 인증</b>으로 학생증 스캔 또는 지문 인증을 한 번 거쳐요.</p>
+            <p class="id-tip" id="dailyTip">🌅 다음 날 다시 열면 <b>오늘의 등교 인증</b>에서 <b>저장한 학생증 카드(QR 이미지)</b>를 스캔해야 등교가 승인돼요. (지문·입학 코드 불가)</p>
           </aside>
         </div>
       </div>
@@ -2809,6 +2846,7 @@ tr.is-mine:hover{background:#FFEEF7}
   var ROSTER_KEY = 'yeonhwa.roster.v1';
   var ROSTER_SKIP_KEY = 'yeonhwa.roster.skip.v1';
   var ROSTER_GONE_KEY = 'yeonhwa.roster.gone.v1';
+  var CARD_SAVED_KEY = 'yeonhwa.card.saved.v1';
   var SHEET_API = 'https://script.google.com/macros/s/AKfycbzht05gHn9bH38eYWIpWMhOH06yRZRHHlCyCqpGHivbZg04RYr7e3BzUGxi6A60ppo2_A/exec';
   var SHEET_TIMEOUT = 9000;
   var CODE_SHA   = 'd4a0af7bf8b998b6d582ef93b6e561d4964c91e252a2ae81c51d2b6d75a569ae';
@@ -3014,6 +3052,14 @@ tr.is-mine:hover{background:#FFEEF7}
     try { localStorage.setItem(CARD_KEY, JSON.stringify(card)); return true; } catch (e) { return false; }
   }
   function cardComplete() { return !!(card.name && card.grade && card.club && card.code); }
+  /* 학생증 카드(QR 이미지)를 저장한 적이 있는지 — 지금 발급된 학번 기준 */
+  function cardSaved() {
+    var s = lsJSON(CARD_SAVED_KEY, null);
+    return !!(s && s.code && card.code && String(s.code).toUpperCase() === String(card.code).toUpperCase());
+  }
+  function markCardSaved() {
+    try { window.localStorage.setItem(CARD_SAVED_KEY, JSON.stringify({ code: card.code || '', at: Date.now() })); } catch (e) {}
+  }
   function readBio() { var b = lsJSON(BIO_KEY, null); return (b && b.type) ? b : null; }
   function hasAuth() { return lsGet(AUTH_KEY) === 'granted'; }
 
@@ -3385,7 +3431,46 @@ tr.is-mine:hover{background:#FFEEF7}
   }
 
   /* ========== gate tabs ========== */
+  /* 학생증 카드(QR)를 이미 발급한 기기인지 — 발급했으면 등교 승인은 카드 스캔만 */
+  function cardOnlyGate() { return cardComplete(); }
+  function applyGateRules() {
+    var only = cardOnlyGate();
+    var codeTab = $('#tab-code'), bioTab = $('#tab-bio');
+    var desc = $('#gateDesc'), codeNote = $('#codeRuleNotice'), ruleBody = $('#cardRuleBody');
+    var note = $('#scanNote'), noteLock = $('#scanNoteLock');
+    if (codeTab) {
+      codeTab.disabled = only;
+      codeTab.setAttribute('aria-disabled', only ? 'true' : 'false');
+      codeTab.title = only ? '학생증 카드를 발급한 뒤에는 입학 코드로 등교할 수 없어요.' : '';
+      codeTab.textContent = only ? '🔑 입학 코드 🔒' : '🔑 입학 코드';
+    }
+    if (bioTab) {
+      bioTab.disabled = only;
+      bioTab.setAttribute('aria-disabled', only ? 'true' : 'false');
+      bioTab.title = only ? '학생증 카드를 발급한 뒤에는 지문으로 등교할 수 없어요.' : '';
+      bioTab.textContent = only ? '👆 지문 🔒' : '👆 지문';
+    }
+    if (desc) {
+      desc.textContent = only
+        ? '저장하신 학생증 카드(QR 이미지)를 스캔하면 교문이 열립니다. 입학 코드·지문으로는 등교할 수 없어요.'
+        : '학생증을 찍거나 입학 코드를 입력하면 교문이 열립니다. 인증 정보는 이 브라우저에만 저장돼요.';
+    }
+    if (codeNote) { codeNote.hidden = only; }
+    if (ruleBody) {
+      ruleBody.innerHTML = only
+        ? '<span class="kn-strong">🔒 내일부터는 저장하신 학생증 카드(QR 이미지)를 스캔해야 등교가 승인됩니다!</span>' +
+          '발급할 때 저장한 PNG 학생증을 올려 주세요. 입학 코드·지문으로는 열리지 않아요.' +
+          '<em class="kn-em">(카드 이미지를 잃어버렸다면 아래 🔄 초기화로 새 학생으로 시작할 수 있어요.)</em>'
+        : '<span class="kn-strong">오늘 학생증을 발급해 이미지로 저장해 두세요!</span>' +
+          '내일부터는 <b>학생증 카드(QR 이미지)</b>가 없으면 등교 승인이 되지 않습니다.' +
+          '<em class="kn-em">(입학 코드·지문으로는 등교할 수 없어요 — 학생증 섹션에서 💾 이미지 저장까지!)</em>';
+    }
+    if (note) { note.hidden = only; }
+    if (noteLock) { noteLock.hidden = !only; }
+  }
   function showTab(name) {
+    if (cardOnlyGate() && (name === 'code' || name === 'bio')) { name = 'scan'; }
+    applyGateRules();
     $$('.kiosk-tabs button').forEach(function (b) {
       b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === name));
     });
@@ -3475,6 +3560,11 @@ tr.is-mine:hover{background:#FFEEF7}
 
   gateForm.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (cardOnlyGate()) {
+      gateError.textContent = '🔒 학생증 카드(QR 이미지)를 스캔해야 등교가 승인됩니다. 입학 코드로는 등교할 수 없어요!';
+      gateError.classList.add('show');
+      return;
+    }
     if (gateState.until > Date.now()) { startLockUI(gateState.until); return; }
     var code = normalizeCode(codeInput.value);
     if (!code) {
@@ -3587,6 +3677,8 @@ tr.is-mine:hover{background:#FFEEF7}
       var info = parsePayload(text);
       if (!info) { throw new Error('invalid'); }
       var isMine = !!(card.code && card.code.toUpperCase() === info.code.toUpperCase());
+      /* 카드를 발급한 기기에서는 내가 저장한 카드의 QR만 등교 승인으로 인정한다 */
+      if (card.code && !isMine) { throw new Error('notmine'); }
       if (!card.code) {
         card = { name: info.name, grade: info.grade, club: info.club, code: info.code, role: '재학생', issuedAt: Date.now() };
         saveCard();
@@ -3607,14 +3699,18 @@ tr.is-mine:hover{background:#FFEEF7}
       setTimeout(function () { enterSite(true); }, 1840);
     }).catch(function (err) {
       var noqr = err && err.message === 'noqr';
-      var msg = noqr
-        ? 'QR 코드를 찾지 못했어요. 학생증 이미지를 밝게 다시 찍거나 원본 PNG를 올려 주세요.'
-        : (err && err.message === 'decoder' ? 'QR 인식 모듈을 불러오지 못했어요. 새로고침 후 다시 시도해 주세요.'
-          : '연화예고 학생증이 아니에요. QR과 체크섬이 맞지 않습니다.');
+      var msg = (err && err.message === 'decoder')
+        ? 'QR 인식 모듈을 불러오지 못했어요. 새로고침 후 다시 시도해 주세요.'
+        : (noqr
+          ? '❌ 학생증 카드가 확인되지 않았어요. 발급 시 저장한 QR 학생증 이미지를 올려 주세요! (QR을 찾지 못했어요)'
+          : '❌ 학생증 카드가 확인되지 않았어요. 발급 시 저장한 QR 학생증 이미지를 올려 주세요!');
       errEl.textContent = msg;
       setTerm(mode, 'fail');
       beep('bad');
-      setTimeout(function () { showBadFlash(noqr ? 'QR을 찾지 못했어요' : '학생증 확인 실패'); }, 380);
+      setTimeout(function () {
+        if (mode === 'daily') { showDailyBad(noqr ? 'QR을 찾지 못했어요' : '학생증 카드 확인 실패'); }
+        else { showBadFlash(noqr ? 'QR을 찾지 못했어요' : '학생증 카드 확인 실패'); }
+      }, 380);
       setTimeout(function () { setTerm(mode, 'idle'); }, 2600);
     }).then(function () { setScanBusy(mode, false); });
   }
@@ -3662,9 +3758,18 @@ tr.is-mine:hover{background:#FFEEF7}
     flashIcon.textContent = '⚠️';
     flashBig.textContent = title || '인식 실패';
     flashName.textContent = '다시 한 번 확인해 주세요';
-    flashInfo.textContent = '학생증 이미지의 QR이 선명한지 봐 주세요.';
+    flashInfo.textContent = '학생증 카드(QR 이미지)가 필요한 등교예요.';
     flash.classList.add('show');
     setTimeout(function () { flash.classList.remove('show'); }, 1900);
+  }
+  function showDailyBad(title) {
+    dFlash.classList.add('bad');
+    $('#dFlashIcon').textContent = '⚠️';
+    $('#dFlashBig').textContent = title || '학생증 카드 확인 실패';
+    $('#dFlashName').textContent = '학생증 카드가 확인되지 않았어요';
+    $('#dFlashInfo').textContent = '발급할 때 저장한 QR 학생증 이미지를 올려 주세요.';
+    dFlash.classList.add('show');
+    setTimeout(function () { dFlash.classList.remove('show'); }, 1900);
   }
 
   /* ========== biometrics (WebAuthn / hold) ========== */
@@ -3736,6 +3841,12 @@ tr.is-mine:hover{background:#FFEEF7}
   }
   function renderBioGate() {
     var bio = readBio();
+    if (cardOnlyGate()) {
+      gateBio.classList.add('off');
+      bioHint.innerHTML = '🔒 지문 인증은 이제 등교 승인에 쓸 수 없어요.<br><b>저장하신 학생증 카드(QR 이미지)</b>로 등교해 주세요.';
+      bioError.textContent = '';
+      return;
+    }
     if (!bio) {
       gateBio.classList.add('off');
       bioHint.innerHTML = '등록된 지문이 없어요.<br><b>입학 코드</b>로 입장한 뒤 학생증 화면에서 지문을 등록해 주세요.';
@@ -3750,6 +3861,7 @@ tr.is-mine:hover{background:#FFEEF7}
     bioError.textContent = '';
   }
   function bioLogin() {
+    if (cardOnlyGate()) { bioError.textContent = '🔒 지문 인증은 이제 등교 승인에 쓸 수 없어요. 학생증 카드(QR 이미지)로 등교해 주세요!'; return; }
     var bio = readBio();
     if (!bio) { bioError.textContent = '등록된 지문이 없어요. 입학 코드로 입장해 주세요.'; return; }
     if (bio.type === 'hold') { return; }
@@ -3804,6 +3916,7 @@ tr.is-mine:hover{background:#FFEEF7}
   });
   gateBio.addEventListener('pointerdown', function (e) {
     if (e.button && e.button !== 0) { return; }
+    if (cardOnlyGate()) { bioError.textContent = '🔒 지문 인증은 이제 등교 승인에 쓸 수 없어요. 학생증 카드(QR 이미지)로 등교해 주세요!'; return; }
     var bio = readBio();
     if (!bio) {
       bioError.textContent = '등록된 지문이 없어요. 입학 코드로 입장해 주세요.';
@@ -3822,6 +3935,7 @@ tr.is-mine:hover{background:#FFEEF7}
   gateBio.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ') { return; }
     e.preventDefault();
+    if (cardOnlyGate()) { bioError.textContent = '🔒 지문 인증은 이제 등교 승인에 쓸 수 없어요. 학생증 카드(QR 이미지)로 등교해 주세요!'; return; }
     var bio = readBio();
     if (bio && bio.type === 'webauthn') { bioLogin(); }
     else if (bio && bio.type === 'hold') { startHold(gateBio, 1500, function () { markAttendance(); setTerm('main', 'pass'); beep('ok'); setTimeout(function () { enterSite(true); }, 360); }); }
@@ -3835,64 +3949,12 @@ tr.is-mine:hover{background:#FFEEF7}
     $('#dailyDate').textContent = kstPretty(new Date());
     var a = readAtt();
     $('#dailyStreak').textContent = '🔥 연속 ' + (a.streak || 1) + '일차';
-    var bio = readBio();
-    var dBtn = $('#dailyBio');
-    if (bio) {
-      dBtn.classList.remove('off');
-      dBtn.textContent = bio.type === 'webauthn' ? '👆 지문인식으로 등교' : '👆 지문 꾹 눌러 등교';
-    } else {
-      dBtn.classList.add('off');
-      dBtn.textContent = '👆 지문 등록이 없어요';
-    }
     dailyError.textContent = '';
     dailyGate.hidden = false;
     setTerm('daily', 'idle');
     gate.classList.add('is-out');
     gate.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = 'hidden';
-  }
-  var dailyBioEl = $('#dailyBio');
-  if (dailyBioEl) {
-    dailyBioEl.addEventListener('pointerdown', function (e) {
-      var bio = readBio();
-      if (!bio || bio.type !== 'hold') { return; }
-      e.preventDefault();
-      startHold(dailyBioEl, 1500, function () {
-        var streak = markAttendance();
-        setTerm('daily', 'pass');
-        beep('ok');
-        showDailyOk(streak);
-        setTimeout(function () { enterSite(true); }, 1500);
-      });
-    });
-    dailyBioEl.addEventListener('click', function (e) {
-      var bio = readBio();
-      if (!bio) { dailyError.textContent = '등록된 지문이 없어요. 학생증 이미지로 인증해 주세요.'; return; }
-      if (bio.type === 'hold') { return; }
-      dailyError.textContent = '';
-      navigator.credentials.get({
-        publicKey: {
-          challenge: window.crypto.getRandomValues(new Uint8Array(32)),
-          rpId: rpInfo().id,
-          allowCredentials: [{ type: 'public-key', id: b64ToBuf(bio.id) }],
-          userVerification: 'required',
-          timeout: 60000
-        }
-      }).then(function (res) {
-        if (res) {
-          var streak = markAttendance();
-          setTerm('daily', 'pass');
-          beep('ok');
-          showDailyOk(streak);
-          setTimeout(function () { enterSite(true); }, 1200);
-        }
-      }).catch(function () {
-        dailyError.textContent = '지문 인증이 취소됐어요. 학생증 이미지로 인증해 주세요.';
-      });
-    });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
-      dailyBioEl.addEventListener(ev, cancelHold);
-    });
   }
   function showDailyOk(streak) {
     dFlash.classList.remove('bad');
@@ -3902,12 +3964,10 @@ tr.is-mine:hover{background:#FFEEF7}
     $('#dFlashInfo').textContent = '연속 ' + streak + '일차 🌸';
     dFlash.classList.add('show');
   }
-  $('#dailyCode').addEventListener('click', function () {
-    dailyGate.hidden = true;
-    gate.classList.remove('is-out');
-    gate.removeAttribute('aria-hidden');
-    showTab('code');
-  });
+
+  /* 일일 등교 인증 · 카드 이미지를 잃어버렸을 때만 쓰는 초기화 */
+  var dailyResetBtn = $('#dailyResetBtn');
+  if (dailyResetBtn) { dailyResetBtn.addEventListener('click', resetStudent); }
 
   /* 교문 하단 · 다른 학생으로 시작(초기화) */
   var gateResetBtn = $('#gateResetBtn');
@@ -4493,7 +4553,9 @@ tr.is-mine:hover{background:#FFEEF7}
       a.click();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
-      toast('💾 학생증 이미지를 저장했어요. 사진첩에 보관해 두면 매일 등교 인증에 쓸 수 있어요!');
+      markCardSaved();
+      try { refreshTodo(); } catch (e) {}
+      toast('💾 학생증 이미지를 저장했어요. 내일부터는 이 카드(QR 이미지)로만 등교가 승인돼요!', 5200);
     }).catch(function () {
       toast('이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요.');
     }).then(function () {
@@ -5631,6 +5693,7 @@ tr.is-mine:hover{background:#FFEEF7}
   var TODO_ITEMS = [
     { id: 'notices', icon: '📢', title: '공지사항·학사공지 열람', go: '#notices' },
     { id: 'card', icon: '🪪', title: '학생증 발급', go: '#student-id' },
+    { id: 'saved', icon: '💾', title: '학생증 카드 이미지 저장', go: '#student-id' },
     { id: 'agree', icon: '☑️', title: '서약 조항 동의', go: '#documents' },
     { id: 'pledge', icon: '📜', title: '입학 서약서 전자서명', go: '#documents' }
   ];
@@ -5698,6 +5761,11 @@ tr.is-mine:hover{background:#FFEEF7}
         ok: miss.length === 0,
         desc: miss.length ? miss.join('·') + '이(가) 비어 있어요' : (card.name + ' · ' + card.grade + '학년 · ' + card.club)
       },
+      saved: {
+        ok: cardSaved(),
+        desc: !card.code ? '학생증을 발급하면 저장할 수 있어요'
+          : (cardSaved() ? 'PNG 저장 완료 · 내일부터 이 카드로 등교' : 'PNG로 저장 안 함 · 내일 등교 불가!')
+      },
       agree: {
         ok: agree,
         desc: agree ? '제1조~제4조 동의 완료' : '아직 동의 체크를 하지 않았어요'
@@ -5712,6 +5780,7 @@ tr.is-mine:hover{background:#FFEEF7}
     var s = todoStates(), out = [];
     if (!s.notices.ok) { out.push('공지 ' + noticesUnread() + '건 열람'); }
     if (!s.card.ok) { out.push('학생증 ' + cardMissingFields().join('·') + ' 입력'); }
+    if (!s.saved.ok) { out.push('학생증 이미지 저장'); }
     if (!s.agree.ok) { out.push('서약 조항 동의'); }
     if (!s.pledge.ok) { out.push('입학 서약서 전자서명'); }
     return out;
@@ -5723,7 +5792,7 @@ tr.is-mine:hover{background:#FFEEF7}
   function todoFirstGo() {
     var s = todoStates();
     if (!s.notices.ok) { return '#notices'; }
-    if (!s.card.ok) { return '#student-id'; }
+    if (!s.card.ok || !s.saved.ok) { return '#student-id'; }
     if (!s.agree.ok || !s.pledge.ok) { return '#documents'; }
     return '#notices';
   }
@@ -6358,6 +6427,7 @@ tr.is-mine:hover{background:#FFEEF7}
     card = loadCard();
     renderBioGate();
     consumeResetFlash();
+    applyGateRules();
 
     if (gateState.until > Date.now()) {
       showTab('code');
@@ -6380,9 +6450,11 @@ tr.is-mine:hover{background:#FFEEF7}
 
   /* 테스트/디버그용 최소 노출 (입장 코드는 포함하지 않음) */
   window.__yeonhwa = {
-    version: '1.8.0',
+    version: '1.9.0',
     isUnlocked: function () { return hasAuth(); },
     cardComplete: cardComplete,
+    cardOnlyGate: cardOnlyGate,
+    cardSaved: cardSaved,
     getCard: function () { return { name: card.name, grade: card.grade, club: card.club, code: card.code }; },
     hasPhoto: function () { return !!card.photo; },
     photoBytes: function () { return card.photo ? card.photo.length : 0; },
