@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연화예술고등학교 · 학생 전용</title>
+<meta name="theme-color" content="#F7A8D0">
+<meta name="description" content="연화예술고등학교 학생 전용 페이지. 입학식 학과장 인사말, 학교 상징, 6개 전공 동아리, 임관표, 연간 학사일정, 매점과 교칙을 한곳에서.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="연화예술고등학교 · 학생 전용">
+<meta property="og:description" content="진심으로 빛나라, 예술로 답하라. 연화예술고등학교 학생 전용 페이지.">
+<meta property="og:image" content="https://azckofficial-stack.github.io/Chayuchan/yeonhwa-high/emblem.png">
+<link rel="icon" href="emblem-sm.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<noscript><style>[data-reveal]{opacity:1 !important; transform:none !important}</style></noscript>
+<style>
+/* ---------- base ---------- */
+:root{
+  --pink:#F7A8D0;
+  --pink-soft:#FBD3E6;
+  --pink-mist:#FDEDF5;
+  --pink-deep:#C05C8C;
+  --pink-ink:#8E3E63;
+  --cream:#FFF9FC;
+  --paper:#FFFDFB;
+  --ink:#402E38;
+  --muted:#7C6472;
+  --line:rgba(214,150,182,.30);
+  --gold:#C9A15C;
+  --gold-soft:#EBD9B4;
+  --serif:'Cormorant Garamond','Gowun Batang',serif;
+  --sans:'Gowun Dodum',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --hand:'Nanum Pen Script',cursive;
+  --r:26px;
+  --max:1140px;
+  --shadow:0 20px 44px -22px rgba(180,110,148,.38);
+  --shadow-soft:0 10px 26px -16px rgba(180,110,148,.32);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--cream); color:var(--ink); word-break:keep-all; overflow-wrap:break-word;
+  font-family:var(--sans); font-size:16px; line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(1100px 520px at 8% -8%, #FDE7F2 0%, rgba(253,231,242,0) 62%),
+    radial-gradient(900px 520px at 96% 4%, #FCEBDB 0%, rgba(252,235,219,0) 58%),
+    radial-gradient(800px 600px at 50% 108%, #FDEAF3 0%, rgba(253,234,243,0) 60%);
+  background-repeat:no-repeat;
+}
+img{max-width:100%; display:block}
+[hidden]{display:none !important}
+a{color:var(--pink-ink)}
+button{font-family:inherit}
+::selection{background:var(--pink-soft); color:var(--pink-ink)}
+h1,h2,h3,h4{margin:0; font-family:var(--serif); font-weight:700; line-height:1.28; letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:3px solid rgba(247,168,208,.85); outline-offset:3px; border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{width:100%; max-width:var(--max); margin:0 auto; padding:0 clamp(18px,4vw,28px)}
+.skip{position:absolute; left:-999px; top:0; z-index:999; background:#fff; color:var(--pink-ink); padding:10px 16px; border-radius:0 0 12px 0}
+.skip:focus{left:0}
+
+/* ---------- gate ---------- */
+.gate{
+  position:fixed; inset:0; z-index:120; overflow-y:auto;
+  display:grid; place-items:center; padding:clamp(18px,4vw,44px);
+  background-image:
+    linear-gradient(180deg, rgba(255,249,252,.5), rgba(255,246,251,.76) 52%, rgba(255,249,252,.95)),
+    url('banner-welcome.webp');
+  background-size:cover, cover; background-position:center, center 38%;
+  transition:opacity .55s ease, visibility .55s ease;
+}
+.gate.is-out{opacity:0; visibility:hidden; pointer-events:none}
+.gate[hidden]{display:none !important}
+.gate::after{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.5;
+  background-image:radial-gradient(rgba(192,92,140,.13) .6px, transparent .7px);
+  background-size:5px 5px; mix-blend-mode:multiply;
+}
+.gate-card{
+  position:relative; width:100%; max-width:470px; text-align:center;
+  background:rgba(255,252,254,.93); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.85); border-radius:34px;
+  box-shadow:0 34px 70px -34px rgba(150,80,120,.55), inset 0 1px 0 #fff;
+  padding:clamp(28px,5vw,44px) clamp(20px,4.6vw,38px) clamp(24px,4vw,34px);
+  animation:gateIn .9s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes gateIn{from{opacity:0; transform:translateY(18px) scale(.985)}to{opacity:1; transform:none}}
+.gate-emblem{
+  width:104px; height:104px; margin:0 auto 18px; border-radius:50%;
+  background:radial-gradient(circle at 50% 42%, #FFFDF7 0%, #FDEDF5 70%);
+  border:1px solid rgba(201,161,92,.42); box-shadow:0 12px 26px -14px rgba(150,90,120,.5), 0 0 0 6px rgba(255,255,255,.7);
+  display:grid; place-items:center; overflow:hidden;
+}
+.gate-emblem img{width:100%; height:100%; object-fit:cover; transform:scale(1.06)}
+.gate .eyebrow{color:var(--pink-deep); font-family:var(--serif); font-size:11px; letter-spacing:.4em; text-transform:uppercase; font-weight:600}
+.gate h1{font-size:clamp(27px,6.2vw,34px); margin:10px 0 6px; color:var(--ink); letter-spacing:.02em}
+.gate-sub{
+  display:inline-flex; align-items:center; gap:8px; margin:0 auto 16px;
+  font-size:12.5px; letter-spacing:.18em; color:var(--pink-ink);
+  border:1px solid var(--line); background:#fff; border-radius:999px; padding:5px 14px;
+}
+.gate-desc{font-size:14px; color:var(--muted); line-height:1.85; max-width:38ch; margin:0 auto}
+.gate-form{margin-top:22px; text-align:left}
+.gate-form label{display:block; font-size:12px; letter-spacing:.08em; color:var(--pink-ink); margin:0 0 8px 6px; font-weight:700}
+.gate-input-wrap{position:relative}
+.gate-input{
+  width:100%; height:56px; border-radius:999px; border:1px solid var(--line);
+  background:#fff; padding:0 20px; font-family:var(--sans); font-size:16px; letter-spacing:.06em;
+  color:var(--ink); transition:border-color .2s, box-shadow .2s;
+}
+.gate-input::placeholder{color:#BFA7B3; letter-spacing:0}
+.gate-input:focus{outline:none; border-color:var(--pink); box-shadow:0 0 0 5px rgba(247,168,208,.22)}
+.gate-btn{
+  width:100%; height:56px; margin-top:10px; border:0; border-radius:999px; cursor:pointer;
+  background:linear-gradient(135deg,#F49AC6,#D2699B 62%,#C05C8C);
+  color:#fff; font-size:16px; font-weight:700; letter-spacing:.02em;
+  box-shadow:0 16px 30px -14px rgba(192,92,140,.75);
+  transition:transform .16s ease, box-shadow .2s ease, filter .2s;
+}
+.gate-btn:hover{transform:translateY(-1px); box-shadow:0 20px 34px -14px rgba(192,92,140,.8); filter:saturate(1.05)}
+.gate-btn:active{transform:translateY(1px) scale(.995)}
+.gate-error{
+  margin:10px 4px 0; font-size:12.5px; color:#B4345F; min-height:18px; display:flex; gap:7px; align-items:flex-start;
+  opacity:0; transform:translateY(-4px); transition:opacity .2s, transform .2s;
+}
+.gate-error.show{opacity:1; transform:none}
+.gate-hint{
+  margin-top:18px; padding:12px 16px; border-radius:16px; background:var(--pink-mist);
+  border:1px dashed rgba(214,150,182,.55); font-size:12.5px; color:#7A5267; line-height:1.7; text-align:left;
+}
+.gate-foot{margin-top:18px; font-family:var(--serif); font-size:13.5px; color:#9A7F8D; letter-spacing:.02em}
+.gate-foot b{color:var(--pink-deep); font-weight:600}
+.shake{animation:shake .4s}
+@keyframes shake{
+  10%,90%{transform:translateX(-2px)} 20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-7px)} 40%,60%{transform:translateX(7px)}
+}
+
+/* ---------- topbar ---------- */
+.site[hidden]{display:none}
+.topbar{
+  position:sticky; top:0; z-index:60;
+  background:rgba(255,249,252,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{display:flex; align-items:center; gap:16px; min-height:66px; padding-top:8px; padding-bottom:8px}
+.brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:inherit; flex:0 0 auto}
+.brand img{width:38px; height:38px; border-radius:50%; border:1px solid rgba(201,161,92,.45); object-fit:cover; background:#fff}
+.brand-txt{display:flex; flex-direction:column; line-height:1.16}
+.brand-txt b{font-family:var(--serif); font-size:15.5px; letter-spacing:.01em}
+.brand-txt span{font-family:var(--serif); font-size:9px; letter-spacing:.28em; color:var(--pink-deep); text-transform:uppercase}
+.nav{margin-left:auto; display:flex; align-items:center; gap:2px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  flex:0 0 auto; text-decoration:none; color:#7A5F6D; font-size:13px; font-weight:400;
+  padding:8px 13px; border-radius:999px; white-space:nowrap; position:relative; transition:background .18s, color .18s;
+}
+.nav a:hover{background:var(--pink-mist); color:var(--pink-ink)}
+.nav a.active{color:var(--pink-ink); font-weight:700}
+.nav a.active::after{
+  content:""; position:absolute; left:50%; bottom:1px; transform:translateX(-50%);
+  width:4px; height:4px; border-radius:50%; background:var(--pink-deep);
+}
+.logout{
+  flex:0 0 auto; border:1px solid var(--line); background:#fff; color:#7A5F6D;
+  border-radius:999px; padding:8px 14px; font-size:12.5px; cursor:pointer; transition:.18s;
+}
+.logout:hover{border-color:var(--pink); color:var(--pink-ink); background:var(--pink-mist)}
+.topbar .nav{margin-left:auto}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; overflow:hidden; border-bottom:1px solid rgba(214,150,182,.18);
+  padding:clamp(30px,5vw,64px) 0 clamp(44px,6vw,76px);
+  background-image:
+    radial-gradient(900px 460px at 88% -10%, #FDE3F0 0%, rgba(253,227,240,0) 62%),
+    radial-gradient(700px 420px at 4% 104%, #FCEBDD 0%, rgba(252,235,221,0) 60%);
+  background-repeat:no-repeat;
+}
+.hero-grid{
+  position:relative; z-index:2; display:grid; grid-template-columns:1.02fr .98fr;
+  gap:clamp(22px,4vw,54px); align-items:center; min-height:clamp(500px,72svh,660px);
+}
+.hero-copy{position:relative; z-index:3}
+.ribbon{
+  display:inline-flex; align-items:center; gap:8px; margin-bottom:16px; padding:6px 15px;
+  background:rgba(255,255,255,.8); border:1px solid rgba(201,161,92,.36); border-radius:999px;
+  font-family:var(--serif); font-size:11px; letter-spacing:.28em; color:#9A6E4E; text-transform:uppercase;
+}
+.hero-en{
+  font-family:var(--serif); font-size:clamp(10px,1.4vw,12px); letter-spacing:.44em; color:var(--pink-deep);
+  text-transform:uppercase; margin-bottom:14px;
+}
+.hero h1{
+  font-size:clamp(40px,6.2vw,74px); line-height:1.07; letter-spacing:.005em; color:#3B2933;
+  margin:0 0 18px; text-wrap:balance;
+}
+.hero h1 span{white-space:nowrap}
+.hero-motto{
+  display:inline-block; font-family:'Gowun Batang',var(--serif); font-size:clamp(15px,2.1vw,20px); color:#5B414D;
+  padding:9px 0 9px 16px; border-left:2px solid rgba(201,161,92,.55); letter-spacing:.05em;
+}
+.hero-lead{margin:20px 0 0; max-width:44ch; font-size:14.5px; color:#6C5462; line-height:1.95}
+.hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+.btn{
+  display:inline-flex; align-items:center; gap:9px; text-decoration:none; cursor:pointer;
+  border-radius:999px; padding:13px 26px; font-size:14px; font-weight:700; letter-spacing:.01em;
+  transition:transform .16s, box-shadow .2s, background .2s, color .2s, border-color .2s;
+}
+.btn-primary{
+  background:linear-gradient(135deg,#F49AC6,#D2699B 62%,#C05C8C); color:#fff; border:0;
+  box-shadow:0 16px 30px -16px rgba(192,92,140,.8);
+}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.85); color:var(--pink-ink); border:1px solid rgba(214,150,182,.5)}
+.btn-ghost:hover{background:#fff; border-color:var(--pink); transform:translateY(-2px)}
+.hero-stats{
+  display:flex; flex-wrap:wrap; gap:clamp(16px,3.4vw,34px);
+  margin-top:clamp(24px,3.4vw,36px); padding-top:20px; border-top:1px solid rgba(201,161,92,.28);
+}
+.hero-stats div{min-width:64px}
+.hero-stats b{display:block; font-family:var(--serif); font-size:clamp(21px,3vw,28px); color:var(--pink-ink); line-height:1.1}
+.hero-stats span{font-size:10.5px; letter-spacing:.12em; color:#8B7180}
+
+/* hero photo pile */
+.hero-art{position:relative; height:clamp(360px,44vw,520px); z-index:2}
+.pile{margin:0; position:absolute; background:#fff; border-radius:4px; padding:9px 9px 40px; border:1px solid rgba(214,150,182,.16); box-shadow:0 26px 50px -26px rgba(150,90,120,.6)}
+.pile img{width:100%; height:100%; object-fit:cover; border-radius:2px; background:var(--pink-mist)}
+.pile figcaption{font-family:var(--hand); font-size:19px; color:#7A5C6C; text-align:center; margin-top:8px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pile::after{content:""; position:absolute; top:-10px; left:50%; transform:translateX(-50%) rotate(-2.5deg); width:86px; height:22px; background:rgba(247,168,208,.45); border-left:1px dashed rgba(255,255,255,.65); border-right:1px dashed rgba(255,255,255,.65)}
+.pile-main{right:0; top:0; width:76%; height:74%; transform:rotate(2.2deg)}
+.pile-main::after{transform:translateX(-50%) rotate(2deg)}
+.pile-sub{left:0; bottom:0; width:44%; height:44%; transform:rotate(-4.5deg); z-index:3; padding:8px 8px 34px}
+.pile-sub::after{width:64px; height:18px; transform:translateX(-50%) rotate(4deg)}
+.pile-sub figcaption{font-size:17px}
+.hero-seal{
+  position:absolute; right:2%; bottom:2%; z-index:4; display:flex; align-items:center; gap:10px;
+  background:rgba(255,252,254,.94); border:1px solid rgba(201,161,92,.4); border-radius:999px; padding:7px 16px 7px 7px;
+  box-shadow:0 14px 26px -16px rgba(150,90,120,.6); transform:rotate(-2deg);
+}
+.hero-seal img{width:36px; height:36px; border-radius:50%; object-fit:cover}
+.hero-seal span{font-family:var(--serif); font-size:9.5px; letter-spacing:.2em; color:#9A7F8D; line-height:1.5; text-transform:uppercase}
+.hero-seal b{display:block; font-size:10.5px; letter-spacing:.06em; color:var(--pink-ink)}
+.scroll-cue{
+  position:absolute; left:50%; bottom:12px; transform:translateX(-50%); z-index:2;
+  font-size:10px; letter-spacing:.26em; color:#A07E90; text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:7px;
+}
+.scroll-cue::after{content:""; width:1px; height:22px; background:linear-gradient(var(--pink), transparent); animation:cue 2.6s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.35; transform:scaleY(.7)}50%{opacity:1; transform:scaleY(1)}}
+.petals{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1}
+.petals i{
+  position:absolute; top:-6%; width:8px; height:6px; border-radius:60% 40% 60% 40%;
+  background:linear-gradient(135deg,#FBD3E6,#F7A8D0); opacity:.42;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg)}
+  100%{transform:translate3d(6vw,112vh,0) rotate(420deg)}
+}
+
+/* ---------- sections ---------- */
+.sec{position:relative; padding:clamp(54px,8vw,96px) 0; scroll-margin-top:88px}
+.sec-head{max-width:720px; margin-bottom:clamp(26px,4vw,40px)}
+.eyebrow{
+  font-family:var(--serif); font-size:11px; font-weight:600; letter-spacing:.34em; text-transform:uppercase;
+  color:var(--pink-deep); display:flex; align-items:center; gap:12px; margin-bottom:12px;
+}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--pink)}
+.sec-title{font-size:clamp(27px,4.4vw,42px); color:#3C2B35}
+.sec-lead{margin-top:12px; color:var(--muted); font-size:14.5px; line-height:1.9; max-width:64ch}
+.card{background:linear-gradient(180deg,#FFFDFB,#FFF8FC); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow-soft)}
+[data-reveal]{opacity:0; transform:translateY(20px)}
+@media (prefers-reduced-motion:reduce){
+  [data-reveal]{opacity:1; transform:none}
+  html{scroll-behavior:auto}
+}
+[data-reveal].in{opacity:1; transform:none; transition:opacity .5s ease, transform .6s cubic-bezier(.2,.8,.25,1)}
+.divider-lotus{display:flex; align-items:center; gap:14px; color:rgba(201,161,92,.6); margin:0 auto}
+.divider-lotus::before,.divider-lotus::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,rgba(214,150,182,.5),transparent)}
+
+/* ---------- greeting ---------- */
+.greeting-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(20px,3vw,34px); align-items:start}
+.letter{position:relative; padding:clamp(24px,4.4vw,50px) clamp(20px,4vw,46px) clamp(26px,4vw,44px); border-radius:30px}
+.letter::before{
+  content:""; position:absolute; top:-13px; left:50%; transform:translateX(-50%) rotate(-2deg);
+  width:118px; height:26px; background:linear-gradient(180deg,rgba(247,168,208,.55),rgba(247,168,208,.28));
+  border-left:1px dashed rgba(255,255,255,.7); border-right:1px dashed rgba(255,255,255,.7);
+  box-shadow:0 2px 6px rgba(180,120,150,.15);
+}
+.letter-top{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; flex-wrap:wrap}
+.letter-top .tag{
+  font-family:var(--serif); font-size:10.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--pink-deep);
+}
+.letter-top .date{font-size:11.5px; color:#9A7F8D; letter-spacing:.04em}
+.letter h3{font-size:clamp(20px,3vw,26px); color:#3B2933; margin-bottom:18px; letter-spacing:.02em}
+.letter p{font-family:'Gowun Batang',var(--serif); font-size:clamp(14.5px,1.55vw,16px); line-height:2.08; color:#4B3742; margin-bottom:16px}
+.letter p:first-of-type{font-size:clamp(15.5px,1.7vw,17.5px); color:#3F2C36}
+.letter p:last-of-type{margin-bottom:0}
+.letter-sign{margin-top:24px; display:flex; align-items:flex-end; justify-content:flex-end; gap:10px; flex-wrap:wrap}
+.letter-sign .who{font-size:12px; color:#8B7180; letter-spacing:.04em; text-align:right}
+.letter-sign .name{font-family:var(--hand); font-size:27px; color:var(--pink-deep); transform:rotate(-3deg); line-height:1.1}
+.greeting-side{display:grid; gap:18px}
+.polaroid{
+  background:#fff; padding:9px 9px 42px; border-radius:5px; box-shadow:0 18px 34px -20px rgba(150,90,120,.55);
+  transform:rotate(2.2deg); border:1px solid rgba(214,150,182,.18); position:relative;
+}
+.polaroid img{border-radius:2px; width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--pink-mist)}
+.polaroid figcaption{
+  font-family:var(--hand); font-size:20px; color:#7A5C6C; text-align:center; margin-top:9px; line-height:1.25;
+}
+.polaroid::after{
+  content:""; position:absolute; top:-9px; left:50%; transform:translateX(-50%) rotate(3deg);
+  width:76px; height:20px; background:rgba(247,168,208,.42); border-left:1px dashed rgba(255,255,255,.65); border-right:1px dashed rgba(255,255,255,.65);
+}
+.info-card{padding:20px 22px; border-radius:22px}
+.info-card dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:9px 16px; font-size:13.5px}
+.info-card dt{color:#9A7F8D; letter-spacing:.04em; white-space:nowrap}
+.info-card dd{margin:0; color:#4B3742}
+.info-card .mini-title{font-family:var(--serif); font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--pink-deep); margin-bottom:12px}
+
+/* ---------- symbol ---------- */
+.symbol-grid{display:grid; grid-template-columns:1.02fr .98fr; gap:clamp(20px,3vw,30px); align-items:stretch}
+.symbol-hero{
+  position:relative; overflow:hidden; border-radius:30px; padding:clamp(24px,4vw,40px);
+  background:
+    radial-gradient(120% 90% at 84% 8%, #FDE7F2 0%, rgba(253,231,242,0) 60%),
+    radial-gradient(100% 90% at 10% 96%, #FCEEDF 0%, rgba(252,238,223,0) 62%),
+    linear-gradient(160deg,#FFFDFA,#FFF6FB 70%,#FDEDF5);
+  border:1px solid var(--line); box-shadow:var(--shadow-soft);
+  display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;
+}
+.symbol-hero .big-emblem{
+  width:min(64%,300px); aspect-ratio:1; border-radius:50%; padding:10px; background:rgba(255,255,255,.72);
+  box-shadow:0 26px 50px -26px rgba(150,85,120,.55), inset 0 0 0 1px rgba(201,161,92,.35); margin-bottom:22px;
+}
+.symbol-hero .big-emblem img{width:100%; height:100%; object-fit:cover; border-radius:50%}
+.symbol-hero .hanja{font-family:var(--serif); font-size:12px; letter-spacing:.42em; color:var(--pink-deep); text-transform:uppercase}
+.symbol-hero h3{font-size:clamp(24px,3.6vw,32px); margin:8px 0 4px}
+.symbol-hero .flower{font-family:var(--serif); font-size:12px; letter-spacing:.2em; color:#9A7F8D; margin-bottom:16px}
+.symbol-hero blockquote{
+  margin:0; padding:16px 0 0; border-top:1px solid rgba(201,161,92,.4); font-family:'Gowun Batang',var(--serif);
+  font-size:clamp(14.5px,1.6vw,16.5px); line-height:1.95; color:#6A4C5C; max-width:32ch;
+}
+.symbol-hero blockquote b{color:var(--pink-ink); font-weight:700}
+.symbol-mini{display:grid; gap:16px}
+.mini-card{
+  display:flex; gap:16px; align-items:flex-start; padding:20px 22px; border-radius:22px;
+  background:linear-gradient(180deg,#FFFDFB,#FFF8FC); border:1px solid var(--line); box-shadow:var(--shadow-soft);
+}
+.mini-ico{
+  flex:0 0 auto; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; font-size:20px;
+  background:var(--pink-mist); border:1px solid rgba(214,150,182,.32);
+}
+.mini-card h4{font-size:17px; margin-bottom:2px}
+.mini-card .en{font-family:var(--serif); font-size:10px; letter-spacing:.26em; text-transform:uppercase; color:var(--pink-deep)}
+.mini-card p{margin-top:6px; font-size:13.5px; color:#6D5665; line-height:1.8}
+.mini-card p b{color:#4B3742}
+.motto-card{
+  background:linear-gradient(135deg,#FDE7F2,#FFF4F9 60%,#FCEEDF); border:1px solid rgba(201,161,92,.35);
+  text-align:center; display:block;
+}
+.motto-card .mini-ico{margin:0 auto 10px}
+.motto-card .motto{font-family:'Gowun Batang',var(--serif); font-size:clamp(17px,2.4vw,21px); color:#5B3F4D; margin-top:6px; letter-spacing:.03em}
+.colors{margin-top:clamp(24px,3.4vw,34px)}
+.colors-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+.colors-head h4{font-size:18px}
+.colors-head span{font-size:11px; letter-spacing:.22em; color:var(--pink-deep); font-family:var(--serif); text-transform:uppercase}
+.color-row{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.swatch{
+  display:flex; gap:14px; align-items:center; padding:14px 16px; border-radius:18px; background:#fff;
+  border:1px solid var(--line); box-shadow:var(--shadow-soft);
+}
+.swatch .chip{width:46px; height:46px; border-radius:14px; flex:0 0 auto; border:1px solid rgba(120,80,100,.12)}
+.swatch b{display:block; font-size:13.5px; color:#4B3742}
+.swatch span{font-size:11.5px; color:#9A7F8D; letter-spacing:.06em}
+.swatch em{display:block; font-style:normal; font-size:11px; color:#B29AA6; margin-top:1px}
+
+/* ---------- clubs ---------- */
+.club-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(16px,2.4vw,24px)}
+.club{
+  overflow:hidden; border-radius:26px; background:linear-gradient(180deg,#FFFDFB,#FFF8FC);
+  border:1px solid var(--line); box-shadow:var(--shadow-soft); display:flex; flex-direction:column;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.club:hover{transform:translateY(-4px); box-shadow:var(--shadow)}
+.club-photo{
+  position:relative; aspect-ratio:4/3; background-repeat:no-repeat; background-size:cover; background-position:center;
+  border-bottom:1px solid var(--line);
+}
+.club-photo::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(60,35,50,0) 52%,rgba(60,35,50,.42))}
+.club-no{
+  position:absolute; top:12px; left:12px; z-index:2; font-family:var(--serif); font-size:11px; letter-spacing:.18em;
+  background:rgba(255,255,255,.9); color:var(--pink-ink); border-radius:999px; padding:5px 11px; border:1px solid rgba(214,150,182,.4);
+}
+.club-photo .club-en{
+  position:absolute; bottom:10px; left:14px; z-index:2; font-family:var(--serif); font-size:10px;
+  letter-spacing:.32em; text-transform:uppercase; color:#fff; text-shadow:0 1px 8px rgba(60,30,45,.65);
+}
+.club-body{padding:18px 20px 22px; display:flex; flex-direction:column; gap:8px; flex:1}
+.club-body h3{font-size:21px}
+.club-body .tagline{font-family:var(--serif); font-size:12px; letter-spacing:.06em; color:var(--pink-deep); font-style:italic}
+.club-body p{font-size:13.5px; color:#6D5665; line-height:1.85}
+.club-meta{margin-top:auto; padding-top:12px; border-top:1px dashed rgba(214,150,182,.45); display:grid; gap:5px; font-size:12px; color:#8A7180}
+.club-meta span b{color:#5C4351; font-weight:700}
+.club-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.club-tags i{
+  font-style:normal; font-size:10.5px; letter-spacing:.04em; color:var(--pink-ink);
+  background:var(--pink-mist); border:1px solid rgba(214,150,182,.35); border-radius:999px; padding:3px 9px;
+}
+
+/* ---------- roster ---------- */
+.roster-card{overflow:hidden; border-radius:26px}
+.roster-head{
+  display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  padding:18px 22px; border-bottom:1px solid var(--line); background:linear-gradient(180deg,#FFF9FD,#FFF4FA);
+}
+.filters{display:flex; gap:6px; flex-wrap:wrap}
+.chip-btn{
+  border:1px solid var(--line); background:#fff; color:#7A5F6D; border-radius:999px; padding:7px 15px;
+  font-size:12.5px; cursor:pointer; transition:.18s;
+}
+.chip-btn:hover{border-color:var(--pink); color:var(--pink-ink)}
+.chip-btn[aria-pressed="true"]{background:linear-gradient(135deg,#F49AC6,#D2699B); color:#fff; border-color:transparent; font-weight:700; box-shadow:0 8px 18px -10px rgba(192,92,140,.8)}
+.roster-count{font-size:12px; color:#9A7F8D; letter-spacing:.02em}
+.roster-count b{color:var(--pink-ink); font-family:var(--serif); font-size:14px}
+table.roster{width:100%; border-collapse:collapse; font-size:14px; table-layout:fixed}
+table.roster th:nth-child(1),table.roster td:nth-child(1){width:15%}
+table.roster th:nth-child(2),table.roster td:nth-child(2){width:26%}
+table.roster th:nth-child(3),table.roster td:nth-child(3){width:32%}
+table.roster th:nth-child(4),table.roster td:nth-child(4){width:27%}
+table.roster thead th{
+  text-align:left; font-family:var(--serif); font-weight:600; font-size:10.5px; letter-spacing:.2em; text-transform:uppercase;
+  color:#9A7F8D; padding:12px 20px; background:#FFFBFD; border-bottom:1px solid var(--line); white-space:nowrap;
+}
+table.roster tbody tr{border-bottom:1px solid rgba(214,150,182,.16); transition:background .18s}
+table.roster tbody tr:hover{background:#FFFAFD}
+table.roster tbody tr:last-child{border-bottom:0}
+table.roster td{padding:14px 20px; vertical-align:middle; color:#4B3742}
+.grade-badge{
+  display:inline-flex; align-items:center; gap:6px; font-size:12px; color:#7A5F6D;
+}
+.grade-badge b{font-family:var(--serif); font-size:15px; color:var(--pink-ink)}
+.dept{
+  display:inline-flex; align-items:center; gap:7px; font-size:12.5px; padding:4px 11px; border-radius:999px;
+  border:1px solid rgba(214,150,182,.35); background:#fff; color:#6B4C5C;
+}
+.dept .dot{width:7px; height:7px; border-radius:50%; background:var(--pink)}
+.dept[data-dept="댄스부"] .dot{background:#F19BC1}
+.dept[data-dept="보컬부"] .dot{background:#E7A96E}
+.dept[data-dept="연기부"] .dot{background:#C9A15C}
+.dept[data-dept="밴드부"] .dot{background:#A9A6D9}
+.dept[data-dept="미술부"] .dot{background:#8FC3B2}
+.dept[data-dept="방송부"] .dot{background:#8FB6D9}
+.role{font-size:12.5px; color:#6D5665}
+.role.lead{color:var(--pink-ink); font-weight:700}
+.role.council{color:#9A6E4E; font-weight:700}
+tr.is-vacant td{color:#B29AA6}
+tr.is-vacant .vacant{
+  display:inline-block; padding:3px 12px; border:1px dashed rgba(178,154,166,.7); border-radius:999px; font-size:12px; color:#A88E9B;
+}
+.roster-note{padding:14px 22px 20px; font-size:12px; color:#9A7F8D; line-height:1.8; background:#FFFBFD; border-top:1px dashed rgba(214,150,182,.3)}
+.roster-note b{color:var(--pink-ink)}
+
+/* ---------- calendar ---------- */
+.next-banner{
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:18px 22px; border-radius:22px;
+  background:linear-gradient(120deg,#FDE7F2,#FFF4FA 58%,#FCEEDF); border:1px solid rgba(201,161,92,.34);
+  box-shadow:var(--shadow-soft); margin-bottom:clamp(22px,3vw,32px);
+}
+.next-banner .badge{
+  font-family:var(--serif); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#fff;
+  background:linear-gradient(135deg,#F49AC6,#C05C8C); padding:6px 13px; border-radius:999px; white-space:nowrap;
+}
+.next-banner b{font-family:'Gowun Batang',var(--serif); font-size:17px; color:#4B3540}
+.next-banner span{font-size:12.5px; color:#8A7180}
+.next-banner .dday{margin-left:auto; font-family:var(--serif); font-size:26px; color:var(--pink-deep); font-weight:600; white-space:nowrap}
+.timeline{position:relative; padding-left:6px}
+.timeline::before{
+  content:""; position:absolute; left:98px; top:12px; bottom:12px; width:1px;
+  background:linear-gradient(180deg,rgba(247,168,208,0),rgba(214,150,182,.55) 12%,rgba(214,150,182,.55) 88%,rgba(247,168,208,0));
+}
+.event{
+  position:relative; display:grid; grid-template-columns:92px 1fr; gap:clamp(16px,3vw,30px); align-items:start;
+  padding:16px 18px 16px 0; border-radius:20px; transition:background .2s;
+}
+.event + .event{margin-top:2px}
+.event:hover{background:#FFFAFD}
+.event .when{text-align:right; padding-right:34px; position:relative}
+.event .when b{display:block; font-family:var(--serif); font-size:26px; line-height:1; color:var(--pink-ink)}
+.event .when span{display:block; font-size:10.5px; letter-spacing:.1em; color:#9A7F8D; margin-top:4px; white-space:nowrap}
+.event .when::after{
+  content:""; position:absolute; right:-5px; top:8px; width:11px; height:11px; border-radius:50%;
+  background:#fff; border:2px solid var(--pink); box-shadow:0 0 0 4px rgba(255,249,252,.9);
+}
+.event-body{padding-bottom:2px}
+.event-body h3{font-size:18.5px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.event-body p{margin-top:5px; font-size:13.5px; color:#6D5665; line-height:1.85; max-width:66ch}
+.ev-tag{
+  font-family:var(--serif); font-style:normal; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  padding:3px 9px; border-radius:999px; border:1px solid rgba(214,150,182,.4); color:#9A7F8D; background:#fff;
+}
+.event.is-done .when::after{background:#fff; border-color:rgba(178,154,166,.7)}
+.event.is-next{background:linear-gradient(120deg,#FDE7F2,#FFF6FB 70%); box-shadow:inset 0 0 0 1px rgba(247,168,208,.5)}
+.event.is-next .when::after{background:var(--pink-deep); border-color:var(--pink-deep); box-shadow:0 0 0 5px rgba(247,168,208,.28)}
+.event.is-next .when b{color:var(--pink-deep)}
+.event .next-pill{
+  display:none; font-size:10px; letter-spacing:.14em; color:#fff; background:var(--pink-deep);
+  border-radius:999px; padding:2px 8px; vertical-align:2px; font-family:var(--serif);
+}
+.event.is-next .next-pill{display:inline-block}
+
+/* ---------- school life ---------- */
+.life-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px,2.6vw,28px); align-items:start}
+.rule-card{padding:clamp(22px,3.2vw,32px); border-radius:26px}
+.rule-card h3{font-size:22px; margin-bottom:4px}
+.rule-card .sub{font-family:var(--serif); font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--pink-deep); margin-bottom:18px}
+.rules{list-style:none; margin:0; padding:0; display:grid; gap:13px}
+.rules li{display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:start}
+.rules .num{
+  width:32px; height:32px; border-radius:11px; display:grid; place-items:center; font-family:var(--serif); font-size:13px;
+  background:var(--pink-mist); color:var(--pink-ink); border:1px solid rgba(214,150,182,.35);
+}
+.rules b{display:block; font-size:14px; color:#4B3742}
+.rules p{font-size:12.5px; color:#7A6472; line-height:1.75; margin-top:2px}
+.rules li.highlight{background:#FDEFF6; border:1px solid rgba(247,168,208,.6); border-radius:16px; padding:11px 12px; margin:-4px -6px}
+.rules li.highlight .num{background:#fff}
+.rule-note{margin-top:16px; font-size:11.5px; color:#9A7F8D; border-top:1px dashed rgba(214,150,182,.4); padding-top:12px; line-height:1.75}
+
+.store-card{overflow:hidden; border-radius:26px}
+.store-banner{
+  position:relative; min-height:150px; display:flex; align-items:flex-end; padding:18px 22px;
+  background-image:linear-gradient(180deg,rgba(255,249,252,.12),rgba(255,248,252,.92)),url('cafeteria.webp');
+  background-size:cover; background-position:center 62%; border-bottom:1px solid var(--line);
+}
+.store-banner h3{font-size:22px}
+.store-banner .sub{font-family:var(--serif); font-size:10.5px; letter-spacing:.26em; text-transform:uppercase; color:#8B5E76}
+.store-body{padding:18px 20px 22px}
+.store-tools{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+.store-tools .chip-btn{padding:6px 13px; font-size:12px}
+.random-btn{
+  margin-left:auto; border:1px solid rgba(201,161,92,.45); background:#FFFBF2; color:#8A6A32;
+  border-radius:999px; padding:6px 13px; font-size:12px; cursor:pointer; white-space:nowrap;
+}
+.random-btn:hover{background:#FFF5E4; border-color:var(--gold)}
+.menu-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+.menu{
+  display:flex; gap:11px; align-items:center; padding:11px 12px; border-radius:15px; background:#FFFDFB;
+  border:1px solid rgba(214,150,182,.22); transition:transform .18s, border-color .18s, box-shadow .18s;
+}
+.menu:hover{transform:translateY(-1px); border-color:rgba(247,168,208,.7); box-shadow:var(--shadow-soft)}
+.menu .ico{font-size:21px; width:38px; height:38px; flex:0 0 auto; display:grid; place-items:center; background:var(--pink-mist); border-radius:12px}
+.menu .m-txt{min-width:0}
+.menu b{display:block; font-size:12.8px; color:#4B3742; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.menu span{display:block; font-size:11px; color:#9A7F8D; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.menu .price{margin-left:auto; font-family:var(--serif); font-size:14px; color:var(--pink-ink); font-weight:600; white-space:nowrap}
+.menu .price em{font-style:normal; font-size:10px; color:#A88E9B; margin-left:1px}
+.menu-pick{
+  margin-top:14px; min-height:44px; border-radius:15px; background:var(--pink-mist); border:1px dashed rgba(214,150,182,.6);
+  display:flex; align-items:center; gap:10px; padding:10px 14px; font-size:12.5px; color:#7A5267;
+}
+.menu-pick b{color:var(--pink-ink)}
+.store-note{margin-top:12px; font-size:11px; color:#9A7F8D; line-height:1.7}
+
+.shortcut{
+  position:relative; overflow:hidden; border-radius:28px; margin-top:clamp(20px,3vw,30px);
+  border:1px solid var(--line); box-shadow:var(--shadow-soft); min-height:230px;
+  display:flex; align-items:center;
+  background-image:linear-gradient(100deg,rgba(255,250,253,.97) 0%,rgba(255,250,253,.9) 42%,rgba(255,247,251,.35) 72%,rgba(255,247,251,.12) 100%),url('banner-gram.webp');
+  background-size:cover; background-position:center right;
+}
+.shortcut-in{padding:clamp(24px,4vw,38px); max-width:520px}
+.shortcut .eyebrow{margin-bottom:8px}
+.shortcut h3{font-size:clamp(21px,3vw,27px); margin-bottom:8px}
+.shortcut p{font-size:13.5px; color:#6D5665; line-height:1.85}
+.shortcut .btn{margin-top:16px}
+.shortcut .tiny{display:block; margin-top:10px; font-size:11px; color:#9A7F8D}
+
+/* ---------- footer ---------- */
+.site-foot{
+  margin-top:clamp(30px,5vw,60px); padding:clamp(34px,5vw,54px) 0 40px;
+  border-top:1px solid var(--line); background:linear-gradient(180deg,rgba(253,237,245,.4),rgba(255,249,252,.9));
+  text-align:center;
+}
+.site-foot .foot-emblem{width:58px; height:58px; margin:0 auto 12px; border-radius:50%; overflow:hidden; border:1px solid rgba(201,161,92,.45); background:#fff}
+.site-foot .foot-emblem img{width:100%; height:100%; object-fit:cover}
+.site-foot b{display:block; font-family:var(--serif); font-size:16px; letter-spacing:.02em}
+.site-foot .motto{font-family:var(--serif); font-size:12.5px; color:var(--pink-deep); letter-spacing:.08em; margin-top:3px}
+.site-foot small{display:block; margin-top:14px; font-size:11px; color:#A88E9B; line-height:1.9}
+.to-top{
+  position:fixed; right:18px; bottom:18px; z-index:50; width:42px; height:42px; border-radius:50%;
+  border:1px solid var(--line); background:rgba(255,255,255,.92); color:var(--pink-ink); cursor:pointer;
+  box-shadow:var(--shadow-soft); opacity:0; visibility:hidden; transition:.25s; font-size:15px;
+}
+.to-top.show{opacity:1; visibility:visible}
+.toast{
+  position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px); z-index:130;
+  background:rgba(64,46,56,.93); color:#fff; font-size:12.5px; padding:10px 16px; border-radius:18px; width:max-content;
+  opacity:0; visibility:hidden; transition:.3s; box-shadow:0 16px 30px -16px rgba(0,0,0,.5); max-width:90vw; text-align:center;
+}
+.toast.show{opacity:1; visibility:visible; transform:translate(-50%,0)}
+
+/* ---------- kiosk gate ---------- */
+.gate-card.kiosk{position:relative; max-width:560px; padding:0; text-align:left; overflow:hidden; border-radius:30px}
+.kiosk-head{display:flex; align-items:center; gap:12px; padding:15px 20px; background:linear-gradient(120deg,#FDE7F2,#FFF8FC 58%,#FCEEDF); border-bottom:1px solid var(--line)}
+.kiosk-emblem{width:42px; height:42px; border-radius:50%; overflow:hidden; border:1px solid rgba(201,161,92,.45); background:#fff; flex:0 0 auto}
+.kiosk-emblem img{width:100%; height:100%; object-fit:cover}
+.kiosk-id{min-width:0}
+.k-name{font-family:var(--serif); font-size:15px; font-weight:700; color:#4B3540; line-height:1.2; white-space:nowrap}
+.k-sub{font-family:var(--serif); font-size:8.5px; letter-spacing:.2em; color:#9A7F8D; text-transform:uppercase; margin-top:2px; white-space:nowrap}
+.kiosk-clock{margin-left:auto; text-align:right; flex:0 0 auto}
+.kiosk-clock b{display:block; font-family:var(--serif); font-size:20px; color:var(--pink-ink); line-height:1; letter-spacing:.02em}
+.kiosk-clock span{font-size:10px; color:#A88E9B; letter-spacing:.04em}
+.kiosk-body{padding:20px 22px 16px}
+.kiosk-title{font-size:23px; margin-bottom:4px}
+.kiosk-desc{font-size:12.5px; color:#7A6472; line-height:1.7; margin-bottom:16px}
+.kiosk-tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:5px; background:#FDEDF5; padding:5px; border-radius:999px; border:1px solid rgba(214,150,182,.3); margin-bottom:18px}
+.kiosk-tabs button{border:0; background:transparent; border-radius:999px; padding:9px 4px; font-size:12px; color:#8A7180; cursor:pointer; font-weight:700; transition:.18s; white-space:nowrap; font-family:inherit}
+.kiosk-tabs button[aria-selected="true"]{background:#fff; color:#B04E80; box-shadow:0 4px 12px -6px rgba(150,90,120,.55), inset 0 0 0 1px rgba(214,150,182,.45)}
+.kiosk-panel[hidden]{display:none}
+.kiosk-foot{margin-top:16px; padding-top:12px; border-top:1px dashed rgba(214,150,182,.4); font-family:var(--serif); font-size:11px; color:#A88E9B; letter-spacing:.04em; text-align:center}
+
+/* scan drop */
+.scan-drop{display:block; position:relative; border:1.5px dashed rgba(214,150,182,.75); border-radius:22px; background:linear-gradient(180deg,#FFFCFD,#FFF3F9); padding:22px 16px; text-align:center; cursor:pointer; transition:.2s}
+.scan-drop:hover,.scan-drop.drag{border-color:var(--pink); background:#FFF6FB; transform:translateY(-1px)}
+.scan-icon{display:block; font-size:30px; margin-bottom:6px}
+.scan-title{display:block; font-size:14px; font-weight:700; color:#4B3742}
+.scan-desc{display:block; font-size:11.5px; color:#9A7F8D; margin-top:4px; line-height:1.6}
+.scan-btn{display:inline-flex; margin-top:12px; background:linear-gradient(135deg,#F49AC6,#D2699B); color:#fff; border-radius:999px; padding:9px 20px; font-size:12.5px; font-weight:700; box-shadow:0 10px 20px -12px rgba(192,92,140,.8)}
+.scan-drop.busy{opacity:.6; pointer-events:none}
+.scan-note{font-size:11.5px; color:#9A7F8D; margin-top:12px; text-align:center; line-height:1.7}
+.linklike{background:none; border:0; color:var(--pink-deep); text-decoration:underline; text-underline-offset:2px; font-size:inherit; cursor:pointer; padding:0; font-family:inherit}
+
+/* kiosk flash */
+.kiosk-flash{position:absolute; inset:0; z-index:8; display:grid; place-items:center; text-align:center; padding:26px; background:rgba(255,250,253,.98); opacity:0; visibility:hidden; transition:.25s}
+.kiosk-flash.show{opacity:1; visibility:visible}
+.kiosk-flash-in{max-width:330px}
+.fk-icon{font-size:44px; line-height:1; margin-bottom:6px}
+.fk-big{font-family:var(--serif); font-size:27px; color:var(--pink-deep); margin-bottom:6px; letter-spacing:.02em}
+.fk-name{font-family:'Gowun Batang',var(--serif); font-size:21px; color:#3B2933; line-height:1.35}
+.fk-info{font-size:12.5px; color:#8A7180; margin-top:5px; line-height:1.6}
+.kiosk-flash.bad .fk-big{color:#B4345F}
+
+/* biometrics */
+.bio-wrap{text-align:center; padding:4px 2px 0}
+.bio-fp{position:relative; width:116px; height:116px; border-radius:50%; margin:4px auto 12px; border:1px solid rgba(214,150,182,.5); background:radial-gradient(circle at 40% 35%,#FFF,#FDE7F2 72%); display:grid; place-items:center; cursor:pointer; user-select:none; touch-action:none; transition:transform .15s, box-shadow .2s; box-shadow:0 18px 34px -22px rgba(150,90,120,.6)}
+.bio-fp .bio-emoji{font-size:42px; line-height:1; transition:.2s}
+.bio-fp:hover{transform:translateY(-1px)}
+.bio-fp:active{transform:scale(.98)}
+.bio-fp .ring{position:absolute; inset:-7px; border-radius:50%; opacity:0; transition:opacity .2s;
+  background:conic-gradient(#D2699B calc(var(--p,0)*1%),rgba(247,168,208,.25) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+.bio-fp.holding .ring{opacity:1}
+.bio-fp.done{background:linear-gradient(135deg,#F49AC6,#D2699B); border-color:transparent}
+.bio-fp.done .bio-emoji{filter:grayscale(1) brightness(3); transform:scale(1.05)}
+.bio-fp.off{opacity:.42; cursor:not-allowed}
+.bio-hint{font-size:12px; color:#8A7180; line-height:1.7; max-width:30ch; margin:0 auto}
+.bio-hint b{color:var(--pink-ink)}
+.bio-error{margin-top:8px; font-size:12px; color:#B4345F; min-height:16px; line-height:1.5}
+.bio-wrap .linklike{display:inline-block; margin-top:6px; font-size:11.5px}
+
+/* bio setup (in student id card) */
+.bio-setup{margin-top:18px; padding-top:16px; border-top:1px dashed rgba(214,150,182,.45); display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between}
+.bio-setup-txt{flex:1 1 200px}
+.bs-title{font-size:12.5px; font-weight:700; color:var(--pink-ink); margin-bottom:3px}
+.bs-desc{font-size:11.5px; color:#8A7180; line-height:1.6}
+.bio-setup-actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.bio-remove{background:none; border:0; color:#A88E9B; font-size:11.5px; text-decoration:underline; cursor:pointer; padding:4px; font-family:inherit}
+
+/* daily attendance gate */
+.daily-card{max-width:480px}
+.daily-head{display:flex; align-items:center; gap:9px; padding:15px 20px; background:linear-gradient(120deg,#FFF0E3,#FFF7FB 52%,#FDE7F2); border-bottom:1px solid var(--line)}
+.daily-head .dh-emoji{font-size:19px; line-height:1}
+.daily-head .dh-t{font-family:var(--serif); font-size:15px; font-weight:700; color:#4B3540}
+.daily-head .dh-date{margin-left:auto; font-size:11px; color:#9A7F8D; letter-spacing:.06em; white-space:nowrap}
+.daily-body{padding:20px 22px 18px; text-align:center}
+.daily-hello{font-family:'Gowun Batang',var(--serif); font-size:17px; color:#3B2933; line-height:1.55}
+.daily-hello b{color:var(--pink-ink)}
+.daily-sub{font-size:12px; color:#8A7180; margin-top:6px; line-height:1.7}
+.daily-methods{display:grid; gap:10px; margin-top:16px}
+.daily-methods .scan-drop{padding:16px 14px}
+.daily-methods .scan-icon{font-size:24px; margin-bottom:4px}
+.daily-bio{display:flex; align-items:center; justify-content:center; gap:8px; border:1px solid rgba(214,150,182,.6); background:#fff; border-radius:18px; padding:13px; font-size:13px; font-weight:700; color:var(--pink-ink); cursor:pointer; transition:.18s; font-family:inherit}
+.daily-bio:hover{background:#FFF6FB}
+.daily-bio.off{opacity:.5}
+.daily-alt{margin-top:14px; font-size:11.5px; color:#9A7F8D}
+.daily-streak{display:inline-flex; align-items:center; gap:6px; margin-top:12px; font-size:11.5px; color:#9A6E4E; background:#FFF7EC; border:1px solid rgba(201,161,92,.35); border-radius:999px; padding:4px 12px}
+.streak-badge{display:inline-flex; align-items:center; gap:3px; font-size:11.5px; color:#9A6E4E; background:#FFF7EC; border:1px solid rgba(201,161,92,.35); border-radius:999px; padding:5px 10px; white-space:nowrap}
+.streak-badge[hidden]{display:none}
+
+/* ---------- student id ---------- */
+.id-banner{background:linear-gradient(120deg,#FDE7F2,#FFF4FA 58%,#FCEEDF); border-bottom:1px solid var(--line)}
+.id-banner-in{display:flex; align-items:center; gap:14px; padding:11px 0; font-size:12.5px; color:#6D5665; flex-wrap:wrap}
+.id-banner .ib-emoji{font-size:19px; line-height:1}
+.id-banner p{margin:0; flex:1 1 280px; line-height:1.65}
+.id-banner b{color:var(--pink-ink)}
+.btn-sm{padding:9px 18px; font-size:12.5px}
+
+.id-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px,3vw,30px); align-items:start}
+.id-form{padding:clamp(22px,3.4vw,32px); border-radius:26px}
+.id-form h3{font-size:22px}
+.id-form .sub{font-family:var(--serif); font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--pink-deep); margin:4px 0 18px}
+.field{display:block; margin-top:16px}
+.f-label{display:block; font-size:12px; letter-spacing:.1em; color:var(--pink-ink); font-weight:700; margin-bottom:8px}
+.text-input{width:100%; height:48px; border-radius:14px; border:1px solid var(--line); background:#fff; padding:0 16px; font-family:var(--sans); font-size:15px; color:var(--ink); transition:border-color .2s, box-shadow .2s}
+.text-input::placeholder{color:#BFA7B3}
+.text-input:focus{outline:none; border-color:var(--pink); box-shadow:0 0 0 4px rgba(247,168,208,.2)}
+.field-hint{font-size:11px; color:#A88E9B; margin-top:6px}
+.opt-row{display:flex; gap:7px; flex-wrap:wrap}
+.opt{border:1px solid var(--line); background:#fff; color:#7A5F6D; border-radius:999px; padding:9px 15px; font-size:13px; cursor:pointer; transition:.18s}
+.opt:hover{border-color:var(--pink); color:var(--pink-ink)}
+.opt[aria-pressed="true"]{background:linear-gradient(135deg,#F49AC6,#D2699B); color:#fff; border-color:transparent; font-weight:700; box-shadow:0 8px 16px -10px rgba(192,92,140,.8)}
+.id-status{margin-top:18px; font-size:11.5px; color:#9A7F8D; display:flex; gap:6px; align-items:center; min-height:18px}
+.id-status .dot-ok{width:7px; height:7px; border-radius:50%; background:#8FC3A2; display:inline-block}
+
+.id-preview{display:grid; gap:13px}
+.student-card{
+  position:relative; overflow:hidden; border-radius:26px; padding:18px 18px 14px;
+  background:linear-gradient(140deg,#FFFDFB 0%,#FFF6FB 44%,#FBD9E9 100%);
+  border:1px solid rgba(201,161,92,.42); box-shadow:0 30px 60px -32px rgba(170,90,130,.6);
+}
+.student-card::before{content:""; position:absolute; right:-28px; bottom:-34px; width:220px; height:220px; background:url('emblem-sm.webp') center/contain no-repeat; opacity:.09; transform:rotate(-8deg); pointer-events:none}
+.student-card::after{content:""; position:absolute; left:0; right:0; top:0; height:5px; background:linear-gradient(90deg,#F7A8D0,#EBD9B4,#F7A8D0)}
+.sc-top{display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px dashed rgba(214,150,182,.5); position:relative; z-index:1}
+.sc-emblem{width:36px; height:36px; border-radius:50%; border:1px solid rgba(201,161,92,.45); object-fit:cover; background:#fff}
+.sc-school{font-family:var(--serif); font-size:14px; font-weight:700; letter-spacing:.04em; color:#4B3540; line-height:1.2}
+.sc-en{font-family:var(--serif); font-size:8px; letter-spacing:.24em; color:#A88E9B; text-transform:uppercase; margin-top:2px}
+.sc-type{margin-left:auto; font-family:var(--serif); font-size:9px; letter-spacing:.2em; color:#9A7130; border:1px solid rgba(201,161,92,.5); border-radius:999px; padding:4px 9px; background:rgba(255,255,255,.6); white-space:nowrap}
+.sc-body{display:flex; gap:14px; align-items:center; padding:16px 2px 12px; position:relative; z-index:1}
+.sc-photo{flex:0 0 auto; width:76px; height:76px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 40% 35%,#FFF,#FDE7F2 72%); border:1px solid rgba(201,161,92,.45); box-shadow:inset 0 0 0 4px rgba(255,255,255,.7)}
+.sc-photo span{font-family:var(--serif); font-size:30px; color:var(--pink-deep)}
+.sc-info{min-width:0; flex:1}
+.sc-label{font-family:var(--serif); font-size:8px; letter-spacing:.26em; color:#A88E9B}
+.sc-name{font-family:'Gowun Batang',var(--serif); font-size:clamp(19px,2.4vw,23px); color:#3B2933; line-height:1.3; margin:2px 0 7px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sc-name.empty{color:#B29AA6}
+.sc-tags{display:flex; gap:6px; flex-wrap:wrap}
+.sc-tags span{font-size:11px; color:#8E3E63; background:rgba(255,255,255,.78); border:1px solid rgba(214,150,182,.5); border-radius:999px; padding:2px 10px}
+.sc-tags span.empty{color:#B29AA6; border-style:dashed}
+.sc-no{margin-top:7px; font-family:var(--serif); font-size:10px; letter-spacing:.16em; color:#9A7F8D}
+.sc-no b{color:#6B4C5C; letter-spacing:.12em}
+.sc-foot{display:flex; align-items:center; gap:12px; padding-top:10px; border-top:1px dashed rgba(214,150,182,.5); position:relative; z-index:1}
+.sc-motto{font-family:var(--serif); font-size:9.5px; letter-spacing:.06em; color:#8B5E76; flex:1}
+.sc-barcode{width:88px; height:26px; flex:0 0 auto; opacity:.75; border-radius:2px;
+  background-image:repeating-linear-gradient(90deg,#5A3A48 0 2px,transparent 2px 4px,#5A3A48 4px 5px,transparent 5px 9px,#5A3A48 9px 12px,transparent 12px 14px)}
+.id-tip{font-size:11px; color:#A88E9B; text-align:center}
+.id-actions{display:flex; gap:8px; flex-wrap:wrap}
+.id-actions .btn{flex:1 1 auto; justify-content:center; padding:12px 16px; font-size:13px; text-align:center}
+.next-step{border-radius:20px; background:linear-gradient(120deg,#FDEFF6,#FFF7FB); border:1px solid rgba(247,168,208,.6); padding:16px 18px}
+.ns-title{font-size:13px; font-weight:700; color:var(--pink-ink); margin-bottom:6px}
+.next-step p{font-size:12.5px; color:#6D5665; line-height:1.75}
+.next-step ol{margin:10px 0 0; padding-left:18px; font-size:12px; color:#7A6472; line-height:1.95}
+.next-step ol b{color:#4B3742}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .id-grid{grid-template-columns:1fr}
+  .id-preview{max-width:480px; width:100%; margin:0 auto}
+  .greeting-grid,.symbol-grid,.life-grid{grid-template-columns:1fr}
+  .greeting-side{grid-template-columns:1fr 1fr; align-items:start}
+  .club-grid{grid-template-columns:repeat(2,1fr)}
+  .symbol-hero{order:-1}
+  .color-row{grid-template-columns:1fr}
+  .symbol-mini{grid-template-columns:1fr}
+  .hero-grid{grid-template-columns:1fr; min-height:0; gap:clamp(22px,4vw,34px)}
+  .hero-copy{order:1}
+  .hero-art{order:2; width:100%; max-width:560px; height:clamp(320px,62vw,430px); margin:0 auto}
+  .hero{padding-bottom:clamp(34px,6vw,54px)}
+}
+@media (max-width:760px){
+  body{font-size:15.5px}
+  .sec{scroll-margin-top:118px}
+  .topbar-in{flex-wrap:wrap; min-height:60px; gap:8px 12px; padding-top:9px; padding-bottom:7px}
+  .brand-txt span{display:none}
+  .nav{order:3; width:100%; margin:0 -4px; padding-bottom:4px; gap:0;
+    -webkit-mask-image:linear-gradient(90deg,#000 88%,rgba(0,0,0,.15) 100%);
+    mask-image:linear-gradient(90deg,#000 88%,rgba(0,0,0,.15) 100%)}
+  .nav a{padding:7px 11px; font-size:12.5px}
+  .logout{order:2; padding:7px 12px; font-size:12px}
+  .hero{min-height:auto; padding-top:clamp(22px,5vw,40px)}
+  .kiosk-body{padding:18px 16px 14px}
+  .kiosk-head{padding:13px 16px; gap:9px}
+  .k-name{font-size:13.5px}
+  .k-sub{font-size:7.5px; letter-spacing:.14em}
+  .kiosk-clock b{font-size:17px}
+  .kiosk-tabs button{font-size:11px; padding:8px 2px}
+  .kiosk-title{font-size:21px}
+  .fk-big{font-size:24px}
+  .gate{padding:14px}
+  .id-banner-in{gap:10px; padding:10px 0}
+  .id-banner p{flex:1 1 200px; font-size:12px}
+  .id-actions .btn{flex:1 1 100%}
+  .sc-body{gap:12px}
+  .sc-photo{width:66px; height:66px}
+  .sc-photo span{font-size:26px}
+  .sc-barcode{width:70px}
+  .sc-en{display:none}
+  .sc-type{font-size:8px; padding:3px 7px; letter-spacing:.12em}
+  .hero-art{height:clamp(250px,68vw,340px); max-width:420px}
+  .pile-main{width:84%; height:76%}
+  .pile-sub{width:48%; height:50%}
+  .hero-seal{right:0; bottom:0; padding:6px 12px 6px 6px}
+  .hero-seal img{width:30px; height:30px}
+  .scroll-cue{display:none}
+  .timeline::before{left:72px}
+  .event{grid-template-columns:66px 1fr; gap:16px; padding:14px 8px 14px 0}
+  .event .when{padding-right:24px}
+  .event .when b{font-size:20px}
+  .event .when span{font-size:9.5px; letter-spacing:.08em}
+  .menu-grid{grid-template-columns:1fr}
+  .greeting-side{grid-template-columns:1fr}
+  .polaroid{transform:rotate(1.4deg); max-width:420px}
+  table.roster thead{display:none}
+  table.roster,table.roster tbody,table.roster tr,table.roster td{display:block; width:100%}
+  table.roster tr{
+    position:relative; padding:13px 16px; border-bottom:1px solid rgba(214,150,182,.2);
+  }
+  table.roster td{padding:0; text-align:left}
+  table.roster td::before{display:none}
+  table.roster td:nth-child(1){font-size:11px; letter-spacing:.02em}
+  table.roster td:nth-child(2){position:absolute; top:11px; right:14px}
+  table.roster td:nth-child(3){font-family:'Gowun Batang',var(--serif); font-size:17px; color:#3B2933; margin:3px 0 2px}
+  table.roster td:nth-child(4){font-size:12px; color:#7A6472}
+  table.roster td:nth-child(4) .role{font-size:12px}
+  table.roster tr.is-vacant{background:#FFFBFD}
+  table.roster tr.is-vacant td:nth-child(3){font-size:14px}
+  .roster-head{padding:14px 16px; gap:10px}
+  .next-banner .dday{margin-left:0}
+  .club-grid{grid-template-columns:1fr}
+  .sec-title{font-size:clamp(25px,7vw,34px)}
+  .store-tools .random-btn{margin-left:0}
+}
+@media (max-width:420px){
+  .hero h1{font-size:clamp(32px,10vw,44px)}
+  .hero-stats{gap:16px}
+  .letter p{font-size:14.5px}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<!-- ============ 학생 인증 게이트 ============ -->
+<div class="gate" id="gate">
+  <div class="gate-card kiosk" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+
+    <div class="kiosk-flash" id="kioskFlash" aria-live="assertive">
+      <div class="kiosk-flash-in">
+        <p class="fk-icon" id="flashIcon">🌸</p>
+        <p class="fk-big" id="flashBig">삐빅—!</p>
+        <p class="fk-name" id="flashName"></p>
+        <p class="fk-info" id="flashInfo"></p>
+      </div>
+    </div>
+
+    <div class="kiosk-head">
+      <div class="kiosk-emblem"><img src="emblem-sm.webp" alt="연화예술고등학교 교표"></div>
+      <div class="kiosk-id">
+        <p class="k-name">연화예술고등학교</p>
+        <p class="k-sub">Student Gate · 교문 키오스크</p>
+      </div>
+      <div class="kiosk-clock"><b id="kioskTime">--:--</b><span id="kioskDate">2026. 12. 17</span></div>
+    </div>
+
+    <div class="kiosk-body">
+      <h1 class="kiosk-title" id="gateTitle">학생 인증</h1>
+      <p class="kiosk-desc">학생증을 찍거나 입학 코드를 입력하면 교문이 열립니다. 인증 정보는 이 브라우저에만 저장돼요.</p>
+
+      <div class="kiosk-tabs" role="tablist" aria-label="입장 방식">
+        <button type="button" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="true" data-tab="scan">🏫 학생증</button>
+        <button type="button" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" data-tab="code">🔑 입학 코드</button>
+        <button type="button" role="tab" id="tab-bio" aria-controls="panel-bio" aria-selected="false" data-tab="bio">👆 지문</button>
+      </div>
+
+      <!-- 1) 학생증 이미지 스캔 -->
+      <div class="kiosk-panel" id="panel-scan" role="tabpanel" aria-labelledby="tab-scan">
+        <label class="scan-drop" id="scanDrop" for="idFile">
+          <span class="scan-icon" aria-hidden="true">📸</span>
+          <span class="scan-title">학생증 이미지 찍고 등교하기</span>
+          <span class="scan-desc">저장해 둔 학생증 PNG를 불러오면 QR 코드로 본인 확인을 해요.</span>
+          <span class="scan-btn">이미지 불러오기</span>
+          <input type="file" id="idFile" accept="image/*" class="sr-only">
+        </label>
+        <p class="scan-note" id="scanNote">학생증이 아직 없다면 <button type="button" class="linklike" data-goto="code">입학 코드로 먼저 발급</button>해 주세요.</p>
+        <p class="bio-error" id="scanError" role="alert" aria-live="polite"></p>
+      </div>
+
+      <!-- 2) 입학 코드 -->
+      <div class="kiosk-panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+        <form class="gate-form" id="gateForm" novalidate>
+          <label for="gateCode">학생 인증 코드</label>
+          <div class="gate-input-wrap">
+            <input class="gate-input" id="gateCode" name="code" type="password" inputmode="text" autocomplete="off"
+                   spellcheck="false" maxlength="40" placeholder="입장 코드를 입력해 주세요" aria-describedby="gateError gateHint">
+          </div>
+          <button class="gate-btn" type="submit" id="gateSubmit">교문 열기 →</button>
+          <p class="gate-error" id="gateError" role="alert" aria-live="polite"></p>
+        </form>
+        <p class="gate-hint" id="gateHint">💡 입학 코드는 서버 <b>#📢｜공지사항</b>에서 확인할 수 있어요. 대소문자와 띄어쓰기는 상관없습니다.<br>📱 모바일에서는 크롬·사파리로 열면 인증이 안정적으로 유지됩니다.<br><noscript>⚠️ 이 페이지는 자바스크립트가 필요해요. 브라우저 설정에서 자바스크립트를 켜 주세요.</noscript></p>
+      </div>
+
+      <!-- 3) 지문 · 생체인증 -->
+      <div class="kiosk-panel" id="panel-bio" role="tabpanel" aria-labelledby="tab-bio" hidden>
+        <div class="bio-wrap">
+          <div class="bio-fp" id="gateBio" role="button" tabindex="0" aria-label="지문인식으로 입장">
+            <span class="bio-emoji" aria-hidden="true">👆</span>
+            <span class="ring" aria-hidden="true"></span>
+          </div>
+          <p class="bio-hint" id="bioHint">이 기기에 등록한 지문으로 바로 입장해요.</p>
+          <p class="bio-error" id="bioError" role="alert" aria-live="polite"></p>
+          <button type="button" class="linklike" data-goto="code">코드로 입장하기</button>
+        </div>
+      </div>
+
+      <p class="kiosk-foot">교훈 · 진심으로 빛나라, 예술로 답하라</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 오늘의 등교 인증 (날짜 바뀌면 자동) ============ -->
+<div class="gate daily" id="dailyGate" hidden>
+  <div class="gate-card kiosk daily-card" role="dialog" aria-modal="true" aria-labelledby="dailyTitle">
+    <div class="kiosk-flash" id="dailyFlash" aria-live="assertive">
+      <div class="kiosk-flash-in">
+        <p class="fk-icon" id="dFlashIcon">🌸</p>
+        <p class="fk-big" id="dFlashBig">삐빅—!</p>
+        <p class="fk-name" id="dFlashName">오늘 등교 완료</p>
+        <p class="fk-info" id="dFlashInfo"></p>
+      </div>
+    </div>
+    <div class="daily-head">
+      <span class="dh-emoji" aria-hidden="true">🌅</span>
+      <span class="dh-t" id="dailyTitle">오늘의 등교 인증</span>
+      <span class="dh-date" id="dailyDate">2026. 12. 18</span>
+    </div>
+    <div class="daily-body">
+      <p class="daily-hello" id="dailyHello">좋은 아침이에요, <b>학생</b>님.</p>
+      <p class="daily-sub">오늘 하루도 연화에서 만나요. 학생증 이미지나 지문으로 등교를 인증해 주세요.</p>
+      <div class="daily-methods">
+        <label class="scan-drop" for="dailyFile">
+          <span class="scan-icon" aria-hidden="true">📸</span>
+          <span class="scan-title">학생증 이미지 찍고 등교</span>
+          <span class="scan-btn">이미지 불러오기</span>
+          <input type="file" id="dailyFile" accept="image/*" class="sr-only">
+        </label>
+        <button class="daily-bio" id="dailyBio" type="button">👆 지문인식으로 등교</button>
+      </div>
+      <p class="bio-error" id="dailyError" role="alert" aria-live="polite"></p>
+      <span class="daily-streak" id="dailyStreak">🔥 연속 1일차</span>
+      <p class="daily-alt">학생증도 지문도 없다면 <button type="button" class="linklike" id="dailyCode">입학 코드로 입장</button></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 사이트 본문 ============ -->
+<div class="site" id="site" hidden></div>
+<template id="siteTpl">
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#home" aria-label="연화예술고등학교 홈">
+        <img src="emblem-sm.webp" alt="" width="38" height="38">
+        <span class="brand-txt"><b>연화예술고등학교</b><span>Yeonhwa High</span></span>
+      </a>
+      <nav class="nav" aria-label="주요 섹션">
+        <a href="#home">홈</a>
+        <a href="#student-id">학생증</a>
+        <a href="#greeting">인사말</a>
+        <a href="#symbol">상징</a>
+        <a href="#clubs">동아리</a>
+        <a href="#roster">임관표</a>
+        <a href="#calendar">학사일정</a>
+        <a href="#life">학교생활</a>
+      </nav>
+      <span class="streak-badge" id="streakBadge" hidden>🔥 <b>1</b>일</span>
+      <button class="logout" id="logoutBtn" type="button" aria-label="로그아웃">로그아웃</button>
+    </div>
+  </header>
+
+  <div class="id-banner" id="idBanner" hidden>
+    <div class="wrap id-banner-in">
+      <span class="ib-emoji" aria-hidden="true">🎓</span>
+      <p><b>학생증을 아직 만들지 않았어요.</b> 이름·학년·전공을 고르면 고유 학번과 QR이 박힌 학생증이 바로 발급돼요.</p>
+      <a class="btn btn-primary btn-sm" href="#student-id">학생증 만들기</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- hero -->
+    <section class="hero" id="home">
+      <div class="petals" id="petals" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="ribbon">2026학년도 · 개교 9년</p>
+          <p class="hero-en">Yeonhwa High School of Arts</p>
+          <h1>연화예술<br><span>고등학교</span></h1>
+          <p class="hero-motto">진심으로 빛나라, 예술로 답하라</p>
+          <p class="hero-lead">춤과 노래, 연기와 그림. 여섯 개의 무대가 한 교정에서 피어나는 곳.<br>오늘의 서툰 첫걸음이 내일의 가장 빛나는 장면이 됩니다.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#greeting">입학식 인사말 읽기</a>
+            <a class="btn btn-ghost" href="#calendar">학사일정 보기</a>
+          </div>
+          <div class="hero-stats">
+            <div><b>6</b><span>전공 · 동아리</span></div>
+            <div><b>3</b><span>학년</span></div>
+            <div><b>8</b><span>연간 행사</span></div>
+            <div><b>11</b><span>매점 메뉴</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <figure class="pile pile-main">
+            <img src="banner-welcome.webp" alt="" width="1344" height="756" decoding="async">
+            <figcaption>2026 · 봄, 연화의 교정</figcaption>
+          </figure>
+          <figure class="pile pile-sub">
+            <img src="banner-art-main.webp" alt="" width="1344" height="756" loading="lazy" decoding="async">
+            <figcaption>연습실의 오후</figcaption>
+          </figure>
+          <div class="hero-seal">
+            <img src="emblem-sm.webp" alt="" width="36" height="36">
+            <span><b>Est. 2018</b>Yeonhwa High</span>
+          </div>
+        </div>
+      </div>
+      <p class="scroll-cue" aria-hidden="true">Scroll</p>
+    </section>
+
+    <!-- 학생증 발급 & 디코 입학 연동 -->
+    <section class="sec" id="student-id">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Student ID &amp; Discord</p>
+          <h2 class="sec-title">학생증 발급 · 디코 입학 연동</h2>
+          <p class="sec-lead">이름과 학년, 전공을 고르면 연화예고 학생증이 바로 발급됩니다. 학생증 아래 <b>자기소개 양식</b>을 복사해 디코에 붙여 넣고, 서버 상단 <b>채널 및 역할</b>에서 방금 고른 학년·동아리를 똑같이 눌러 주세요.</p>
+        </div>
+
+        <div class="id-grid">
+          <div class="id-form card" data-reveal>
+            <h3>학생증 정보</h3>
+            <p class="sub">Student Info</p>
+
+            <div class="field" style="margin-top:0">
+              <label class="f-label" for="stuName">캐릭터 이름</label>
+              <input class="text-input" id="stuName" type="text" maxlength="12" autocomplete="off" placeholder="예: 서하린">
+              <p class="field-hint">실명 대신 활동명·캐릭터 이름을 써 주세요 (2~12자).</p>
+            </div>
+
+            <div class="field">
+              <span class="f-label">학년</span>
+              <div class="opt-row" id="gradeOpts" role="group" aria-label="학년 선택">
+                <button class="opt" type="button" data-grade="1" aria-pressed="false">1학년</button>
+                <button class="opt" type="button" data-grade="2" aria-pressed="false">2학년</button>
+                <button class="opt" type="button" data-grade="3" aria-pressed="false">3학년</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="f-label">전공 동아리</span>
+              <div class="opt-row" id="clubOpts" role="group" aria-label="전공 동아리 선택">
+                <button class="opt" type="button" data-club="댄스부" aria-pressed="false">댄스부</button>
+                <button class="opt" type="button" data-club="보컬부" aria-pressed="false">보컬부</button>
+                <button class="opt" type="button" data-club="연기부" aria-pressed="false">연기부</button>
+                <button class="opt" type="button" data-club="밴드부" aria-pressed="false">밴드부</button>
+                <button class="opt" type="button" data-club="미술부" aria-pressed="false">미술부</button>
+                <button class="opt" type="button" data-club="방송부" aria-pressed="false">방송부</button>
+              </div>
+            </div>
+
+            <p class="id-status" id="idStatus"><span class="dot-ok"></span><span>학생증은 이 브라우저에 자동 저장돼요.</span></p>
+
+            <div class="bio-setup">
+              <div class="bio-setup-txt">
+                <p class="bs-title">👆 빠른 입장 설정</p>
+                <p class="bs-desc" id="bioStatus">지문(생체인증)을 등록하면 다음부터 코드 없이 바로 입장할 수 있어요.</p>
+              </div>
+              <div class="bio-setup-actions">
+                <button class="btn btn-ghost btn-sm" id="bioRegister" type="button">지문인식(생체인증) 빠른 입장 등록</button>
+                <button class="bio-remove" id="bioRemove" type="button" hidden>등록 해제</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="id-preview" data-reveal>
+            <div class="student-card" id="studentCard" aria-label="연화예술고등학교 학생증 미리보기">
+              <div class="sc-top">
+                <img class="sc-emblem" src="emblem-sm.webp" alt="" width="36" height="36">
+                <div>
+                  <p class="sc-school">연화예술고등학교</p>
+                  <p class="sc-en">Yeonhwa High School of Arts</p>
+                </div>
+                <span class="sc-type">2026 · STUDENT</span>
+              </div>
+              <div class="sc-body">
+                <div class="sc-photo"><span id="scInitial">?</span></div>
+                <div class="sc-info">
+                  <p class="sc-label">STUDENT NAME</p>
+                  <p class="sc-name empty" id="scName">이름을 입력해 주세요</p>
+                  <div class="sc-tags">
+                    <span class="empty" id="scGrade">학년</span>
+                    <span class="empty" id="scClub">전공</span>
+                  </div>
+                  <p class="sc-no">NO. <b id="scNo">2026-0-0000</b></p>
+                </div>
+              </div>
+              <div class="sc-foot">
+                <span class="sc-motto">진심으로 빛나라, 예술로 답하라</span>
+                <span class="sc-barcode" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="id-actions">
+              <button class="btn btn-primary" id="saveCard" type="button">💾 학생증 이미지 저장하기</button>
+              <button class="btn btn-ghost" id="copyForm" type="button">📋 자기소개 양식 복사하기</button>
+              <button class="btn btn-ghost" id="resetCard" type="button">초기화</button>
+            </div>
+
+            <div class="next-step">
+              <p class="ns-title">✅ 다음 단계</p>
+              <p>디코 <b>연화고</b> 서버 상단의 <b>채널 및 역할</b>에서 방금 고른 <b>학년·동아리를 똑같이</b> 눌러 주세요!</p>
+              <ol>
+                <li>서버 이름 옆 <b>▾</b> → <b>채널 및 역할</b></li>
+                <li>학년 선택 → 동아리 선택</li>
+                <li><b>#📝｜자기소개</b>에 복사한 양식 붙여넣기</li>
+              </ol>
+            </div>
+            <p class="id-tip">QR이 박힌 학생증은 <b>이미지로 저장</b>했을 때 완성돼요. 저장한 PNG를 다음 등교 때 키오스크에 올려 주세요.</p>
+            <p class="id-tip">학생증과 설정은 이 브라우저에만 저장되며, 어디에도 전송되지 않아요.</p>
+            <p class="id-tip" id="dailyTip">🌅 다음 날 다시 열면 <b>오늘의 등교 인증</b>으로 학생증 스캔 또는 지문 인증을 한 번 거쳐요.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 입학식 · 학과장 인사말 -->
+    <section class="sec" id="greeting">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">2026 Entrance Ceremony</p>
+          <h2 class="sec-title">입학식 · 학과장 인사말</h2>
+          <p class="sec-lead">3월의 첫 월요일, 연화관 대강당에서 울린 첫 박자. 새 학기를 여는 인사말을 그대로 옮겨 왔습니다.</p>
+        </div>
+
+        <div class="greeting-grid">
+          <article class="letter card" data-reveal>
+            <div class="letter-top">
+              <span class="tag">연화예술고등학교 입학식</span>
+              <span class="date">2026. 03. 02. (월) 오전 10:00 · 연화관 대강당</span>
+            </div>
+            <h3>“여러분의 서툰 첫걸음을 위해 문을 연 학교입니다”</h3>
+            <p>사랑하고 반갑습니다, 연화예술고등학교의 새 학기를 여는 모든 학생 여러분. 그리고 이 자리를 함께 지켜 주신 가족들께도 진심으로 감사드립니다. 오늘 여러분의 어깨에는 아직 이름이 붙지 않은 꿈이 하나씩 올려져 있습니다. 그 꿈은 아직 서툴고, 조금은 부끄럽고, 어쩌면 여러분 스스로도 확신하지 못하는 모습일지도 모릅니다. 그래도 괜찮습니다. 연화예술고등학교는 바로 그 서툰 첫걸음을 위해 문을 연 학교니까요.</p>
+            <p>무대는 늘 완벽한 사람의 것이 아니라, 다시 일어서는 사람의 것입니다. 음이 조금 틀려도 끝까지 노래를 부르는 사람, 대사를 잊어도 눈을 마주치고 이어 가는 사람, 그림이 마음에 들지 않아도 다음 장을 여는 사람. 우리가 여러분께 가르치고 싶은 것은 잘하는 기술보다 그 마음입니다. 진심으로 빛나는 사람은 결국 사람의 마음을 움직이니까요.</p>
+            <p>여러분은 앞으로 이 교정에서 여섯 개의 서로 다른 언어를 배우게 됩니다. 몸으로 말하는 춤, 숨으로 말하는 노래, 눈빛으로 말하는 연기, 리듬으로 말하는 밴드, 선으로 말하는 미술, 그리고 목소리로 세상과 연결되는 방송. 서로의 언어가 다르기에 처음에는 부딪히겠지만, 그 부딪힘 속에서 여러분은 혼자서는 절대 만들 수 없는 하나의 무대를 완성하게 될 거예요.</p>
+            <p>그러니 오늘, 이 교문을 들어서는 순간만은 조금 특별하게 기억해 주세요. 옆자리에 앉은 친구의 이름을 먼저 물어봐 주고, 첫 연습실 문을 열 때 심장이 뛰는 그 소리를 놓치지 마세요. 3년 뒤 여러분이 이 자리에서 어떤 얼굴로 웃고 있을지, 저는 벌써부터 기대가 됩니다. 진심으로 빛나라, 예술로 답하라. 여러분의 첫 학기를 연화예술고등학교가 온 마음으로 응원합니다.</p>
+            <div class="letter-sign">
+              <span class="who">연화예술고등학교<br>학과장 드림</span>
+              <span class="name">진심을 담아 ♡</span>
+            </div>
+          </article>
+
+          <div class="greeting-side">
+            <figure class="polaroid" data-reveal>
+              <img src="classroom.webp" alt="햇살이 드는 연화예술고등학교 교실" width="1344" height="756" loading="lazy" decoding="async">
+              <figcaption>첫 번째 교실, 2026. 03. 02.</figcaption>
+            </figure>
+            <div class="info-card card" data-reveal>
+              <p class="mini-title">입학식 안내</p>
+              <dl>
+                <dt>일시</dt><dd>2026년 3월 2일 (월) 10:00</dd>
+                <dt>장소</dt><dd>연화관 대강당</dd>
+                <dt>입장곡</dt><dd>봄의 왈츠</dd>
+                <dt>복장</dt><dd>교복 정장 (학년 색 리본)</dd>
+                <dt>순서</dt><dd>개식 → 학과장 인사 → 신입생 대표 선서 → 전공 소개 → 교가</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 학교 상징 & 꽃말 -->
+    <section class="sec" id="symbol">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Symbol &amp; Meaning</p>
+          <h2 class="sec-title">연화의 상징</h2>
+          <p class="sec-lead">교표에는 연꽃 한 송이와 음자리표가 함께 새겨져 있습니다. 진흙 속에서도 맑게 피어나는 마음, 그리고 그 마음을 소리로 만드는 예술. 연화예술고등학교의 이름은 여기서 시작되었습니다.</p>
+        </div>
+
+        <div class="symbol-grid">
+          <div class="symbol-hero" data-reveal>
+            <div class="big-emblem"><img src="emblem.png" alt="연화예술고등학교 교표 — 분홍 연꽃과 금빛 음자리표, 벚꽃 장식" width="512" height="512" loading="lazy" decoding="async"></div>
+            <p class="hanja">蓮華 · Lotus</p>
+            <h3>연꽃, 연화(蓮華)</h3>
+            <p class="flower">교화(校花) · FLOWER OF THE SCHOOL</p>
+            <blockquote>“진흙 속에서도 <b>맑고 고결하게 피어나는</b><br>순수한 열정과 빛”</blockquote>
+          </div>
+
+          <div class="symbol-mini">
+            <div class="mini-card" data-reveal>
+              <div class="mini-ico">🪷</div>
+              <div>
+                <p class="en">School Flower</p>
+                <h4>교화 · 연꽃</h4>
+                <p>가장 더러운 진흙에서도 물을 튕겨 내며 꽃을 피웁니다. 연화예고 학생들이 어떤 무대에서도 <b>자기만의 맑은 색</b>을 잃지 않기를 바라는 마음입니다.</p>
+              </div>
+            </div>
+            <div class="mini-card" data-reveal>
+              <div class="mini-ico">🌸</div>
+              <div>
+                <p class="en">School Tree</p>
+                <h4>교목 · 벚나무</h4>
+                <p>가장 짧은 봄을 온몸으로 피워 내는 나무. 스쳐 가는 무대 위의 순간이 얼마나 소중한지 알기에, 연화예고는 벚나무를 교목으로 삼았습니다.</p>
+              </div>
+            </div>
+            <div class="mini-card motto-card" data-reveal>
+              <div class="mini-ico">✨</div>
+              <div>
+                <p class="en">School Motto</p>
+                <h4>교훈</h4>
+                <p class="motto">“진심으로 빛나라, 예술로 답하라”</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="colors" data-reveal>
+          <div class="colors-head">
+            <h4>상징 색</h4>
+            <span>School Colors</span>
+          </div>
+          <div class="color-row">
+            <div class="swatch">
+              <span class="chip" style="background:#F7A8D0"></span>
+              <span><b>연화 핑크</b><em>#F7A8D0</em><span>무대 조명이 피부에 닿는 순간의 색</span></span>
+            </div>
+            <div class="swatch">
+              <span class="chip" style="background:#FFF9FC"></span>
+              <span><b>크림 아이보리</b><em>#FFF9FC</em><span>첫 연습실 벽과 교복 셔츠의 색</span></span>
+            </div>
+            <div class="swatch">
+              <span class="chip" style="background:#D9B382"></span>
+              <span><b>뱃지 골드</b><em>#D9B382</em><span>오래 남는 이름과 상장의 색</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 학과 · 동아리 -->
+    <section class="sec" id="clubs">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Six Stages</p>
+          <h2 class="sec-title">학과 · 동아리 소개</h2>
+          <p class="sec-lead">여섯 개의 전공, 여섯 개의 무대. 각 전공은 매주 정해진 연습실에서 만나고, 학기마다 한 번씩 자신의 언어로 증명합니다.</p>
+        </div>
+
+        <div class="club-grid">
+          <article class="club" data-reveal>
+            <div class="club-photo" style="background-image:url('club-dance.webp')">
+              <span class="club-no">01</span><span class="club-en">Dance</span>
+            </div>
+            <div class="club-body">
+              <h3>댄스부</h3>
+              <p class="tagline">“몸이 먼저 말을 거는 사람들”</p>
+              <p>힙합·컨템포러리·K-POP 커버까지 장르를 가리지 않고, 매주 금요일 합동 안무를 완성합니다. 거울 앞 한 동작을 백 번 반복하는 것이 이 부의 규칙이에요.</p>
+              <div class="club-meta">
+                <span><b>연습실</b> 연화관 3층 A실 (월·수 18:00)</span>
+                <span><b>정기 무대</b> 벚꽃 버스킹 · 연화예술제</span>
+              </div>
+              <div class="club-tags"><i>#안무창작</i><i>#커버댄스</i><i>#합동무대</i></div>
+            </div>
+          </article>
+
+          <article class="club" data-reveal>
+            <div class="club-photo" style="background-image:url('club-vocal.webp')">
+              <span class="club-no">02</span><span class="club-en">Vocal</span>
+            </div>
+            <div class="club-body">
+              <h3>보컬부</h3>
+              <p class="tagline">“숨을 노래로 바꾸는 연습”</p>
+              <p>호흡과 발성, 밴딩과 바이브레이션을 한 음씩 짚어 가며 연습합니다. 1:1 트레이닝과 합창, 학기 말 가창평가가 이 부의 3단 콤보.</p>
+              <div class="club-meta">
+                <span><b>연습실</b> 음악관 2층 성악실 (화·목 17:30)</span>
+                <span><b>정기 무대</b> 전공 합동 쇼케이스 · 윈터 갈라쇼</span>
+              </div>
+              <div class="club-tags"><i>#발성</i><i>#합창</i><i>#가창평가</i></div>
+            </div>
+          </article>
+
+          <article class="club" data-reveal>
+            <div class="club-photo" style="background-image:url('club-acting.webp')">
+              <span class="club-no">03</span><span class="club-en">Acting</span>
+            </div>
+            <div class="club-body">
+              <h3>연기부</h3>
+              <p class="tagline">“다른 사람의 하루를 살아 보는 일”</p>
+              <p>독백·즉흥·장면 연기로 시작해, 2학기에는 직접 대본을 쓰고 블랙박스 소극장에서 공연합니다. 무대 뒤 스태프까지 직접 맡는 것이 자랑이에요.</p>
+              <div class="club-meta">
+                <span><b>연습실</b> 예술관 B1 블랙박스 (월·금 18:00)</span>
+                <span><b>정기 무대</b> 학년별 정기 발표회 · 연화예술제</span>
+              </div>
+              <div class="club-tags"><i>#독백</i><i>#즉흥연기</i><i>#소극장</i></div>
+            </div>
+          </article>
+
+          <article class="club" data-reveal>
+            <div class="club-photo" style="background-image:url('club-band.webp')">
+              <span class="club-no">04</span><span class="club-en">Band</span>
+            </div>
+            <div class="club-body">
+              <h3>밴드부</h3>
+              <p class="tagline">“합이 맞는 순간, 소리가 된다”</p>
+              <p>보컬·기타·베이스·드럼·키보드로 팀을 꾸려 곡을 완성합니다. 매 학기 한 곡은 반드시 우리 손으로 편곡하는 것이 밴드부의 약속.</p>
+              <div class="club-meta">
+                <span><b>연습실</b> 음악관 1층 합주실 (수·토 16:00)</span>
+                <span><b>정기 무대</b> 벚꽃 버스킹 · 윈터 갈라쇼</span>
+              </div>
+              <div class="club-tags"><i>#합주</i><i>#편곡</i><i>#라이브</i></div>
+            </div>
+          </article>
+
+          <article class="club" data-reveal>
+            <div class="club-photo" style="background-image:url('club-art.webp')">
+              <span class="club-no">05</span><span class="club-en">Art</span>
+            </div>
+            <div class="club-body">
+              <h3>미술부</h3>
+              <p class="tagline">“보이지 않는 것을 꺼내 놓는 손”</p>
+              <p>드로잉·유화·디지털 일러스트를 넘나들며, 학기마다 하나의 주제로 전시를 엽니다. 연화예술제에서는 교정 전체가 갤러리가 됩니다.</p>
+              <div class="club-meta">
+                <span><b>연습실</b> 예술관 2층 미술실 2 (화·목 18:00)</span>
+                <span><b>정기 무대</b> 연화예술제 전시 · 정기 발표회</span>
+              </div>
+              <div class="club-tags"><i>#드로잉</i><i>#디지털</i><i>#전시</i></div>
+            </div>
+          </article>
+
+          <article class="club" data-reveal>
+            <div class="club-photo" style="background-image:url('club-broadcast.webp')">
+              <span class="club-no">06</span><span class="club-en">Broadcast</span>
+            </div>
+            <div class="club-body">
+              <h3>방송부</h3>
+              <p class="tagline">“무대 뒤에서 무대를 만드는 사람들”</p>
+              <p>촬영·편집·음향·조명과 아나운싱까지, 모든 공연의 뒤편을 책임집니다. 학교 소식을 전하는 '연화 브리핑'도 이 부의 작품이에요.</p>
+              <div class="club-meta">
+                <span><b>연습실</b> 본관 4층 방송실 (금 17:00 회의)</span>
+                <span><b>정기 무대</b> 전 공연 중계 · 연화 브리핑</span>
+              </div>
+              <div class="club-tags"><i>#촬영</i><i>#편집</i><i>#아나운싱</i></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 임관표 -->
+    <section class="sec" id="roster">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">Student Roster</p>
+          <h2 class="sec-title">임관표</h2>
+          <p class="sec-lead">학년과 전공, 그리고 이번 학기 역할까지 한눈에. 새로 들어온 학생은 자기소개를 남기면 빈자리에 차례로 이름이 올라갑니다.</p>
+        </div>
+
+        <div class="roster-card card" data-reveal>
+          <div class="roster-head">
+            <div class="filters" role="group" aria-label="학년 필터">
+              <button class="chip-btn" type="button" data-grade="all" aria-pressed="true">전체</button>
+              <button class="chip-btn" type="button" data-grade="1" aria-pressed="false">1학년</button>
+              <button class="chip-btn" type="button" data-grade="2" aria-pressed="false">2학년</button>
+              <button class="chip-btn" type="button" data-grade="3" aria-pressed="false">3학년</button>
+            </div>
+            <p class="roster-count" id="rosterCount">총 <b>17</b>자리 · 공석 <b>4</b>자리</p>
+          </div>
+
+          <table class="roster">
+            <caption class="sr-only">연화예술고등학교 학생 임관표 — 학년, 전공, 이름, 역할</caption>
+            <thead>
+              <tr><th scope="col">학년</th><th scope="col">전공</th><th scope="col">이름</th><th scope="col">역할</th></tr>
+            </thead>
+            <tbody id="rosterBody">
+              <tr data-grade="1"><td data-label="학년"><span class="grade-badge"><b>1</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="댄스부"><span class="dot"></span>댄스부</span></td><td data-label="이름">서하린</td><td data-label="역할"><span class="role">부원</span></td></tr>
+              <tr data-grade="1"><td data-label="학년"><span class="grade-badge"><b>1</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="보컬부"><span class="dot"></span>보컬부</span></td><td data-label="이름">문채원</td><td data-label="역할"><span class="role">부원</span></td></tr>
+              <tr data-grade="1"><td data-label="학년"><span class="grade-badge"><b>1</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="연기부"><span class="dot"></span>연기부</span></td><td data-label="이름">임도윤</td><td data-label="역할"><span class="role">부원</span></td></tr>
+              <tr data-grade="1"><td data-label="학년"><span class="grade-badge"><b>1</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="미술부"><span class="dot"></span>미술부</span></td><td data-label="이름">강예서</td><td data-label="역할"><span class="role">부원</span></td></tr>
+              <tr data-grade="1" class="is-vacant"><td data-label="학년"><span class="grade-badge"><b>1</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="방송부"><span class="dot"></span>방송부</span></td><td data-label="이름"><span class="vacant">공석</span></td><td data-label="역할"><span class="role">모집 중</span></td></tr>
+              <tr data-grade="1" class="is-vacant"><td data-label="학년"><span class="grade-badge"><b>1</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="밴드부"><span class="dot"></span>밴드부</span></td><td data-label="이름"><span class="vacant">공석</span></td><td data-label="역할"><span class="role">모집 중</span></td></tr>
+              <tr data-grade="2"><td data-label="학년"><span class="grade-badge"><b>2</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="댄스부"><span class="dot"></span>댄스부</span></td><td data-label="이름">백시온</td><td data-label="역할"><span class="role lead">부장</span></td></tr>
+              <tr data-grade="2"><td data-label="학년"><span class="grade-badge"><b>2</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="보컬부"><span class="dot"></span>보컬부</span></td><td data-label="이름">오하람</td><td data-label="역할"><span class="role lead">부부장</span></td></tr>
+              <tr data-grade="2"><td data-label="학년"><span class="grade-badge"><b>2</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="밴드부"><span class="dot"></span>밴드부</span></td><td data-label="이름">한지우</td><td data-label="역할"><span class="role">기타</span></td></tr>
+              <tr data-grade="2"><td data-label="학년"><span class="grade-badge"><b>2</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="방송부"><span class="dot"></span>방송부</span></td><td data-label="이름">윤서아</td><td data-label="역할"><span class="role">아나운서</span></td></tr>
+              <tr data-grade="2" class="is-vacant"><td data-label="학년"><span class="grade-badge"><b>2</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="연기부"><span class="dot"></span>연기부</span></td><td data-label="이름"><span class="vacant">공석</span></td><td data-label="역할"><span class="role">모집 중</span></td></tr>
+              <tr data-grade="3"><td data-label="학년"><span class="grade-badge"><b>3</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="미술부"><span class="dot"></span>미술부</span></td><td data-label="이름">김도연</td><td data-label="역할"><span class="role lead">부장</span></td></tr>
+              <tr data-grade="3"><td data-label="학년"><span class="grade-badge"><b>3</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="연기부"><span class="dot"></span>연기부</span></td><td data-label="이름">이서준</td><td data-label="역할"><span class="role lead">부장</span></td></tr>
+              <tr data-grade="3"><td data-label="학년"><span class="grade-badge"><b>3</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="방송부"><span class="dot"></span>방송부</span></td><td data-label="이름">정하윤</td><td data-label="역할"><span class="role lead">부장</span></td></tr>
+              <tr data-grade="3"><td data-label="학년"><span class="grade-badge"><b>3</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="밴드부"><span class="dot"></span>밴드부</span></td><td data-label="이름">최유진</td><td data-label="역할"><span class="role">보컬</span></td></tr>
+              <tr data-grade="3"><td data-label="학년"><span class="grade-badge"><b>3</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="보컬부"><span class="dot"></span>보컬부</span></td><td data-label="이름">서지안</td><td data-label="역할"><span class="role council">학생회장</span></td></tr>
+              <tr data-grade="3" class="is-vacant"><td data-label="학년"><span class="grade-badge"><b>3</b>학년</span></td><td data-label="전공"><span class="dept" data-dept="댄스부"><span class="dot"></span>댄스부</span></td><td data-label="이름"><span class="vacant">공석</span></td><td data-label="역할"><span class="role">모집 중</span></td></tr>
+            </tbody>
+          </table>
+
+          <p class="roster-note">※ 위 명단은 <b>예시 임관표</b>입니다. 서버 <b>#📝｜자기소개</b>에 이름·전공·한 줄 소개를 남기면 빈자리에 차례로 등록돼요.<br>※ 실명·연락처 같은 개인정보는 이 표에 올리지 않습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 연간 학사일정 -->
+    <section class="sec" id="calendar">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">School Calendar · 2026</p>
+          <h2 class="sec-title">연간 학사일정</h2>
+          <p class="sec-lead">3월의 입학식에서 12월의 윈터 갈라쇼까지. 한 해 동안 여덟 번의 무대가 기다리고 있습니다.</p>
+        </div>
+
+        <div class="next-banner" id="nextBanner" data-reveal>
+          <span class="badge">다음 일정</span>
+          <div>
+            <b id="nextTitle">윈터 갈라쇼</b><br>
+            <span id="nextDate">2026년 12월 18일 (금) · 연화관 대강당</span>
+          </div>
+          <span class="dday" id="nextDday">D-1</span>
+        </div>
+
+        <div class="timeline" data-reveal>
+          <article class="event" data-date="2026-03-02">
+            <div class="when"><b>03.02</b><span>MON · 3월</span></div>
+            <div class="event-body">
+              <h3>입학식 · 오리엔테이션 <i class="ev-tag">입학</i><span class="next-pill">NEXT</span></h3>
+              <p>새 학기의 첫 박자. 연화관 대강당에서 입학식이 열리고, 이어 전공별 오리엔테이션과 연습실 투어가 진행됩니다.</p>
+            </div>
+          </article>
+          <article class="event" data-date="2026-04-11">
+            <div class="when"><b>04.11</b><span>SAT · 4월</span></div>
+            <div class="event-body">
+              <h3>벚꽃 버스킹 <i class="ev-tag">공연</i><span class="next-pill">NEXT</span></h3>
+              <p>교정 벚나무 아래, 야외 무대. 전 학년 누구나 자유롭게 오르는 봄날의 버스킹. 신입생 무대가 먼저 열립니다.</p>
+            </div>
+          </article>
+          <article class="event" data-date="2026-05-18">
+            <div class="when"><b>05.18</b><span>MON · 5월</span></div>
+            <div class="event-body">
+              <h3>중간 실기평가 (5/18~22) <i class="ev-tag">평가</i><span class="next-pill">NEXT</span></h3>
+              <p>전공별 실기 평가 주간. 결과는 점수가 아니라 다음 무대를 위한 개별 피드백으로 돌아옵니다.</p>
+            </div>
+          </article>
+          <article class="event" data-date="2026-06-13">
+            <div class="when"><b>06.13</b><span>SAT · 6월</span></div>
+            <div class="event-body">
+              <h3>전공 합동 쇼케이스 <i class="ev-tag">공연</i><span class="next-pill">NEXT</span></h3>
+              <p>여섯 전공이 한 무대에. 1학기의 모든 연습을 모아 보여 주는 최대 규모 합동 공연입니다.</p>
+            </div>
+          </article>
+          <article class="event" data-date="2026-07-20">
+            <div class="when"><b>07.20</b><span>MON · 7월</span></div>
+            <div class="event-body">
+              <h3>여름 예술 합숙 (7/20~24) <i class="ev-tag">워크숍</i><span class="next-pill">NEXT</span></h3>
+              <p>무대·전시·촬영을 한 번에 완성하는 4박 5일 집중 워크숍. 전공을 섞은 팀으로 새 작품을 만듭니다.</p>
+            </div>
+          </article>
+          <article class="event" data-date="2026-09-19">
+            <div class="when"><b>09.19</b><span>SAT · 9월</span></div>
+            <div class="event-body">
+              <h3>연화예술제 <i class="ev-tag">축제</i><span class="next-pill">NEXT</span></h3>
+              <p>교정 전체가 무대가 되는 축제. 동아리 부스, 야외 공연, 그리고 연꽃 조명이 밤까지 이어집니다.</p>
+            </div>
+          </article>
+          <article class="event" data-date="2026-10-23">
+            <div class="when"><b>10.23</b><span>FRI · 10월</span></div>
+            <div class="event-body">
+              <h3>학년별 정기 발표회 (10/23~24) <i class="ev-tag">공연</i><span class="next-pill">NEXT</span></h3>
+              <p>학년별로 완성한 무대를 가족과 친구들 앞에서 선보입니다. 3학년의 마지막 정기 무대이기도 합니다.</p>
+            </div>
+          </article>
+          <article class="event" data-date="2026-12-18">
+            <div class="when"><b>12.18</b><span>FRI · 12월</span></div>
+            <div class="event-body">
+              <h3>윈터 갈라쇼 <i class="ev-tag">공연</i><span class="next-pill">NEXT</span></h3>
+              <p>한 해를 닫는 겨울의 무대. 전공 합동 갈라와 시상식, 그리고 다음 해를 여는 짧은 인사가 함께합니다.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 매점 · 교칙 · 바로가기 -->
+    <section class="sec" id="life">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="eyebrow">School Life</p>
+          <h2 class="sec-title">매점 · 교칙 &amp; 바로가기</h2>
+          <p class="sec-lead">연습실 밖의 하루도 학교생활이니까. 우리가 지키는 약속과, 연습 끝에 허기진 날을 위한 매점 메뉴를 모았습니다.</p>
+        </div>
+
+        <div class="life-grid">
+          <div class="rule-card card" data-reveal>
+            <h3>연화 교칙 요약</h3>
+            <p class="sub">Rules of Yeonhwa</p>
+            <ol class="rules">
+              <li><span class="num">01</span><div><b>서로의 무대를 존중해요</b><p>무대 위에서도 채팅방에서도 조롱과 비방은 금지. 평가는 작품에, 존중은 사람에게.</p></div></li>
+              <li class="highlight"><span class="num">02</span><div><b>임의 닉네임·프로필 변경 금지</b><p>학년·전공·이름이 서로에게 보이도록, 교무실이 정한 형식의 닉네임과 프사를 사용해 주세요. 임의 변경은 발견 시 되돌릴 수 있어요.</p></div></li>
+              <li><span class="num">03</span><div><b>자기소개 학생증은 첫날에</b><p>#📝｜자기소개에 이름·전공·한 줄 소개를 남겨 주세요. 임관표 등록과 학년 역할 지급이 여기서 시작됩니다.</p></div></li>
+              <li><span class="num">04</span><div><b>몰입과 배려</b><p>설정과 관계를 존중하고, 갑작스러운 설정 변경은 미리 알려 주세요. 상황극 중에는 아웃오브캐릭터 표시를 잊지 않기.</p></div></li>
+              <li><span class="num">05</span><div><b>개인정보는 스스로 지켜요</b><p>실명·연락처·주소처럼 학교 밖 개인정보는 올리지 않아요. 공유 전에 한 번 더 확인해 주세요.</p></div></li>
+              <li><span class="num">06</span><div><b>공지는 한 번 더</b><p>매점 가격, 일정 변경, 연습실 공사는 #📢｜공지사항에 가장 먼저 올라옵니다.</p></div></li>
+            </ol>
+            <p class="rule-note">공지에 없는 약속이 필요할 땐 언제든 #🧑‍🏫｜교무실로. 규칙보다 먼저 물어봐 주는 마음이 학교를 지켜요.</p>
+          </div>
+
+          <div class="store-card card" data-reveal>
+            <div class="store-banner">
+              <div>
+                <p class="sub">Yeonhwa Store</p>
+                <h3>연화 매점</h3>
+              </div>
+            </div>
+            <div class="store-body">
+              <div class="store-tools" role="group" aria-label="매점 카테고리 필터">
+                <button class="chip-btn" type="button" data-cat="all" aria-pressed="true">전체</button>
+                <button class="chip-btn" type="button" data-cat="음료" aria-pressed="false">음료</button>
+                <button class="chip-btn" type="button" data-cat="빵·디저트" aria-pressed="false">빵·디저트</button>
+                <button class="chip-btn" type="button" data-cat="분식·한끼" aria-pressed="false">분식·한끼</button>
+                <button class="random-btn" type="button" id="randomMenu">🎲 오늘 뭐 먹지?</button>
+              </div>
+
+              <div class="menu-grid" id="menuGrid">
+                <div class="menu" data-cat="음료"><div class="ico">🥤</div><div class="m-txt"><b>아샷추</b><span>학생회관 인기 1위</span></div><div class="price">3,000<em>원</em></div></div>
+                <div class="menu" data-cat="음료"><div class="ico">☕</div><div class="m-txt"><b>아이스아메리카노</b><span>얼음 가득, 쌉싸름</span></div><div class="price">2,500<em>원</em></div></div>
+                <div class="menu" data-cat="음료"><div class="ico">🍓</div><div class="m-txt"><b>딸기라떼</b><span>볼이 발그레해지는 맛</span></div><div class="price">3,800<em>원</em></div></div>
+                <div class="menu" data-cat="음료"><div class="ico">🥛</div><div class="m-txt"><b>바닐라라떼</b><span>달큰한 바닐라 향</span></div><div class="price">3,500<em>원</em></div></div>
+                <div class="menu" data-cat="빵·디저트"><div class="ico">🥐</div><div class="m-txt"><b>소금빵</b><span>겉바속촉 매점 명물</span></div><div class="price">3,000<em>원</em></div></div>
+                <div class="menu" data-cat="빵·디저트"><div class="ico">🧇</div><div class="m-txt"><b>딸기크로플</b><span>생크림+딸기 한가득</span></div><div class="price">4,500<em>원</em></div></div>
+                <div class="menu" data-cat="빵·디저트"><div class="ico">🍬</div><div class="m-txt"><b>마카롱세트</b><span>알록달록 쫀득 세트</span></div><div class="price">5,000<em>원</em></div></div>
+                <div class="menu" data-cat="분식·한끼"><div class="ico">🍙</div><div class="m-txt"><b>삼각김밥</b><span>바쁠 때 한입</span></div><div class="price">1,500<em>원</em></div></div>
+                <div class="menu" data-cat="분식·한끼"><div class="ico">🍜</div><div class="m-txt"><b>컵라면</b><span>3분이면 완성</span></div><div class="price">1,800<em>원</em></div></div>
+                <div class="menu" data-cat="분식·한끼"><div class="ico">🌶️</div><div class="m-txt"><b>떡볶이</b><span>매콤달콤 국물 떡볶이</span></div><div class="price">4,000<em>원</em></div></div>
+                <div class="menu" data-cat="분식·한끼"><div class="ico">🍝</div><div class="m-txt"><b>크림파스타</b><span>한 끼 든든하게</span></div><div class="price">6,800<em>원</em></div></div>
+              </div>
+
+              <div class="menu-pick" id="menuPick" aria-live="polite">🎲 버튼을 누르면 오늘의 메뉴를 골라 드려요.</div>
+              <p class="store-note">가격은 서버 매점 기준이며, 학기마다 조금씩 달라질 수 있어요. 주문은 디코에서 <b>!매점</b> 또는 <b>/매점</b>으로.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="shortcut" data-reveal>
+          <div class="shortcut-in">
+            <p class="eyebrow">Yeonhwa-stagram</p>
+            <h3>연화스타그램 DIY 틀</h3>
+            <p>내 사진으로 연화고 인스타 피드 만들기. 프로필·게시물 틀을 고르고 사진을 넣으면 바로 PNG로 저장해 서버에 올릴 수 있어요.</p>
+            <a class="btn btn-primary" href="../yeonhee-gram/">연화스타그램 열기 →</a>
+            <span class="tiny">새 창에서 열려요 · 내 폰 브라우저에만 저장됩니다</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="foot-emblem"><img src="emblem-sm.webp" alt="" width="58" height="58" loading="lazy"></div>
+      <b>연화예술고등학교</b>
+      <p class="motto">진심으로 빛나라, 예술로 답하라</p>
+      <small>© 2026 YEONHWA HIGH SCHOOL OF ARTS · 학생 전용 페이지<br>입장 코드는 서버 #📢｜공지사항에서 안내됩니다.</small>
+    </div>
+  </footer>
+</template>
+
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="qrcode.min.js"></script>
+<script src="jsqr.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ========== constants ========== */
+  var AUTH_KEY   = 'yeonhwa.student.v1';
+  var DEVICE_KEY = 'yeonhwa.device.v1';
+  var GATE_KEY   = 'yeonhwa.gate.v2';
+  var CARD_KEY   = 'yeonhwa.card.v1';
+  var BIO_KEY    = 'yeonhwa.bio.v1';
+  var ATT_KEY    = 'yeonhwa.attendance.v1';
+  var SEQ_KEY    = 'yeonhwa.seq.v1';
+  var CODE_SHA   = 'd4a0af7bf8b998b6d582ef93b6e561d4964c91e252a2ae81c51d2b6d75a569ae';
+  var CODE_DJB2  = 3523716736;
+  var MAX_FAILS  = 5;
+  var LOCK_MS    = 30000;
+  var CLUBS      = ['댄스부', '보컬부', '연기부', '밴드부', '미술부', '방송부'];
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSetRaw(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function lsJSON(k, d) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
+  function lsSetJSON(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function prefersReduced() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function djb2(str) {
+    var h = 5381, i;
+    for (i = 0; i < str.length; i++) { h = ((h * 33) ^ str.charCodeAt(i)) >>> 0; }
+    return h;
+  }
+  function normalizeCode(v) {
+    return String(v || '').trim().toLowerCase().replace(/\s+/g, '');
+  }
+
+  /* ========== KST date & attendance ========== */
+  function kstDate(d) {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || new Date());
+    } catch (e) {
+      var t = new Date((d || new Date()).getTime() + 9 * 3600000);
+      return t.toISOString().slice(0, 10);
+    }
+  }
+  function kstPretty(d) {
+    try {
+      return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short' }).format(d || new Date());
+    } catch (e) { return ''; }
+  }
+  function readAtt() {
+    var a = lsJSON(ATT_KEY, { last: '', streak: 0 });
+    if (!a || typeof a !== 'object') { a = { last: '', streak: 0 }; }
+    return a;
+  }
+  function markAttendance() {
+    var today = kstDate();
+    var yest = kstDate(new Date(Date.now() - 86400000));
+    var a = readAtt();
+    if (a.last === today) { return a.streak || 1; }
+    var streak = (a.last === yest) ? (a.streak || 0) + 1 : 1;
+    lsSetJSON(ATT_KEY, { last: today, streak: streak });
+    return streak;
+  }
+
+  /* ========== dom refs (gate) ========== */
+  var gate = $('#gate');
+  var dailyGate = $('#dailyGate');
+  var site = $('#site');
+  var gateForm = $('#gateForm');
+  var codeInput = $('#gateCode');
+  var gateSubmit = $('#gateSubmit');
+  var gateError = $('#gateError');
+  var flash = $('#kioskFlash');
+  var flashIcon = $('#flashIcon');
+  var flashBig = $('#flashBig');
+  var flashName = $('#flashName');
+  var flashInfo = $('#flashInfo');
+  var scanError = $('#scanError');
+  var scanDrop = $('#scanDrop');
+  var idFile = $('#idFile');
+  var bioError = $('#bioError');
+  var bioHint = $('#bioHint');
+  var gateBio = $('#gateBio');
+  var dailyError = $('#dailyError');
+  var dFlash = $('#dailyFlash');
+  var toastEl = $('#toast');
+
+  var gateState = lsJSON(GATE_KEY, { fails: 0, until: 0 });
+  if (!gateState || typeof gateState !== 'object') { gateState = { fails: 0, until: 0 }; }
+  var lockTimer = null;
+  var card = loadCard();
+  var mounted = false;
+  var cleanup = [];
+  var bioHoldBound = false;
+
+  /* ========== storage models ========== */
+  function loadCard() {
+    var c = lsJSON(CARD_KEY, null);
+    if (!c || typeof c !== 'object') { c = { name: '', grade: '', club: '', code: '', issuedAt: 0 }; }
+    c.name = typeof c.name === 'string' ? c.name : '';
+    c.grade = String(c.grade || '');
+    c.club = typeof c.club === 'string' ? c.club : '';
+    c.code = typeof c.code === 'string' ? c.code : '';
+    return c;
+  }
+  function saveCard() { lsSetJSON(CARD_KEY, card); }
+  function cardComplete() { return !!(card.name && card.grade && card.club && card.code); }
+  function readBio() { var b = lsJSON(BIO_KEY, null); return (b && b.type) ? b : null; }
+  function hasAuth() { return lsGet(AUTH_KEY) === 'granted'; }
+
+  /* ========== toast ========== */
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) { return; }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 3200);
+  }
+
+  /* ========== kiosk clock ========== */
+  function renderClock() {
+    var t = $('#kioskTime'), d = $('#kioskDate');
+    if (!t) { return; }
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mm = String(now.getMinutes()).padStart(2, '0');
+    t.textContent = hh + ':' + mm;
+    d.textContent = kstPretty(now);
+  }
+
+  /* ========== gate tabs ========== */
+  function showTab(name) {
+    $$('.kiosk-tabs button').forEach(function (b) {
+      b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === name));
+    });
+    $$('.kiosk-panel').forEach(function (p) { p.hidden = p.id !== 'panel-' + name; });
+    if (name === 'code') { setTimeout(function () { try { codeInput.focus({ preventScroll: true }); } catch (e) {} }, 60); }
+    if (name === 'bio') { renderBioGate(); }
+  }
+  $$('.kiosk-tabs button').forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); });
+  });
+  $$('[data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.getAttribute('data-goto')); });
+  });
+
+  /* ========== code verification (SHA-256) ========== */
+  function sha256Hex(str) {
+    if (!(window.crypto && window.crypto.subtle && window.crypto.subtle.digest)) { return Promise.resolve(null); }
+    var data = new TextEncoder().encode(str);
+    return window.crypto.subtle.digest('SHA-256', data).then(function (buf) {
+      var bytes = new Uint8Array(buf), out = '', i;
+      for (i = 0; i < bytes.length; i++) { out += bytes[i].toString(16).padStart(2, '0'); }
+      return out;
+    }).catch(function () { return null; });
+  }
+  function verifyCode(code) {
+    return sha256Hex(code).then(function (hex) {
+      if (hex) { return hex === CODE_SHA; }
+      return djb2(code) === CODE_DJB2;
+    });
+  }
+
+  /* ========== code lockout ========== */
+  function saveGateState() { lsSetJSON(GATE_KEY, gateState); }
+  function setCodeEnabled(on) {
+    codeInput.disabled = !on;
+    gateSubmit.disabled = !on;
+  }
+  function clearLockUI() {
+    if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
+    gateState.fails = 0; gateState.until = 0; saveGateState();
+    setCodeEnabled(true);
+    gateError.classList.remove('show');
+    gateError.textContent = '';
+  }
+  function startLockUI(until) {
+    if (lockTimer) { clearInterval(lockTimer); }
+    setCodeEnabled(false);
+    gateError.classList.add('show');
+    function tick() {
+      var left = until - Date.now();
+      if (left <= 0) {
+        clearLockUI();
+        try { codeInput.focus({ preventScroll: true }); } catch (e) {}
+        return;
+      }
+      var sec = Math.ceil(left / 1000);
+      var mmss = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+      gateError.textContent = '🔒 보안을 위해 잠시 잠겼어요. ' + mmss + ' 후에 다시 시도할 수 있어요.';
+    }
+    tick();
+    lockTimer = setInterval(tick, 250);
+  }
+  function shakeCard() {
+    var el = $('.gate-card');
+    if (!el || prefersReduced()) { return; }
+    el.classList.remove('shake');
+    void el.offsetWidth;
+    el.classList.add('shake');
+  }
+  function failCode() {
+    gateState.fails = (gateState.fails || 0) + 1;
+    if (gateState.fails >= MAX_FAILS) {
+      gateState.fails = 0;
+      gateState.until = Date.now() + LOCK_MS;
+      saveGateState();
+      startLockUI(gateState.until);
+      shakeCard();
+      return;
+    }
+    saveGateState();
+    var left = MAX_FAILS - gateState.fails;
+    gateError.textContent = '코드가 맞지 않아요.' + (left <= 2 ? ' ' + left + '번 더 틀리면 30초 동안 잠겨요.' : ' 공지의 코드를 다시 확인해 주세요.');
+    gateError.classList.add('show');
+    shakeCard();
+    try { codeInput.select(); } catch (e) {}
+  }
+
+  gateForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (gateState.until > Date.now()) { startLockUI(gateState.until); return; }
+    var code = normalizeCode(codeInput.value);
+    if (!code) {
+      gateError.textContent = '입장 코드를 입력해 주세요.';
+      gateError.classList.add('show');
+      codeInput.focus();
+      return;
+    }
+    gateSubmit.disabled = true;
+    gateSubmit.textContent = '확인 중…';
+    verifyCode(code).then(function (ok) {
+      gateSubmit.disabled = false;
+      gateSubmit.textContent = '교문 열기 →';
+      if (ok) {
+        gateState.fails = 0; gateState.until = 0; saveGateState();
+        codeInput.value = '';
+        gateError.classList.remove('show');
+        markAttendance();
+        enterSite(true);
+      } else {
+        failCode();
+      }
+    });
+  });
+  codeInput.addEventListener('input', function () {
+    if (gateError.classList.contains('show') && gateState.until <= Date.now()) {
+      gateError.classList.remove('show');
+      gateError.textContent = '';
+    }
+  });
+
+  /* ========== payloa/QR helpers ========== */
+  function checksumFor(code, name, grade, club) {
+    var raw = djb2([code, name, String(grade), club].join('|')).toString(36).toUpperCase();
+    while (raw.length < 4) { raw = '0' + raw; }
+    return raw.slice(-4);
+  }
+  function payloadFor(c) {
+    return ['YH-PASS', 'v1', c.code, encodeURIComponent(c.name), String(c.grade), encodeURIComponent(c.club),
+      checksumFor(c.code, c.name, String(c.grade), c.club)].join('|');
+  }
+  function parsePayload(txt) {
+    var p = String(txt || '').trim().split('|');
+    if (p.length !== 7 || p[0] !== 'YH-PASS' || p[1] !== 'v1') { return null; }
+    var code = p[2], grade = p[4], sum = p[6], name, club;
+    try { name = decodeURIComponent(p[3]); club = decodeURIComponent(p[5]); } catch (e) { return null; }
+    if (!/^YH-[1-3]0\d{2}-[A-Z0-9]{4}$/.test(code)) { return null; }
+    if (grade !== '1' && grade !== '2' && grade !== '3') { return null; }
+    if (CLUBS.indexOf(club) < 0) { return null; }
+    if (!name || name.length > 12 || name.indexOf('|') >= 0) { return null; }
+    if (sum !== checksumFor(code, name, grade, club)) { return null; }
+    return { code: code, name: name, grade: grade, club: club };
+  }
+
+  /* ========== image scanning ========== */
+  function loadImageFile(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('image')); };
+      img.src = url;
+    });
+  }
+  function decodeImageFile(file) {
+    var sourcePromise;
+    if (window.createImageBitmap) {
+      sourcePromise = createImageBitmap(file).catch(function () { return loadImageFile(file); });
+    } else {
+      sourcePromise = loadImageFile(file);
+    }
+    return sourcePromise.then(function (src) {
+      var w = src.width || src.naturalWidth;
+      var h = src.height || src.naturalHeight;
+      if (!w || !h) { throw new Error('image'); }
+      var scale = Math.min(1, 1600 / Math.max(w, h));
+      var cw = Math.max(1, Math.round(w * scale));
+      var ch = Math.max(1, Math.round(h * scale));
+      var canvas = document.createElement('canvas');
+      canvas.width = cw; canvas.height = ch;
+      var ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(src, 0, 0, cw, ch);
+      var data = ctx.getImageData(0, 0, cw, ch);
+      if (typeof jsQR !== 'function') { throw new Error('decoder'); }
+      var res = jsQR(data.data, cw, ch, { inversionAttempts: 'dontInvert' });
+      if (!res || !res.data) { res = jsQR(data.data, cw, ch, { inversionAttempts: 'attemptBoth' }); }
+      if (!res || !res.data) { throw new Error('noqr'); }
+      return res.data;
+    });
+  }
+
+  function setScanBusy(mode, busy) {
+    var drop = mode === 'daily' ? $('#dailyFile').closest('label') : scanDrop;
+    if (drop) { drop.classList.toggle('busy', !!busy); }
+  }
+
+  function handleScan(file, mode) {
+    if (!file) { return; }
+    var errEl = mode === 'daily' ? dailyError : scanError;
+    errEl.textContent = '';
+    if (!/^image\//.test(file.type || '')) {
+      errEl.textContent = '이미지 파일만 불러올 수 있어요. (PNG · JPG)';
+      return;
+    }
+    setScanBusy(mode, true);
+    decodeImageFile(file).then(function (text) {
+      var info = parsePayload(text);
+      if (!info) { throw new Error('invalid'); }
+      if (!card.code) {
+        card = { name: info.name, grade: info.grade, club: info.club, code: info.code, issuedAt: Date.now() };
+        saveCard();
+      }
+      var streak = markAttendance();
+      if (mode === 'daily') { showDailyFlash(info, streak); }
+      else { showMainFlash(info, streak); }
+      setTimeout(function () { enterSite(true); }, 1650);
+    }).catch(function (err) {
+      var noqr = err && err.message === 'noqr';
+      var msg = noqr
+        ? 'QR 코드를 찾지 못했어요. 학생증 이미지를 밝게 다시 찍거나 원본 PNG를 올려 주세요.'
+        : (err && err.message === 'decoder' ? 'QR 인식 모듈을 불러오지 못했어요. 새로고침 후 다시 시도해 주세요.'
+          : '연화예고 학생증이 아니에요. QR과 체크섬이 맞지 않습니다.');
+      errEl.textContent = msg;
+      showBadFlash(noqr ? 'QR을 찾지 못했어요' : '학생증 확인 실패');
+    }).then(function () { setScanBusy(mode, false); });
+  }
+
+  idFile.addEventListener('change', function () {
+    if (idFile.files && idFile.files[0]) { handleScan(idFile.files[0], 'main'); }
+    idFile.value = '';
+  });
+  var dailyFile = $('#dailyFile');
+  if (dailyFile) {
+    dailyFile.addEventListener('change', function () {
+      if (dailyFile.files && dailyFile.files[0]) { handleScan(dailyFile.files[0], 'daily'); }
+      dailyFile.value = '';
+    });
+  }
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    scanDrop.addEventListener(ev, function (e) { e.preventDefault(); scanDrop.classList.add('drag'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    scanDrop.addEventListener(ev, function (e) { e.preventDefault(); scanDrop.classList.remove('drag'); });
+  });
+  scanDrop.addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) { handleScan(e.dataTransfer.files[0], 'main'); }
+  });
+
+  /* ========== flashes ========== */
+  function showMainFlash(info, streak) {
+    flash.classList.remove('bad');
+    flashIcon.textContent = '🌸';
+    flashBig.textContent = '삐빅—!';
+    flashName.textContent = info.grade + '학년 ' + info.club + ' ' + info.name + ' 학생';
+    flashInfo.textContent = '등교 완료 🌸' + (streak ? ' · 연속 ' + streak + '일차' : '');
+    flash.classList.add('show');
+  }
+  function showDailyFlash(info, streak) {
+    dFlash.classList.remove('bad');
+    $('#dFlashIcon').textContent = '🌅';
+    $('#dFlashBig').textContent = '삐빅—!';
+    $('#dFlashName').textContent = '오늘 등교 완료';
+    $('#dFlashInfo').textContent = info.grade + '학년 ' + info.club + ' ' + info.name + ' 학생 · 연속 ' + streak + '일차 🌸';
+    dFlash.classList.add('show');
+  }
+  function showBadFlash(title) {
+    flash.classList.add('bad');
+    flashIcon.textContent = '⚠️';
+    flashBig.textContent = title || '인식 실패';
+    flashName.textContent = '다시 한 번 확인해 주세요';
+    flashInfo.textContent = '학생증 이미지의 QR이 선명한지 봐 주세요.';
+    flash.classList.add('show');
+    setTimeout(function () { flash.classList.remove('show'); }, 1900);
+  }
+
+  /* ========== biometrics (WebAuthn / hold) ========== */
+  function bufToB64(buf) {
+    var bytes = new Uint8Array(buf), s = '', i;
+    for (i = 0; i < bytes.length; i++) { s += String.fromCharCode(bytes[i]); }
+    return btoa(s);
+  }
+  function b64ToBuf(b64) {
+    var s = atob(b64), bytes = new Uint8Array(s.length), i;
+    for (i = 0; i < s.length; i++) { bytes[i] = s.charCodeAt(i); }
+    return bytes;
+  }
+  function rpInfo() {
+    var host = location.hostname;
+    var rp = { name: '연화예술고등학교' };
+    if (host && host !== 'localhost' && !/^\d{1,3}(\.\d{1,3}){3}$/.test(host) && host.indexOf(':') < 0) { rp.id = host; }
+    return rp;
+  }
+  function platformAvailable() {
+    if (!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create)) { return Promise.resolve(false); }
+    if (typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable !== 'function') { return Promise.resolve(true); }
+    return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function () { return false; });
+  }
+  function registerBio() {
+    platformAvailable().then(function (ok) {
+      if (!ok) { registerHold(); return; }
+      var challenge = window.crypto.getRandomValues(new Uint8Array(32));
+      var uid = (card.code || ('YH-GUEST-' + Date.now())).slice(0, 32);
+      navigator.credentials.create({
+        publicKey: {
+          challenge: challenge,
+          rp: rpInfo(),
+          user: { id: new TextEncoder().encode(uid), name: uid, displayName: card.name || '연화고 학생' },
+          pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+          authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' },
+          timeout: 60000,
+          attestation: 'none'
+        }
+      }).then(function (cred) {
+        lsSetJSON(BIO_KEY, { type: 'webauthn', id: bufToB64(cred.rawId), at: Date.now() });
+        toast('👆 지문(생체인증) 등록 완료! 다음부터 지문으로 바로 입장할 수 있어요.');
+        renderBioSetup();
+        renderBioGate();
+      }).catch(function (err) {
+        if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
+          toast('생체인증 등록이 취소됐어요. 다시 눌러 주세요.');
+        } else {
+          registerHold();
+        }
+      });
+    });
+  }
+  function registerHold() {
+    lsSetJSON(BIO_KEY, { type: 'hold', at: Date.now() });
+    toast('이 브라우저에서는 꾹 누르는 홀드 스캔으로 등록했어요. 지문 버튼을 1.5초 누르면 입장됩니다.');
+    renderBioSetup();
+    renderBioGate();
+  }
+  function renderBioSetup() {
+    var bio = readBio();
+    var status = $('#bioStatus'), btn = $('#bioRegister'), rm = $('#bioRemove');
+    if (!status || !btn) { return; }
+    status.textContent = bio
+      ? (bio.type === 'webauthn' ? '✅ 지문(생체인증) 등록됨 · 다음부터 지문으로 바로 입장할 수 있어요.' : '✅ 홀드 스캔 등록됨 · 지문 버튼을 1.5초 꾹 누르면 입장됩니다.')
+      : '지문(생체인증)을 등록하면 다음부터 코드 없이 바로 입장할 수 있어요.';
+    btn.textContent = bio ? '지문 다시 등록' : '지문인식(생체인증) 빠른 입장 등록';
+    rm.hidden = !bio;
+  }
+  function renderBioGate() {
+    var bio = readBio();
+    if (!bio) {
+      gateBio.classList.add('off');
+      bioHint.innerHTML = '등록된 지문이 없어요.<br><b>입학 코드</b>로 입장한 뒤 학생증 화면에서 지문을 등록해 주세요.';
+      bioError.textContent = '';
+      return;
+    }
+    gateBio.classList.remove('off', 'done');
+    gateBio.style.setProperty('--p', 0);
+    bioHint.innerHTML = bio.type === 'webauthn'
+      ? '이 기기에 등록된 <b>지문</b>으로 바로 입장해요.'
+      : '<b>1.5초</b> 동안 지문 버튼을 꾹 누르면 입장돼요.';
+    bioError.textContent = '';
+  }
+  function bioLogin() {
+    var bio = readBio();
+    if (!bio) { bioError.textContent = '등록된 지문이 없어요. 입학 코드로 입장해 주세요.'; return; }
+    if (bio.type === 'hold') { return; }
+    bioError.textContent = '';
+    navigator.credentials.get({
+      publicKey: {
+        challenge: window.crypto.getRandomValues(new Uint8Array(32)),
+        rpId: rpInfo().id,
+        allowCredentials: [{ type: 'public-key', id: b64ToBuf(bio.id) }],
+        userVerification: 'required',
+        timeout: 60000
+      }
+    }).then(function (res) {
+      if (res) {
+        gateBio.classList.add('done');
+        markAttendance();
+        setTimeout(function () { enterSite(true); }, 380);
+      }
+    }).catch(function () {
+      bioError.textContent = '지문 인증이 취소됐어요. 코드로 입장해 주세요.';
+    });
+  }
+  var holdRaf = null, holdStart = 0, holdEl = null, holdDone = null, holdMs = 1500;
+  function startHold(el, ms, done) {
+    holdEl = el; holdDone = done; holdMs = ms; holdStart = performance.now();
+    el.classList.add('holding');
+    function tick() {
+      var p = Math.min(1, (performance.now() - holdStart) / holdMs);
+      el.style.setProperty('--p', (p * 100).toFixed(1));
+      if (p >= 1) {
+        el.classList.remove('holding');
+        el.classList.add('done');
+        if (holdDone) { holdDone(); }
+        return;
+      }
+      holdRaf = requestAnimationFrame(tick);
+    }
+    tick();
+  }
+  function cancelHold() {
+    if (holdRaf) { cancelAnimationFrame(holdRaf); holdRaf = null; }
+    if (holdEl) {
+      holdEl.classList.remove('holding');
+      holdEl.style.setProperty('--p', 0);
+      holdEl = null;
+    }
+  }
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
+    gateBio.addEventListener(ev, cancelHold);
+  });
+  gateBio.addEventListener('pointerdown', function (e) {
+    if (e.button && e.button !== 0) { return; }
+    var bio = readBio();
+    if (!bio) {
+      bioError.textContent = '등록된 지문이 없어요. 입학 코드로 입장해 주세요.';
+      return;
+    }
+    if (bio.type === 'webauthn') { bioLogin(); return; }
+    e.preventDefault();
+    startHold(gateBio, 1500, function () {
+      bioError.textContent = '';
+      markAttendance();
+      setTimeout(function () { enterSite(true); }, 400);
+    });
+  });
+  gateBio.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') { return; }
+    e.preventDefault();
+    var bio = readBio();
+    if (bio && bio.type === 'webauthn') { bioLogin(); }
+    else if (bio && bio.type === 'hold') { startHold(gateBio, 1500, function () { markAttendance(); enterSite(true); }); }
+    else { bioError.textContent = '등록된 지문이 없어요. 입학 코드로 입장해 주세요.'; }
+  });
+
+  /* ========== daily attendance gate ========== */
+  function showDailyGate() {
+    var c = loadCard();
+    $('#dailyHello').innerHTML = '좋은 아침이에요, <b>' + esc(c.name || '학생') + '</b>님.';
+    $('#dailyDate').textContent = kstPretty(new Date());
+    var a = readAtt();
+    $('#dailyStreak').textContent = '🔥 연속 ' + (a.streak || 1) + '일차';
+    var bio = readBio();
+    var dBtn = $('#dailyBio');
+    if (bio) {
+      dBtn.classList.remove('off');
+      dBtn.textContent = bio.type === 'webauthn' ? '👆 지문인식으로 등교' : '👆 지문 꾹 눌러 등교';
+    } else {
+      dBtn.classList.add('off');
+      dBtn.textContent = '👆 지문 등록이 없어요';
+    }
+    dailyError.textContent = '';
+    dailyGate.hidden = false;
+    gate.classList.add('is-out');
+    gate.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+  var dailyBioEl = $('#dailyBio');
+  if (dailyBioEl) {
+    dailyBioEl.addEventListener('pointerdown', function (e) {
+      var bio = readBio();
+      if (!bio || bio.type !== 'hold') { return; }
+      e.preventDefault();
+      startHold(dailyBioEl, 1500, function () {
+        var streak = markAttendance();
+        showDailyOk(streak);
+        setTimeout(function () { enterSite(true); }, 1500);
+      });
+    });
+    dailyBioEl.addEventListener('click', function (e) {
+      var bio = readBio();
+      if (!bio) { dailyError.textContent = '등록된 지문이 없어요. 학생증 이미지로 인증해 주세요.'; return; }
+      if (bio.type === 'hold') { return; }
+      dailyError.textContent = '';
+      navigator.credentials.get({
+        publicKey: {
+          challenge: window.crypto.getRandomValues(new Uint8Array(32)),
+          rpId: rpInfo().id,
+          allowCredentials: [{ type: 'public-key', id: b64ToBuf(bio.id) }],
+          userVerification: 'required',
+          timeout: 60000
+        }
+      }).then(function (res) {
+        if (res) {
+          var streak = markAttendance();
+          showDailyOk(streak);
+          setTimeout(function () { enterSite(true); }, 1000);
+        }
+      }).catch(function () {
+        dailyError.textContent = '지문 인증이 취소됐어요. 학생증 이미지로 인증해 주세요.';
+      });
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
+      dailyBioEl.addEventListener(ev, cancelHold);
+    });
+  }
+  function showDailyOk(streak) {
+    dFlash.classList.remove('bad');
+    $('#dFlashIcon').textContent = '🌸';
+    $('#dFlashBig').textContent = '삐빅—!';
+    $('#dFlashName').textContent = '오늘 등교 완료';
+    $('#dFlashInfo').textContent = '연속 ' + streak + '일차 🌸';
+    dFlash.classList.add('show');
+  }
+  $('#dailyCode').addEventListener('click', function () {
+    dailyGate.hidden = true;
+    gate.classList.remove('is-out');
+    gate.removeAttribute('aria-hidden');
+    showTab('code');
+  });
+
+  /* ========== enter / leave ========== */
+  function enterSite(animate) {
+    lsSetRaw(AUTH_KEY, 'granted');
+    lsSetRaw(DEVICE_KEY, 'verified');
+    flash.classList.remove('show');
+    dFlash.classList.remove('show');
+    gate.classList.add('is-out');
+    gate.setAttribute('aria-hidden', 'true');
+    dailyGate.hidden = true;
+    mountSite();
+    site.hidden = false;
+    document.body.style.overflow = '';
+    if (animate) {
+      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+    }
+    var badge = $('#streakBadge');
+    if (badge) {
+      var a = readAtt();
+      if (a.last) { badge.hidden = false; badge.innerHTML = '🔥 <b>' + (a.streak || 1) + '</b>일'; }
+      else { badge.hidden = true; }
+    }
+  }
+  function logout() {
+    lsDel(AUTH_KEY);
+    unmountSite();
+    site.hidden = true;
+    document.body.style.overflow = 'hidden';
+    gate.classList.remove('is-out');
+    gate.removeAttribute('aria-hidden');
+    gateError.classList.remove('show');
+    gateError.textContent = '';
+    showTab(cardComplete() ? 'scan' : 'code');
+    toast('로그아웃되었어요. 다음 날 다시 열면 오늘의 등교 인증을 먼저 해요.');
+  }
+
+  /* ========== site mount ========== */
+  function mountSite() {
+    if (mounted) { return; }
+    var tpl = $('#siteTpl');
+    var root = site;
+    root.appendChild(tpl.content.cloneNode(true));
+    mounted = true;
+    initSite();
+  }
+  function unmountSite() {
+    if (!mounted) { return; }
+    cleanup.forEach(function (fn) { try { fn(); } catch (e) {} });
+    cleanup = [];
+    site.innerHTML = '';
+    mounted = false;
+  }
+
+  function on(target, type, fn, opts) {
+    target.addEventListener(type, fn, opts);
+    cleanup.push(function () { target.removeEventListener(type, fn, opts); });
+  }
+
+  /* ========== student card ========== */
+  function ensureCode() {
+    if (card.code) { return; }
+    var seq = parseInt(lsGet(SEQ_KEY) || '0', 10) + 1;
+    lsSetRaw(SEQ_KEY, String(seq));
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var rnd = '';
+    var buf = window.crypto.getRandomValues(new Uint8Array(4));
+    for (var i = 0; i < 4; i++) { rnd += chars.charAt(buf[i] % chars.length); }
+    card.code = 'YH-' + card.grade + '0' + String(seq).padStart(2, '0') + '-' + rnd;
+    card.issuedAt = Date.now();
+  }
+  function renderCard() {
+    var nameEl = $('#scName'), gradeEl = $('#scGrade'), clubEl = $('#scClub'), noEl = $('#scNo'), iniEl = $('#scInitial');
+    if (!nameEl) { return; }
+    var complete = cardComplete();
+    nameEl.textContent = card.name || '이름을 입력해 주세요';
+    nameEl.classList.toggle('empty', !card.name);
+    gradeEl.textContent = card.grade ? card.grade + '학년' : '학년';
+    gradeEl.classList.toggle('empty', !card.grade);
+    clubEl.textContent = card.club || '전공';
+    clubEl.classList.toggle('empty', !card.club);
+    noEl.textContent = card.code || '2026-0-0000';
+    iniEl.textContent = card.name ? card.name.charAt(0) : '?';
+    var st = $('#idStatus');
+    if (st) {
+      if (complete) {
+        var t = new Date();
+        st.innerHTML = '<span class="dot-ok"></span><span>자동 저장됨 · ' + String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0') + ' · 학번 ' + esc(card.code) + '</span>';
+      } else {
+        st.innerHTML = '<span class="dot-ok"></span><span>이름·학년·전공을 모두 채우면 학생증이 완성돼요.</span>';
+      }
+    }
+    var banner = $('#idBanner');
+    if (banner) { banner.hidden = complete; }
+    renderBioSetup();
+    saveCard();
+  }
+  function initCard() {
+    var nameEl = $('#stuName');
+    if (!nameEl) { return; }
+    nameEl.value = card.name || '';
+    var gradeBtns = $$('#gradeOpts .opt'), clubBtns = $$('#clubOpts .opt');
+    function syncOpts() {
+      gradeBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-grade') === card.grade)); });
+      clubBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-club') === card.club)); });
+    }
+    on(nameEl, 'input', function () {
+      card.name = nameEl.value.replace(/[|\r\n\t]/g, '').trim().slice(0, 12);
+      if (card.name && card.grade && card.club) { ensureCode(); }
+      syncOpts(); renderCard();
+    });
+    gradeBtns.forEach(function (b) {
+      on(b, 'click', function () {
+        card.grade = b.getAttribute('data-grade');
+        if (card.name && card.grade && card.club) { ensureCode(); }
+        syncOpts(); renderCard();
+      });
+    });
+    clubBtns.forEach(function (b) {
+      on(b, 'click', function () {
+        card.club = b.getAttribute('data-club');
+        if (card.name && card.grade && card.club) { ensureCode(); }
+        syncOpts(); renderCard();
+      });
+    });
+    on($('#saveCard'), 'click', downloadCard);
+    on($('#copyForm'), 'click', copyIntro);
+    on($('#resetCard'), 'click', function () {
+      card = { name: '', grade: '', club: '', code: '', issuedAt: 0 };
+      nameEl.value = '';
+      saveCard();
+      syncOpts(); renderCard();
+      toast('학생증을 초기화했어요. 다시 입력하면 새 학번이 발급됩니다.');
+    });
+    on($('#bioRegister'), 'click', registerBio);
+    on($('#bioRemove'), 'click', function () {
+      lsDel(BIO_KEY);
+      renderBioSetup();
+      toast('빠른 입장 등록을 해제했어요.');
+    });
+    syncOpts();
+    renderCard();
+  }
+
+  function copyIntro() {
+    if (!cardComplete()) { toast('이름·학년·전공을 먼저 모두 골라 주세요.'); return; }
+    var text = [
+      '🌸 연화예술고등학교 학생증 🌸',
+      '이름: ' + card.name,
+      '학년: ' + card.grade + '학년',
+      '전공: ' + card.club,
+      '학번: ' + card.code,
+      '',
+      '한 줄 소개: ',
+      '',
+      '#연화예술고등학교 #연화고 #' + card.club
+    ].join('\n');
+    copyText(text).then(function (ok) {
+      toast(ok ? '자기소개 양식을 복사했어요! 디코 #📝｜자기소개에 붙여넣기 해 주세요.' : '복사가 막혔어요. 브라우저 권한을 허용해 주세요.');
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ========== canvas student card ========== */
+  function roundRect(ctx, x, y, w, h, r) {
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function drawQR(ctx, text, x, y, size) {
+    if (typeof qrcode !== 'function') { return false; }
+    var qr = qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+    var n = qr.getModuleCount();
+    var cell = Math.max(1, Math.floor(size / n));
+    var real = cell * n;
+    var ox = x + (size - real) / 2, oy = y + (size - real) / 2;
+    ctx.fillStyle = '#2C1E26';
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) { ctx.fillRect(Math.round(ox + c * cell), Math.round(oy + r * cell), cell, cell); }
+      }
+    }
+    return true;
+  }
+  function loadImg(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('img')); };
+      img.src = src;
+    });
+  }
+  function buildCardCanvas() {
+    if (!cardComplete()) { return Promise.resolve(null); }
+    var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function () {}) : Promise.resolve();
+    return fontsReady.then(function () { return loadImg('emblem-sm.webp').catch(function () { return null; }); }).then(function (emblem) {
+      var W = 1000, H = 632;
+      var canvas = document.createElement('canvas');
+      canvas.width = W; canvas.height = H;
+      var x = canvas.getContext('2d');
+
+      var bg = x.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#FFFDFB'); bg.addColorStop(0.52, '#FFF5FA'); bg.addColorStop(1, '#F9CFE3');
+      x.fillStyle = bg; x.fillRect(0, 0, W, H);
+
+      x.save();
+      x.globalAlpha = 0.5;
+      var glow = x.createRadialGradient(880, 90, 10, 880, 90, 260);
+      glow.addColorStop(0, '#FDE7F2'); glow.addColorStop(1, 'rgba(253,231,242,0)');
+      x.fillStyle = glow; x.fillRect(0, 0, W, H);
+      x.restore();
+
+      var top = x.createLinearGradient(0, 0, W, 0);
+      top.addColorStop(0, '#F7A8D0'); top.addColorStop(0.5, '#EBD9B4'); top.addColorStop(1, '#F7A8D0');
+      x.fillStyle = top; x.fillRect(0, 0, W, 12);
+
+      x.strokeStyle = 'rgba(201,161,92,.55)';
+      x.lineWidth = 2.5;
+      roundRect(x, 20, 30, W - 40, H - 60, 26);
+      x.stroke();
+
+      if (emblem) {
+        x.save();
+        x.beginPath(); x.arc(96, 104, 44, 0, Math.PI * 2); x.clip();
+        x.drawImage(emblem, 52, 60, 88, 88);
+        x.restore();
+        x.strokeStyle = 'rgba(201,161,92,.6)'; x.lineWidth = 2;
+        x.beginPath(); x.arc(96, 104, 44, 0, Math.PI * 2); x.stroke();
+      }
+
+      x.fillStyle = '#4B3540';
+      x.font = '700 40px "Gowun Batang", "Noto Serif KR", serif';
+      x.fillText('연화예술고등학교', 160, 104);
+      x.fillStyle = '#B07A94';
+      x.font = '600 15px "Cormorant Garamond", Georgia, serif';
+      x.fillText('YEONHWA HIGH SCHOOL OF ARTS', 162, 130);
+
+      x.fillStyle = 'rgba(255,255,255,.72)';
+      roundRect(x, W - 250, 66, 196, 38, 19); x.fill();
+      x.strokeStyle = 'rgba(201,161,92,.5)'; x.lineWidth = 1.4;
+      roundRect(x, W - 250, 66, 196, 38, 19); x.stroke();
+      x.fillStyle = '#9A7130';
+      x.font = '600 15px "Cormorant Garamond", Georgia, serif';
+      x.textAlign = 'center';
+      x.fillText('2026 · STUDENT ID', W - 152, 91);
+      x.textAlign = 'left';
+
+      x.setLineDash([6, 8]);
+      x.strokeStyle = 'rgba(214,150,182,.7)';
+      x.beginPath(); x.moveTo(56, 172); x.lineTo(W - 56, 172); x.stroke();
+      x.setLineDash([]);
+
+      x.fillStyle = '#FFFFFF';
+      x.beginPath(); x.arc(136, 296, 72, 0, Math.PI * 2); x.fill();
+      x.strokeStyle = 'rgba(201,161,92,.55)'; x.lineWidth = 2; x.stroke();
+      x.fillStyle = '#D2699B';
+      x.font = '700 62px "Gowun Batang", serif';
+      x.textAlign = 'center';
+      x.fillText(card.name.charAt(0), 136, 318);
+      x.textAlign = 'left';
+
+      x.fillStyle = '#A88E9B';
+      x.font = '600 14px "Cormorant Garamond", Georgia, serif';
+      x.fillText('STUDENT NAME', 240, 244);
+      x.fillStyle = '#3B2933';
+      x.font = '700 50px "Gowun Batang", "Noto Serif KR", serif';
+      x.fillText(card.name, 238, 300);
+
+      var chips = [card.grade + '학년', card.club];
+      var cx = 238;
+      chips.forEach(function (t) {
+        x.font = '600 19px "Gowun Dodum", sans-serif';
+        var w = x.measureText(t).width + 34;
+        x.fillStyle = 'rgba(255,255,255,.82)';
+        roundRect(x, cx, 320, w, 38, 19); x.fill();
+        x.strokeStyle = 'rgba(214,150,182,.6)'; x.lineWidth = 1.2;
+        roundRect(x, cx, 320, w, 38, 19); x.stroke();
+        x.fillStyle = '#8E3E63';
+        x.fillText(t, cx + 17, 346);
+        cx += w + 10;
+      });
+
+      x.fillStyle = '#A88E9B';
+      x.font = '600 14px "Cormorant Garamond", Georgia, serif';
+      x.fillText('STUDENT CODE', 240, 404);
+      x.fillStyle = '#5B3F4D';
+      x.font = '700 27px "Cormorant Garamond", Georgia, serif';
+      x.fillText(card.code, 240, 438);
+
+      x.fillStyle = '#8B5E76';
+      x.font = '400 17px "Gowun Batang", serif';
+      x.fillText('진심으로 빛나라, 예술로 답하라', 58, 540);
+
+      x.fillStyle = '#5A3A48';
+      for (var i = 0; i < 46; i++) {
+        var bw = (i % 4 === 0) ? 3 : 1.5;
+        var gapx = i * 5.2;
+        if (gapx > 210) { break; }
+        x.fillRect(58 + gapx, 566, bw, 30);
+      }
+
+      x.fillStyle = '#FFFFFF';
+      roundRect(x, W - 282, 336, 224, 224, 20); x.fill();
+      x.strokeStyle = 'rgba(201,161,92,.42)'; x.lineWidth = 1.5;
+      roundRect(x, W - 282, 336, 224, 224, 20); x.stroke();
+      drawQR(x, payloadFor(card), W - 272, 346, 204);
+
+      x.fillStyle = '#A88E9B';
+      x.font = '400 13px "Gowun Dodum", sans-serif';
+      x.textAlign = 'center';
+      x.fillText('교문 키오스크에서 스캔하세요', W - 170, 588);
+      x.textAlign = 'left';
+
+      return canvas;
+    });
+  }
+  function downloadCard() {
+    if (!cardComplete()) { toast('이름·학년·전공을 먼저 모두 골라 주세요.'); return; }
+    var btn = $('#saveCard');
+    var old = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '이미지 만드는 중…';
+    buildCardCanvas().then(function (canvas) {
+      if (!canvas) { throw new Error('canvas'); }
+      return new Promise(function (resolve, reject) {
+        canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('blob')); }, 'image/png');
+      });
+    }).then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '연화학생증_' + card.name + '.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
+      toast('💾 학생증 이미지를 저장했어요. 사진첩에 보관해 두면 매일 등교 인증에 쓸 수 있어요!');
+    }).catch(function () {
+      toast('이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요.');
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = old;
+    });
+  }
+
+  /* ========== site init ========== */
+  function initSite() {
+    renderBioSetup();
+    initCard();
+
+    var logoutBtn = $('#logoutBtn');
+    if (logoutBtn) { on(logoutBtn, 'click', logout); }
+
+    var a = readAtt();
+    var badge = $('#streakBadge');
+    if (badge && a.last) { badge.hidden = false; badge.innerHTML = '🔥 <b>' + (a.streak || 1) + '</b>일'; }
+
+    /* petals */
+    initPetals();
+
+    /* reveal */
+    var revealEls = $$('[data-reveal]');
+    if ('IntersectionObserver' in window && !prefersReduced()) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+      revealEls.forEach(function (el) { io.observe(el); });
+      cleanup.push(function () { io.disconnect(); });
+      var t = setTimeout(function () { revealEls.forEach(function (el) { el.classList.add('in'); }); }, 2800);
+      cleanup.push(function () { clearTimeout(t); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('in'); });
+    }
+
+    /* nav */
+    var navLinks = $$('.nav a');
+    var sections = navLinks.map(function (l) { return document.querySelector(l.getAttribute('href')); }).filter(Boolean);
+    function setActive(id) {
+      navLinks.forEach(function (l) {
+        var on = l.getAttribute('href') === '#' + id;
+        l.classList.toggle('active', on);
+        if (on) { l.setAttribute('aria-current', 'true'); } else { l.removeAttribute('aria-current'); }
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { setActive(en.target.id); } });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      sections.forEach(function (s) { spy.observe(s); });
+      cleanup.push(function () { spy.disconnect(); });
+    }
+    if (navLinks[0]) { navLinks[0].classList.add('active'); }
+
+    /* roster filter */
+    var rosterButtons = $$('.filters [data-grade]');
+    var rosterRows = $$('#rosterBody tr');
+    var rosterCount = $('#rosterCount');
+    rosterButtons.forEach(function (btn) {
+      on(btn, 'click', function () {
+        var g = btn.getAttribute('data-grade');
+        rosterButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        var shown = 0, vacant = 0;
+        rosterRows.forEach(function (row) {
+          var ok = (g === 'all' || row.getAttribute('data-grade') === g);
+          row.hidden = !ok;
+          if (ok) { shown++; if (row.classList.contains('is-vacant')) { vacant++; } }
+        });
+        if (rosterCount) { rosterCount.innerHTML = '총 <b>' + shown + '</b>자리 · 공석 <b>' + vacant + '</b>자리'; }
+      });
+    });
+
+    /* menu */
+    var menuButtons = $$('.store-tools [data-cat]');
+    var menus = $$('#menuGrid .menu');
+    var menuPick = $('#menuPick');
+    var activeCat = 'all';
+    menuButtons.forEach(function (btn) {
+      on(btn, 'click', function () {
+        activeCat = btn.getAttribute('data-cat');
+        menuButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        menus.forEach(function (m) { m.hidden = !(activeCat === 'all' || m.getAttribute('data-cat') === activeCat); });
+        if (menuPick) { menuPick.textContent = '🎲 버튼을 누르면 오늘의 메뉴를 골라 드려요.'; }
+      });
+    });
+    var randomBtn = $('#randomMenu');
+    if (randomBtn) {
+      on(randomBtn, 'click', function () {
+        var pool = menus.filter(function (m) {
+          return !m.hidden && (activeCat === 'all' || m.getAttribute('data-cat') === activeCat);
+        });
+        if (!pool.length) { return; }
+        var pick = pool[Math.floor(Math.random() * pool.length)];
+        var name = pick.querySelector('b').textContent;
+        var price = pick.querySelector('.price').textContent.replace('원', '').trim();
+        var ico = pick.querySelector('.ico').textContent;
+        menuPick.innerHTML = '오늘의 추천은 <b>' + ico + ' ' + esc(name) + '</b> · ' + price + '원! 연습 끝나고 하나 어때요?';
+      });
+    }
+
+    /* calendar */
+    var events = $$('.event');
+    var nextTitle = $('#nextTitle'), nextDate = $('#nextDate'), nextDday = $('#nextDday');
+    function setupCalendar() {
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var next = null;
+      events.forEach(function (ev) {
+        var dt = new Date(ev.getAttribute('data-date') + 'T00:00:00');
+        if (isNaN(dt.getTime())) { return; }
+        if (dt < today) { ev.classList.add('is-done'); }
+        else if (!next) { next = { el: ev, date: dt }; }
+      });
+      if (next) {
+        next.el.classList.add('is-next');
+        next.el.classList.remove('is-done');
+        var title = next.el.querySelector('h3').childNodes[0].textContent.trim();
+        nextTitle.textContent = title;
+        nextDate.textContent = next.date.getFullYear() + '년 ' + (next.date.getMonth() + 1) + '월 ' + next.date.getDate() + '일 (' +
+          '일월화수목금토'.charAt(next.date.getDay()) + ') · 연화관 대강당';
+        var days = Math.round((new Date(next.date.getFullYear(), next.date.getMonth(), next.date.getDate()) - today) / 86400000);
+        nextDday.textContent = days === 0 ? 'D-DAY' : 'D-' + days;
+      } else {
+        nextTitle.textContent = '2027학년도 학사일정 준비 중';
+        nextDate.textContent = '새 학년 일정은 겨울 방학 중에 공지됩니다.';
+        nextDday.textContent = 'COMING SOON';
+      }
+    }
+    setupCalendar();
+
+    /* back to top */
+    var toTop = $('#toTop');
+    if (toTop) {
+      function onScroll() { toTop.classList.toggle('show', window.scrollY > 560); }
+      on(window, 'scroll', onScroll, { passive: true });
+      onScroll();
+      on(toTop, 'click', function () {
+        window.scrollTo({ top: 0, behavior: prefersReduced() ? 'auto' : 'smooth' });
+      });
+    }
+  }
+
+  function initPetals() {
+    var box = $('#petals');
+    if (!box || prefersReduced()) { return; }
+    box.innerHTML = '';
+    var n = window.innerWidth < 700 ? 7 : 12;
+    for (var i = 0; i < n; i++) {
+      var el = document.createElement('i');
+      el.style.left = (Math.random() * 96 + 2).toFixed(2) + '%';
+      el.style.animationDuration = (12 + Math.random() * 12).toFixed(1) + 's';
+      el.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
+      el.style.opacity = (0.3 + Math.random() * 0.4).toFixed(2);
+      box.appendChild(el);
+    }
+  }
+
+  /* ========== boot ========== */
+  function boot() {
+    renderClock();
+    setInterval(renderClock, 20000);
+    card = loadCard();
+    renderBioGate();
+
+    if (gateState.until > Date.now()) {
+      showTab('code');
+      startLockUI(gateState.until);
+    } else {
+      gateState.fails = 0; gateState.until = 0;
+    }
+
+    if (hasAuth()) {
+      if (card.code) {
+        var att = readAtt();
+        if (att.last !== kstDate()) { showDailyGate(); return; }
+      }
+      enterSite(false);
+      return;
+    }
+    document.body.style.overflow = 'hidden';
+    showTab(card.code ? 'scan' : 'code');
+  }
+
+  /* 테스트/디버그용 최소 노출 (입장 코드는 포함하지 않음) */
+  window.__yeonhwa = {
+    version: '1.2.0',
+    isUnlocked: function () { return hasAuth(); },
+    cardComplete: cardComplete,
+    getCard: function () { return { name: card.name, grade: card.grade, club: card.club, code: card.code }; },
+    today: function () { return kstDate(); }
+  };
+
+  boot();
+})();
+
+</script>
+</body>
+</html>
