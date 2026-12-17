@@ -636,6 +636,11 @@ tr.is-vacant .vacant{
 .kiosk-body{padding:20px 22px 16px}
 .kiosk-title{font-size:23px; margin-bottom:4px}
 .kiosk-desc{font-size:12.5px; color:#7A6472; line-height:1.7; margin-bottom:16px}
+.kiosk-notice{display:flex; gap:9px; align-items:flex-start; margin:0 0 16px; padding:12px 14px; border-radius:16px; background:linear-gradient(120deg,#FFF1F7,#FFF8FB); border:1.5px solid #F08CBE; box-shadow:0 10px 22px -18px rgba(192,92,140,.9); font-size:12.5px; color:#7A3555; line-height:1.75; text-align:left}
+.kiosk-notice .kn-ico{font-size:17px; line-height:1.25; flex:0 0 auto}
+.kiosk-notice b{color:#B02E68}
+.kiosk-notice .kn-strong{display:block; font-size:13.5px; font-weight:800; color:#A82F63; letter-spacing:-.01em}
+.kiosk-notice .kn-em{display:block; margin-top:3px; font-style:normal; font-size:11.5px; color:#A82F63; opacity:.85}
 .kiosk-tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:5px; background:#FDEDF5; padding:5px; border-radius:999px; border:1px solid rgba(214,150,182,.3); margin-bottom:18px}
 .kiosk-tabs button{border:0; background:transparent; border-radius:999px; padding:9px 4px; font-size:12px; color:#8A7180; cursor:pointer; font-weight:700; transition:.18s; white-space:nowrap; font-family:inherit}
 .kiosk-tabs button[aria-selected="true"]{background:#fff; color:#B04E80; box-shadow:0 4px 12px -6px rgba(150,90,120,.55), inset 0 0 0 1px rgba(214,150,182,.45)}
@@ -729,6 +734,13 @@ tr.is-vacant .vacant{
 .text-input::placeholder{color:#BFA7B3}
 .text-input:focus{outline:none; border-color:var(--pink); box-shadow:0 0 0 4px rgba(247,168,208,.2)}
 .field-hint{font-size:11px; color:#A88E9B; margin-top:6px}
+.photo-field{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.photo-pick{display:inline-flex; align-items:center; gap:8px; cursor:pointer; border-radius:999px; padding:9px 18px; font-size:12.5px; font-weight:700; background:rgba(255,255,255,.85); color:var(--pink-ink); border:1px solid rgba(214,150,182,.5); transition:.18s}
+.photo-pick:hover{background:#fff; border-color:var(--pink); transform:translateY(-2px)}
+.photo-pick.busy{opacity:.6; pointer-events:none}
+.photo-thumb{width:48px; height:58px; border-radius:9px; object-fit:cover; border:2px solid var(--pink); background:#fff; box-shadow:0 8px 18px -12px rgba(180,110,148,.7)}
+.photo-clear{border:0; background:none; color:#A88E9B; font-size:12px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:6px 2px}
+.photo-clear:hover{color:var(--pink-deep)}
 .opt-row{display:flex; gap:7px; flex-wrap:wrap}
 .opt{border:1px solid var(--line); background:#fff; color:#7A5F6D; border-radius:999px; padding:9px 15px; font-size:13px; cursor:pointer; transition:.18s}
 .opt:hover{border-color:var(--pink); color:var(--pink-ink)}
@@ -752,6 +764,10 @@ tr.is-vacant .vacant{
 .sc-body{display:flex; gap:14px; align-items:center; padding:16px 2px 12px; position:relative; z-index:1}
 .sc-photo{flex:0 0 auto; width:76px; height:76px; border-radius:50%; display:grid; place-items:center; background:radial-gradient(circle at 40% 35%,#FFF,#FDE7F2 72%); border:1px solid rgba(201,161,92,.45); box-shadow:inset 0 0 0 4px rgba(255,255,255,.7)}
 .sc-photo span{font-family:var(--serif); font-size:30px; color:var(--pink-deep)}
+.sc-photo img{width:100%; height:100%; object-fit:cover; display:none}
+.sc-photo.has-photo{width:64px; height:78px; border-radius:12px; overflow:hidden; border:2px solid rgba(247,168,208,.95); box-shadow:0 0 0 3px #fff, 0 10px 22px -16px rgba(180,110,148,.75); background:#fff}
+.sc-photo.has-photo img{display:block; border-radius:9px}
+.sc-photo.has-photo span{display:none}
 .sc-info{min-width:0; flex:1}
 .sc-label{font-family:var(--serif); font-size:8px; letter-spacing:.26em; color:#A88E9B}
 .sc-name{font-family:'Gowun Batang',var(--serif); font-size:clamp(19px,2.4vw,23px); color:#3B2933; line-height:1.3; margin:2px 0 7px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
@@ -898,6 +914,13 @@ tr.is-vacant .vacant{
       <h1 class="kiosk-title" id="gateTitle">학생 인증</h1>
       <p class="kiosk-desc">학생증을 찍거나 입학 코드를 입력하면 교문이 열립니다. 인증 정보는 이 브라우저에만 저장돼요.</p>
 
+      <p class="kiosk-notice" role="note">
+        <span class="kn-ico" aria-hidden="true">⚠️</span>
+        <span><span class="kn-strong">입장 코드가 없으면 출입이 불가합니다!</span>
+        반드시 <b>연화고</b> 디코 <b>#📢｜공지사항</b>을 <b>처음부터 끝까지</b> 읽어 주세요.
+        <em class="kn-em">(입장 코드는 스포일러로 가려져 있습니다!)</em></span>
+      </p>
+
       <div class="kiosk-tabs" role="tablist" aria-label="입장 방식">
         <button type="button" role="tab" id="tab-scan" aria-controls="panel-scan" aria-selected="true" data-tab="scan">🏫 학생증</button>
         <button type="button" role="tab" id="tab-code" aria-controls="panel-code" aria-selected="false" data-tab="code">🔑 입학 코드</button>
@@ -928,7 +951,7 @@ tr.is-vacant .vacant{
           <button class="gate-btn" type="submit" id="gateSubmit">교문 열기 →</button>
           <p class="gate-error" id="gateError" role="alert" aria-live="polite"></p>
         </form>
-        <p class="gate-hint" id="gateHint">💡 입학 코드는 서버 <b>#📢｜공지사항</b>에서 확인할 수 있어요. 대소문자와 띄어쓰기는 상관없습니다.<br>📱 모바일에서는 크롬·사파리로 열면 인증이 안정적으로 유지됩니다.<br><noscript>⚠️ 이 페이지는 자바스크립트가 필요해요. 브라우저 설정에서 자바스크립트를 켜 주세요.</noscript></p>
+        <p class="gate-hint" id="gateHint">💡 입장 코드는 <b>대소문자·띄어쓰기가 달라도</b> 괜찮아요. 공지사항 글을 끝까지 내리면 스포일러 안에 코드가 있어요.<br>📱 모바일에서는 크롬·사파리로 열면 인증이 안정적으로 유지됩니다.<br><noscript>⚠️ 이 페이지는 자바스크립트가 필요해요. 브라우저 설정에서 자바스크립트를 켜 주세요.</noscript></p>
       </div>
 
       <!-- 3) 지문 · 생체인증 -->
@@ -1112,6 +1135,17 @@ tr.is-vacant .vacant{
               <p class="field-hint">여기서 고른 역할이 <b>임관표</b>에 그대로 올라가요. 나중에 바꾸면 임관표도 같이 바뀝니다.</p>
             </div>
 
+            <div class="field">
+              <span class="f-label" id="photoLabel">증명사진 <span style="font-weight:400; color:#A88E9B">(선택)</span></span>
+              <div class="photo-field">
+                <img class="photo-thumb" id="photoThumb" alt="증명사진 미리보기" width="48" height="58" hidden>
+                <label class="photo-pick" id="photoPick" for="stuPhoto">📸 증명사진 올리기 (선택)</label>
+                <button class="photo-clear" id="photoClear" type="button" hidden>사진 지우기</button>
+                <input type="file" id="stuPhoto" accept="image/*" class="sr-only" aria-labelledby="photoLabel">
+              </div>
+              <p class="field-hint">얼굴이 잘 보이는 사진을 올리면 학생증에 핑크 테두리 증명사진으로 들어가요. (선택 · 세로 5:6 비율로 자동 맞춤)</p>
+            </div>
+
             <p class="id-status" id="idStatus"><span class="dot-ok"></span><span>학생증은 이 브라우저에 자동 저장돼요.</span></p>
 
             <div class="bio-setup">
@@ -1137,7 +1171,7 @@ tr.is-vacant .vacant{
                 <span class="sc-type">2026 · STUDENT</span>
               </div>
               <div class="sc-body">
-                <div class="sc-photo"><span id="scInitial">?</span></div>
+                <div class="sc-photo" id="scPhotoBox"><span id="scInitial">?</span><img id="scPhoto" alt="증명사진" hidden></div>
                 <div class="sc-info">
                   <p class="sc-label">STUDENT NAME</p>
                   <p class="sc-name empty" id="scName">이름을 입력해 주세요</p>
@@ -1171,6 +1205,7 @@ tr.is-vacant .vacant{
               </ol>
             </div>
             <p class="id-tip">QR이 박힌 학생증은 <b>이미지로 저장</b>했을 때 완성돼요. 저장한 PNG를 다음 등교 때 키오스크에 올려 주세요.</p>
+            <p class="id-tip">증명사진은 <b>선택</b>이에요. 올리지 않으면 교표 이니셜 배지로 발급되고, 올린 사진은 이 브라우저에만 저장돼요.</p>
             <p class="id-tip">학생증과 설정은 이 브라우저에만 저장되며, 어디에도 전송되지 않아요.</p>
             <p class="id-tip" id="dailyTip">🌅 다음 날 다시 열면 <b>오늘의 등교 인증</b>으로 학생증 스캔 또는 지문 인증을 한 번 거쳐요.</p>
           </aside>
@@ -1734,9 +1769,13 @@ tr.is-vacant .vacant{
     c.club = typeof c.club === 'string' ? c.club : '';
     c.code = typeof c.code === 'string' ? c.code : '';
     c.role = typeof c.role === 'string' && c.role ? c.role : '재학생';
+    c.photo = (typeof c.photo === 'string' && c.photo.length <= 400000 && /^data:image\/(jpeg|png|webp);base64,/.test(c.photo)) ? c.photo : '';
     return c;
   }
   function saveCard() { lsSetJSON(CARD_KEY, card); }
+  function saveCardOk() {
+    try { localStorage.setItem(CARD_KEY, JSON.stringify(card)); return true; } catch (e) { return false; }
+  }
   function cardComplete() { return !!(card.name && card.grade && card.club && card.code); }
   function readBio() { var b = lsJSON(BIO_KEY, null); return (b && b.type) ? b : null; }
   function hasAuth() { return lsGet(AUTH_KEY) === 'granted'; }
@@ -2510,6 +2549,7 @@ tr.is-vacant .vacant{
     clubEl.classList.toggle('empty', !card.club);
     noEl.textContent = card.code || '2026-0-0000';
     iniEl.textContent = card.name ? card.name.charAt(0) : '?';
+    renderPhotoUi();
     var st = $('#idStatus');
     if (st) {
       if (complete) {
@@ -2557,6 +2597,45 @@ tr.is-vacant .vacant{
     });
     on($('#saveCard'), 'click', downloadCard);
     on($('#copyForm'), 'click', copyIntro);
+
+    var photoInput = $('#stuPhoto'), photoPick = $('#photoPick');
+    if (photoInput) {
+      on(photoInput, 'change', function () {
+        var file = photoInput.files && photoInput.files[0];
+        photoInput.value = '';
+        if (!file) { return; }
+        if (!/^image\//.test(file.type || '')) {
+          toast('사진은 이미지 파일만 올릴 수 있어요. (JPG · PNG · WebP)');
+          return;
+        }
+        if (file.size > 15 * 1024 * 1024) {
+          toast('사진 용량이 너무 커요. 15MB 이하 사진으로 올려 주세요.');
+          return;
+        }
+        if (photoPick) { photoPick.classList.add('busy'); photoPick.textContent = '사진 넣는 중…'; }
+        makePhotoDataURL(file).then(function (url) {
+          return storePhoto(url);
+        }).then(function (ok) {
+          if (photoPick) { photoPick.classList.remove('busy'); }
+          renderCard();
+          if (!ok) { toast('사진을 저장하지 못했어요. 브라우저 저장 공간이 부족해 사진을 빼고 발급해요.'); }
+          else { toast('📸 증명사진을 학생증에 넣었어요!'); }
+        }).catch(function () {
+          if (photoPick) { photoPick.classList.remove('busy'); }
+          renderCard();
+          toast('사진을 읽지 못했어요. 다른 사진으로 다시 시도해 주세요.');
+        });
+      });
+    }
+    var photoClearBtn = $('#photoClear');
+    if (photoClearBtn) {
+      on(photoClearBtn, 'click', function () {
+        card.photo = '';
+        saveCard();
+        renderCard();
+        toast('증명사진을 지웠어요.');
+      });
+    }
     var roleEl = $('#stuRole');
     if (roleEl) {
       roleEl.value = card.role || '재학생';
@@ -2630,6 +2709,75 @@ tr.is-vacant .vacant{
     } catch (e) { return false; }
   }
 
+  /* ========== 증명사진 (선택) ========== */
+  var PHOTO_W = 300, PHOTO_H = 360;
+
+  function makePhotoDataURL(file) {
+    var load = window.createImageBitmap
+      ? createImageBitmap(file).catch(function () { return loadImageFile(file); })
+      : loadImageFile(file);
+    return load.then(function (src) {
+      var w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+      if (!w || !h) { throw new Error('image'); }
+      var cv = document.createElement('canvas');
+      cv.width = PHOTO_W; cv.height = PHOTO_H;
+      var cx = cv.getContext('2d');
+      cx.fillStyle = '#FFF6FA'; cx.fillRect(0, 0, PHOTO_W, PHOTO_H);
+      var sc = Math.max(PHOTO_W / w, PHOTO_H / h);   /* center-crop cover */
+      var dw = w * sc, dh = h * sc;
+      if ('imageSmoothingQuality' in cx) { cx.imageSmoothingQuality = 'high'; }
+      cx.drawImage(src, (PHOTO_W - dw) / 2, (PHOTO_H - dh) / 2, dw, dh);
+      if (src.close) { src.close(); }
+      return cv.toDataURL('image/jpeg', 0.82);
+    });
+  }
+  function reencodePhoto(url, w, h, q) {
+    return loadImg(url).then(function (img) {
+      var cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      return cv.toDataURL('image/jpeg', q);
+    });
+  }
+  function storePhoto(url) {
+    var prev = card.photo || '';
+    card.photo = url;
+    if (saveCardOk()) { return Promise.resolve(true); }
+    /* 저장 공간이 부족할 때 한 번 더 가볍게 줄여 본다 */
+    return reencodePhoto(url, 240, 288, 0.6).then(function (small) {
+      card.photo = small;
+      if (saveCardOk()) { return true; }
+      card.photo = prev;
+      saveCard();
+      return false;
+    }).catch(function () {
+      card.photo = prev;
+      saveCard();
+      return false;
+    });
+  }
+  function renderPhotoUi() {
+    var box = $('#scPhotoBox'), img = $('#scPhoto'), thumb = $('#photoThumb');
+    var clearBtn = $('#photoClear'), pick = $('#photoPick');
+    var has = !!card.photo;
+    if (img) {
+      if (has) {
+        if (img.getAttribute('src') !== card.photo) { img.src = card.photo; }
+        img.hidden = false;
+      } else {
+        img.hidden = true;
+        img.removeAttribute('src');
+      }
+    }
+    if (box) { box.classList.toggle('has-photo', has); }
+    if (thumb) {
+      if (has) { if (thumb.getAttribute('src') !== card.photo) { thumb.src = card.photo; } thumb.hidden = false; }
+      else { thumb.hidden = true; thumb.removeAttribute('src'); }
+    }
+    if (clearBtn) { clearBtn.hidden = !has; }
+    if (pick) { pick.textContent = has ? '📸 증명사진 바꾸기' : '📸 증명사진 올리기 (선택)'; }
+  }
+
   /* ========== canvas student card ========== */
   function roundRect(ctx, x, y, w, h, r) {
     if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
@@ -2666,10 +2814,63 @@ tr.is-vacant .vacant{
       img.src = src;
     });
   }
+  /* 증명사진 — 파스텔 핑크 테두리 + 흰 매트 + 교표 스탬프 */
+  function drawIdPhoto(x, photo, emblem, px, py, pw, ph) {
+    var pad = 6, rad = 12;
+    x.save();
+    x.shadowColor = 'rgba(180,110,148,.30)';
+    x.shadowBlur = 18; x.shadowOffsetY = 7;
+    x.fillStyle = '#FFFDFB';
+    roundRect(x, px - pad, py - pad, pw + pad * 2, ph + pad * 2, rad + 4); x.fill();
+    x.restore();
+
+    x.save();
+    roundRect(x, px, py, pw, ph, rad); x.clip();
+    var iw = photo.width || photo.naturalWidth, ih = photo.height || photo.naturalHeight;
+    if (iw && ih) {
+      var sc = Math.max(pw / iw, ph / ih);   /* 비율 맞춤 center-crop */
+      var dw = iw * sc, dh = ih * sc;
+      if ('imageSmoothingQuality' in x) { x.imageSmoothingQuality = 'high'; }
+      x.drawImage(photo, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
+    } else {
+      x.fillStyle = '#FDE7F2'; x.fillRect(px, py, pw, ph);
+    }
+    x.restore();
+
+    x.save();
+    x.shadowColor = 'rgba(247,168,208,.45)';
+    x.shadowBlur = 10;
+    x.strokeStyle = '#F7A8D0'; x.lineWidth = 5;
+    roundRect(x, px - 4, py - 4, pw + 8, ph + 8, rad + 3); x.stroke();
+    x.restore();
+    x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 2;
+    roundRect(x, px - 1, py - 1, pw + 2, ph + 2, rad + 1); x.stroke();
+
+    if (emblem) {
+      var sx = px + pw - 14, sy = py + ph - 14, sr = 22;
+      x.save();
+      x.shadowColor = 'rgba(180,110,148,.35)'; x.shadowBlur = 8; x.shadowOffsetY = 3;
+      x.beginPath(); x.arc(sx, sy, sr + 5, 0, Math.PI * 2); x.fillStyle = '#FFFDFB'; x.fill();
+      x.restore();
+      x.save();
+      x.beginPath(); x.arc(sx, sy, sr, 0, Math.PI * 2);
+      x.fillStyle = '#FFFFFF'; x.fill();
+      x.clip();
+      x.drawImage(emblem, sx - sr, sy - sr, sr * 2, sr * 2);
+      x.restore();
+      x.strokeStyle = 'rgba(201,161,92,.85)'; x.lineWidth = 2.2;
+      x.beginPath(); x.arc(sx, sy, sr + 2.5, 0, Math.PI * 2); x.stroke();
+    }
+  }
   function buildCardCanvas() {
     if (!cardComplete()) { return Promise.resolve(null); }
     var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function () {}) : Promise.resolve();
-    return fontsReady.then(function () { return loadImg('emblem-sm.webp').catch(function () { return null; }); }).then(function (emblem) {
+    return fontsReady.then(function () {
+      var jobs = [loadImg('emblem-sm.webp').catch(function () { return null; })];
+      jobs.push(card.photo ? loadImg(card.photo).catch(function () { return null; }) : Promise.resolve(null));
+      return Promise.all(jobs);
+    }).then(function (imgs) {
+      var emblem = imgs[0], photo = imgs[1];
       var W = 1000, H = 632;
       var canvas = document.createElement('canvas');
       canvas.width = W; canvas.height = H;
@@ -2726,14 +2927,18 @@ tr.is-vacant .vacant{
       x.beginPath(); x.moveTo(56, 172); x.lineTo(W - 56, 172); x.stroke();
       x.setLineDash([]);
 
-      x.fillStyle = '#FFFFFF';
-      x.beginPath(); x.arc(136, 296, 72, 0, Math.PI * 2); x.fill();
-      x.strokeStyle = 'rgba(201,161,92,.55)'; x.lineWidth = 2; x.stroke();
-      x.fillStyle = '#D2699B';
-      x.font = '700 62px "Gowun Batang", serif';
-      x.textAlign = 'center';
-      x.fillText(card.name.charAt(0), 136, 318);
-      x.textAlign = 'left';
+      if (photo) {
+        drawIdPhoto(x, photo, emblem, 56, 194, 156, 188);
+      } else {
+        x.fillStyle = '#FFFFFF';
+        x.beginPath(); x.arc(136, 296, 72, 0, Math.PI * 2); x.fill();
+        x.strokeStyle = 'rgba(201,161,92,.55)'; x.lineWidth = 2; x.stroke();
+        x.fillStyle = '#D2699B';
+        x.font = '700 62px "Gowun Batang", serif';
+        x.textAlign = 'center';
+        x.fillText(card.name.charAt(0), 136, 318);
+        x.textAlign = 'left';
+      }
 
       x.fillStyle = '#A88E9B';
       x.font = '600 14px "Cormorant Garamond", Georgia, serif';
@@ -2990,6 +3195,8 @@ tr.is-vacant .vacant{
     isUnlocked: function () { return hasAuth(); },
     cardComplete: cardComplete,
     getCard: function () { return { name: card.name, grade: card.grade, club: card.club, code: card.code }; },
+    hasPhoto: function () { return !!card.photo; },
+    photoBytes: function () { return card.photo ? card.photo.length : 0; },
     today: function () { return kstDate(); }
   };
 
