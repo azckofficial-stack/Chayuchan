@@ -1245,14 +1245,20 @@ tr.is-mine:hover{background:#FFEEF7}
 .id-status{margin-top:18px; font-size:11.5px; color:#9A7F8D; display:flex; gap:6px; align-items:center; min-height:18px}
 .id-status .dot-ok{width:7px; height:7px; border-radius:50%; background:#8FC3A2; display:inline-block}
 
-.id-preview{display:grid; gap:13px}
+.id-preview{display:grid; gap:13px; perspective:1600px}
 .student-card{
+  position:relative; border-radius:26px; transform-style:preserve-3d; transition:transform .65s cubic-bezier(.3,.9,.3,1);
+  will-change:transform;
+}
+.student-card.flipped{transform:rotateY(180deg)}
+.sc-face{backface-visibility:hidden; -webkit-backface-visibility:hidden}
+.sc-front{
   position:relative; overflow:hidden; border-radius:26px; padding:18px 18px 14px;
   background:linear-gradient(140deg,#FFFDFB 0%,#FFF6FB 44%,#FBD9E9 100%);
   border:1px solid rgba(201,161,92,.42); box-shadow:0 30px 60px -32px rgba(170,90,130,.6);
 }
-.student-card::before{content:""; position:absolute; right:-28px; bottom:-34px; width:220px; height:220px; background:url('emblem-sm.webp') center/contain no-repeat; opacity:.09; transform:rotate(-8deg); pointer-events:none}
-.student-card::after{content:""; position:absolute; left:0; right:0; top:0; height:5px; background:linear-gradient(90deg,#F7A8D0,#EBD9B4,#F7A8D0)}
+.sc-front::before{content:""; position:absolute; right:-28px; bottom:-34px; width:220px; height:220px; background:url('emblem-sm.webp') center/contain no-repeat; opacity:.09; transform:rotate(-8deg); pointer-events:none}
+.sc-front::after{content:""; position:absolute; left:0; right:0; top:0; height:5px; background:linear-gradient(90deg,#F7A8D0,#EBD9B4,#F7A8D0); z-index:2; border-radius:26px 26px 0 0}
 .sc-top{display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px dashed rgba(214,150,182,.5); position:relative; z-index:1}
 .sc-emblem{width:36px; height:36px; border-radius:50%; border:1px solid rgba(201,161,92,.45); object-fit:cover; background:#fff}
 .sc-school{font-family:var(--serif); font-size:14px; font-weight:700; letter-spacing:.04em; color:#4B3540; line-height:1.2}
@@ -1279,6 +1285,39 @@ tr.is-mine:hover{background:#FFEEF7}
 .sc-barcode{width:88px; height:26px; flex:0 0 auto; opacity:.75; border-radius:2px;
   background-image:repeating-linear-gradient(90deg,#5A3A48 0 2px,transparent 2px 4px,#5A3A48 4px 5px,transparent 5px 9px,#5A3A48 9px 12px,transparent 12px 14px)}
 .id-tip{font-size:11px; color:#A88E9B; text-align:center}
+
+/* 학생증 뒷면 (전자 서약 서명 각인 + 학교 직인) */
+.sc-back{
+  position:absolute; inset:0; border-radius:26px; overflow:hidden; transform:rotateY(180deg);
+  padding:14px 16px 12px; display:flex; flex-direction:column; gap:7px;
+  background:linear-gradient(140deg,#FFFDFB 0%,#FFF8FB 50%,#FBE3EF 100%);
+  border:1px solid rgba(201,161,92,.42); box-shadow:0 30px 60px -32px rgba(170,90,130,.6);
+}
+.sc-back::before{content:""; position:absolute; right:6px; top:34%; width:140px; height:140px; background:url('emblem-sm.webp') center/contain no-repeat; opacity:.07; transform:rotate(6deg); pointer-events:none}
+.sc-back[aria-hidden="true"]{visibility:hidden}
+.scb-head{display:flex; align-items:center; gap:8px; padding-bottom:9px; border-bottom:1px dashed rgba(214,150,182,.5)}
+.scb-head img{width:26px; height:26px; border-radius:50%; border:1px solid rgba(201,161,92,.45); background:#fff}
+.scb-head b{font-family:var(--serif); font-size:11.5px; letter-spacing:.06em; color:#4B3540}
+.scb-head span{margin-left:auto; font-family:var(--serif); font-size:8.5px; letter-spacing:.2em; color:#9A7130}
+.scb-rules{margin:0; padding:0; list-style:none; display:grid; gap:4px}
+.scb-rules li{font-size:10px; line-height:1.5; color:#6D5665; padding-left:11px; position:relative}
+.scb-rules li::before{content:"·"; position:absolute; left:2px; color:#C58FAE; font-weight:900}
+.scb-bottom{margin-top:auto; display:flex; align-items:flex-end; gap:10px; justify-content:space-between}
+.scb-sign{flex:1 1 auto; min-width:0; padding-bottom:4px; border-bottom:1px dashed rgba(214,150,182,.55)}
+.scb-sign-t{font-family:var(--serif); font-size:8.5px; letter-spacing:.2em; color:#A88E9B; margin-bottom:2px}
+.scb-sign img{max-width:100%; height:44px; object-fit:contain; display:block; filter:contrast(1.05)}
+.scb-sign img[hidden]{display:none}
+.scb-sign-empty{font-size:9.6px; line-height:1.5; color:#9A7A44; margin-top:2px}
+.scb-sign-empty[hidden]{display:none}
+.scb-seal{flex:0 0 auto; width:74px; height:74px; border-radius:50%; border:2.5px solid rgba(198,58,74,.78); color:#B3303F; display:grid; place-items:center; text-align:center; line-height:1.15; transform:rotate(-8deg); background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.9),rgba(255,236,239,.55)); box-shadow:inset 0 0 0 3px rgba(198,58,74,.18)}
+.scb-seal b{display:block; font-family:var(--serif); font-size:9px; letter-spacing:.04em}
+.scb-seal span{display:block; font-size:6.6px; letter-spacing:.02em; margin-bottom:2px; opacity:.9}
+.scb-go{align-self:flex-start; margin-top:4px; font-size:10px; padding:4px 9px; border-radius:999px}
+.scb-go[hidden]{display:none}
+.card-tools{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:12px}
+.card-tools .btn{font-size:11.5px; padding:8px 13px; cursor:pointer}
+.card-tools label.btn{margin:0}
+@media (prefers-reduced-motion:reduce){ .student-card{transition:none} }
 .card-rule{margin:16px 0 0; padding:14px 16px; border-radius:18px; background:linear-gradient(120deg,#FFF6E8,#FFF1F7 62%,#FFF8FB); border:1.5px solid #E2A24C; box-shadow:0 14px 28px -24px rgba(176,120,42,.9); font-size:12.5px; color:#7A4A16; line-height:1.85; text-align:left}
 .card-rule b{color:#A9631A}
 .todo-rule{margin:10px 0 0; padding:10px 12px; border-radius:14px; background:#FFF6E8; border:1px dashed #E2A24C; font-size:11.3px; color:#7A4A16; line-height:1.7; text-align:left}
@@ -2426,32 +2465,62 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
             </div>
           </div>
 
-          <aside class="id-preview" data-reveal>
+          <aside class="id-preview" data-reveal">
             <div class="student-card" id="studentCard" aria-label="연화예술고등학교 학생증 미리보기">
-              <div class="sc-top">
-                <img class="sc-emblem" src="emblem-sm.webp" alt="" width="36" height="36">
-                <div>
-                  <p class="sc-school">연화예술고등학교</p>
-                  <p class="sc-en">Yeonhwa High School of Arts</p>
-                </div>
-                <span class="sc-type">2026 · STUDENT</span>
-              </div>
-              <div class="sc-body">
-                <div class="sc-photo" id="scPhotoBox"><span id="scInitial">?</span><img id="scPhoto" alt="증명사진" hidden></div>
-                <div class="sc-info">
-                  <p class="sc-label">STUDENT NAME</p>
-                  <p class="sc-name empty" id="scName">이름을 입력해 주세요</p>
-                  <div class="sc-tags">
-                    <span class="empty" id="scGrade">학년</span>
-                    <span class="empty" id="scClub">전공</span>
+              <div class="sc-face sc-front" id="scFront">
+                <div class="sc-top">
+                  <img class="sc-emblem" src="emblem-sm.webp" alt="" width="36" height="36">
+                  <div>
+                    <p class="sc-school">연화예술고등학교</p>
+                    <p class="sc-en">Yeonhwa High School of Arts</p>
                   </div>
-                  <p class="sc-no">NO. <b id="scNo">2026-0-0000</b></p>
+                  <span class="sc-type">2026 · STUDENT</span>
+                </div>
+                <div class="sc-body">
+                  <div class="sc-photo" id="scPhotoBox"><span id="scInitial">?</span><img id="scPhoto" alt="증명사진" hidden></div>
+                  <div class="sc-info">
+                    <p class="sc-label">STUDENT NAME</p>
+                    <p class="sc-name empty" id="scName">이름을 입력해 주세요</p>
+                    <div class="sc-tags">
+                      <span class="empty" id="scGrade">학년</span>
+                      <span class="empty" id="scClub">전공</span>
+                    </div>
+                    <p class="sc-no">NO. <b id="scNo">2026-0-0000</b></p>
+                  </div>
+                </div>
+                <div class="sc-foot">
+                  <span class="sc-motto">진심으로 빛나라, 예술로 답하라</span>
+                  <span class="sc-barcode" aria-hidden="true"></span>
                 </div>
               </div>
-              <div class="sc-foot">
-                <span class="sc-motto">진심으로 빛나라, 예술로 답하라</span>
-                <span class="sc-barcode" aria-hidden="true"></span>
+
+              <div class="sc-face sc-back" id="scBack" aria-hidden="true">
+                <div class="scb-head">
+                  <img src="emblem-sm.webp" alt="" width="26" height="26">
+                  <b>연화예술고등학교 학생증</b>
+                  <span>BACK · 2026</span>
+                </div>
+                <ul class="scb-rules">
+                  <li>이 학생증은 연화예술고등학교 재학생임을 증명합니다.</li>
+                  <li>타인에게 빌려주거나 복사해 사용할 수 없습니다.</li>
+                  <li>교문·연습실 출입 시 본인 학생증(QR)을 제시해 주세요.</li>
+                  <li>분실·훼손 시 즉시 교무실(행정실)에 신고해 주세요.</li>
+                </ul>
+                <div class="scb-bottom">
+                  <div class="scb-sign">
+                    <p class="scb-sign-t">전자 입학 서약 서명</p>
+                    <img id="scbSignImg" alt="전자 입학 서약 서명" hidden>
+                    <p class="scb-sign-empty" id="scbSignEmpty">✍️ 전자 입학 서약서에 서명하면 뒷면에 자동 각인돼요</p>
+                    <a class="btn btn-ghost btn-sm scb-go" id="scbSignGo" href="#documents" data-pledge-go>📜 서약서 서명하러 가기</a>
+                  </div>
+                  <div class="scb-seal" aria-label="연화예술고등학교 직인"><span>연화예술고등학교</span><b>직인</b></div>
+                </div>
               </div>
+            </div>
+
+            <div class="card-tools">
+              <button class="btn btn-ghost btn-sm" id="cardFlip" type="button" aria-pressed="false">🔄 뒷면 보기</button>
+              <label class="btn btn-ghost btn-sm" id="cardPhotoPick" for="stuPhoto">📷 증명사진 변경</label>
             </div>
 
             <div class="id-actions">
@@ -3927,7 +3996,7 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
     });
   }
 
-  /* 임관표에 같은 이름·학년·동아리가 이미 있나 (중복 등록 방지) */
+  /* 임관표에 같은 이름·학년·동아리가 이미 있나 (중복 등록 판별) */
   function rosterDuplicate(name, grade, club) {
     var n = String(name || '').trim();
     var g = String(grade || '');
@@ -3950,9 +4019,10 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
       toast(NOT_ALLOWED_MSG, 4800);
       return;
     }
-    if (rosterDuplicate(card.name, card.grade, card.club)) {
-      /* 같은 이름·학년·동아리로 이미 등록된 학생 → 새로 POST하지 않는다 */
-      toast(ROSTER_DUP_MSG, 4200);
+    var row = findRosterByName(card.name, card.grade, card.club);
+    if (row) {                     /* 이미 등록된 학생 → 새 행 POST 없이 기존 학번 복원 */
+      if (row.code) { adoptExistingRegistration(); toast(RESTORE_MSG, 4600); }
+      else { toast(ROSTER_DUP_MSG, 4200); }
       return;
     }
     sheetPost({
@@ -4746,6 +4816,59 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
   }
 
   /* ========== student card ========== */
+  /* ========== 학생증 뒷면 · 전자 서약 서명 각인 ========== */
+  function renderCardBack() {
+    var img = $('#scbSignImg'), empty = $('#scbSignEmpty'), go = $('#scbSignGo');
+    if (!img && !empty && !go) { return; }
+    var sig = (typeof pledge !== 'undefined' && pledge && typeof pledge.sig === 'string' && pledge.sig.length > 40)
+      ? pledge.sig : '';
+    if (img) {
+      if (sig) { img.src = sig; img.hidden = false; }
+      else { img.removeAttribute('src'); img.hidden = true; }
+    }
+    if (empty) { empty.hidden = !!sig; }
+    if (go) { go.hidden = !!sig; }
+  }
+  function setCardFlip(on) {
+    var el = $('#studentCard'), btn = $('#cardFlip');
+    if (!el) { return; }
+    el.classList.toggle('flipped', !!on);
+    if (btn) {
+      btn.textContent = on ? '🔄 앞면 보기' : '🔄 뒷면 보기';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var back = $('#scBack'), front = $('#scFront');
+    if (back) { back.setAttribute('aria-hidden', on ? 'false' : 'true'); }
+    if (front) { front.setAttribute('aria-hidden', on ? 'true' : 'false'); }
+  }
+
+  /* ========== 학생증 복원 — 이미 임관표에 있는 이름이면 기존 학번을 그대로 가져온다 ========== */
+  function findRosterByName(name, grade, club) {
+    var n = String(name || '').trim();
+    if (!n) { return null; }
+    var exact = null, byName = null;
+    mergedRoster().forEach(function (s) {
+      if (String(s.name || '').trim() !== n) { return; }
+      if (!byName) { byName = s; }
+      if (!exact && String(s.grade) === String(grade || '') && String(s.club) === String(club || '')) { exact = s; }
+    });
+    return exact || byName;
+  }
+  function adoptExistingRegistration() {
+    var row = findRosterByName(card.name, card.grade, card.club);
+    if (!row || !row.code) { return null; }
+    var same = String(row.code).toUpperCase() === String(card.code || '').toUpperCase();
+    if (!same) {
+      card.code = String(row.code).toUpperCase();      /* 시트의 기존 학번을 그대로 복원 */
+      if (row.at) { card.issuedAt = row.at; }
+      saveCard();
+      var noEl = $('#scNo');
+      if (noEl) { noEl.textContent = card.code; }      /* 화면 학번도 바로 바뀌게 */
+    }
+    return row;
+  }
+  var RESTORE_MSG = '🎉 기존 등록 정보(학번)를 그대로 불러왔어요!';
+
   function ensureCode() {
     if (card.code) { return; }
     var seq = parseInt(lsGet(SEQ_KEY) || '0', 10) + 1;
@@ -4783,10 +4906,12 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
     if (banner) { banner.hidden = complete; }
     var guard = $('#nameGuard');
     if (guard) { guard.hidden = !card.name || isAllowedStudent(card.name); }
+    renderCardBack();
     renderBioSetup();
     saveCard();
     syncPledgeMeta();
     if (complete) {
+      adoptExistingRegistration();      /* 이미 임관표에 있는 이름이면 기존 학번을 먼저 복원 */
       upsertRoster({ name: card.name, grade: card.grade, club: card.club, code: card.code, role: card.role }, true);
     }
     renderKeyCards();
@@ -4822,6 +4947,13 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
     });
     on($('#saveCard'), 'click', downloadCard);
     on($('#copyForm'), 'click', copyIntro);
+    var flipBtn = $('#cardFlip');
+    if (flipBtn) {
+      on(flipBtn, 'click', function () {
+        var el = $('#studentCard');
+        setCardFlip(!(el && el.classList.contains('flipped')));
+      });
+    }
 
     var photoInput = $('#stuPhoto'), photoPick = $('#photoPick');
     if (photoInput) {
@@ -5221,6 +5353,8 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
       toast(NOT_ALLOWED_MSG, 4800);
       return;
     }
+    var restored = adoptExistingRegistration();   /* 이미 등록된 학생이면 기존 학번을 그대로 */
+    if (restored) { toast(RESTORE_MSG, 4600); }
     var btn = $('#saveCard');
     var old = btn.textContent;
     btn.disabled = true;               /* 처리 중 중복 클릭 막기 */
@@ -5242,7 +5376,7 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
       markCardSaved();
       try { refreshTodo(); } catch (e) {}
       if (rosterDuplicate(card.name, card.grade, card.club)) {
-        toast(ROSTER_DUP_MSG + '\n학생증 이미지는 그대로 저장했어요.', 4600);
+        toast(RESTORE_MSG + ' 학생증 이미지도 저장했어요.', 5200);
       } else {
         toast('💾 학생증 이미지를 저장했어요. 내일부터는 이 카드(QR 이미지)로만 등교가 승인돼요!', 5200);
       }
@@ -5277,8 +5411,10 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
     return p;
   }
   function savePledge(p) {
-    try { localStorage.setItem(PLEDGE_KEY, JSON.stringify(p)); pledge = p; return true; }
+    try { localStorage.setItem(PLEDGE_KEY, JSON.stringify(p)); pledge = p; }
     catch (e) { return false; }
+    try { renderCardBack(); } catch (e) {}   /* 학생증 뒷면에 서명 즉시 각인 */
+    return true;
   }
   function prettyDate(d) {
     var parts = String(d || '').split('-');
