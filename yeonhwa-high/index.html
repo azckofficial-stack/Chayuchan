@@ -2128,11 +2128,11 @@ tr.is-vacant .vacant{
         saveCard();
         isMine = true;
       }
+      if (isMine) { setSkip(''); }
       upsertRoster({
         name: info.name, grade: info.grade, club: info.club, code: info.code,
         role: isMine ? (card.role || '재학생') : '재학생'
       }, isMine);
-      setSkip('');
       var streak = markAttendance();
       if (mode === 'daily') { showDailyFlash(info, streak); }
       else { showMainFlash(info, streak); }
