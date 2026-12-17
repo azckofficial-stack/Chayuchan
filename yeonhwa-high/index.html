@@ -1121,6 +1121,17 @@ tr.is-mine:hover{background:#FFEEF7}
 .fk-info{font-size:12.5px; color:#8A7180; margin-top:5px; line-height:1.6}
 .kiosk-flash.bad .fk-big{color:#B4345F}
 
+/* ⏰ 등교 시각 판정 배지 — 정시(초록) · 지각(주황) */
+.att-badge{display:inline-flex; align-items:center; justify-content:center; gap:5px; margin:10px auto 0; padding:5px 13px;
+  border-radius:999px; font-size:11.5px; font-weight:700; line-height:1.5; border:1px solid transparent;
+  font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+.att-badge[hidden]{display:none}
+.att-badge.ontime{color:#2C7A54; background:#EAF8F0; border-color:rgba(72,160,116,.4)}
+.att-badge.late{color:#8A5A12; background:#FFF3DF; border-color:rgba(206,144,48,.5)}
+.kiosk-flash.late{background:rgba(255,251,244,.985)}
+.kiosk-flash.late .fk-big{color:#B4771F}
+.kiosk-flash.late .fk-icon{filter:saturate(1.1)}
+
 /* biometrics */
 .bio-wrap{text-align:center; padding:4px 2px 0}
 .bio-fp{position:relative; width:116px; height:116px; border-radius:50%; margin:4px auto 12px; border:1px solid rgba(214,150,182,.5); background:radial-gradient(circle at 40% 35%,#FFF,#FDE7F2 72%); display:grid; place-items:center; cursor:pointer; user-select:none; touch-action:none; transition:transform .15s, box-shadow .2s; box-shadow:0 18px 34px -22px rgba(150,90,120,.6)}
@@ -1174,6 +1185,19 @@ tr.is-mine:hover{background:#FFEEF7}
 .daily-lock .dl-strong{display:block; margin-bottom:3px; font-size:12.8px; font-weight:800; color:#8A5A12; letter-spacing:-.01em}
 .daily-locked-bio{display:flex; align-items:center; justify-content:center; gap:7px; border:1px dashed rgba(214,150,182,.7); background:#FFF9FC; border-radius:18px; padding:12px; font-size:12px; font-weight:700; color:#A88E9B; line-height:1.5; text-align:center}
 .daily-streak{display:inline-flex; align-items:center; gap:6px; margin-top:12px; font-size:11.5px; color:#9A6E4E; background:#FFF7EC; border:1px solid rgba(201,161,92,.35); border-radius:999px; padding:4px 12px}
+
+/* ⏰ 등교 마감(오전 9시) 안내 — 교문 키오스크 · 재등교 게이트 공통 */
+.bell-rule{display:flex; gap:8px; align-items:flex-start; margin:10px 0 0; padding:10px 13px; border-radius:14px;
+  background:#FFF8E8; border:1px solid rgba(214,170,90,.38); font-size:11.5px; line-height:1.65; color:#7A5A22; text-align:left}
+.bell-rule .br-ico{flex:0 0 auto; font-size:13px; line-height:1.45}
+.bell-rule b{color:#8A5A12; font-weight:800}
+.bell-rule .br-now{display:block; margin-top:4px; font-size:10.5px; color:#9A7A44; letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+.bell-rule .br-now.late{color:#A9631A; font-weight:700}
+.daily-bell{margin:10px 0 0; padding:9px 12px; border-radius:14px; background:#FFF8E8; border:1px solid rgba(214,170,90,.38);
+  font-size:11.5px; line-height:1.65; color:#7A5A22; text-align:center}
+.daily-bell b{color:#8A5A12; font-weight:800}
+.daily-bell .db-now{display:block; margin-top:3px; font-size:10.5px; color:#9A7A44; font-variant-numeric:tabular-nums}
+.daily-bell .db-now.late{color:#A9631A; font-weight:700}
 .streak-badge{display:inline-flex; align-items:center; gap:3px; font-size:11.5px; color:#9A6E4E; background:#FFF7EC; border:1px solid rgba(201,161,92,.35); border-radius:999px; padding:5px 10px; white-space:nowrap}
 .streak-badge[hidden]{display:none}
 .todo-chip{
@@ -1941,6 +1965,7 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
         <p class="fk-big" id="flashBig">삐빅—!</p>
         <p class="fk-name" id="flashName"></p>
         <p class="fk-info" id="flashInfo"></p>
+        <p class="att-badge ontime" id="flashBadge" hidden></p>
       </div>
     </div>
 
@@ -1980,6 +2005,12 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
           내일부터는 <b>학생증 카드(QR 이미지)</b>가 없으면 등교 승인이 되지 않습니다.
           <em class="kn-em">(입학 코드·지문으로는 등교할 수 없어요 — 학생증 섹션에서 💾 이미지 저장까지!)</em>
         </span>
+      </p>
+
+      <p class="bell-rule" role="note" id="bellRule">
+        <span class="br-ico" aria-hidden="true">⏰</span>
+        <span><b>등교 마감: 매일 오전 9시 전까지</b> (9시 이후 지각 처리)
+          <span class="br-now" id="bellRuleNow">지금 시각을 확인하는 중…</span></span>
       </p>
 
       <div class="kiosk-tabs" role="tablist" aria-label="입장 방식">
@@ -2056,6 +2087,7 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
         <p class="fk-big" id="dFlashBig">삐빅—!</p>
         <p class="fk-name" id="dFlashName">오늘 등교 완료</p>
         <p class="fk-info" id="dFlashInfo"></p>
+        <p class="att-badge ontime" id="dFlashBadge" hidden></p>
       </div>
     </div>
     <div class="daily-head">
@@ -2075,6 +2107,10 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
       <p class="daily-hello" id="dailyHello">좋은 아침이에요, <b>학생</b>님.</p>
       <p class="daily-sub">오늘 하루도 연화에서 만나요.</p>
       <p class="daily-cta">🪪 오늘 등교 시 <b>학생증 카드 인증</b>을 해 주세요!</p>
+      <p class="daily-bell" role="note" id="dailyBell">
+        ⏰ <b>등교 마감: 매일 오전 9시 전까지</b> (9시 이후 지각 처리)
+        <span class="db-now" id="dailyBellNow">지금 시각을 확인하는 중…</span>
+      </p>
       <p class="daily-lock" id="dailyLock" role="note">
         <span class="dl-strong">🔒 저장하신 학생증 카드(QR 이미지)를 스캔하면 등교가 승인돼요!</span>
         지문 인증·입학 코드로는 등교할 수 없어요. 다른 사람의 학생증으로는 등교가 안 되니 공지에서 다시 등록하고 등교해 주세요. 카드 이미지를 잊었다면 아래 <b>🔄 초기화</b> 후 공지의 입학 코드로 다시 등록하면 돼요.
@@ -3343,6 +3379,65 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
       return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short' }).format(d || new Date());
     } catch (e) { return ''; }
   }
+  /* ⏰ 등교 시각 판정 — 매일 오전 9시(09:00 KST) 전까지 정시 등교, 9시부터는 지각 등교 */
+  var SCHOOL_OPEN_HOUR = 6;            /* 등교 인증 시작 (새벽에는 안내·경고 없음) */
+  var ARRIVAL_DEADLINE_HOUR = 9;       /* 정시 등교 마감 */
+  function kstClockNow(d) {
+    try {
+      var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false });
+      var parts = fmt.formatToParts(d || new Date());
+      var hh = 0, mm = 0;
+      parts.forEach(function (p) {
+        if (p.type === 'hour') { hh = parseInt(p.value, 10) || 0; }
+        if (p.type === 'minute') { mm = parseInt(p.value, 10) || 0; }
+      });
+      if (hh === 24) { hh = 0; }
+      return { hour: hh, minute: mm };
+    } catch (e) {}
+    var t = new Date((d || new Date()).getTime() + 9 * 3600000);
+    return { hour: t.getUTCHours(), minute: t.getUTCMinutes() };
+  }
+  function arrivalStamp(d) {
+    var c = kstClockNow(d);
+    return {
+      hour: c.hour,
+      minute: c.minute,
+      hhmm: String(c.hour).padStart(2, '0') + ':' + String(c.minute).padStart(2, '0'),
+      late: c.hour >= ARRIVAL_DEADLINE_HOUR,
+      night: c.hour < SCHOOL_OPEN_HOUR
+    };
+  }
+  function arrivalBadgeText(att, withTime) {
+    var late = !!(att && att.late);
+    var text = late ? '⏰ 지각 등교 (09:00 마감 초과)' : '☀️ 정시 등교 완료!';
+    if (withTime && att && att.at) { text += ' · ' + att.at; }
+    return text;
+  }
+  function setArrivalBadge(el, att, withTime) {
+    if (!el) { return; }
+    var late = !!(att && att.late);
+    el.textContent = arrivalBadgeText(att, withTime);
+    el.classList.toggle('late', late);
+    el.classList.toggle('ontime', !late);
+    el.hidden = false;
+    if (el.parentNode && el.parentNode.parentNode && el.parentNode.parentNode.classList && el.parentNode.parentNode.classList.contains('kiosk-flash')) {
+      el.parentNode.parentNode.classList.toggle('late', late);
+    } else if (el.parentNode && el.parentNode.classList && el.parentNode.classList.contains('kiosk-flash')) {
+      el.parentNode.classList.toggle('late', late);
+    }
+  }
+  /* 교문 안내의 '지금 시각' 줄 — 정시·지각 시간대를 실시간으로 보여 준다 */
+  function renderBellRule() {
+    var stamp = arrivalStamp();
+    var state = stamp.late ? '⏰ 지각 등교 시간' : (stamp.night ? '🌙 등교 인증 전 (00:00~05:59)' : '☀️ 정시 등교 시간');
+    var line = '지금 ' + stamp.hhmm + ' · ' + state;
+    ['bellRuleNow', 'dailyBellNow'].forEach(function (id) {
+      var el = $('#' + id);
+      if (!el) { return; }
+      el.textContent = line;
+      el.classList.toggle('late', stamp.late);
+    });
+  }
   function readAtt() {
     var a = lsJSON(ATT_KEY, { last: '', streak: 0 });
     if (!a || typeof a !== 'object') { a = { last: '', streak: 0 }; }
@@ -3352,10 +3447,14 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
     var today = kstDate();
     var yest = kstDate(new Date(Date.now() - 86400000));
     var a = readAtt();
-    if (a.last === today) { return a.streak || 1; }
+    var stamp = arrivalStamp();
+    if (a.last === today) {
+      return { streak: a.streak || 1, at: a.at || stamp.hhmm, late: !!a.late, lateCount: a.lateCount || 0 };
+    }
     var streak = (a.last === yest) ? (a.streak || 0) + 1 : 1;
-    lsSetJSON(ATT_KEY, { last: today, streak: streak });
-    return streak;
+    var lateCount = (a.lateCount || 0) + (stamp.late ? 1 : 0);
+    lsSetJSON(ATT_KEY, { last: today, streak: streak, at: stamp.hhmm, late: stamp.late, lateCount: lateCount });
+    return { streak: streak, at: stamp.hhmm, late: stamp.late, lateCount: lateCount };
   }
 
   /* ========== dom refs (gate) ========== */
@@ -4198,15 +4297,15 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
         name: info.name, grade: info.grade, club: info.club, code: info.code,
         role: isMine ? (card.role || '재학생') : '재학생'
       }, isMine);
-      var streak = markAttendance();
+      var att = markAttendance();
       SCANNING[mode] = false;
       setScanBusy(mode, false);
       setScanLabel(mode, '✅ 등교 승인 완료');
       setTerm(mode, 'pass');
       beep('ok');
       setTimeout(function () {
-        if (mode === 'daily') { showDailyFlash(info, streak); }
-        else { showMainFlash(info, streak); }
+        if (mode === 'daily') { showDailyFlash(info, att); }
+        else { showMainFlash(info, att); }
       }, 600);
       setTimeout(function () { enterSite(true); }, 1900);
     }).catch(function (err) {
@@ -4264,20 +4363,27 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
   });
 
   /* ========== flashes ========== */
-  function showMainFlash(info, streak) {
+  function showMainFlash(info, att) {
+    var late = !!(att && att.late);
     flash.classList.remove('bad');
-    flashIcon.textContent = '🌸';
+    flashIcon.textContent = late ? '⏰' : '☀️';
     flashBig.textContent = '삐빅—!';
     flashName.textContent = info.grade + '학년 ' + info.club + ' ' + info.name + ' 학생';
-    flashInfo.textContent = '등교 완료 🌸' + (streak ? ' · 연속 ' + streak + '일차' : '');
+    flashInfo.textContent = (att && att.at ? att.at + ' 등교' : '등교 완료 🌸') +
+      (att && att.streak ? ' · 연속 ' + att.streak + '일차' : '');
+    setArrivalBadge($('#flashBadge'), att, true);
     flash.classList.add('show');
   }
-  function showDailyFlash(info, streak) {
+  function showDailyFlash(info, att) {
+    var late = !!(att && att.late);
     dFlash.classList.remove('bad');
-    $('#dFlashIcon').textContent = '🌅';
+    $('#dFlashIcon').textContent = late ? '⏰' : '☀️';
     $('#dFlashBig').textContent = '삐빅—!';
-    $('#dFlashName').textContent = '오늘 등교 완료';
-    $('#dFlashInfo').textContent = info.grade + '학년 ' + info.club + ' ' + info.name + ' 학생 · 연속 ' + streak + '일차 🌸';
+    $('#dFlashName').textContent = late ? '지각 등교' : '오늘 등교 완료';
+    $('#dFlashInfo').textContent = info.grade + '학년 ' + info.club + ' ' + info.name + ' 학생' +
+      (att && att.at ? ' · ' + att.at + ' 등교' : '') +
+      ' · 연속 ' + ((att && att.streak) || 1) + '일차 🌸';
+    setArrivalBadge($('#dFlashBadge'), att, true);
     dFlash.classList.add('show');
   }
   function showBadFlash(title, name, info) {
@@ -4474,6 +4580,7 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
     var c = loadCard();
     $('#dailyHello').innerHTML = '좋은 아침이에요, <b>' + esc(c.name || '학생') + '</b>님.';
     $('#dailyDate').textContent = kstPretty(new Date());
+    renderBellRule();
     var a = readAtt();
     $('#dailyStreak').textContent = '🔥 연속 ' + (a.streak || 1) + '일차';
     dailyError.textContent = '';
@@ -7419,6 +7526,8 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
   function boot() {
     renderClock();
     setInterval(renderClock, 20000);
+    renderBellRule();
+    setInterval(renderBellRule, 20000);
     card = loadCard();
     renderBioGate();
     consumeResetFlash();
@@ -7454,6 +7563,8 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
     hasPhoto: function () { return !!card.photo; },
     photoBytes: function () { return card.photo ? card.photo.length : 0; },
     today: function () { return kstDate(); },
+    arrivalNow: function () { return arrivalStamp(); },
+    attendance: function () { return readAtt(); },
     pledge: function () { return pledge ? { date: pledge.date, name: pledge.name, sigBytes: pledge.sig.length } : null; },
     docCount: function () { return Object.keys(DOCS).length; },
     notices: function () {
