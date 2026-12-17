@@ -1617,11 +1617,18 @@ tr.is-vacant .vacant{
   /* ========== KST date & attendance ========== */
   function kstDate(d) {
     try {
-      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || new Date());
-    } catch (e) {
-      var t = new Date((d || new Date()).getTime() + 9 * 3600000);
-      return t.toISOString().slice(0, 10);
-    }
+      var fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+      var parts = fmt.formatToParts(d || new Date());
+      var y = '', m = '', day = '';
+      parts.forEach(function (p) {
+        if (p.type === 'year') { y = p.value; }
+        if (p.type === 'month') { m = p.value; }
+        if (p.type === 'day') { day = p.value; }
+      });
+      if (y && m && day) { return y + '-' + m + '-' + day; }
+    } catch (e) {}
+    var t = new Date((d || new Date()).getTime() + 9 * 3600000);
+    return t.toISOString().slice(0, 10);
   }
   function kstPretty(d) {
     try {
