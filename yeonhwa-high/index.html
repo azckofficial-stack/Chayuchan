@@ -1059,9 +1059,57 @@ tr.is-mine:hover{background:#FFEEF7}
 .scan-view[data-st="pass"] .laser-beam{background:linear-gradient(90deg,rgba(110,255,190,0),#7BFFC8 20%,#F0FFF8 50%,#7BFFC8 80%,rgba(110,255,190,0)); animation-duration:2.8s}
 .scan-view[data-st="fail"]{box-shadow:inset 0 0 0 2px rgba(232,90,110,.7), inset 0 10px 26px -10px rgba(0,0,0,.9)}
 .scan-view[data-st="fail"] .laser-beam{display:none}
+
+/* scanned ID preview (uploaded card image inside the scan window) */
+.sv-photo{position:absolute; inset:0; z-index:1; display:block; opacity:0; transition:opacity .18s ease}
+.sv-photo img{width:100%; height:100%; object-fit:contain; display:block; filter:saturate(.92) brightness(.82)}
+.sv-photo::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg,rgba(26,190,225,.2),rgba(12,9,18,.04) 46%,rgba(26,190,225,.2));
+  box-shadow:inset 0 0 24px rgba(8,6,14,.55)}
+.sv-photo.on{opacity:1}
+
+/* scanning state: cyan laser bar sweeping the uploaded card */
+.scan-view[data-st="scan"]{background:#120E18;
+  box-shadow:inset 0 0 0 1px rgba(96,205,238,.55), inset 0 10px 26px -10px rgba(0,0,0,.9)}
+.scan-view[data-st="scan"] .sv-marks{opacity:.12}
+.scan-view[data-st="scan"] .laser-beam{top:14%; height:3px;
+  background:linear-gradient(90deg,rgba(90,240,255,0),#7DE9FF 14%,#F4FFFF 50%,#7DE9FF 86%,rgba(90,240,255,0));
+  box-shadow:0 0 10px 3px rgba(110,235,255,.7), 0 0 26px 9px rgba(120,215,255,.26);
+  animation:laserSweepScan .6s cubic-bezier(.42,0,.58,1) infinite}
+@keyframes laserSweepScan{0%{top:14%} 50%{top:82%} 100%{top:14%}}
+.scan-view[data-st="scan"] .sv-hint{color:rgba(186,246,255,.92)}
+/* scanning: taller window so the card preview is readable */
+.scan-view{transition:height .22s ease}
+.scan-view[data-st="scan"],.scan-view[data-st="pass"]{height:150px}
+.daily-methods .scan-view[data-st="scan"],.daily-methods .scan-view[data-st="pass"]{height:104px}
+.scan-view[data-st="scan"] .sv-hint,.scan-view[data-st="pass"] .sv-hint{
+  background:linear-gradient(180deg,rgba(12,9,18,0),rgba(12,9,18,.7)); padding:10px 0 8px}
+@media (max-width:760px){
+  .scan-view[data-st="scan"],.scan-view[data-st="pass"]{height:118px}
+  .daily-methods .scan-view[data-st="scan"],.daily-methods .scan-view[data-st="pass"]{height:98px}
+}
+.scan-view[data-st="pass"] .sv-photo{opacity:.62}
+.scan-view[data-st="pass"] .sv-photo img{filter:saturate(1.04) brightness(.92)}
+.scan-view[data-st="pass"] .sv-photo::after{background:linear-gradient(180deg,rgba(72,238,152,.3),rgba(12,9,18,.08) 50%,rgba(72,238,152,.3));
+  box-shadow:inset 0 0 24px rgba(18,92,54,.5)}
+
+/* terminal: scanning / confirmed status (amber ↔ cyan blink, wider text) */
+.term-led[data-st="scan"]{background:radial-gradient(circle at 35% 30%,#FFE3B0,#F59B2A 68%);
+  box-shadow:0 0 13px 3px rgba(245,155,42,.95); animation:ledScan .6s steps(1,end) infinite}
+@keyframes ledScan{
+  0%{background:radial-gradient(circle at 35% 30%,#FFE3B0,#F59B2A 68%); box-shadow:0 0 13px 3px rgba(245,155,42,.95)}
+  50%{background:radial-gradient(circle at 35% 30%,#CFF6FF,#25B6D8 68%); box-shadow:0 0 13px 3px rgba(60,200,235,.95)}
+  100%{background:radial-gradient(circle at 35% 30%,#FFE3B0,#F59B2A 68%); box-shadow:0 0 13px 3px rgba(245,155,42,.95)}}
+.term-bar.is-wide .term-st{white-space:normal; font-size:10.5px; line-height:1.32; letter-spacing:0}
+.term-bar.is-wide .term-brand{display:none}
+.scan-drop.scanning{pointer-events:none}
+.scan-drop.scanning .scan-btn{background:linear-gradient(135deg,#93D9EB,#3FA7C6);
+  box-shadow:0 10px 20px -12px rgba(48,146,178,.8)}
+.scan-drop.busy{opacity:.6; pointer-events:none}
 @media (prefers-reduced-motion:reduce){
   .laser-beam{animation:none; top:50%}
-  .term-led[data-st="read"],.term-led[data-st="pass"],.term-led[data-st="fail"]{animation:none}
+  .scan-view[data-st="scan"] .laser-beam{animation:none; top:50%}
+  .term-led[data-st="read"],.term-led[data-st="pass"],.term-led[data-st="fail"],.term-led[data-st="scan"]{animation:none}
 }
 
 /* kiosk flash */
@@ -1739,6 +1787,7 @@ tr.is-mine:hover{background:#FFEEF7}
       <div class="kiosk-panel" id="panel-scan" role="tabpanel" aria-labelledby="tab-scan">
         <label class="scan-drop" id="scanDrop" for="idFile">
           <span class="scan-view" id="scanView" data-st="idle" aria-hidden="true">
+            <span class="sv-photo" id="scanPhoto"><img alt="" decoding="async"></span>
             <span class="sv-corner tl"></span><span class="sv-corner tr"></span>
             <span class="sv-corner bl"></span><span class="sv-corner br"></span>
             <span class="sv-marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -1827,6 +1876,7 @@ tr.is-mine:hover{background:#FFEEF7}
       <div class="daily-methods">
         <label class="scan-drop" for="dailyFile">
           <span class="scan-view" id="dScanView" data-st="idle" aria-hidden="true">
+            <span class="sv-photo" id="dScanPhoto"><img alt="" decoding="async"></span>
             <span class="sv-corner tl"></span><span class="sv-corner tr"></span>
             <span class="sv-corner bl"></span><span class="sv-corner br"></span>
             <span class="sv-marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
@@ -2935,16 +2985,19 @@ tr.is-mine:hover{background:#FFEEF7}
   var dTermLed = $('#dTermLed'), dTermStatus = $('#dTermStatus');
   var scanView = $('#scanView'), scanHint = $('#scanHint');
   var dScanView = $('#dScanView'), dScanHint = $('#dScanHint');
+  var scanPhoto = $('#scanPhoto'), dScanPhoto = $('#dScanPhoto');
 
   /* ========== terminal: status LED · laser · beep ========== */
   var SOUND_KEY = 'yeonhwa.sound.off.v1';
-  var TERM_TXT = { idle: '스캔 대기', read: '판독 중…', pass: '등교 승인 · PASS!', fail: '인식 실패' };
-  var TERM_HINT = { idle: 'SCAN ID CARD', read: 'READING QR…', pass: 'ACCESS GRANTED', fail: 'SCAN FAILED' };
+  var TERM_TXT = { idle: '스캔 대기', scan: '📡 본인 학생증 인식 스캔 중입니다...', read: '판독 중…',
+    pass: '✅ 본인 학생증 확인되었습니다!', fail: '❌ 학생증 카드가 확인되지 않았어요...' };
+  var TERM_HINT = { idle: 'SCAN ID CARD', scan: 'SCANNING ID CARD…', read: 'READING QR…',
+    pass: 'ACCESS GRANTED', fail: 'SCAN FAILED' };
 
   function termRefs(mode) {
     return mode === 'daily'
-      ? { led: dTermLed, st: dTermStatus, view: dScanView, hint: dScanHint }
-      : { led: termLed, st: termStatus, view: scanView, hint: scanHint };
+      ? { led: dTermLed, st: dTermStatus, view: dScanView, hint: dScanHint, photo: dScanPhoto }
+      : { led: termLed, st: termStatus, view: scanView, hint: scanHint, photo: scanPhoto };
   }
   function setTerm(mode, state) {
     var r = termRefs(mode);
@@ -2954,6 +3007,8 @@ tr.is-mine:hover{background:#FFEEF7}
     void r.led.offsetWidth;
     r.led.style.animation = '';
     if (r.st) { r.st.textContent = TERM_TXT[state] || TERM_TXT.idle; }
+    var bar = r.led.closest ? r.led.closest('.term-bar') : null;
+    if (bar) { bar.classList.toggle('is-wide', state === 'scan' || state === 'pass'); }
     if (r.view) {
       r.view.setAttribute('data-st', state);
       if (r.hint) { r.hint.textContent = TERM_HINT[state] || TERM_HINT.idle; }
@@ -3660,21 +3715,73 @@ tr.is-mine:hover{background:#FFEEF7}
 
   function setScanBusy(mode, busy) {
     var drop = mode === 'daily' ? $('#dailyFile').closest('label') : scanDrop;
-    if (drop) { drop.classList.toggle('busy', !!busy); }
+    if (drop) {
+      drop.classList.toggle('scanning', !!busy);
+      drop.setAttribute('aria-busy', busy ? 'true' : 'false');
+    }
+  }
+
+  /* ========== scan preview (uploaded card inside the scan window) ========== */
+  var PHOTO_URL = { main: '', daily: '' };
+  var SCANNING = { main: false, daily: false };
+  function wait(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+  function reducedMotion() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    catch (e) { return false; }
+  }
+  function dropOf(mode) { return mode === 'daily' ? $('#dailyFile').closest('label') : scanDrop; }
+  function setScanLabel(mode, text) {
+    var drop = dropOf(mode);
+    if (!drop) { return; }
+    var btn = drop.querySelector('.scan-btn');
+    if (!btn) { return; }
+    if (!btn.getAttribute('data-orig')) { btn.setAttribute('data-orig', btn.textContent); }
+    btn.textContent = text || btn.getAttribute('data-orig');
+  }
+  function setScanPreview(mode, url) {
+    var holder = termRefs(mode).photo;
+    if (!holder) { return; }
+    var img = holder.querySelector('img');
+    if (PHOTO_URL[mode] && PHOTO_URL[mode] !== url) {
+      try { URL.revokeObjectURL(PHOTO_URL[mode]); } catch (e) {}
+    }
+    PHOTO_URL[mode] = url || '';
+    if (url) {
+      if (img) { img.src = url; }
+      holder.classList.add('on');
+    } else {
+      holder.classList.remove('on');
+      if (img) { img.removeAttribute('src'); }
+    }
   }
 
   function handleScan(file, mode) {
-    if (!file) { return; }
+    if (!file || SCANNING[mode]) { return; }
     var errEl = mode === 'daily' ? dailyError : scanError;
     errEl.textContent = '';
     if (!/^image\//.test(file.type || '')) {
       errEl.textContent = '이미지 파일만 불러올 수 있어요. (PNG · JPG)';
       return;
     }
+    /* 1) 인식 연출: 업로드한 학생증 미리보기 + 레이저 스캔 바 약 1.2초 */
+    var url = '';
+    try { url = URL.createObjectURL(file); } catch (e) { url = ''; }
+    if (url) { setScanPreview(mode, url); }
+    SCANNING[mode] = true;
     setScanBusy(mode, true);
-    setTerm(mode, 'read');
-    decodeImageFile(file).then(function (text) {
-      var info = parsePayload(text);
+    setScanLabel(mode, '📡 인식 중…');
+    setTerm(mode, 'scan');
+
+    var holdMs = reducedMotion() ? 520 : 1200;
+    var decoded = decodeImageFile(file).then(
+      function (text) { return { text: text }; },
+      function (err) { return { err: err || new Error('image') }; }
+    );
+
+    Promise.all([decoded, wait(holdMs)]).then(function (out) {
+      if (out[0].err) { throw out[0].err; }
+      /* 2) 스캔 연출이 끝난 뒤 실제 QR 검증 */
+      var info = parsePayload(out[0].text);
       if (!info) { throw new Error('invalid'); }
       var isMine = !!(card.code && card.code.toUpperCase() === info.code.toUpperCase());
       /* 카드를 발급한 기기에서는 내가 저장한 카드의 QR만 등교 승인으로 인정한다 */
@@ -3690,13 +3797,16 @@ tr.is-mine:hover{background:#FFEEF7}
         role: isMine ? (card.role || '재학생') : '재학생'
       }, isMine);
       var streak = markAttendance();
+      SCANNING[mode] = false;
+      setScanBusy(mode, false);
+      setScanLabel(mode, '✅ 등교 승인 완료');
       setTerm(mode, 'pass');
       beep('ok');
       setTimeout(function () {
         if (mode === 'daily') { showDailyFlash(info, streak); }
         else { showMainFlash(info, streak); }
-      }, 440);
-      setTimeout(function () { enterSite(true); }, 1840);
+      }, 600);
+      setTimeout(function () { enterSite(true); }, 1900);
     }).catch(function (err) {
       var noqr = err && err.message === 'noqr';
       var msg = (err && err.message === 'decoder')
@@ -3705,14 +3815,21 @@ tr.is-mine:hover{background:#FFEEF7}
           ? '❌ 학생증 카드가 확인되지 않았어요. 발급 시 저장한 QR 학생증 이미지를 올려 주세요! (QR을 찾지 못했어요)'
           : '❌ 학생증 카드가 확인되지 않았어요. 발급 시 저장한 QR 학생증 이미지를 올려 주세요!');
       errEl.textContent = msg;
+      SCANNING[mode] = false;
+      setScanLabel(mode, '');
       setTerm(mode, 'fail');
+      setScanPreview(mode, '');
       beep('bad');
       setTimeout(function () {
         if (mode === 'daily') { showDailyBad(noqr ? 'QR을 찾지 못했어요' : '학생증 카드 확인 실패'); }
         else { showBadFlash(noqr ? 'QR을 찾지 못했어요' : '학생증 카드 확인 실패'); }
       }, 380);
-      setTimeout(function () { setTerm(mode, 'idle'); }, 2600);
-    }).then(function () { setScanBusy(mode, false); });
+      setTimeout(function () {
+        setTerm(mode, 'idle');
+        setScanBusy(mode, false);
+        setScanPreview(mode, '');
+      }, 2600);
+    });
   }
 
   idFile.addEventListener('change', function () {
@@ -3952,6 +4069,8 @@ tr.is-mine:hover{background:#FFEEF7}
     dailyError.textContent = '';
     dailyGate.hidden = false;
     setTerm('daily', 'idle');
+    setScanPreview('daily', '');
+    setScanLabel('daily', '');
     gate.classList.add('is-out');
     gate.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = 'hidden';
@@ -4005,6 +4124,8 @@ tr.is-mine:hover{background:#FFEEF7}
     gateError.classList.remove('show');
     gateError.textContent = '';
     setTerm('main', 'idle');
+    setScanPreview('main', '');
+    setScanLabel('main', '');
     showTab(cardComplete() ? 'scan' : 'code');
     toast('로그아웃되었어요. 다음 날 다시 열면 오늘의 등교 인증을 먼저 해요.');
   }
