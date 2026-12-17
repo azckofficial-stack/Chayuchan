@@ -67,13 +67,15 @@ p{margin:0}
 /* ---------- gate ---------- */
 .gate{
   position:fixed; inset:0; z-index:120; overflow-y:auto;
-  display:grid; place-items:center; padding:clamp(18px,4vw,44px);
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  padding:clamp(18px,4vw,44px);
   background-image:
     linear-gradient(180deg, rgba(255,249,252,.5), rgba(255,246,251,.76) 52%, rgba(255,249,252,.95)),
     url('banner-welcome.webp');
   background-size:cover, cover; background-position:center, center 38%;
   transition:opacity .55s ease, visibility .55s ease;
 }
+.gate > .gate-card{margin:auto; flex:0 0 auto}
 .gate.is-out{opacity:0; visibility:hidden; pointer-events:none}
 .gate[hidden]{display:none !important}
 .gate::after{
@@ -186,6 +188,48 @@ p{margin:0}
   border-radius:999px; padding:8px 14px; font-size:12.5px; cursor:pointer; transition:.18s;
 }
 .logout:hover{border-color:var(--pink); color:var(--pink-ink); background:var(--pink-mist)}
+
+/* ---------- 다른 학생으로 시작(초기화) ---------- */
+.reset-student{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
+  border:1px solid rgba(192,92,140,.5);
+  background:linear-gradient(120deg,#FFF3FA,#FFE6F2);
+  color:#A63E70; border-radius:999px; padding:8px 13px;
+  font-size:12.5px; font-weight:700; letter-spacing:.01em; cursor:pointer;
+  transition:border-color .18s, background .18s, color .18s, box-shadow .18s, transform .16s;
+}
+.reset-student:hover{
+  border-color:#C05C8C; color:#8E2E5C; background:linear-gradient(120deg,#FFE7F4,#FFDCEE);
+  box-shadow:0 10px 22px -14px rgba(192,92,140,.85); transform:translateY(-1px);
+}
+.reset-student:active{transform:translateY(0)}
+.reset-student:focus-visible{outline:2px solid rgba(192,92,140,.55); outline-offset:2px}
+
+/* 교문 하단 초기화 */
+.gate-reset{
+  margin-top:12px; text-align:center;
+}
+.gate-reset-btn{
+  display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+  border:1px dashed rgba(192,92,140,.55); background:#FFF8FC; color:#A63E70;
+  border-radius:999px; padding:8px 15px; font-size:12.5px; font-weight:700; cursor:pointer;
+  transition:border-style .18s, background .18s, color .18s, box-shadow .18s;
+}
+.gate-reset-btn:hover{
+  border-style:solid; border-color:#C05C8C; background:#FFE9F4; color:#8E2E5C;
+  box-shadow:0 10px 20px -14px rgba(192,92,140,.8);
+}
+.gate-reset-btn:focus-visible{outline:2px solid rgba(192,92,140,.55); outline-offset:2px}
+.gate-reset-tip{margin:7px 0 0; font-size:11.2px; color:#9A7F8D; line-height:1.6}
+
+/* 학생증 발급 화면의 초기화 줄 */
+.id-reset-line{
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+  margin:12px 0 0; padding:11px 14px; border-radius:14px;
+  background:#FFF7FB; border:1px dashed rgba(214,150,182,.5);
+  font-size:11.8px; color:#8C6F7D; line-height:1.6;
+}
+.id-reset-line .reset-student{padding:7px 12px; font-size:11.8px}
 
 /* ---------- hero banner carousel ---------- */
 .hs{position:relative; padding:clamp(14px,2.2vw,24px) 0 0; background:linear-gradient(180deg,#FFF4FA,#FFF9FC)}
@@ -1613,6 +1657,7 @@ tr.is-mine:hover{background:#FFEEF7}
   .streak-badge{display:none}
   .todo-chip{font-size:10px; padding:4px 7px}
   .logout{padding:7px 9px; font-size:11.5px}
+  .reset-student{padding:7px 9px; font-size:11.5px}
 }
 </style>
 </head>
@@ -1716,6 +1761,11 @@ tr.is-mine:hover{background:#FFEEF7}
       </div>
 
       <p class="kiosk-foot">교훈 · 진심으로 빛나라, 예술로 답하라</p>
+
+      <div class="gate-reset">
+        <button type="button" class="gate-reset-btn" id="gateResetBtn" aria-label="초기화" title="이 기기에 저장된 학생증·서약서·공지 열람 기록을 지우고 새 학생으로 시작해요">🔄 초기화</button>
+        <p class="gate-reset-tip">이 브라우저의 학생증·서약서·공지 열람 기록을 지우고 처음부터 다시 시작해요.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -1783,6 +1833,7 @@ tr.is-mine:hover{background:#FFEEF7}
         <span class="gnb-year">2026학년도</span>
         <span class="streak-badge" id="streakBadge" hidden>🔥 <b>1</b>일</span>
         <button class="todo-chip" id="todoChip" type="button" aria-live="polite" title="포털 준비 체크리스트 보기"><span id="todoChipTxt">⏳ 남은 준비 3</span></button>
+        <button class="reset-student" id="resetStudentBtn" type="button" aria-label="초기화" title="이 기기에 저장된 학생증·서약서·공지 열람 기록을 지우고 새 학생으로 시작해요"><span aria-hidden="true">🔄</span> 초기화</button>
         <button class="logout" id="logoutBtn" type="button" aria-label="로그아웃">로그아웃</button>
       </div>
     </div>
@@ -2076,6 +2127,11 @@ tr.is-mine:hover{background:#FFEEF7}
               <button class="btn btn-ghost" id="copyForm" type="button">📋 자기소개 양식 복사하기</button>
               <button class="btn btn-ghost" id="resetCard" type="button">초기화</button>
             </div>
+
+            <p class="id-reset-line">
+              <button class="reset-student" id="resetStudentCard" type="button" aria-label="초기화" title="이 기기에 저장된 학생증·서약서·공지 열람 기록을 지우고 새 학생으로 시작해요"><span aria-hidden="true">🔄</span> 초기화</button>
+              <span>이 기기의 학생증·서약서·공지 열람 기록을 모두 지우고 새 학생으로 시작해요. (임관표에 이미 올라간 명단은 유지)</span>
+            </p>
 
             <div class="pledge-cta" id="pledgeCta">
               <span class="pc-ico" aria-hidden="true">📜</span>
@@ -3853,6 +3909,10 @@ tr.is-mine:hover{background:#FFEEF7}
     showTab('code');
   });
 
+  /* 교문 하단 · 다른 학생으로 시작(초기화) */
+  var gateResetBtn = $('#gateResetBtn');
+  if (gateResetBtn) { gateResetBtn.addEventListener('click', resetStudent); }
+
   /* ========== enter / leave ========== */
   function enterSite(animate) {
     lsSetRaw(AUTH_KEY, 'granted');
@@ -3887,6 +3947,45 @@ tr.is-mine:hover{background:#FFEEF7}
     setTerm('main', 'idle');
     showTab(cardComplete() ? 'scan' : 'code');
     toast('로그아웃되었어요. 다음 날 다시 열면 오늘의 등교 인증을 먼저 해요.');
+  }
+
+  /* ========== 다른 학생으로 시작(초기화) ========== */
+  var RESET_CONFIRM = '이 기기에 저장된 현재 학생증·서약서·공지 열람 기록을 지우고 새 학생으로 시작할까요? (구글 시트 임관표에 이미 올라간 명단은 유지됩니다)';
+  var RESET_FLASH = 'yh.reset.flash';
+
+  /* 이 브라우저에 남은 yeonhwa.* 기록을 모두 지운다(임관표 시트는 서버에 있어 건드리지 않음) */
+  function clearDeviceRecords() {
+    var keys = [];
+    try {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var k = window.localStorage.key(i);
+        if (k && k.indexOf('yeonhwa.') === 0) { keys.push(k); }
+      }
+    } catch (e) {}
+    keys.forEach(function (k) { lsDel(k); });
+    return keys.length;
+  }
+
+  function resetStudent() {
+    var yes = false;
+    try { yes = window.confirm(RESET_CONFIRM); } catch (e) { yes = false; }
+    if (!yes) { return false; }
+    clearTimeout(pushTimer);
+    clearDeviceRecords();
+    card = { name: '', grade: '', club: '', code: '', role: '재학생', issuedAt: 0, photo: '' };
+    try { window.sessionStorage.setItem(RESET_FLASH, '1'); } catch (e) {}
+    try { window.location.reload(); } catch (e) { window.location.href = window.location.pathname + window.location.search; }
+    return true;
+  }
+
+  function consumeResetFlash() {
+    var on = null;
+    try { on = window.sessionStorage.getItem(RESET_FLASH); } catch (e) { on = null; }
+    if (!on) { return; }
+    try { window.sessionStorage.removeItem(RESET_FLASH); } catch (e) {}
+    setTimeout(function () {
+      toast('🔄 새 학생으로 초기화했어요. 입학 코드로 다시 시작해 주세요.\n(임관표에 이미 올라간 명단은 그대로 남아 있어요)', 4800);
+    }, 600);
   }
 
   /* ========== site mount ========== */
@@ -5968,6 +6067,11 @@ tr.is-mine:hover{background:#FFEEF7}
     var logoutBtn = $('#logoutBtn');
     if (logoutBtn) { on(logoutBtn, 'click', logout); }
 
+    var resetBtn = $('#resetStudentBtn');
+    if (resetBtn) { on(resetBtn, 'click', resetStudent); }
+    var resetCardBtn = $('#resetStudentCard');
+    if (resetCardBtn) { on(resetCardBtn, 'click', resetStudent); }
+
     var a = readAtt();
     var badge = $('#streakBadge');
     if (badge && a.last) { badge.hidden = false; badge.innerHTML = '🔥 <b>' + (a.streak || 1) + '</b>일'; }
@@ -6253,6 +6357,7 @@ tr.is-mine:hover{background:#FFEEF7}
     setInterval(renderClock, 20000);
     card = loadCard();
     renderBioGate();
+    consumeResetFlash();
 
     if (gateState.until > Date.now()) {
       showTab('code');
@@ -6275,7 +6380,7 @@ tr.is-mine:hover{background:#FFEEF7}
 
   /* 테스트/디버그용 최소 노출 (입장 코드는 포함하지 않음) */
   window.__yeonhwa = {
-    version: '1.7.0',
+    version: '1.8.0',
     isUnlocked: function () { return hasAuth(); },
     cardComplete: cardComplete,
     getCard: function () { return { name: card.name, grade: card.grade, club: card.club, code: card.code }; },
