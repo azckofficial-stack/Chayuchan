@@ -4516,6 +4516,12 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
   var AUTH_KEY   = 'yeonhwa.student.v1';
   var DEVICE_KEY = 'yeonhwa.device.v1';
   var GATE_KEY   = 'yeonhwa.gate.v2';
+  var INVITE_KEY = 'yeonhwa.invite.v1';
+  var INVITE_SESSION_KEY = 'yeonhwa.invite.session.v1';
+  var GATE_VERIFY_API = 'https://pickle-discord-bot.onrender.com/api/gate-verify';
+  var GATE_CONSUME_API = 'https://pickle-discord-bot.onrender.com/api/gate-consume';
+  var GATE_API_TIMEOUT = 45000;
+  var INVITE_CODE_RE = /^YH-[A-Z0-9]{6}$/;
   var CARD_KEY   = 'yeonhwa.card.v1';
   var BIO_KEY    = 'yeonhwa.bio.v1';
   var ATT_KEY    = 'yeonhwa.attendance.v1';
@@ -5282,6 +5288,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       sheetSyncFailed = false;
       paintSheetSyncUi();
       syncDiscordStudentRole();
+      consumeInviteCodeIfAny();
       if (manual) { toast('✅ 이미 임관표(구글 시트)에 등록되어 있어요!', 3200); }
       return Promise.resolve(true);
     }
@@ -5332,7 +5339,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       return false;
     }).then(function (ok) {
       pushInFlight = null;
-      if (ok) { sheetSyncFailed = false; syncDiscordStudentRole(); }
+      if (ok) { sheetSyncFailed = false; syncDiscordStudentRole(); consumeInviteCodeIfAny(); }
       paintSheetSyncUi();
       if (pushQueued) {
         pushQueued = false;
@@ -5451,6 +5458,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       lastSyncedSig = myRosterSig();
       setMsg('🎉 ' + card.name + ' 학생의 학생증을 복원했어요! (' + card.grade + '학년 ' + card.club + ' · ' + card.code + ')', 'ok');
       syncDiscordStudentRole();
+      consumeInviteCodeIfAny();
       completeAutoIssue();
       return true;
     }).catch(function () {
@@ -5628,6 +5636,92 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     });
   }
 
+  /* ========== 1회용 개인 입학코드 (v2.4.4) ==========
+     · 기존 공통 코드는 verifyCode() 로 그대로 통과
+     · YH-XXXXXX 형태의 개인 코드는 피클 봇(/api/gate-verify)에 물어 미사용 코드일 때만 교문을 연다
+     · 학생증 발급·시트 등록(pushMine 성공) 시 /api/gate-consume 으로 사용 완료 처리 */
+  function looksLikeInviteCode(code) {
+    return /^yh-[a-z0-9]{6}$/.test(String(code || ''));
+  }
+  function readInviteRecord() {
+    var inv = lsJSON(INVITE_KEY, null);
+    if (!inv || typeof inv !== 'object' || !inv.code) {
+      try { inv = JSON.parse(window.sessionStorage.getItem(INVITE_SESSION_KEY) || 'null'); } catch (e) { inv = null; }
+    }
+    if (!inv || typeof inv !== 'object') { return null; }
+    var code = String(inv.code || '').trim().toUpperCase();
+    if (!INVITE_CODE_RE.test(code)) { return null; }
+    return { code: code, note: String(inv.note || ''), consumed: !!inv.consumed, at: inv.at || 0 };
+  }
+  function saveInviteRecord(inv) {
+    if (!inv) { clearInviteRecord(); return; }
+    lsSetJSON(INVITE_KEY, inv);
+    try { window.sessionStorage.setItem(INVITE_SESSION_KEY, JSON.stringify(inv)); } catch (e) {}
+  }
+  function rememberInviteCode(code, note) {
+    var inv = { code: String(code || '').trim().toUpperCase(), note: String(note || ''), consumed: false, at: Date.now() };
+    saveInviteRecord(inv);
+    return inv;
+  }
+  function clearInviteRecord() {
+    lsDel(INVITE_KEY);
+    try { window.sessionStorage.removeItem(INVITE_SESSION_KEY); } catch (e) {}
+  }
+  function postGateApi(url, payload) {
+    if (typeof fetch !== 'function') { return Promise.resolve(null); }
+    var opts = {
+      method: 'POST', mode: 'cors', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload || {})
+    };
+    var ctrl = null;
+    if (typeof AbortController === 'function') {
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+    }
+    var req = fetch(url, opts).then(function (r) { return r.json(); });
+    var timeout = new Promise(function (resolve) {
+      var timer = setTimeout(function () {
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        resolve(null);
+      }, GATE_API_TIMEOUT);
+      req.then(function () { clearTimeout(timer); }, function () { clearTimeout(timer); });
+    });
+    return Promise.race([req, timeout]).catch(function () { return null; });
+  }
+  /* 피클 봇에 문의 → { kind: 'personal', code, note } | { kind: 'common' } | { kind: 'used' } | null(실패) */
+  function verifyInviteCodeOnServer(code) {
+    var payload = { code: String(code || '').trim().toUpperCase() };
+    return postGateApi(GATE_VERIFY_API, payload).then(function (d) {
+      if (!d || typeof d !== 'object') { return null; }
+      if (d.ok && d.kind === 'personal') {
+        return { kind: 'personal', code: String(d.code || payload.code).toUpperCase(), note: String(d.note || '') };
+      }
+      if (d.ok && d.kind === 'common') { return { kind: 'common' }; }
+      if (d.used) { return { kind: 'used' }; }
+      return null;
+    });
+  }
+  var inviteConsumeInFlight = null;
+  function consumeInviteCodeIfAny() {
+    var inv = readInviteRecord();
+    if (!inv || inv.consumed) { return Promise.resolve(null); }
+    if (!cardComplete() || !card.code) { return Promise.resolve(null); }
+    if (inviteConsumeInFlight) { return inviteConsumeInFlight; }
+    var payload = { code: inv.code, name: card.name, student_code: String(card.code || '').toUpperCase() };
+    inviteConsumeInFlight = postGateApi(GATE_CONSUME_API, payload).then(function (d) {
+      inviteConsumeInFlight = null;
+      if (!d || typeof d !== 'object') { return null; }
+      if (d.ok || d.used) {        /* 방금 소모됐거나 이미 사용 완료 → 다시 시도하지 않는다 */
+        inv.consumed = true;
+        saveInviteRecord(inv);
+        return d;
+      }
+      return null;
+    });
+    return inviteConsumeInFlight;
+  }
+
   /* ========== code lockout ========== */
   function saveGateState() { lsSetJSON(GATE_KEY, gateState); }
   function setCodeEnabled(on) {
@@ -5702,9 +5796,15 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     gateSubmit.disabled = true;
     gateSubmit.textContent = '확인 중…';
     verifyCode(code).then(function (ok) {
+      if (ok) { return { kind: 'common' }; }
+      if (looksLikeInviteCode(code)) { return verifyInviteCodeOnServer(code); }
+      return null;
+    }).then(function (res) {
       gateSubmit.disabled = false;
       gateSubmit.textContent = '교문 열기 →';
-      if (ok) {
+      if (res && (res.kind === 'common' || res.kind === 'personal')) {
+        if (res.kind === 'personal') { rememberInviteCode(res.code, res.note); }
+        else { clearInviteRecord(); }
         gateState.fails = 0; gateState.until = 0; saveGateState();
         codeInput.value = '';
         setCodeRevealed(false);
@@ -5713,6 +5813,11 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
         setTerm('main', 'pass');
         beep('ok');
         setTimeout(function () { enterSite(true); }, 420);
+      } else if (res && res.kind === 'used') {
+        gateError.textContent = '🔒 이미 사용 완료된 입학 코드예요! 새 코드를 발급받아 주세요.';
+        gateError.classList.add('show');
+        shakeCard();
+        try { codeInput.select(); } catch (e) {}
       } else {
         failCode();
       }
@@ -6241,13 +6346,14 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
   var SESSION_CLEAR_KEYS = [
     AUTH_KEY, 'yeonhwa.auth.v1', DEVICE_KEY,
     CARD_KEY, 'yh_card_v1', CARD_SAVED_KEY, BIO_KEY,
-    'yeonhwa.pledge.v1', ATT_KEY, GATE_KEY,
+    'yeonhwa.pledge.v1', ATT_KEY, GATE_KEY, INVITE_KEY,
     ROSTER_KEY, ROSTER_SKIP_KEY, ROSTER_GONE_KEY,
     'yeonhwa.hompy.v1', 'yeonhwa.hompy.gb.v1', 'yh_gram_me_v1'
   ];
   var LOGOUT_FLASH = 'yh.logout.flash';
   function clearStudentSession() {
     SESSION_CLEAR_KEYS.forEach(function (k) { lsDel(k); });
+    try { window.sessionStorage.removeItem(INVITE_SESSION_KEY); } catch (e) {}
   }
   function logout() {
     clearTimeout(pushTimer); pushTimer = null;
@@ -10104,10 +10210,21 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
 
   /* ========== 사이트 버전 · 업데이트 내역 ========== */
   /* 업데이트 규칙: 기능이 추가·변경되면 YEONHWA_VERSION을 올리고 YEONHWA_CHANGELOG 맨 위에 내역을 추가합니다. */
-  var YEONHWA_VERSION = '2.4.3';
+  var YEONHWA_VERSION = '2.4.4';
   var YEONHWA_CHANGELOG = [
     {
-      ver: '2.4.3', date: '2026.12.18', tag: 'LATEST',
+      ver: '2.4.4', date: '2026.12.18', tag: 'LATEST',
+      title: '🔐 1회용 개인 입학코드 — 새 친구마다 따로 발급, 학생증 등록하면 바로 사용 완료!',
+      items: [
+        '🔐 이제 새로 오는 친구는 디코에서 관리자에게 받은 **1회용 개인 입학 코드(`YH-XXXXXX`)** 로 교문을 열어요 — 코드 하나마다 한 사람만 쓸 수 있어요',
+        '🪪 그 코드로 들어와 학생증을 발급·임관표(구글 시트)에 등록하면 그 입학 코드는 **자동으로 사용 완료** 처리돼 남한테 돌려줘도 다시 못 들어와요',
+        '🔒 이미 사용한 코드를 다시 입력하면 “🔒 이미 사용 완료된 입학 코드예요! 새 코드를 발급받아 주세요.” 라고 안내해요',
+        '기존 친구들은 지금처럼 공통 입학 코드로 그대로 들어올 수 있어요 (기존 코드는 사용 완료 처리되지 않아요)',
+        '관리자는 디코에서 `!입학코드 [메모/이름]` 으로 새 코드를 발급하고 `!입학코드목록` 으로 미사용·사용 완료 현황을 볼 수 있어요'
+      ]
+    },
+    {
+      ver: '2.4.3', date: '2026.12.18', tag: '',
       title: '🔓 새 학생 자동 임관표 등록 · 🚪 로그아웃 버튼 · 🎲 학생마다 다른 학번',
       items: [
         '🔓 고정 8명 명단을 없앴어요 — 이제 입학 코드로 들어온 새 학생도 본인 이름(한글 2~6자 · 영문 2~10자)으로 학생증을 만들면 자동으로 임관표(구글 시트)에 등록돼요 (테스트·test·서하린 같은 테스트·차단 이름만 제외)',
