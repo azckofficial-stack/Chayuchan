@@ -3,7 +3,7 @@
 <!--
   [연화고 포털 · 업데이트 버전 규칙]
   기능이 추가·변경되면 반드시 사이트 버전을 올리고 업데이트 내역(YEONHWA_VERSION / YEONHWA_CHANGELOG)을 갱신합니다.
-  현재 버전: v2.4.1 (2026.12.18) — 새 기능·단장은 minor+1 (v2.4.0), 버그·문구 수정은 patch+1 (v2.2.1), 대개편은 major+1 (v3.0.0).
+  현재 버전: v2.4.2 (2026.12.18) — 새 기능·단장은 minor+1 (v2.4.0), 버그·문구 수정은 patch+1 (v2.2.1), 대개편은 major+1 (v3.0.0).
   버전 표기는 아래 세 곳에 함께 둡니다: window.__yeonhwa.version · YEONHWA_VERSION · YEONHWA_CHANGELOG[0]
 -->
 <head>
@@ -5265,6 +5265,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     if (isCardSheetSynced()) {
       sheetSyncFailed = false;
       paintSheetSyncUi();
+      syncDiscordStudentRole();
       if (manual) { toast('✅ 이미 임관표(구글 시트)에 등록되어 있어요!', 3200); }
       return Promise.resolve(true);
     }
@@ -5315,7 +5316,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       return false;
     }).then(function (ok) {
       pushInFlight = null;
-      if (ok) { sheetSyncFailed = false; }
+      if (ok) { sheetSyncFailed = false; syncDiscordStudentRole(); }
       paintSheetSyncUi();
       if (pushQueued) {
         pushQueued = false;
@@ -5433,6 +5434,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       pushQueued = false; sheetSyncFailed = false;
       lastSyncedSig = myRosterSig();
       setMsg('🎉 ' + card.name + ' 학생의 학생증을 복원했어요! (' + card.grade + '학년 ' + card.club + ' · ' + card.code + ')', 'ok');
+      syncDiscordStudentRole();
       completeAutoIssue();
       return true;
     }).catch(function () {
@@ -8604,6 +8606,44 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       .catch(function () { return null; });
   }
 
+  /* 🪪 학생증 등록·복원 성공 → 피클 봇(연화고 디스코드)에 학년·동아리 역할 자동 동기화 (실패해도 학생증 흐름은 막지 않음) */
+  var DISCORD_VERIFY_ROLE_API = 'https://pickle-discord-bot.onrender.com/api/student-verify-role';
+  var DISCORD_VERIFY_ROLE_TIMEOUT = 25000;
+  var lastRoleSyncSig = '';
+
+  function syncDiscordStudentRole() {
+    if (typeof fetch !== 'function' || !card || !card.name || !card.code || !card.grade || !card.club) { return Promise.resolve(null); }
+    var codeKey = String(card.code).toUpperCase();
+    var sig = [card.name, String(card.grade), card.club, codeKey].join('|');
+    if (sig === lastRoleSyncSig) { return Promise.resolve(null); }   /* 같은 학생증으로 이미 동기화됨 */
+    var payload = { name: card.name, code: codeKey, grade: String(card.grade), club: card.club };
+    var opts = {
+      method: 'POST',
+      mode: 'cors',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    };
+    var ctrl = null;
+    if (typeof AbortController === 'function') {
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+    }
+    var req = fetch(DISCORD_VERIFY_ROLE_API, opts).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ok) { lastRoleSyncSig = sig; }
+      return d;
+    });
+    var timeout = new Promise(function (resolve) {
+      var timer = setTimeout(function () {
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        resolve(null);
+      }, DISCORD_VERIFY_ROLE_TIMEOUT);
+      req.then(function () { clearTimeout(timer); }, function () { clearTimeout(timer); });
+    });
+    return Promise.race([req, timeout]).then(function (d) { return d; })
+      .catch(function () { return null; });
+  }
+
   function cardReady() { return cardComplete(); }
 
   function setLockLed(led, st) {
@@ -10008,10 +10048,19 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
 
   /* ========== 사이트 버전 · 업데이트 내역 ========== */
   /* 업데이트 규칙: 기능이 추가·변경되면 YEONHWA_VERSION을 올리고 YEONHWA_CHANGELOG 맨 위에 내역을 추가합니다. */
-  var YEONHWA_VERSION = '2.4.1';
+  var YEONHWA_VERSION = '2.4.2';
   var YEONHWA_CHANGELOG = [
     {
-      ver: '2.4.1', date: '2026.12.18', tag: 'LATEST',
+      ver: '2.4.2', date: '2026.12.18', tag: 'LATEST',
+      title: '🪪 학생증 등록 → 디스코드 학년·동아리 역할 자동 지급',
+      items: [
+        '🪪 학생증을 등록(임관표 자동 등록)하거나 🪪 학생증 자동발급으로 복원하면, 피클 봇이 연화고 디스코드 서버에서 내 이름과 일치하는 멤버를 찾아 학년 역할(1·2·3학년)과 동아리 역할(댄스부·보컬부·연기부·밴드부·미술부·방송부)을 자동으로 달아 줘요',
+        '학년·동아리를 바꿔 등록하면 예전 학년·동아리 역할은 정리되고 새 역할만 남아요 (Lv.* 등 다른 역할은 그대로)',
+        '임관표(구글 시트)에 내 이름·학번이 실제로 등록된 학생만 역할이 바뀌어요 · 네트워크가 잠시 안 돼도 학생증 등록 흐름은 그대로 진행돼요'
+      ]
+    },
+    {
+      ver: '2.4.1', date: '2026.12.18', tag: '',
       title: '🔄 새 학생 깔끔 시작을 위한 기존 브라우저 기록 1회 초기화',
       items: [
         '🔄 이 업데이트 뒤 처음 여는 순간, 이 브라우저에 남아 있던 연화고 기록(학생증·인증·출석·공지 열람·서약서·동아리/매점 잠금·개인 홈피 등)을 딱 한 번만 깨끗이 비워요',
