@@ -3,7 +3,7 @@
 <!--
   [연화고 포털 · 업데이트 버전 규칙]
   기능이 추가·변경되면 반드시 사이트 버전을 올리고 업데이트 내역(YEONHWA_VERSION / YEONHWA_CHANGELOG)을 갱신합니다.
-  현재 버전: v2.2.0 (2026.12.18) — 새 기능·단장은 minor+1 (v2.3.0), 버그·문구 수정은 patch+1 (v2.2.1), 대개편은 major+1 (v3.0.0).
+  현재 버전: v2.2.1 (2026.12.18) — 새 기능·단장은 minor+1 (v2.3.0), 버그·문구 수정은 patch+1 (v2.2.1), 대개편은 major+1 (v3.0.0).
   버전 표기는 아래 세 곳에 함께 둡니다: window.__yeonhwa.version · YEONHWA_VERSION · YEONHWA_CHANGELOG[0]
 -->
 <head>
@@ -1267,6 +1267,11 @@ tr.is-mine:hover{background:#FFEEF7}
 .opt[aria-pressed="true"]{background:linear-gradient(135deg,#F49AC6,#D2699B); color:#fff; border-color:transparent; font-weight:700; box-shadow:0 8px 16px -10px rgba(192,92,140,.8)}
 .id-status{margin-top:18px; font-size:11.5px; color:#9A7F8D; display:flex; gap:6px; align-items:center; min-height:18px}
 .id-status .dot-ok{width:7px; height:7px; border-radius:50%; background:#8FC3A2; display:inline-block}
+.id-sheet-sync{margin-top:8px; font-size:11.5px; line-height:1.6; color:#8A6E7C}
+.id-sheet-sync[hidden]{display:none}
+.id-sheet-sync.is-ok{color:#3F8A68; font-weight:700}
+.id-sheet-sync.is-busy{color:#9A7F8D}
+.id-sheet-sync.is-fail{color:#B4661F; font-weight:700}
 
 .id-preview{display:grid; gap:13px; perspective:1600px}
 .student-card{
@@ -2985,7 +2990,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
         <span class="brand-txt"><b>연화예술고등학교</b><span>Yeonhwa High School of Arts</span></span>
       </a>
       <div class="gnb-util">
-        <button class="ver-badge" type="button" data-ver-open aria-haspopup="dialog" aria-label="사이트 버전 업데이트 내역 보기" title="업데이트 내역 보기"><i aria-hidden="true"></i><span data-ver-txt>v2.2.0</span></button>
+        <button class="ver-badge" type="button" data-ver-open aria-haspopup="dialog" aria-label="사이트 버전 업데이트 내역 보기" title="업데이트 내역 보기"><i aria-hidden="true"></i><span data-ver-txt>v2.2.1</span></button>
         <span class="gnb-year">2026학년도</span>
         <span class="streak-badge" id="streakBadge" hidden>🔥 <b>1</b>일</span>
         <button class="todo-chip" id="todoChip" type="button" aria-live="polite" title="포털 준비 체크리스트 보기"><span id="todoChipTxt">⏳ 남은 준비 3</span></button>
@@ -3006,7 +3011,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
         <a href="#documents">서약서·서류함</a>
         <a href="../yeonhee-gram/" target="_blank" rel="noopener">연화스타그램<span class="ext" aria-hidden="true">↗</span></a>
       </div>
-      <button class="ver-badge ver-badge-gnb" type="button" data-ver-open aria-haspopup="dialog" aria-label="사이트 버전 업데이트 내역 보기" title="업데이트 내역 보기"><i aria-hidden="true"></i><span data-ver-txt>v2.2.0</span></button>
+      <button class="ver-badge ver-badge-gnb" type="button" data-ver-open aria-haspopup="dialog" aria-label="사이트 버전 업데이트 내역 보기" title="업데이트 내역 보기"><i aria-hidden="true"></i><span data-ver-txt>v2.2.1</span></button>
     </nav>
   </header>
 
@@ -3246,6 +3251,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
             </div>
 
             <p class="id-status" id="idStatus"><span class="dot-ok"></span><span>학생증은 이 브라우저에 자동 저장돼요.</span></p>
+            <p class="id-sheet-sync" id="idSheetSync" role="status" aria-live="polite" hidden></p>
 
             <div class="bio-setup">
               <div class="bio-setup-txt">
@@ -3315,6 +3321,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
             <div class="card-tools">
               <button class="btn btn-ghost btn-sm" id="cardFlip" type="button" aria-pressed="false">🔄 뒷면 보기</button>
               <label class="btn btn-ghost btn-sm" id="cardPhotoPick" for="stuPhoto">📷 증명사진 변경</label>
+              <button class="btn btn-ghost btn-sm" id="rosterRegisterBtn" type="button">🏛️ 임관표에 내 학생증 등록</button>
             </div>
 
             <div class="id-actions">
@@ -3349,7 +3356,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
             </div>
             <p class="id-tip">QR이 박힌 학생증은 <b>이미지로 저장</b>했을 때 완성돼요. 저장한 PNG를 다음 등교 때 키오스크에 올려 주세요.</p>
             <p class="id-tip">증명사진은 <b>선택</b>이에요. 올리지 않으면 교표 이니셜 배지로 발급되고, 올린 사진은 이 브라우저에만 저장돼요.</p>
-            <p class="id-tip">학생증과 설정은 이 브라우저에만 저장되며, 어디에도 전송되지 않아요.</p>
+            <p class="id-tip">학생증과 설정은 이 브라우저에 저장되고, 임관표(구글 시트) 자동 등록을 위해 이름·학년·전공·학번만 시트로 전송돼요.</p>
             <p class="id-tip" id="dailyTip">🌅 다음 날 다시 열면 <b>오늘의 등교 인증</b>에서 <b>저장한 학생증 카드(QR 이미지)</b>를 스캔해야 등교가 승인돼요. (지문·입학 코드 불가)</p>
           </aside>
         </div>
@@ -4265,7 +4272,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       <p class="motto">진심으로 빛나라, 예술로 답하라</p>
       <small>© 2026 YEONHWA HIGH SCHOOL OF ARTS · 학생 전용 페이지<br>입장 코드는 서버 #📢｜공지사항에서 안내됩니다.</small>
       <div class="foot-ver">
-        <button class="ver-badge ver-badge-foot" type="button" data-ver-open aria-haspopup="dialog" aria-label="사이트 버전 업데이트 내역 보기" title="업데이트 내역 보기"><i aria-hidden="true"></i><span data-ver-txt>v2.2.0</span><em>업데이트 내역</em></button>
+        <button class="ver-badge ver-badge-foot" type="button" data-ver-open aria-haspopup="dialog" aria-label="사이트 버전 업데이트 내역 보기" title="업데이트 내역 보기"><i aria-hidden="true"></i><span data-ver-txt>v2.2.1</span><em>업데이트 내역</em></button>
       </div>
     </div>
   </footer>
@@ -4396,7 +4403,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
         <span class="ver-en">Yeonhwa Portal · Update Log</span>
         <h3 id="verTitle">업데이트 내역</h3>
       </div>
-      <span class="ver-now" id="verNow">v2.2.0</span>
+      <span class="ver-now" id="verNow">v2.2.1</span>
       <button class="nt-x" type="button" data-ver-close aria-label="업데이트 내역 닫기">✕</button>
     </div>
     <div class="ver-scroll" id="verScroll" tabindex="0">
@@ -4852,8 +4859,9 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
         loadSheet(false);
       }).catch(function () {});
     }
-    if (target.mine) { setSkip(rosterSig(target)); }
+    if (target.mine) { setSkip(rosterSig(target)); lastSyncedSig = ''; sheetSyncFailed = false; pushQueued = false; }
     renderRosterRows();
+    paintSheetSyncUi();
   }
 
   /* 학생증 초기화 시 해당 행의 '내 학생증' 표시만 거둔다(기록은 남김) */
@@ -4978,18 +4986,35 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
   }
 
   function sheetPost(payload) {
-    return fetch(SHEET_API, {
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timedOut = false;
+    var to = setTimeout(function () { timedOut = true; if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, SHEET_TIMEOUT);
+    var opts = {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload),
       redirect: 'follow',
       cache: 'no-store'
-    }).then(function (res) {
+    };
+    if (ctrl) { opts.signal = ctrl.signal; }
+    return fetch(SHEET_API, opts).then(function (res) {
+      if (!res.ok) { throw new Error('http ' + res.status); }
       return res.text();
     }).then(function (txt) {
+      clearTimeout(to);
       var d = null;
       try { d = JSON.parse(txt); } catch (e) { d = null; }
-      return !!(d && d.ok);
+      if (!(d && d.ok)) { throw new Error('sheet rejected'); }
+      return true;
+    }).catch(function (err) {
+      clearTimeout(to);
+      throw timedOut ? new Error('timeout') : err;
+    });
+  }
+  /* 시트 등록은 실패하면 조금 기다렸다가 딱 1번만 자동 재시도한다 */
+  function sheetPostRetry(payload) {
+    return sheetPost(payload).catch(function () {
+      return wait(800).then(function () { return sheetPost(payload); });
     });
   }
 
@@ -5020,51 +5045,207 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       if (btn) { btn.classList.remove('is-busy'); }
       paintSync();
       renderRosterRows();
+      if (typeof paintSheetSyncUi === 'function') { paintSheetSyncUi(); }
     });
   }
 
-  /* 임관표에 같은 이름·학년·동아리가 이미 있나 (중복 등록 판별) */
-  function rosterDuplicate(name, grade, club) {
+  /* ---------- 학생증 → 구글 시트 자동 등록 ---------- */
+  var pushInFlight = null;    /* 진행 중인 시트 등록 요청 */
+  var pushQueued = false;     /* 등록 중에 다시 요청되면 끝난 뒤 한 번 더 확인 */
+  var sheetSyncFailed = false;
+  var lastSyncedSig = '';     /* 이번 페이지에서 시트 등록에 성공한 내 학생증 서명 */
+
+  function myRosterSig() {
+    return rosterSig({
+      code: String(card.code || '').toUpperCase(),
+      name: card.name, grade: String(card.grade || ''), club: card.club,
+      role: card.role || '재학생'
+    });
+  }
+  function sheetRowMatchesCard(s) {
+    return !!(s && card.code &&
+      String(s.code || '').toUpperCase() === String(card.code).toUpperCase() &&
+      String(s.name || '').trim() === String(card.name || '').trim() &&
+      String(s.grade) === String(card.grade) &&
+      String(s.club) === String(card.club));
+  }
+  function sheetHasExactCard() {
+    var gone = readGoneList();
+    for (var i = 0; i < sheetRows.length; i++) {
+      var s = sheetRows[i];
+      if (s && s.code && gone.indexOf(String(s.code).toUpperCase()) >= 0) { continue; }
+      if (sheetRowMatchesCard(s)) { return true; }
+    }
+    return false;
+  }
+  /* 구글 시트(서버)에 올라가 있는 같은 이름의 행만 찾는다 — 이 기기에 방금 저장된 임관표 행은 보지 않는다 */
+  function findSheetRowByName(name, grade, club) {
     var n = String(name || '').trim();
-    var g = String(grade || '');
-    var c = String(club || '');
-    if (!n || !g || !c) { return null; }
-    var hit = null;
-    mergedRoster().forEach(function (s) {
-      if (hit) { return; }
-      if (String(s.name || '').trim() === n && String(s.grade) === g && String(s.club) === c) { hit = s; }
+    if (!n) { return null; }
+    var exact = null, byName = null;
+    sheetRows.forEach(function (s) {
+      if (!s || String(s.name || '').trim() !== n) { return; }
+      if (!byName) { byName = s; }
+      if (!exact && String(s.grade) === String(grade || '') && String(s.club) === String(club || '')) { exact = s; }
     });
-    return hit;
+    return exact || byName;
   }
-  var ROSTER_DUP_MSG = 'ℹ️ 이미 임관표에 등록된 학생이에요! 중복 등록되지 않았습니다.';
+  function isCardSheetSynced() {
+    if (!cardComplete() || !card.code) { return false; }
+    if (lastSyncedSig && lastSyncedSig === myRosterSig()) { return true; }
+    return sheetHasExactCard();
+  }
+  function setSheetSyncUi(state, msg) {
+    var el = $('#idSheetSync');
+    if (!el) { return; }
+    el.classList.remove('is-ok', 'is-busy', 'is-fail');
+    if (state) { el.classList.add('is-' + state); }
+    el.textContent = msg || '';
+    el.hidden = !msg;
+  }
+  function paintSheetSyncUi() {
+    if (!cardComplete() || !card.code || (card.name || '').length < 2) { setSheetSyncUi('', ''); return; }
+    if (!isAllowedStudent(card.name)) {
+      setSheetSyncUi('fail', '🚫 등록된 연화고 재학생 명단에 없는 이름이라 임관표에 올릴 수 없어요.');
+      return;
+    }
+    if (pushInFlight) { setSheetSyncUi('busy', '⏳ 임관표(구글 시트)에 등록 중…'); return; }
+    if (readSkip() === myRosterSig()) { setSheetSyncUi('', '임관표에서 내린 상태예요 — 다시 올리려면 [🏛️ 임관표에 내 학생증 등록]을 눌러 주세요.'); return; }
+    if (isCardSheetSynced()) { setSheetSyncUi('ok', '✅ 임관표(구글 시트)에 등록됐어요!'); return; }
+    if (sheetSyncFailed) { setSheetSyncUi('fail', '⚠️ 임관표(시트) 자동 등록이 안 됐어요 — 아래 [🏛️ 임관표에 내 학생증 등록] 버튼으로 다시 시도해 주세요.'); return; }
+    setSheetSyncUi('', '');
+  }
+  /* 시트의 기존 행 학번을 내 학생증에 그대로 복원(같은 사람이 새 학번으로 중복 등록되지 않게) */
+  function adoptSheetRow(row) {
+    if (!row || !row.code) { return false; }
+    var code = String(row.code).toUpperCase();
+    if (String(card.code || '').toUpperCase() === code) { return false; }
+    card.code = code;
+    if (row.at) { card.issuedAt = row.at; }
+    saveCard();
+    var noEl = $('#scNo');
+    if (noEl) { noEl.textContent = card.code; }
+    if (readSkip()) { setSkip(''); }
+    var list = readRoster(), hit = null;
+    list.forEach(function (s) {
+      if (!hit && s.code && String(s.code).toUpperCase() === code) { hit = s; }
+      if (!hit && s.name === card.name && String(s.grade) === String(card.grade) && s.club === card.club) { hit = s; }
+    });
+    if (hit) {
+      hit.code = code; hit.mine = true;
+      saveRoster(list);
+      renderRosterRows();
+    } else {
+      upsertRoster({ name: card.name, grade: card.grade, club: card.club, code: code, role: card.role || '재학생' }, true);
+      clearTimeout(pushTimer); pushTimer = null;
+    }
+    return true;
+  }
 
-  /* 내 학생증을 시트에 올린다(이름을 다 입력한 뒤 잠깐 기다렸다가 한 번만) */
-  function pushMine() {
-    if (!hasAuth()) { return; }        /* 교문(입학 코드) 인증 전에는 시트에 올리지 않아요 */
-    if (!cardComplete() || !card.code || (card.name || '').length < 2) { return; }
-    if (!isAllowedStudent(card.name)) {     /* 허용 명단 밖 이름 → 임관표 등록 차단 */
-      toast(NOT_ALLOWED_MSG, 4800);
-      return;
+  /* 내 학생증을 시트에 올린다 — 실패하면 1회 자동 재시도 후 성공/실패를 화면과 알림으로 알려 준다 */
+  function pushMine(opts) {
+    var manual = !!(opts && (opts === true || opts.manual));
+    var silent = !!(opts && opts.silent);
+    if (!cardComplete() || !card.code || (card.name || '').length < 2) { return Promise.resolve(false); }
+    if (!isAllowedStudent(card.name)) {        /* 허용 명단 밖 이름 → 임관표 등록 차단 */
+      paintSheetSyncUi();
+      if (manual) { toast(NOT_ALLOWED_MSG, 4800); }
+      return Promise.resolve(false);
     }
-    var row = findRosterByName(card.name, card.grade, card.club);
-    if (row) {                     /* 이미 등록된 학생 → 새 행 POST 없이 기존 학번 복원 */
-      if (row.code) { adoptExistingRegistration(); toast(RESTORE_MSG, 4600); }
-      else { toast(ROSTER_DUP_MSG, 4200); }
-      return;
+    if (!hasAuth()) {                          /* 교문(입학 코드) 인증 전에는 시트에 올리지 않아요 — enterSite에서 다시 실행 */
+      pushQueued = true;
+      return Promise.resolve(false);
     }
-    sheetPost({
-      code: card.code, name: card.name, grade: card.grade, club: card.club, role: '재학생'
-    }).then(function (ok) {
-      if (ok && readGoneList().indexOf(String(card.code).toUpperCase()) >= 0) {
-        var l = readGoneList().filter(function (c) { return c !== String(card.code).toUpperCase(); });
-        setGoneList(l);
+    if (readSkip() === myRosterSig()) {        /* 임관표에서 내 학생증을 내린 상태 — 새로고침·다른 버튼으로 되살리지 않는다 */
+      paintSheetSyncUi();
+      if (manual) { toast('임관표에서 내린 학생증이에요. [🏛️ 임관표에 내 학생증 등록]을 누르면 다시 올릴 수 있어요.', 4200); }
+      return Promise.resolve(false);
+    }
+    if (pushInFlight) { pushQueued = true; return pushInFlight; }
+    pushQueued = false;
+
+    if (isCardSheetSynced()) {
+      sheetSyncFailed = false;
+      paintSheetSyncUi();
+      if (manual) { toast('✅ 이미 임관표(구글 시트)에 등록되어 있어요!', 3200); }
+      return Promise.resolve(true);
+    }
+
+    sheetSyncFailed = false;
+    pushInFlight = (sheetState === 'ok' ? Promise.resolve() : loadSheet(false)).then(function () {
+      /* 1) 시트에 내 학생증(학번·이름·학년·동아리 모두 같음)이 이미 있으면 보낼 필요 없음 */
+      if (sheetHasExactCard()) {
+        lastSyncedSig = myRosterSig();
+        return true;
       }
-    }).catch(function () {});
+      /* 2) 시트에 같은 이름의 행이 있으면 새 행을 만들지 않고 기존 학번을 복원 */
+      var existing = findSheetRowByName(card.name, card.grade, card.club);
+      if (existing && existing.code) {
+        var changed = adoptSheetRow(existing);
+        if (changed && !silent) { toast(RESTORE_MSG, 4600); }
+        if (sheetRowMatchesCard(existing)) {
+          lastSyncedSig = myRosterSig();
+          return true;
+        }
+      }
+      /* 3) 시트에 없거나 내용이 바뀌었으면 등록/갱신 POST (실패 시 1회 자동 재시도) */
+      var payload = { code: card.code, name: card.name, grade: card.grade, club: card.club, role: '재학생' };
+      var sentSig = myRosterSig();
+      return sheetPostRetry(payload).then(function () {
+        var row = normSheetRow({ code: payload.code, name: payload.name, grade: payload.grade, club: payload.club, at: new Date().toISOString() });
+        if (row) {
+          var replaced = false;
+          sheetRows = sheetRows.map(function (s) {
+            if (!replaced && s && s.code && String(s.code).toUpperCase() === String(row.code).toUpperCase()) { replaced = true; return row; }
+            return s;
+          });
+          if (!replaced) { sheetRows.push(row); }
+        }
+        var cu = String(payload.code).toUpperCase();
+        if (readGoneList().indexOf(cu) >= 0) {
+          setGoneList(readGoneList().filter(function (c) { return c !== cu; }));
+        }
+        if (myRosterSig() === sentSig) { lastSyncedSig = sentSig; }
+        else { pushQueued = true; }      /* 전송 중 카드 내용이 바뀜 → 새 내용으로 한 번 더 */
+        renderRosterRows();
+        if (!silent) { toast('✅ 임관표(구글 시트)에 등록 완료!', 3600); }
+        return true;
+      });
+    }).catch(function () {
+      sheetSyncFailed = true;
+      if (!silent) { toast('⚠️ 임관표(시트) 자동 등록에 실패했어요. 잠시 후 [🏛️ 임관표에 내 학생증 등록] 버튼을 눌러 다시 시도해 주세요.', 5600); }
+      return false;
+    }).then(function (ok) {
+      pushInFlight = null;
+      if (ok) { sheetSyncFailed = false; }
+      paintSheetSyncUi();
+      if (pushQueued) {
+        pushQueued = false;
+        if (ok) { schedulePush(200); }
+      }
+      return ok;
+    });
+    paintSheetSyncUi();
+    return pushInFlight;
   }
-  function schedulePush() {
+  function schedulePush(delay) {
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(pushMine, 1200);
+    var ms = (typeof delay === 'number' && delay >= 0) ? delay : 600;
+    pushTimer = setTimeout(function () { pushTimer = null; pushMine(); }, ms);
   }
+  /* 대기 중인 자동 등록을 바로 실행(버튼 클릭·탭 전환 직전) */
+  function flushPush(opts) {
+    if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+    return pushMine(opts);
+  }
+  function flushPendingPush() {
+    if (!pushTimer) { return; }
+    if (!cardComplete() || !hasAuth() || !isAllowedStudent(card.name)) { return; }
+    clearTimeout(pushTimer); pushTimer = null;
+    pushMine();
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { flushPendingPush(); } });
+  window.addEventListener('pagehide', flushPendingPush);
 
   function initRoster() {
     if (!$('#rosterBody')) { return; }
@@ -5782,6 +5963,8 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     mountSite();
     site.hidden = false;
     document.body.style.overflow = '';
+    /* 교문 인증이 끝났으니, 인증 전에 미뤄 둔 임관표(시트) 자동 등록이 있으면 바로 실행 */
+    if (cardComplete()) { schedulePush(300); }
     if (animate) {
       try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
     }
@@ -5829,7 +6012,8 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     var yes = false;
     try { yes = window.confirm(RESET_CONFIRM); } catch (e) { yes = false; }
     if (!yes) { return false; }
-    clearTimeout(pushTimer);
+    clearTimeout(pushTimer); pushTimer = null;
+    pushQueued = false; sheetSyncFailed = false; lastSyncedSig = '';
     clearDeviceRecords();
     card = { name: '', grade: '', club: '', code: '', role: '재학생', issuedAt: 0, photo: '' };
     try { window.sessionStorage.setItem(RESET_FLASH, '1'); } catch (e) {}
@@ -5919,7 +6103,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       var noEl = $('#scNo');
       if (noEl) { noEl.textContent = card.code; }      /* 화면 학번도 바로 바뀌게 */
     }
-    return row;
+    return same ? null : row;      /* 학번이 실제로 바뀐 경우에만 돌려준다(안내용) */
   }
   var RESTORE_MSG = '🎉 기존 등록 정보(학번)를 그대로 불러왔어요!';
 
@@ -5965,9 +6149,11 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     saveCard();
     syncPledgeMeta();
     if (complete) {
-      adoptExistingRegistration();      /* 이미 임관표에 있는 이름이면 기존 학번을 먼저 복원 */
+      var adopted = adoptExistingRegistration();      /* 이미 임관표에 있는 이름이면 기존 학번을 먼저 복원 */
       upsertRoster({ name: card.name, grade: card.grade, club: card.club, code: card.code, role: card.role }, true);
+      if (adopted) { toast(RESTORE_MSG, 4600); }
     }
+    paintSheetSyncUi();
     renderKeyCards();
     refreshTodo();
     if (typeof hompyTouch === 'function') { hompyTouch(); }
@@ -5986,6 +6172,9 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       if (card.name && card.grade && card.club) { ensureCode(); }
       syncOpts(); renderCard();
     });
+    on(nameEl, 'change', function () {         /* 입력칸을 벗어나면 기다리지 않고 바로 등록 */
+      if (cardComplete() && hasAuth()) { schedulePush(150); }
+    });
     gradeBtns.forEach(function (b) {
       on(b, 'click', function () {
         card.grade = b.getAttribute('data-grade');
@@ -6002,6 +6191,17 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     });
     on($('#saveCard'), 'click', downloadCard);
     on($('#copyForm'), 'click', copyIntro);
+    var regBtn = $('#rosterRegisterBtn');
+    if (regBtn) {
+      on(regBtn, 'click', function () {
+        if (!hasAuth()) { toast('🔒 입학 코드 인증으로 교문이 열린 뒤에 등록할 수 있어요.'); return; }
+        if (!cardComplete()) { toast(cardMissingMsg() + '\n학생증 정보를 먼저 모두 채워 주세요.'); return; }
+        if (!isAllowedStudent(card.name)) { toast(NOT_ALLOWED_MSG, 4800); return; }
+        setSkip('');                 /* 직접 다시 올리기 → '내 학생증 내리기' 표시 해제 */
+        upsertRoster({ name: card.name, grade: card.grade, club: card.club, code: card.code, role: card.role }, true);
+        flushPush({ manual: true });
+      });
+    }
     var flipBtn = $('#cardFlip');
     if (flipBtn) {
       on(flipBtn, 'click', function () {
@@ -6050,6 +6250,9 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     }
     on($('#resetCard'), 'click', function () {
       var oldCode = card.code;
+      clearTimeout(pushTimer); pushTimer = null;
+      pushQueued = false; sheetSyncFailed = false; lastSyncedSig = '';
+      setSkip('');                   /* 초기화 후 재등록이 '내리기' 표시에 막히지 않도록 */
       card = { name: '', grade: '', club: '', code: '', role: '재학생', issuedAt: 0 };
       nameEl.value = '';
       saveCard();
@@ -6070,6 +6273,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
 
   function copyIntro() {
     if (!cardComplete()) { toast(cardMissingMsg() + '\n학생증 정보를 먼저 모두 채워 주세요.'); return; }
+    if (!isCardSheetSynced()) { flushPush(); }      /* 시트에 아직 안 올라갔으면 복사 시점에 바로 등록 */
     var text = [
       '🌸 연화예술고등학교 학생증 🌸',
       '이름: ' + card.name,
@@ -6410,6 +6614,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     }
     var restored = adoptExistingRegistration();   /* 이미 등록된 학생이면 기존 학번을 그대로 */
     if (restored) { toast(RESTORE_MSG, 4600); }
+    if (!isCardSheetSynced()) { flushPush(); }    /* 시트에 아직 안 올라갔으면 저장 시점에 바로 등록 */
     var btn = $('#saveCard');
     var old = btn.textContent;
     btn.disabled = true;               /* 처리 중 중복 클릭 막기 */
@@ -6430,8 +6635,8 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       setTimeout(function () { URL.revokeObjectURL(url); }, 6000);
       markCardSaved();
       try { refreshTodo(); } catch (e) {}
-      if (rosterDuplicate(card.name, card.grade, card.club)) {
-        toast(RESTORE_MSG + ' 학생증 이미지도 저장했어요.', 5200);
+      if (isCardSheetSynced()) {
+        toast('💾 학생증 이미지 저장 완료! 임관표(구글 시트)에도 등록됐어요.', 5200);
       } else {
         toast('💾 학생증 이미지를 저장했어요. 내일부터는 이 카드(QR 이미지)로만 등교가 승인돼요!', 5200);
       }
@@ -9394,10 +9599,19 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
 
   /* ========== 사이트 버전 · 업데이트 내역 ========== */
   /* 업데이트 규칙: 기능이 추가·변경되면 YEONHWA_VERSION을 올리고 YEONHWA_CHANGELOG 맨 위에 내역을 추가합니다. */
-  var YEONHWA_VERSION = '2.2.0';
+  var YEONHWA_VERSION = '2.2.1';
   var YEONHWA_CHANGELOG = [
     {
-      ver: '2.2.0', date: '2026.12.18', tag: 'LATEST',
+      ver: '2.2.1', date: '2026.12.18', tag: 'LATEST',
+      title: '🪪 학생증 등록 → 임관표(구글 시트) 자동 등록 수정',
+      items: [
+        '학생증을 완성하면 구글 시트 임관표에 자동으로 등록돼요 — 방금 저장된 이 기기의 행을 먼저 보고 전송을 건너뛰던 중복 판정 문제를 고쳤어요',
+        '등록 성공/실패를 학생증 화면과 알림으로 바로 보여 주고, 실패하면 1번 자동 재시도 · [🏛️ 임관표에 내 학생증 등록] 버튼으로 다시 시도',
+        '학년·동아리를 바꾸면 시트 행도 새 내용으로 갱신 · 이미 시트에 있는 이름은 기존 학번을 그대로 복원해 중복 등록을 막아요'
+      ]
+    },
+    {
+      ver: '2.2.0', date: '2026.12.18', tag: '',
       title: '☕ 연화고 커피숍 풀 단장 · 업데이트 버전 배지',
       items: [
         '에스프레소 머신 단장 — 원두 호퍼 그라인더 · 압력 게이지(바늘 움직임) · 스팀 완드(라떼/HOT 김·거품) · 포타필터/그룹헤드 · 램프',
