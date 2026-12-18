@@ -6348,7 +6348,8 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     CARD_KEY, 'yh_card_v1', CARD_SAVED_KEY, BIO_KEY,
     'yeonhwa.pledge.v1', ATT_KEY, GATE_KEY, INVITE_KEY,
     ROSTER_KEY, ROSTER_SKIP_KEY, ROSTER_GONE_KEY,
-    'yeonhwa.hompy.v1', 'yeonhwa.hompy.gb.v1', 'yh_gram_me_v1'
+    'yeonhwa.hompy.v1', 'yeonhwa.hompy.gb.v1', 'yh_gram_me_v1',
+    'yh_gram_saved_v1', 'yh_gram_bio_v1', 'yh_gram_activity_seen_v1'
   ];
   var LOGOUT_FLASH = 'yh.logout.flash';
   function clearStudentSession() {
@@ -10211,10 +10212,23 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
 
   /* ========== 사이트 버전 · 업데이트 내역 ========== */
   /* 업데이트 규칙: 기능이 추가·변경되면 YEONHWA_VERSION을 올리고 YEONHWA_CHANGELOG 맨 위에 내역을 추가합니다. */
-  var YEONHWA_VERSION = '2.4.4';
+  var YEONHWA_VERSION = '2.4.5';
   var YEONHWA_CHANGELOG = [
     {
-      ver: '2.4.4', date: '2026.12.18', tag: 'LATEST',
+      ver: '2.4.5', date: '2026.12.18', tag: 'LATEST',
+      title: '📸 연화스타그램 — 진짜 인스타그램 UI 리뉴얼 · 🏫 연화고 공식 계정(@yeonhwa_official) 개설',
+      items: [
+        '📱 인스타그램처럼 바뀌었어요 — 상단 앱 바(연화스타그램 타이틀 · ➕ 새 글 · 알림 · 메뉴), 스토리 바(그라데이션 링 원형 프사), 홈 · 검색 · 만들기 · 인기 · 프로필 하단 5개 탭 바',
+        '❤️ 피드 카드: 이름(@아이디) + 파란 톱니바퀴 인증 배지 + 학년·동아리, 4:5 풀와이드 사진을 **더블탭하면 중앙 하트가 톡 터지며 좋아요** · ❤️ 좋아요 · 💬 댓글 · ✈️ 공유(링크·문구 복사) · 🔖 저장(북마크) · “좋아요 N명”을 누르면 좋아요 누른 학생 프로필 목록이 열려요',
+        '💬 “댓글 N개 모두 보기” → 인스타 스타일 댓글 바텀시트에서 바로 댓글 입력 · 🔖 저장한 글은 프로필의 “저장한 글” 탭에 모여요',
+        '👤 프로필 화면: 상단 @아이디 + 인증 배지, 원형 프사 옆 게시물 / 팔로워 / 팔로우 3열 스탯(누르면 목록), 이름·학년·동아리·한 줄 소개, 프로필 편집(한 줄 소개·프사 바꾸기) / 프로필 공유 / 팔로우·팔로잉, 3열 정사각 사진 그리드(칸을 누르면 게시물 상세)',
+        '🔍 검색(학생 이름·동아리·아이디·#해시태그 + 전체 3열 탐색 그리드) · ➕ 만들기(사진 파일 또는 이미지 URL · 캡션) · 🔥 인기(인기 게시물 · 팔로워 순위 · 좋아요 순위) 탭 추가',
+        '🏫 연화고 공식 계정(@yeonhwa_official) 개설 — 파란 톱니바퀴 인증 배지 기본 장착, 스토리·피드·검색·팔로우 목록에 나오고 기본 공식 게시물(개교·학생증·캠퍼스 안내)이 피드에 올라와 있어요',
+        '🌙 다크/라이트 테마 지원 · PC에서는 중앙 470px 피드 · 메뉴에서 🎨 DIY 인스타 틀 만들기 · 🔄 학생 전환/로그아웃 확인'
+      ]
+    },
+    {
+      ver: '2.4.4', date: '2026.12.18', tag: '',
       title: '🔐 1회용 개인 입학코드 — 새 친구마다 따로 발급, 학생증 등록하면 바로 사용 완료!',
       items: [
         '🔐 이제 새로 오는 친구는 디코에서 관리자에게 받은 **1회용 개인 입학 코드(`YH-XXXXXX`)** 로 교문을 열어요 — 코드 하나마다 한 사람만 쓸 수 있어요',
