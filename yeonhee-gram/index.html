@@ -756,6 +756,22 @@
 (function(){
 "use strict";
 
+/* ========== v2.4.1 1회성 마이그레이션 — 기존 학생증 캐시를 한 번만 정리 (서버의 gram_posts.json · gram_follows.json 은 그대로) ========== */
+(function migrationGramV241(){
+  try {
+    if (localStorage.getItem("yeonhwa.gram_migration.v241") === "1") return;
+    /* 연화고 본 사이트의 1회 초기화가 이미 끝났다면 그 뒤에 만들어진 새 학생증은 보존한다 */
+    var mainDone = localStorage.getItem("yeonhwa.migration.v241") === "1";
+    if (!mainDone) {
+      var keys = ["yh_gram_me_v1", "yh_card_v1", "yeonhwa.card.v1"];
+      for (var i = 0; i < keys.length; i++) {
+        try { localStorage.removeItem(keys[i]); } catch (e) {}
+      }
+    }
+    localStorage.setItem("yeonhwa.gram_migration.v241", "1");
+  } catch (e) {}
+})();
+
 var GRAM_DEFAULT_API = "https://pickle-discord-bot.onrender.com";
 var SHEET_API = "https://script.google.com/macros/s/AKfycbzht05gHn9bH38eYWIpWMhOH06yRZRHHlCyCqpGHivbZg04RYr7e3BzUGxi6A60ppo2_A/exec";
 var CARD_KEYS = ["yh_card_v1", "yeonhwa.card.v1", "yh_gram_me_v1"];

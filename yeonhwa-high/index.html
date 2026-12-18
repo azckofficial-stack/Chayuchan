@@ -3,7 +3,7 @@
 <!--
   [연화고 포털 · 업데이트 버전 규칙]
   기능이 추가·변경되면 반드시 사이트 버전을 올리고 업데이트 내역(YEONHWA_VERSION / YEONHWA_CHANGELOG)을 갱신합니다.
-  현재 버전: v2.4.0 (2026.12.18) — 새 기능·단장은 minor+1 (v2.4.0), 버그·문구 수정은 patch+1 (v2.2.1), 대개편은 major+1 (v3.0.0).
+  현재 버전: v2.4.1 (2026.12.18) — 새 기능·단장은 minor+1 (v2.4.0), 버그·문구 수정은 patch+1 (v2.2.1), 대개편은 major+1 (v3.0.0).
   버전 표기는 아래 세 곳에 함께 둡니다: window.__yeonhwa.version · YEONHWA_VERSION · YEONHWA_CHANGELOG[0]
 -->
 <head>
@@ -4490,6 +4490,20 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
 <script>
 (function () {
   'use strict';
+
+  /* ========== v2.4.1 1회성 마이그레이션 — 기존 브라우저 기록을 한 번만 깨끗이 초기화 ========== */
+  (function migrationV241() {
+    try {
+      if (localStorage.getItem('yeonhwa.migration.v241') === '1') { return; }
+      var removeKeys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && (k.indexOf('yeonhwa.') === 0 || k.indexOf('yh_') === 0)) { removeKeys.push(k); }
+      }
+      for (var j = 0; j < removeKeys.length; j++) { localStorage.removeItem(removeKeys[j]); }
+      localStorage.setItem('yeonhwa.migration.v241', '1');
+    } catch (e) {}
+  })();
 
   /* ========== constants ========== */
   var AUTH_KEY   = 'yeonhwa.student.v1';
@@ -9994,10 +10008,18 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
 
   /* ========== 사이트 버전 · 업데이트 내역 ========== */
   /* 업데이트 규칙: 기능이 추가·변경되면 YEONHWA_VERSION을 올리고 YEONHWA_CHANGELOG 맨 위에 내역을 추가합니다. */
-  var YEONHWA_VERSION = '2.4.0';
+  var YEONHWA_VERSION = '2.4.1';
   var YEONHWA_CHANGELOG = [
     {
-      ver: '2.4.0', date: '2026.12.18', tag: 'LATEST',
+      ver: '2.4.1', date: '2026.12.18', tag: 'LATEST',
+      title: '🔄 새 학생 깔끔 시작을 위한 기존 브라우저 기록 1회 초기화',
+      items: [
+        '🔄 이 업데이트 뒤 처음 여는 순간, 이 브라우저에 남아 있던 연화고 기록(학생증·인증·출석·공지 열람·서약서·동아리/매점 잠금·개인 홈피 등)을 딱 한 번만 깨끗이 비워요',
+        '이후에는 새 학생의 학생증·출석이 정상 저장되고, 두 번째부터는 다시 초기화되지 않아요 (임관표 시트 등 서버 기록은 그대로예요)'
+      ]
+    },
+    {
+      ver: '2.4.0', date: '2026.12.18', tag: '',
       title: '🪪 카드키 ↔ 디스코드 채널 토글 연동 — 띡! 찍으면 디코 채널이 열리고, 다시 찍으면 닫혀요',
       items: [
         '🎶 동아리실 카드키 — 내 동아리 부실 카드키를 띡 찍으면 디스코드 🎶｜동아리실 바로 아래에 내 동아리 전용 채널(↳｜댄스부 · ↳｜보컬부 · ↳｜연기부 · ↳｜밴드부 · ↳｜미술부 · ↳｜방송부)이 나타나요',
