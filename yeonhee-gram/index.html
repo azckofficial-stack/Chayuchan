@@ -397,14 +397,21 @@
 .g-me-empty{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#6d6d7a;line-height:1.5}
 .g-me-empty b{font-size:13px;color:#3a2a4a}
 
-/* 학생증 학번 조회 */
-.g-login-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+/* 학생증 이름·학번 통합 조회 */
+.g-login-label{display:block;margin-top:8px;font-size:11.5px;font-weight:800;color:#5f4a66;line-height:1.45}
+.g-login-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
 .g-input{flex:1 1 140px;min-width:0;font:inherit;font-size:12.5px;font-weight:700;padding:9px 10px;border-radius:12px;border:1px solid rgba(20,10,40,.12);background:#fff;color:#17171b}
 .g-input:focus{outline:2px solid #f3a6d2;outline-offset:1px}
 .g-btn{appearance:none;border:1px solid rgba(20,10,40,.09);background:#fff;font-size:12px;font-weight:800;padding:9px 11px;border-radius:12px;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(20,10,40,.05)}
 .g-btn.primary{background:var(--grad);color:#fff;border:0;box-shadow:0 6px 16px rgba(214,41,118,.3)}
 .g-btn:disabled{opacity:.5;cursor:default}
-.g-login-msg{font-size:11px;font-weight:700;color:#c0396f;margin-top:6px;min-height:14px}
+.g-login-msg{font-size:11px;font-weight:700;color:#c0396f;margin-top:6px;min-height:14px;line-height:1.45}
+.g-card.g-me-flash{animation:gMeFlash 1.6s ease}
+@keyframes gMeFlash{
+  0%{box-shadow:0 0 0 0 rgba(214,41,118,.55),0 10px 26px rgba(70,40,120,.08)}
+  30%{box-shadow:0 0 0 7px rgba(214,41,118,.22),0 10px 26px rgba(70,40,120,.08)}
+  100%{box-shadow:0 10px 26px rgba(70,40,120,.08)}
+}
 
 /* 보드 (인기 피드 / 팔로워 순위) */
 .g-board-head{display:flex;align-items:center;gap:6px;margin-bottom:8px}
@@ -434,28 +441,43 @@
 .g-minibtn{border:0;background:rgba(20,10,40,.06);border-radius:9px;padding:5px 8px;font-size:10.5px;font-weight:800;color:#5a5a66;cursor:pointer}
 .g-postbtn{align-self:flex-end}
 
-/* 피드 게시물 */
-.g-post{background:rgba(255,255,255,.95);border:1px solid rgba(20,10,40,.07);border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(70,40,120,.08);min-width:0}
-.g-post-head{display:flex;align-items:center;gap:9px;padding:10px 12px}
+/* 피드 게시물 — 인스타그램 모바일 스타일 */
+.g-post{background:#fff;border:1px solid rgba(20,10,40,.07);border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(70,40,120,.08);min-width:0}
+.g-post-head{display:flex;align-items:center;gap:9px;padding:10px 12px 8px}
+.g-userbtn.g-story-av{flex:0 0 auto;padding:2px;border-radius:50%;background:conic-gradient(from 210deg,#feda75,#fa7e1e 25%,#d62977 50%,#962fbf 75%,#4f5bd5,#feda75);display:inline-flex}
+.g-userbtn.g-story-av .g-av{width:34px;height:34px;font-size:13px;border:2px solid #fff;box-shadow:none}
 .g-userbtn{appearance:none;border:0;background:transparent;padding:0;cursor:pointer;display:inline-flex;align-items:center;text-align:left;font:inherit;color:inherit;min-width:0}
-.g-post-meta{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
 .g-uname{font-size:13.5px;font-weight:900;letter-spacing:-.2px;gap:2px;flex-wrap:wrap}
-.g-post-img{background:#f1f1f4;width:100%;position:relative}
+.g-more{margin-left:auto;appearance:none;border:0;background:transparent;font-size:18px;line-height:1;font-weight:900;color:#26262b;letter-spacing:1px;cursor:pointer;padding:2px 5px;border-radius:8px}
+.g-more:active{background:rgba(20,10,40,.05)}
+.g-post-img{background:#f1f1f4;width:100%;position:relative;padding:0}
 .g-post-img img{width:100%;height:auto;max-height:640px;object-fit:cover;display:block}
-.g-acts{display:flex;align-items:center;gap:10px;padding:9px 12px 2px;flex-wrap:wrap}
-.g-heart{appearance:none;border:0;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:#c9c9d2;padding:0 2px;transition:transform .12s ease}
+.g-acts{display:flex;align-items:center;gap:12px;padding:8px 12px 2px}
+.g-heart{appearance:none;border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:#26262b;padding:0;transition:transform .12s ease}
 .g-heart:active{transform:scale(1.18)}
 .g-heart.on{color:#ed4956}
-.g-likecount{appearance:none;border:0;background:transparent;font-size:12px;font-weight:800;color:#33333b;cursor:pointer;padding:4px 6px;border-radius:9px}
-.g-likecount:hover{background:rgba(20,10,40,.04)}
-.g-commentcount{appearance:none;border:0;background:transparent;font-size:12px;font-weight:800;color:#777785;cursor:pointer;padding:4px 6px;border-radius:9px}
-.g-caption{padding:2px 13px 4px;font-size:12.5px;line-height:1.55;color:#26262b;word-break:break-word;white-space:pre-wrap}
+.g-commentcount{appearance:none;border:0;background:transparent;font-size:12.5px;font-weight:800;color:#26262b;cursor:pointer;padding:2px 0;display:inline-flex;align-items:center;gap:3px}
+.g-acts-gap{flex:1 1 auto}
+.g-bookmark{margin-left:auto;appearance:none;border:0;background:transparent;font-size:17px;line-height:1;cursor:pointer;padding:0 2px;opacity:.75}
+.g-bookmark.on{opacity:1}
+.g-likesline{display:block;appearance:none;border:0;background:transparent;padding:2px 12px 0;margin:0;font-size:12px;line-height:1.45;color:#26262b;text-align:left;cursor:pointer;width:100%;word-break:break-word}
+.g-likesline b{font-weight:800}
+.g-likesline:active{opacity:.65}
+.g-caption{padding:2px 12px 0;font-size:12.5px;line-height:1.5;color:#26262b;word-break:break-word;white-space:pre-wrap}
 .g-caption b{font-weight:800;margin-right:5px}
-.g-comments{padding:2px 13px 4px;display:flex;flex-direction:column;gap:4px}
-.g-cmt{font-size:12px;line-height:1.5;color:#2f2f37;word-break:break-word}
+.g-time{padding:2px 12px 4px;font-size:10.5px;font-weight:600;color:#8e8e93;line-height:1.4}
+.g-comments{padding:0 12px 4px;display:flex;flex-direction:column;gap:3px}
+.g-cmt{font-size:12px;line-height:1.5;color:#26262b;word-break:break-word}
 .g-cmt .g-cmtname{font-weight:800;margin-right:5px;border:0;background:transparent;padding:0;cursor:pointer;font-size:12px;color:#17171b}
-.g-cmt .g-cmtsub{font-size:10px;color:#9a9aa5;font-weight:700;margin-left:4px}
 .g-cmtform{display:flex;gap:6px;align-items:center;padding:8px 10px 11px;border-top:1px solid #f1eef4;margin-top:4px}
+.g-more-sheet{display:flex;flex-direction:column;gap:8px;padding-top:8px}
+.g-more-head{display:flex;align-items:center;gap:10px;padding:4px 28px 8px 2px}
+.g-more-head b{font-size:14px;font-weight:900}
+.g-morebtn{appearance:none;border:1px solid rgba(20,10,40,.08);background:#fafafa;border-radius:14px;padding:12px;font-size:12.5px;font-weight:800;color:#26262b;cursor:pointer;text-align:left}
+.g-morebtn:active{background:#f2f2f4}
+@media (max-width:640px){
+  #gFeedWrap .g-post{width:calc(100% + 24px);margin-left:-12px;margin-right:-12px;border-radius:0;border-left:0;border-right:0;box-shadow:0 6px 18px rgba(70,40,120,.06)}
+}
 .g-cmtinput{flex:1 1 auto;min-width:0;font:inherit;font-size:12px;font-weight:600;border:0;background:rgba(20,10,40,.04);padding:9px 11px;border-radius:999px;color:#17171b}
 .g-cmtinput:focus{outline:2px solid #f3a6d2;outline-offset:1px}
 .g-cmtsend{border:0;background:transparent;font-size:12px;font-weight:900;color:#0095f6;cursor:pointer;padding:6px 8px;border-radius:10px;white-space:nowrap}
@@ -517,15 +539,16 @@
     <!-- 내 학생증 -->
     <div class="g-card" id="gMeCard"></div>
 
-    <!-- 학생증 미보유: 학번으로 시트 조회 -->
+    <!-- 학생증 미보유: 이름 또는 학번으로 시트 조회 -->
     <div class="g-card" id="gLoginCard">
       <div style="font-size:13px;font-weight:900">🪪 학생증을 연결해 주세요</div>
-      <div class="g-sub" style="margin-top:4px">연화고 포털에서 학생증을 발급하면 자동으로 연결돼요. 이미 학번이 있으면 아래에 입력해 불러오세요!</div>
+      <div class="g-sub" style="margin-top:4px">연화고 포털에서 학생증을 발급하면 자동으로 연결돼요. 이름이나 학번을 넣으면 임관표에서 등록된 내 프로필을 바로 불러와요!</div>
+      <label class="g-login-label" for="gCodeInput">이름 또는 학번(YH-...)으로 내 프로필 불러오기</label>
       <div class="g-login-row">
-        <input class="g-input" id="gCodeInput" placeholder="학번 입력 (예: YH-3001-JM1N)" autocomplete="off" autocapitalize="characters" spellcheck="false">
-        <button class="g-btn primary" id="gLookupBtn" type="button">🔎 학번으로 불러오기</button>
+        <input class="g-input" id="gCodeInput" type="text" placeholder="예: 박지민 또는 YH-3001-JM1N" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30">
+        <button class="g-btn primary" id="gLookupBtn" type="button">🔎 내 프로필 불러오기</button>
       </div>
-      <div class="g-login-msg" id="gLookupMsg"></div>
+      <div class="g-login-msg" id="gLookupMsg" role="status" aria-live="polite"></div>
     </div>
 
     <!-- 인기 피드 / 팔로워 순위 -->
@@ -807,7 +830,8 @@ var GRAM = {
   busy: {},
   loading: false,
   error: "",
-  modal: null
+  modal: null,
+  saved: {}
 };
 
 function gEl(sel, root){ return (root || document).querySelector(sel); }
@@ -960,28 +984,54 @@ function readCardFromStorage(){
   return null;
 }
 
-/* ---------- 학생증 미보유: 학번으로 시트 조회 ---------- */
-function lookupStudentByCode(code){
-  var want = String(code || "").trim().toUpperCase();
-  if (!want) return Promise.reject(new Error("학번을 입력해 주세요."));
+/* ---------- 학생증 미보유: 이름 또는 학번(YH-...)으로 시트 조회 ---------- */
+function isStudentCodeQuery(s){
+  return /^YH-/.test(String(s || "").replace(/\s+/g, "").toUpperCase());
+}
+function lookupStudent(query){
+  var raw = String(query || "").replace(/[|\r\n\t]/g, "").trim();
+  if (!raw) return Promise.reject(new Error("이름 또는 학번을 입력해 주세요."));
+  var byCode = isStudentCodeQuery(raw);
+  var wantCode = raw.replace(/\s+/g, "").toUpperCase();
+  var wantName = gNormName(raw);
   return fetchWithTimeout(SHEET_API + "?t=" + Date.now(), { method: "GET", cache: "no-store", redirect: "follow" }, 15000)
     .then(function(res){ return res.json(); })
     .then(function(data){
       var roster = data && data.roster;
       if (!Array.isArray(roster)) throw new Error("임관표 응답 형식이 올바르지 않아요.");
-      for (var i = 0; i < roster.length; i++) {
-        var r = roster[i];
-        if (r && String(r.code || "").trim().toUpperCase() === want) {
-          return {
-            name: String(r.name || "").trim(),
-            grade: String(r.grade || "").trim(),
-            club: String(r.club || "").trim(),
-            code: want,
-            src: "lookup"
-          };
-        }
+      function toStudent(r){
+        return {
+          name: String(r.name || "").trim(),
+          grade: String(r.grade || "").trim(),
+          club: String(r.club || "").trim(),
+          code: String(r.code || "").trim().toUpperCase(),
+          src: "lookup"
+        };
       }
-      return null;
+      if (byCode) {
+        for (var i = 0; i < roster.length; i++) {
+          var r = roster[i];
+          if (r && String(r.code || "").trim().toUpperCase() === wantCode) return toStudent(r);
+        }
+        return null;
+      }
+      var matches = [];
+      for (var j = 0; j < roster.length; j++) {
+        var row = roster[j];
+        if (!row) continue;
+        var rowName = String(row.name || "").trim();
+        var nameMatch = rowName === raw || (wantName && gNormName(rowName) === wantName);
+        if (!nameMatch) continue;
+        var rowCode = String(row.code || "").trim().toUpperCase();
+        var dup = false;
+        for (var k = 0; k < matches.length; k++) {
+          if (String(matches[k].code || "").trim().toUpperCase() === rowCode) { dup = true; break; }
+        }
+        if (!dup) matches.push(row);
+      }
+      if (!matches.length) return null;
+      if (matches.length > 1) throw new Error("임관표에 같은 이름이 " + matches.length + "명 있어요. 학번(YH-...)으로 찾아 주세요.");
+      return toStudent(matches[0]);
     });
 }
 
@@ -1172,36 +1222,60 @@ function renderFeed(){
   feedBox.innerHTML = GRAM.posts.map(postCardHtml).join("");
 }
 
+function likeFirstName(p){
+  var lb = p.liked_by || [];
+  if (lb.length && lb[0] && lb[0].name) return String(lb[0].name);
+  var likes = p.likes || [];
+  for (var i = 0; i < likes.length; i++) {
+    var st = findStudentByCode(likes[i]);
+    if (st && st.name) return String(st.name);
+  }
+  return "";
+}
+function likesLineHtml(p){
+  var n = Number(p.like_count || 0);
+  if (!n && (p.liked_by || []).length) n = p.liked_by.length;
+  if (!n && (p.likes || []).length) n = p.likes.length;
+  if (!n) return "";
+  var first = likeFirstName(p);
+  var txt;
+  if (first) txt = '<b>' + gEsc(first) + '</b>님' + (n > 1 ? ' 외 ' + (n - 1) + '명' : '') + '이 좋아합니다';
+  else txt = '<b>' + n + '명</b>이 좋아합니다';
+  return '<button type="button" class="g-likesline" data-act="likes" data-post="' + gEsc(p.id) + '">' + txt + '</button>';
+}
 function postCardHtml(p){
   var liked = isLikedByMe(p);
   var authorVerified = isVerifiedStudent(p.code);
+  var savedOn = !!GRAM.saved[p.id];
   var comments = (p.comments || []).map(function(c){
     var cv = isVerifiedStudent(c.code);
     return '<div class="g-cmt">' +
       '<button type="button" class="g-cmtname" data-code="' + gEsc(c.code) + '">' + gEsc(c.name) + '</button>' +
       (cv ? VERIFIED_SVG : '') +
-      '<span class="g-cmtsub">' + gEsc(c.grade ? c.grade + "학년 " : "") + gEsc(c.club || "") + '</span>' +
-      ' ' + gEsc(c.text) + '</div>';
+      '<span class="g-cmttext">' + gEsc(c.text) + '</span></div>';
   }).join("");
   var canWrite = !!GRAM.me;
+  var cmtCount = Number(p.comment_count != null ? p.comment_count : (p.comments || []).length);
+  if (!cmtCount && (p.comments || []).length) cmtCount = p.comments.length;
   return '<article class="g-post" data-post="' + gEsc(p.id) + '">' +
     '<header class="g-post-head">' +
-      '<button type="button" class="g-userbtn" data-code="' + gEsc(p.code) + '" aria-label="' + gEsc(p.name) + ' 프로필">' + avatarHtml(p, "") + '</button>' +
-      '<div class="g-post-meta">' +
-        '<button type="button" class="g-userbtn g-uname" data-code="' + gEsc(p.code) + '"><b>' + gEsc(p.name) + '</b>' + (authorVerified ? VERIFIED_SVG : '') + '</button>' +
-        '<span class="g-sub">' + gEsc(p.grade ? p.grade + "학년 · " : "") + gEsc(p.club || "") + ' · ' + gEsc(timeAgo(p.created_at, p.created_ts)) + '</span>' +
-      '</div>' +
+      '<button type="button" class="g-userbtn g-story-av" data-code="' + gEsc(p.code) + '" aria-label="' + gEsc(p.name) + ' 프로필">' + avatarHtml(p, "") + '</button>' +
+      '<button type="button" class="g-userbtn g-uname" data-code="' + gEsc(p.code) + '"><b>' + gEsc(p.name) + '</b>' + (authorVerified ? VERIFIED_SVG : '') + '</button>' +
+      '<button type="button" class="g-more" data-act="postmore" data-post="' + gEsc(p.id) + '" aria-label="더 보기">···</button>' +
     '</header>' +
     '<div class="g-post-img"><img src="' + gEsc(p.image_data) + '" alt="' + gEsc(p.name) + '님의 사진" loading="lazy"></div>' +
     '<div class="g-acts">' +
-      '<button type="button" class="g-heart' + (liked ? " on" : "") + '" data-act="like" data-post="' + gEsc(p.id) + '" aria-label="좋아요" aria-pressed="' + (liked ? "true" : "false") + '">♥</button>' +
-      '<button type="button" class="g-likecount" data-act="likes" data-post="' + gEsc(p.id) + '">좋아요 ' + Number(p.like_count || 0) + '명</button>' +
-      '<button type="button" class="g-commentcount" data-act="focuscmt" data-post="' + gEsc(p.id) + '">💬 댓글 ' + Number(p.comment_count || (p.comments || []).length) + '개</button>' +
+      '<button type="button" class="g-heart' + (liked ? " on" : "") + '" data-act="like" data-post="' + gEsc(p.id) + '" aria-label="좋아요" aria-pressed="' + (liked ? "true" : "false") + '">' + (liked ? "❤️" : "♡") + '</button>' +
+      '<button type="button" class="g-commentcount" data-act="focuscmt" data-post="' + gEsc(p.id) + '" aria-label="댓글 ' + cmtCount + '개">💬 ' + cmtCount + '</button>' +
+      '<span class="g-acts-gap"></span>' +
+      '<button type="button" class="g-bookmark' + (savedOn ? " on" : "") + '" data-act="bookmark" data-post="' + gEsc(p.id) + '" aria-label="저장" aria-pressed="' + (savedOn ? "true" : "false") + '">🔖</button>' +
     '</div>' +
-    '<div class="g-caption"><b>' + gEsc(p.name) + '</b>' + (p.caption ? gEsc(p.caption) : '<span class="g-sub">(캡션 없음)</span>') + '</div>' +
+    likesLineHtml(p) +
+    '<div class="g-caption"><b>' + gEsc(p.name) + '</b>' + (p.caption ? gEsc(p.caption) : '') + '</div>' +
+    '<div class="g-time">' + gEsc(timeAgo(p.created_at, p.created_ts)) + '</div>' +
     '<div class="g-comments">' + comments + '</div>' +
     '<form class="g-cmtform" data-post="' + gEsc(p.id) + '">' +
-      '<input class="g-cmtinput" placeholder="' + (canWrite ? "💬 댓글 달기..." : "학생증을 연결하면 댓글을 달 수 있어요") + '" maxlength="300" autocomplete="off"' + (canWrite ? '' : ' disabled') + '>' +
+      '<input class="g-cmtinput" placeholder="' + (canWrite ? "댓글 달기..." : "학생증을 연결하면 댓글을 달 수 있어요") + '" maxlength="300" autocomplete="off"' + (canWrite ? '' : ' disabled') + '>' +
       '<button type="submit" class="g-cmtsend"' + (canWrite ? '' : ' disabled') + '>게시</button>' +
     '</form>' +
   '</article>';
@@ -1276,9 +1350,22 @@ function updatePostCard(post){
   if (!card) return;
   var liked = isLikedByMe(post);
   var heart = card.querySelector('[data-act="like"]');
-  if (heart) { heart.classList.toggle("on", liked); heart.setAttribute("aria-pressed", liked ? "true" : "false"); }
-  var cnt = card.querySelector('[data-act="likes"]');
-  if (cnt) cnt.textContent = "좋아요 " + Number(post.like_count || 0) + "명";
+  if (heart) {
+    heart.classList.toggle("on", liked);
+    heart.setAttribute("aria-pressed", liked ? "true" : "false");
+    heart.textContent = liked ? "❤️" : "♡";
+  }
+  var likesEl = card.querySelector(".g-likesline");
+  var lh = likesLineHtml(post);
+  if (lh) {
+    if (likesEl) likesEl.outerHTML = lh;
+    else {
+      var acts = card.querySelector(".g-acts");
+      if (acts && acts.insertAdjacentHTML) acts.insertAdjacentHTML("afterend", lh);
+    }
+  } else if (likesEl && likesEl.parentNode) {
+    likesEl.parentNode.removeChild(likesEl);
+  }
 }
 
 /* ---------- 댓글 ---------- */
@@ -1432,6 +1519,33 @@ function openProfileModal(code){
   openModal(html);
 }
 
+function openPostMore(postId){
+  var p = findPost(postId);
+  if (!p) return;
+  GRAM.modal = { type: "more", code: postId };
+  var st = findStudentByCode(p.code) || { name: p.name, grade: p.grade, club: p.club, code: p.code };
+  var html = '<button type="button" class="g-modal-x" data-act="closemodal" aria-label="닫기">✕</button>' +
+    '<div class="g-more-sheet">' +
+      '<div class="g-more-head">' + avatarHtml(st, "") +
+        '<div><b>' + gEsc(st.name) + '</b>' + (isVerifiedStudent(p.code) ? VERIFIED_SVG : '') +
+          '<div class="g-sub">' + gEsc(timeAgo(p.created_at, p.created_ts)) + ' 게시물</div></div>' +
+      '</div>' +
+      '<button type="button" class="g-morebtn" data-act="profile" data-code="' + gEsc(p.code) + '">👤 ' + gEsc(st.name) + ' 프로필 보기</button>' +
+      '<button type="button" class="g-morebtn" data-act="closemodal">닫기</button>' +
+    '</div>';
+  openModal(html);
+}
+
+function toggleBookmark(postId){
+  var on = !GRAM.saved[postId];
+  if (on) GRAM.saved[postId] = true; else delete GRAM.saved[postId];
+  var card = null;
+  try { card = gEl('.g-post[data-post="' + String(postId).replace(/"/g, '\\"') + '"]'); } catch (e) {}
+  var btn = card ? card.querySelector(".g-bookmark") : null;
+  if (btn) { btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on ? "true" : "false"); }
+  gToast(on ? "🔖 저장했어요!" : "저장을 취소했어요");
+}
+
 function openListModal(code, type){
   var st = findStudentByCode(code);
   if (!st) return;
@@ -1523,20 +1637,41 @@ function wireEvents(){
   if (rank) rank.addEventListener("click", function(){ GRAM.board = "ranking"; renderBoard(); });
 
   var lookupBtn = gEl("#gLookupBtn"), codeInput = gEl("#gCodeInput"), msg = gEl("#gLookupMsg");
+  function highlightMeCard(){
+    var box = gEl("#gMeCard");
+    if (!box) return;
+    box.classList.remove("g-me-flash");
+    void box.offsetWidth;
+    box.classList.add("g-me-flash");
+    setTimeout(function(){ box.classList.remove("g-me-flash"); }, 2000);
+  }
   function doLookup(){
     var val = codeInput ? codeInput.value : "";
-    if (msg) { msg.textContent = "🔎 임관표에서 학번을 찾는 중…"; msg.style.color = "#8b8b97"; }
+    var raw = String(val || "").trim();
+    var byCode = isStudentCodeQuery(raw);
+    if (msg) { msg.textContent = "🔎 임관표에서 " + (byCode ? "학번" : "이름") + "을 찾는 중…"; msg.style.color = "#8b8b97"; }
     if (lookupBtn) lookupBtn.disabled = true;
-    lookupStudentByCode(val).then(function(found){
-      if (!found) throw new Error("연화고 임관표에서 그 학번을 찾지 못했어요. 학번을 다시 확인해 주세요.");
+    lookupStudent(val).then(function(found){
+      if (!found) {
+        if (byCode) throw new Error("연화고 임관표에서 그 학번을 찾지 못했어요. 학번을 다시 확인해 주세요.");
+        throw new Error("연화고 임관표에서 '" + raw + "' 이름을 찾지 못했어요. 이름을 다시 확인하거나 학번(YH-...)으로 찾아 주세요.");
+      }
       try { localStorage.setItem("yh_gram_me_v1", JSON.stringify(found)); } catch (e) {}
       GRAM.me = found;
       if (msg) { msg.textContent = ""; }
       renderAll();
-      gToast("🪪 " + found.name + "님 학생증을 불러왔어요!");
-      loadFeed({ silent: true });
+      highlightMeCard();
+      gToast("🪪 " + found.name + "님 프로필을 불러왔어요!");
+      /* 학생증에 등록된 프로필 카드를 바로 띄운다 */
+      openProfileModal(found.code);
+      loadFeed({ silent: true }).then(function(){
+        if (GRAM.modal && GRAM.modal.type === "profile" &&
+            String(GRAM.modal.code || "").toUpperCase() === String(found.code || "").toUpperCase()) {
+          openProfileModal(found.code);
+        }
+      });
     }).catch(function(e){
-      if (msg) { msg.textContent = "⚠️ " + ((e && e.message) || "학번을 불러오지 못했어요"); msg.style.color = "#c0396f"; }
+      if (msg) { msg.textContent = "⚠️ " + ((e && e.message) || "프로필을 불러오지 못했어요"); msg.style.color = "#c0396f"; }
     }).then(function(){ if (lookupBtn) lookupBtn.disabled = false; });
   }
   if (lookupBtn) lookupBtn.addEventListener("click", doLookup);
@@ -1570,6 +1705,8 @@ function wireEvents(){
       if (act === "like") { toggleLike(pid); return; }
       if (act === "likes") { openLikesModal(pid); return; }
       if (act === "focuscmt") { focusComment(pid); return; }
+      if (act === "postmore") { openPostMore(pid); return; }
+      if (act === "bookmark") { toggleBookmark(pid); return; }
       if (act === "follow") { toggleFollow(code); return; }
       if (act === "followers") { openListModal(code, "followers"); return; }
       if (act === "following") { openListModal(code, "following"); return; }
