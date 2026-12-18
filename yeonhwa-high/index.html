@@ -3,7 +3,7 @@
 <!--
   [연화고 포털 · 업데이트 버전 규칙]
   기능이 추가·변경되면 반드시 사이트 버전을 올리고 업데이트 내역(YEONHWA_VERSION / YEONHWA_CHANGELOG)을 갱신합니다.
-  현재 버전: v2.4.2 (2026.12.18) — 새 기능·단장은 minor+1 (v2.4.0), 버그·문구 수정은 patch+1 (v2.2.1), 대개편은 major+1 (v3.0.0).
+  현재 버전: v2.4.3 (2026.12.18) — 새 기능·단장은 minor+1 (v2.4.0), 버그·문구 수정은 patch+1 (v2.2.1), 대개편은 major+1 (v3.0.0).
   버전 표기는 아래 세 곳에 함께 둡니다: window.__yeonhwa.version · YEONHWA_VERSION · YEONHWA_CHANGELOG[0]
 -->
 <head>
@@ -1750,15 +1750,17 @@ tr.is-mine:hover{background:#FFEEF7}
   body{font-size:15.5px}
   .sec{scroll-margin-top:112px}
   .topbar-in{min-height:56px; gap:10px; padding-top:7px; padding-bottom:6px}
-  .brand img{width:34px; height:34px}
-  .brand-txt b{font-size:14.5px}
+  .brand img{width:32px; height:32px}
+  .brand-txt b{font-size:13.5px; letter-spacing:0}
   .brand-txt span{display:none}
   .gnb-year{display:none}
+  .gnb-util{gap:5px}
+  .gnb-util .reset-student{padding:7px 8px}
   .gnb-in{-webkit-mask-image:linear-gradient(90deg,#000 86%,rgba(0,0,0,.25) 100%);
     mask-image:linear-gradient(90deg,#000 86%,rgba(0,0,0,.25) 100%)}
   .gnb a{flex:0 0 auto; padding:11px 13px; font-size:12.5px}
   .gnb a + a::before{display:none}
-  .logout{padding:7px 11px; font-size:12px}
+  .logout{padding:7px 10px; font-size:12px; font-weight:700; white-space:nowrap}
   .streak-badge{font-size:11px; padding:4px 9px}
   .todo-chip{font-size:10.5px; padding:4px 9px}
   .hs{padding-top:12px}
@@ -1850,13 +1852,18 @@ tr.is-mine:hover{background:#FFEEF7}
   .hero-stats{gap:16px}
   .letter p{font-size:14.5px}
 }
+@media (max-width:560px){
+  /* 좁은 화면에서도 🚪 로그아웃 버튼이 잘리지 않게 초기화 버튼은 아이콘만 보여 줘요 */
+  .gnb-util .reset-student .rs-txt{display:none}
+}
 @media (max-width:430px){
-  .topbar-in{gap:8px}
-  .gnb-util{gap:6px}
+  .topbar-in{gap:6px}
+  .gnb-util{gap:4px}
   .streak-badge{display:none}
   .todo-chip{font-size:10px; padding:4px 7px}
-  .logout{padding:7px 9px; font-size:11.5px}
+  .logout{padding:6px 8px; font-size:11px}
   .reset-student{padding:7px 9px; font-size:11.5px}
+  .gnb-util .reset-student{padding:6px 8px}
 }
 
 /* ---------- card key access · club room doors ---------- */
@@ -3060,8 +3067,8 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
         <span class="gnb-year">2026학년도</span>
         <span class="streak-badge" id="streakBadge" hidden>🔥 <b>1</b>일</span>
         <button class="todo-chip" id="todoChip" type="button" aria-live="polite" title="포털 준비 체크리스트 보기"><span id="todoChipTxt">⏳ 남은 준비 3</span></button>
-        <button class="reset-student" id="resetStudentBtn" type="button" aria-label="초기화" title="이 기기에 저장된 학생증·서약서·공지 열람 기록을 지우고 새 학생으로 시작해요"><span aria-hidden="true">🔄</span> 초기화</button>
-        <button class="logout" id="logoutBtn" type="button" aria-label="로그아웃">로그아웃</button>
+        <button class="reset-student" id="resetStudentBtn" type="button" aria-label="초기화" title="이 기기에 저장된 학생증·서약서·공지 열람 기록을 지우고 새 학생으로 시작해요"><span aria-hidden="true">🔄</span><span class="rs-txt"> 초기화</span></button>
+        <button class="logout" id="logoutBtn" type="button" aria-label="로그아웃" title="로그아웃하고 교문으로 돌아가요">🚪 로그아웃</button>
       </div>
     </div>
     <nav class="gnb" aria-label="주요 메뉴">
@@ -3280,8 +3287,8 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
             <div class="field" style="margin-top:0">
               <label class="f-label" for="stuName">캐릭터 이름</label>
               <input class="text-input" id="stuName" type="text" maxlength="12" autocomplete="off" placeholder="예: 김민정">
-              <p class="name-guard" id="nameGuard" role="alert" hidden>🚫 등록된 연화고 재학생 명단에 없는 이름입니다! 관리자에게 문의해 주세요.</p>
-              <p class="field-hint">실명 대신 활동명·캐릭터 이름을 써 주세요 (2~12자).</p>
+              <p class="name-guard" id="nameGuard" role="alert" hidden>🚫 사용할 수 없는 이름이에요! 본인 이름(한글 2~6자 · 영문 2~10자)으로 다시 입력해 주세요. (테스트·장난 이름은 등록할 수 없어요)</p>
+              <p class="field-hint">실명 대신 활동명·캐릭터 이름을 써 주세요 (한글 2~6자 · 영문 2~10자, 테스트 이름 제외).</p>
             </div>
 
             <div class="field">
@@ -4525,11 +4532,20 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
   var MAX_FAILS  = 5;
   var LOCK_MS    = 30000;
   var CLUBS      = ['댄스부', '보컬부', '연기부', '밴드부', '미술부', '방송부'];
-  /* 허용 학생 명단 — 이 이름(공백 제거 후 정확히 일치)만 학생증 발급·임관표 등록을 할 수 있어요 */
-  var ALLOWED_STUDENTS = ['정호석', '전정국', '김석진', '안유진', '김민정', '채수빈', '장원영', '박지민'];
-  var NOT_ALLOWED_MSG = '🚫 등록된 연화고 재학생 명단에 없는 이름입니다! 관리자에게 문의해 주세요.';
+  /* 이름 규칙 — 고정 명단 없이, 학생증을 만드는 새 학생(유연석·연석 등)은 본인 이름으로 누구나 자동 등록!
+     단, 테스트·장난·차단 이름만 막아요 (한글 2~6자 또는 영문 2~10자) */
+  var BLOCKED_STUDENTS = ['테스트', 'test', '서하린'];
+  var BLOCKED_NAME_PARTS = ['테스트', '테스터', 'test', 'tester', '관리자', '운영자', 'admin', 'asdf', 'qwer', 'ㅋㅋ', 'ㅎㅎ'];
+  var NOT_ALLOWED_MSG = '🚫 사용할 수 없는 이름이에요! 본인 이름(한글 2~6자 · 영문 2~10자)으로 다시 입력해 주세요. (테스트·장난 이름은 등록할 수 없어요)';
   function isAllowedStudent(name) {
-    return ALLOWED_STUDENTS.indexOf(String(name || '').trim()) >= 0;
+    var n = String(name || '').trim().replace(/\s+/g, '');
+    if (n.length < 2 || n.length > 12) { return false; }
+    var low = n.toLowerCase();
+    if (BLOCKED_STUDENTS.indexOf(low) >= 0) { return false; }
+    for (var i = 0; i < BLOCKED_NAME_PARTS.length; i++) {
+      if (low.indexOf(BLOCKED_NAME_PARTS[i]) >= 0) { return false; }
+    }
+    return /^[가-힣]{2,6}$/.test(n) || /^[A-Za-z]{2,10}$/.test(n);
   }
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -4902,7 +4918,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
   /* 학생증 발급·스캔 정보를 임관표에 저장(같은 학번/같은 사람이면 갱신) */
   function upsertRoster(info, mine) {
     if (!info || !info.name) { return; }
-    if (mine && !isAllowedStudent(info.name)) { return; }   /* 허용 명단 밖 이름은 임관표에 올리지 않아요 */
+    if (mine && !isAllowedStudent(info.name)) { return; }   /* 사용할 수 없는 이름은 임관표에 올리지 않아요 */
     var grade = String(info.grade || ''), club = info.club || '', name = String(info.name).slice(0, 12);
     if (!/^[1-3]$/.test(grade) || CLUBS.indexOf(club) < 0 || !name) { return; }
     var code = info.code ? String(info.code).toUpperCase() : '';
@@ -5188,7 +5204,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
   function paintSheetSyncUi() {
     if (!cardComplete() || !card.code || (card.name || '').length < 2) { setSheetSyncUi('', ''); return; }
     if (!isAllowedStudent(card.name)) {
-      setSheetSyncUi('fail', '🚫 등록된 연화고 재학생 명단에 없는 이름이라 임관표에 올릴 수 없어요.');
+      setSheetSyncUi('fail', '🚫 사용할 수 없는 이름이라 임관표에 올릴 수 없어요. 본인 이름으로 다시 입력해 주세요.');
       return;
     }
     if (pushInFlight) { setSheetSyncUi('busy', '⏳ 임관표(구글 시트)에 등록 중…'); return; }
@@ -5245,7 +5261,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     var manual = !!(opts && (opts === true || opts.manual));
     var silent = !!(opts && opts.silent);
     if (!cardComplete() || !card.code || (card.name || '').length < 2) { return Promise.resolve(false); }
-    if (!isAllowedStudent(card.name)) {        /* 허용 명단 밖 이름 → 임관표 등록 차단 */
+    if (!isAllowedStudent(card.name)) {        /* 사용할 수 없는 이름 → 임관표 등록 차단 */
       paintSheetSyncUi();
       if (manual) { toast(NOT_ALLOWED_MSG, 4800); }
       return Promise.resolve(false);
@@ -5385,11 +5401,11 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
   function autoIssueByName(rawInput, setMsg, btn) {
     var text = String(rawInput || '').replace(/[|\r\n\t]/g, '').trim();
     var codeKey = text.replace(/\s+/g, '').toUpperCase();
-    var byCode = /^YH-[1-3]0\d{2}-[A-Z0-9]{4}$/.test(codeKey);
+    var byCode = /^YH-[1-3]\d{3}-[A-Z0-9]{4}$/.test(codeKey);
     var name = text.slice(0, 12);
     if (!text) { setMsg('⚠️ 본인 학번(YH-...) 또는 이름을 입력해 주세요.', 'warn'); return Promise.resolve(false); }
     if (!byCode && !isAllowedStudent(name)) {
-      setMsg('🚫 등록된 연화고 재학생 명단에 없는 이름입니다! 본인 학번(YH-...)이나 이름을 다시 확인해 주세요.', 'warn');
+      setMsg('🚫 사용할 수 없는 이름이에요! 본인 이름(한글 2~6자 · 영문 2~10자) 또는 본인 학번(YH-...)을 다시 확인해 주세요.', 'warn');
       return Promise.resolve(false);
     }
     if (btn) { btn.disabled = true; }
@@ -5743,7 +5759,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     if (p.length !== 7 || p[0] !== 'YH-PASS' || p[1] !== 'v1') { return null; }
     var code = p[2], grade = p[4], sum = p[6], name, club;
     try { name = decodeURIComponent(p[3]); club = decodeURIComponent(p[5]); } catch (e) { return null; }
-    if (!/^YH-[1-3]0\d{2}-[A-Z0-9]{4}$/.test(code)) { return null; }
+    if (!/^YH-[1-3]\d{3}-[A-Z0-9]{4}$/.test(code)) { return null; }
     if (grade !== '1' && grade !== '2' && grade !== '3') { return null; }
     if (CLUBS.indexOf(club) < 0) { return null; }
     if (!name || name.length > 12 || name.indexOf('|') >= 0) { return null; }
@@ -6220,20 +6236,27 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       else { badge.hidden = true; }
     }
   }
+  /* 🚪 로그아웃 — 이 브라우저의 학생 세션(인증·학생증·지문·연화스타그램 로그인 등)을 비우고 교문으로.
+     임관표 시트·공지 열람 기록·환경설정은 그대로 둡니다. */
+  var SESSION_CLEAR_KEYS = [
+    AUTH_KEY, 'yeonhwa.auth.v1', DEVICE_KEY,
+    CARD_KEY, 'yh_card_v1', CARD_SAVED_KEY, BIO_KEY,
+    'yeonhwa.pledge.v1', ATT_KEY, GATE_KEY,
+    ROSTER_KEY, ROSTER_SKIP_KEY, ROSTER_GONE_KEY,
+    'yeonhwa.hompy.v1', 'yeonhwa.hompy.gb.v1', 'yh_gram_me_v1'
+  ];
+  var LOGOUT_FLASH = 'yh.logout.flash';
+  function clearStudentSession() {
+    SESSION_CLEAR_KEYS.forEach(function (k) { lsDel(k); });
+  }
   function logout() {
-    lsDel(AUTH_KEY);
-    unmountSite();
-    site.hidden = true;
-    document.body.style.overflow = 'hidden';
-    gate.classList.remove('is-out');
-    gate.removeAttribute('aria-hidden');
-    gateError.classList.remove('show');
-    gateError.textContent = '';
-    setTerm('main', 'idle');
-    setScanPreview('main', '');
-    setScanLabel('main', '');
-    showTab(cardComplete() ? 'scan' : 'code');
-    toast('로그아웃되었어요. 다음 날 다시 열면 오늘의 등교 인증을 먼저 해요.');
+    clearTimeout(pushTimer); pushTimer = null;
+    pushQueued = false; sheetSyncFailed = false; lastSyncedSig = '';
+    clearTimeout(hompyTouchTimer); hompyTouchTimer = null;
+    clearStudentSession();
+    try { window.sessionStorage.setItem(LOGOUT_FLASH, '1'); } catch (e) {}
+    try { window.location.reload(); }
+    catch (e) { window.location.href = window.location.pathname + window.location.search; }
   }
 
   /* ========== 다른 학생으로 시작(초기화) ========== */
@@ -6267,10 +6290,20 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
   }
 
   function consumeResetFlash() {
-    var on = null;
-    try { on = window.sessionStorage.getItem(RESET_FLASH); } catch (e) { on = null; }
+    var on = null, out = null;
+    try {
+      on = window.sessionStorage.getItem(RESET_FLASH);
+      out = window.sessionStorage.getItem(LOGOUT_FLASH);
+      window.sessionStorage.removeItem(RESET_FLASH);
+      window.sessionStorage.removeItem(LOGOUT_FLASH);
+    } catch (e) { on = null; out = null; }
+    if (out) {
+      setTimeout(function () {
+        toast('🚪 로그아웃했어요. 입학 코드로 다시 로그인해 주세요.', 4200);
+      }, 500);
+      return;
+    }
     if (!on) { return; }
-    try { window.sessionStorage.removeItem(RESET_FLASH); } catch (e) {}
     setTimeout(function () {
       toast('🔄 새 학생으로 초기화했어요. 입학 코드로 다시 시작해 주세요.\n(임관표에 이미 올라간 명단은 그대로 남아 있어요)', 4800);
     }, 600);
@@ -6352,15 +6385,38 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
   }
   var RESTORE_MSG = '🎉 기존 등록 정보(학번)를 그대로 불러왔어요!';
 
+  /* 새 학생증 학번 — YH-{학년}{001~999 랜덤 3자리}-{랜덤 4자리} (예: YH-3247-K9P2).
+     학생마다 앞숫자까지 달라지게 뽑고, 이미 시트·임관표에 있는 학번과는 겹치지 않게 다시 뽑아요. */
+  function codeTakenInRoster(code) {
+    var c = String(code || '').toUpperCase();
+    if (!c) { return false; }
+    var hit = false;
+    sheetRows.forEach(function (s) { if (s && s.code && String(s.code).toUpperCase() === c) { hit = true; } });
+    if (!hit) { readRoster().forEach(function (s) { if (s && s.code && String(s.code).toUpperCase() === c) { hit = true; } }); }
+    return hit;
+  }
+  function randomCodeNumber() {
+    var buf = window.crypto.getRandomValues(new Uint8Array(2));
+    return (((buf[0] << 8) | buf[1]) % 999) + 1;      /* 001~999 */
+  }
   function ensureCode() {
     if (card.code) { return; }
-    var seq = parseInt(lsGet(SEQ_KEY) || '0', 10) + 1;
-    lsSetRaw(SEQ_KEY, String(seq));
     var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    var rnd = '';
-    var buf = window.crypto.getRandomValues(new Uint8Array(4));
-    for (var i = 0; i < 4; i++) { rnd += chars.charAt(buf[i] % chars.length); }
-    card.code = 'YH-' + card.grade + '0' + String(seq).padStart(2, '0') + '-' + rnd;
+    var code = '', tries, i;
+    for (tries = 0; tries < 60; tries++) {
+      var buf = window.crypto.getRandomValues(new Uint8Array(4));
+      var rnd = '';
+      for (i = 0; i < 4; i++) { rnd += chars.charAt(buf[i] % chars.length); }
+      var cand = 'YH-' + card.grade + String(randomCodeNumber()).padStart(3, '0') + '-' + rnd;
+      if (!codeTakenInRoster(cand)) { code = cand; break; }
+    }
+    if (!code) {
+      var b2 = window.crypto.getRandomValues(new Uint8Array(4));
+      var r2 = '';
+      for (i = 0; i < 4; i++) { r2 += chars.charAt(b2[i] % chars.length); }
+      code = 'YH-' + card.grade + String(randomCodeNumber()).padStart(3, '0') + '-' + r2;
+    }
+    card.code = code;
     card.issuedAt = Date.now();
   }
   function renderCard() {
@@ -6388,7 +6444,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     var banner = $('#idBanner');
     if (banner) { banner.hidden = complete; }
     var guard = $('#nameGuard');
-    if (guard) { guard.hidden = !card.name || isAllowedStudent(card.name); }
+    if (guard) { guard.hidden = !card.name || card.name.trim().length < 2 || isAllowedStudent(card.name); }
     renderCardBack();
     renderBioSetup();
     saveCard();
@@ -6899,7 +6955,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       return;
     }
     if (!cardComplete()) { toast(cardMissingMsg() + '\n학생증 정보를 먼저 모두 채워 주세요.'); return; }
-    if (!isAllowedStudent(card.name)) {     /* 허용 명단 밖 이름 → 학생증 발급 차단 */
+    if (!isAllowedStudent(card.name)) {     /* 사용할 수 없는 이름 → 학생증 발급 차단 */
       toast(NOT_ALLOWED_MSG, 4800);
       return;
     }
@@ -10048,10 +10104,20 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
 
   /* ========== 사이트 버전 · 업데이트 내역 ========== */
   /* 업데이트 규칙: 기능이 추가·변경되면 YEONHWA_VERSION을 올리고 YEONHWA_CHANGELOG 맨 위에 내역을 추가합니다. */
-  var YEONHWA_VERSION = '2.4.2';
+  var YEONHWA_VERSION = '2.4.3';
   var YEONHWA_CHANGELOG = [
     {
-      ver: '2.4.2', date: '2026.12.18', tag: 'LATEST',
+      ver: '2.4.3', date: '2026.12.18', tag: 'LATEST',
+      title: '🔓 새 학생 자동 임관표 등록 · 🚪 로그아웃 버튼 · 🎲 학생마다 다른 학번',
+      items: [
+        '🔓 고정 8명 명단을 없앴어요 — 이제 입학 코드로 들어온 새 학생도 본인 이름(한글 2~6자 · 영문 2~10자)으로 학생증을 만들면 자동으로 임관표(구글 시트)에 등록돼요 (테스트·test·서하린 같은 테스트·차단 이름만 제외)',
+        '🚪 상단 오른쪽에 로그아웃 버튼을 추가했어요 — 누르면 이 브라우저의 학생 세션(학생증·입학 인증·지문·연화스타그램 로그인 기록)을 비우고 교문 로그인 화면으로 돌아가요 (모바일에서도 잘 보이게 정리했어요)',
+        '🎲 새로 만드는 학생증 학번이 YH-{학년}{001~999 랜덤 3자리}-{랜덤 4자리} (예: YH-3247-K9P2)로 바뀌었어요 — 학생마다 앞숫자까지 달라지고 시트에 이미 있는 학번과 겹치지 않게 뽑아요 (기존 학생 학번은 그대로)',
+        '🏛️ 학생증 중복 등록 방지·기존 학번 복원·🪪 학생증 자동발급·디스코드 학년·동아리 역할 자동 동기화는 그대로 유지돼요'
+      ]
+    },
+    {
+      ver: '2.4.2', date: '2026.12.18', tag: '',
       title: '🪪 학생증 등록 → 디스코드 학년·동아리 역할 자동 지급',
       items: [
         '🪪 학생증을 등록(임관표 자동 등록)하거나 🪪 학생증 자동발급으로 복원하면, 피클 봇이 연화고 디스코드 서버에서 내 이름과 일치하는 멤버를 찾아 학년 역할(1·2·3학년)과 동아리 역할(댄스부·보컬부·연기부·밴드부·미술부·방송부)을 자동으로 달아 줘요',
