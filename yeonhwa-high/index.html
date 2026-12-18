@@ -3,7 +3,7 @@
 <!--
   [연화고 포털 · 업데이트 버전 규칙]
   기능이 추가·변경되면 반드시 사이트 버전을 올리고 업데이트 내역(YEONHWA_VERSION / YEONHWA_CHANGELOG)을 갱신합니다.
-  현재 버전: v2.3.0 (2026.12.18) — 새 기능·단장은 minor+1 (v2.3.0), 버그·문구 수정은 patch+1 (v2.2.1), 대개편은 major+1 (v3.0.0).
+  현재 버전: v2.4.0 (2026.12.18) — 새 기능·단장은 minor+1 (v2.4.0), 버그·문구 수정은 patch+1 (v2.2.1), 대개편은 major+1 (v3.0.0).
   버전 표기는 아래 세 곳에 함께 둡니다: window.__yeonhwa.version · YEONHWA_VERSION · YEONHWA_CHANGELOG[0]
 -->
 <head>
@@ -3056,7 +3056,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
         <span class="brand-txt"><b>연화예술고등학교</b><span>Yeonhwa High School of Arts</span></span>
       </a>
       <div class="gnb-util">
-        <button class="ver-badge" type="button" data-ver-open aria-haspopup="dialog" aria-label="사이트 버전 업데이트 내역 보기" title="업데이트 내역 보기"><i aria-hidden="true"></i><span data-ver-txt>v2.3.0</span></button>
+        <button class="ver-badge" type="button" data-ver-open aria-haspopup="dialog" aria-label="사이트 버전 업데이트 내역 보기" title="업데이트 내역 보기"><i aria-hidden="true"></i><span data-ver-txt>v2.4.0</span></button>
         <span class="gnb-year">2026학년도</span>
         <span class="streak-badge" id="streakBadge" hidden>🔥 <b>1</b>일</span>
         <button class="todo-chip" id="todoChip" type="button" aria-live="polite" title="포털 준비 체크리스트 보기"><span id="todoChipTxt">⏳ 남은 준비 3</span></button>
@@ -3077,7 +3077,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
         <a href="#documents">서약서·서류함</a>
         <a href="../yeonhee-gram/" target="_blank" rel="noopener">연화스타그램<span class="ext" aria-hidden="true">↗</span></a>
       </div>
-      <button class="ver-badge ver-badge-gnb" type="button" data-ver-open aria-haspopup="dialog" aria-label="사이트 버전 업데이트 내역 보기" title="업데이트 내역 보기"><i aria-hidden="true"></i><span data-ver-txt>v2.3.0</span></button>
+      <button class="ver-badge ver-badge-gnb" type="button" data-ver-open aria-haspopup="dialog" aria-label="사이트 버전 업데이트 내역 보기" title="업데이트 내역 보기"><i aria-hidden="true"></i><span data-ver-txt>v2.4.0</span></button>
     </nav>
   </header>
 
@@ -4340,7 +4340,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       <p class="motto">진심으로 빛나라, 예술로 답하라</p>
       <small>© 2026 YEONHWA HIGH SCHOOL OF ARTS · 학생 전용 페이지<br>입장 코드는 서버 #📢｜공지사항에서 안내됩니다.</small>
       <div class="foot-ver">
-        <button class="ver-badge ver-badge-foot" type="button" data-ver-open aria-haspopup="dialog" aria-label="사이트 버전 업데이트 내역 보기" title="업데이트 내역 보기"><i aria-hidden="true"></i><span data-ver-txt>v2.3.0</span><em>업데이트 내역</em></button>
+        <button class="ver-badge ver-badge-foot" type="button" data-ver-open aria-haspopup="dialog" aria-label="사이트 버전 업데이트 내역 보기" title="업데이트 내역 보기"><i aria-hidden="true"></i><span data-ver-txt>v2.4.0</span><em>업데이트 내역</em></button>
       </div>
     </div>
   </footer>
@@ -4471,7 +4471,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
         <span class="ver-en">Yeonhwa Portal · Update Log</span>
         <h3 id="verTitle">업데이트 내역</h3>
       </div>
-      <span class="ver-now" id="verNow">v2.3.0</span>
+      <span class="ver-now" id="verNow">v2.4.0</span>
       <button class="nt-x" type="button" data-ver-close aria-label="업데이트 내역 닫기">✕</button>
     </div>
     <div class="ver-scroll" id="verScroll" tabindex="0">
@@ -8556,7 +8556,39 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
   var cafeTimer = null;
   var autoLockTimer = null;
   var ROOM_OPEN = null;
+  var OPEN_CLUB = null;      // 지금 문이 열려 있는 동아리 (닫을 때 디코 채널도 함께 닫음)
   var cafeOpen = false;
+  var DISCORD_CARDKEY_API = 'https://pickle-discord-bot.onrender.com/api/cardkey-toggle';
+  var DISCORD_CARDKEY_TIMEOUT = 25000;
+
+  /* 카드키 토글 → 피클 봇(디스코드 연화고 서버) 채널 열기/닫기 */
+  function clubDiscordLabel(club) { return '↳｜' + club; }
+
+  function postDiscordCardkey(payload) {
+    if (typeof fetch !== 'function') { return Promise.resolve(null); }
+    var opts = {
+      method: 'POST',
+      mode: 'cors',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    };
+    var ctrl = null;
+    if (typeof AbortController === 'function') {
+      ctrl = new AbortController();
+      opts.signal = ctrl.signal;
+    }
+    var req = fetch(DISCORD_CARDKEY_API, opts).then(function (r) { return r.json(); });
+    var timeout = new Promise(function (resolve) {
+      var timer = setTimeout(function () {
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        resolve(null);
+      }, DISCORD_CARDKEY_TIMEOUT);
+      req.then(function () { clearTimeout(timer); }, function () { clearTimeout(timer); });
+    });
+    return Promise.race([req, timeout]).then(function (d) { return d; })
+      .catch(function () { return null; });
+  }
 
   function cardReady() { return cardComplete(); }
 
@@ -8626,6 +8658,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       return;
     }
 
+    var isOpen = door.getAttribute('data-st') === 'open';
     var original = btn.innerHTML;
     door.classList.add('is-tagging');
     btn.classList.add('is-busy');
@@ -8637,10 +8670,47 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       btn.classList.remove('is-busy');
       btn.innerHTML = original;
       if (card.club === club) {
-        beep('ok');
-        setDoor(club, 'open');
-        setClubStatus('pass', '✅ 삐빅! [' + club + '] 문이 열렸습니다!');
-        openClubRoom(club);
+        var dlabel = clubDiscordLabel(club);
+        if (isOpen) {
+          /* 다시 찍으면 문 닫기 — 디코 채널도 함께 닫혀 채널 목록에서 사라졌다 */
+          beep('ok');
+          clearTimeout(autoLockTimer);
+          var room = $('#clubRoom');
+          setDoor(club, 'locked');
+          if (room && !room.hidden && ROOM_OPEN === club) {
+            closeClubRoom();
+            setDoor(club, 'locked');
+          }
+          if (OPEN_CLUB === club) { OPEN_CLUB = null; }
+          setClubStatus('idle', '🔒 삐빅! [' + club + '] 문이 닫혔습니다! · 디코 ' + dlabel + ' 채널을 닫는 중…');
+          postDiscordCardkey({ name: card.name, code: card.code, club: club, area: 'club', action: 'close' }).then(function (res) {
+            if (res && res.ok) {
+              setClubStatus('idle', '🔒 삐빅! [' + club + '] 문이 닫혔습니다! · 디코 ' + dlabel + ' 채널이 닫혔어요!');
+              toast('🔒 디코 ' + dlabel + ' 채널이 닫혔어요!', 3600);
+            } else if (res && res.reason) {
+              toast('디코 채널 닫기 실패: ' + res.reason, 4200);
+            } else {
+              toast('디코 채널 연결이 늦어지고 있어요… 잠시 뒤 다시 찍어 보면 닫혀요', 4200);
+            }
+          });
+        } else {
+          /* 띡! — 문 열기 + 디코 채널 열기 */
+          beep('ok');
+          setDoor(club, 'open');
+          OPEN_CLUB = club;
+          setClubStatus('pass', '✅ 삐빅! [' + club + '] 문이 열렸습니다! · 디코 ' + dlabel + ' 채널을 여는 중…');
+          openClubRoom(club);
+          postDiscordCardkey({ name: card.name, code: card.code, club: club, area: 'club', action: 'open' }).then(function (res) {
+            if (res && res.ok) {
+              setClubStatus('pass', '✅ 삐빅! [' + club + '] 문이 열렸습니다! · 디코 ' + dlabel + ' 채널이 열렸어요!');
+              toast('🔓 디코 ' + dlabel + ' 채널이 열렸어요!', 3600);
+            } else if (res && res.reason) {
+              toast('디코 채널 열기 실패: ' + res.reason, 4200);
+            } else {
+              toast('디코 채널 연결이 늦어지고 있어요… 잠시 뒤 다시 찍어 보면 열려요', 4200);
+            }
+          });
+        }
       } else {
         beep('bad');
         setDoor(club, 'deny');
@@ -8699,8 +8769,19 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     if (x) { try { x.focus({ preventScroll: true }); } catch (e) {} }
     clearTimeout(autoLockTimer);
     autoLockTimer = setTimeout(function () {
+      var wasClub = OPEN_CLUB;
       Object.keys(CLUB_ROOMS).forEach(function (c) { setDoor(c, 'locked'); });
+      OPEN_CLUB = null;
       setClubStatus('idle', '🔒 부실 문이 모두 자동으로 잠겼습니다 · 다시 태그하면 열려요');
+      if (wasClub && cardReady()) {
+        var dlabel = clubDiscordLabel(wasClub);
+        postDiscordCardkey({ name: card.name, code: card.code, club: wasClub, area: 'club', action: 'close' }).then(function (res) {
+          if (res && res.ok) {
+            setClubStatus('idle', '🔒 부실 문이 모두 자동으로 잠겼습니다 · 디코 ' + dlabel + ' 채널이 닫혔어요!');
+            toast('🔒 디코 ' + dlabel + ' 채널이 닫혔어요!', 3600);
+          }
+        });
+      }
     }, 180000);
   }
 
@@ -8793,6 +8874,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       return;
     }
     if (btn && btn.classList.contains('is-busy')) { return; }
+    var closing = !!cafeOpen;
     if (btn) {
       btn.classList.add('is-busy');
       btn.textContent = '📡 카드키 인식 중…';
@@ -8800,18 +8882,56 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     setCafeStatus('read', '📡 카드키 인식 중… (급식실·매점 리더기)');
 
     setTimeout(function () {
+      if (btn) { btn.classList.remove('is-busy'); }
+      if (closing) {
+        /* 다시 찍으면 문 닫기(셔터 내리기) + 디코 매점·급식실 채널 잠금 */
+        clearTimeout(cafeTimer);
+        var rc = $('#receipt');
+        if (rc && !rc.hidden) { closeReceipt(); }
+        lockCafe();
+        beep('ok');
+        setCafeStatus('idle', '🔒 삐빅! 급식실·매점 문이 닫혔습니다! · 디코 매점·급식실 채널을 닫는 중…');
+        postDiscordCardkey({ name: card.name, code: card.code, club: card.club, area: 'cafeteria', action: 'close' }).then(function (res) {
+          if (res && res.ok) {
+            setCafeStatus('idle', '🔒 삐빅! 급식실·매점 문이 닫혔습니다! · 디코 매점·급식실 채널이 닫혔어요!');
+            toast('🔒 디코 매점·급식실 채널이 닫혔어요!', 3600);
+          } else if (res && res.reason) {
+            toast('디코 채널 닫기 실패: ' + res.reason, 4200);
+          } else {
+            toast('디코 채널 연결이 늦어지고 있어요… 잠시 뒤 다시 찍어 보면 닫혀요', 4200);
+          }
+        });
+        return;
+      }
       if (btn) {
-        btn.classList.remove('is-busy');
         btn.classList.add('is-open');
         btn.textContent = '💳 카드키 다시 태그 (띡!)';
       }
       beep('ok');
-      setCafeStatus('pass', '✅ 삐빅! ' + card.name + ' (' + card.grade + '학년 · ' + card.club + ') 확인 — 급식실·매점 문이 열렸습니다!');
+      setCafeStatus('pass', '✅ 삐빅! ' + card.name + ' (' + card.grade + '학년 · ' + card.club + ') 확인 — 급식실·매점 문이 열렸습니다! · 디코 매점·급식실 채널을 여는 중…');
       unlockCafe();
+      postDiscordCardkey({ name: card.name, code: card.code, club: card.club, area: 'cafeteria', action: 'open' }).then(function (res) {
+        if (res && res.ok) {
+          setCafeStatus('pass', '✅ 삐빅! ' + card.name + ' (' + card.grade + '학년 · ' + card.club + ') 확인 — 급식실·매점 문이 열렸습니다! · 디코 매점·급식실 채널이 열렸어요!');
+          toast('🔓 디코 매점·급식실 채널이 열렸어요!', 3600);
+        } else if (res && res.reason) {
+          toast('디코 채널 열기 실패: ' + res.reason, 4200);
+        } else {
+          toast('디코 채널 연결이 늦어지고 있어요… 잠시 뒤 다시 찍어 보면 열려요', 4200);
+        }
+      });
       clearTimeout(cafeTimer);
       cafeTimer = setTimeout(function () {
         lockCafe();
         setCafeStatus('idle', '🔒 문이 자동으로 잠겼습니다 · 다시 태그하면 열려요');
+        if (cardReady()) {
+          postDiscordCardkey({ name: card.name, code: card.code, club: card.club, area: 'cafeteria', action: 'close' }).then(function (res) {
+            if (res && res.ok) {
+              setCafeStatus('idle', '🔒 문이 자동으로 잠겼습니다 · 디코 매점·급식실 채널이 닫혔어요!');
+              toast('🔒 디코 매점·급식실 채널이 닫혔어요!', 3600);
+            }
+          });
+        }
       }, 180000);
     }, prefersReduced() ? 140 : 620);
   }
@@ -9874,10 +9994,20 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
 
   /* ========== 사이트 버전 · 업데이트 내역 ========== */
   /* 업데이트 규칙: 기능이 추가·변경되면 YEONHWA_VERSION을 올리고 YEONHWA_CHANGELOG 맨 위에 내역을 추가합니다. */
-  var YEONHWA_VERSION = '2.3.0';
+  var YEONHWA_VERSION = '2.4.0';
   var YEONHWA_CHANGELOG = [
     {
-      ver: '2.3.0', date: '2026.12.18', tag: 'LATEST',
+      ver: '2.4.0', date: '2026.12.18', tag: 'LATEST',
+      title: '🪪 카드키 ↔ 디스코드 채널 토글 연동 — 띡! 찍으면 디코 채널이 열리고, 다시 찍으면 닫혀요',
+      items: [
+        '🎶 동아리실 카드키 — 내 동아리 부실 카드키를 띡 찍으면 디스코드 🎶｜동아리실 바로 아래에 내 동아리 전용 채널(↳｜댄스부 · ↳｜보컬부 · ↳｜연기부 · ↳｜밴드부 · ↳｜미술부 · ↳｜방송부)이 나타나요',
+        '다 쓰고 다시 카드키를 띡 찍으면 부실 문이 닫히면서 그 동아리 디코 채널도 채널 목록에서 사라져요 (3분 자동 잠금 때도 함께 닫혀요)',
+        '🍱 매점·급식실 카드키 — 찍기 전에는 디코 매점·급식실 채널이 잠겨 있고, 찍으면 열리고, 다시 찍으면 셔터가 내려오며 디코 채널도 다시 잠겨요',
+        '리더기 상태 문구·알림에 “디코 ↳｜댄스부 채널이 열렸어요! / 닫혔어요!”, “디코 매점·급식실 채널이 열렸어요! / 닫혔어요!”가 표시돼요'
+      ]
+    },
+    {
+      ver: '2.3.0', date: '2026.12.18', tag: '',
       title: '🪪 학생증 자동발급(학번·이름으로 시트 복원) · 세미메탈 학생증 카드',
       items: [
         '🪪 학생증 자동발급 — 카드 이미지를 잃어버렸거나 스캔 오류가 났을 때 초기화 옆 버튼에서 본인 학번(YH-..., 대소문자 무관) 또는 이름만 입력하면 구글 시트 임관표의 내 학생증(학년·동아리·학번)을 그대로 복원해요',
