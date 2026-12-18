@@ -568,8 +568,8 @@ body{
 }
 .ig-morebtn:active{background:var(--ig-chip);}
 
-.ig-media{position:relative;width:100%;aspect-ratio:4/5;max-height:600px;background:var(--ig-media);overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;}
-.ig-media img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;}
+.ig-media{position:relative;width:100%;max-height:600px;background:var(--ig-media);overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;display:flex;align-items:center;justify-content:center;}
+.ig-media img{width:100%;height:auto;max-height:600px;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;}
 .ig-heartpop{
   position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;
   display:grid;place-items:center;opacity:0;transform:scale(.3);pointer-events:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.28));
@@ -824,8 +824,8 @@ body{
 /* 만들기 모달 */
 .ig-modal-create{padding-bottom:0;}
 .ig-create-body{padding:10px 14px 18px;display:flex;flex-direction:column;gap:9px;}
-.ig-create-photo{width:100%;aspect-ratio:4/5;max-height:300px;background:var(--ig-chip);border-radius:12px;overflow:hidden;display:grid;place-items:center;}
-.ig-create-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.ig-create-photo{width:100%;max-height:300px;background:var(--ig-chip);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.ig-create-photo img{width:100%;height:auto;max-height:300px;object-fit:contain;display:block;}
 .ig-create-empty{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ig-mut);text-align:center;padding:12px;}
 .ig-create-empty span:first-child{font-size:30px;}
 .ig-create-empty b{font-size:13px;color:var(--ig-ink);}
