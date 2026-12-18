@@ -382,6 +382,8 @@
 .g-av.sm{width:28px;height:28px;font-size:11.5px;border-width:1.5px}
 .g-av.lg{width:46px;height:46px;font-size:18px}
 .g-av.xl{width:64px;height:64px;font-size:25px;border-width:3px}
+.g-av.xs{width:22px;height:22px;font-size:9.5px;border-width:1.5px}
+.g-av.g-av-img{display:inline-block;object-fit:cover;object-position:center;background:#f3d7ea;padding:0;overflow:hidden}
 .g-verified{width:15px;height:15px;display:inline-block;vertical-align:-2px;margin-left:3px;flex:0 0 auto}
 .g-verified.big{width:20px;height:20px}
 
@@ -467,7 +469,9 @@
 .g-caption b{font-weight:800;margin-right:5px}
 .g-time{padding:2px 12px 4px;font-size:10.5px;font-weight:600;color:#8e8e93;line-height:1.4}
 .g-comments{padding:0 12px 4px;display:flex;flex-direction:column;gap:3px}
-.g-cmt{font-size:12px;line-height:1.5;color:#26262b;word-break:break-word}
+.g-cmt{display:flex;align-items:flex-start;gap:6px;font-size:12px;line-height:1.5;color:#26262b;word-break:break-word}
+.g-cmtav{flex:0 0 auto;margin-top:1px}
+.g-cmtbody{flex:1 1 auto;min-width:0;word-break:break-word}
 .g-cmt .g-cmtname{font-weight:800;margin-right:5px;border:0;background:transparent;padding:0;cursor:pointer;font-size:12px;color:#17171b}
 .g-cmtform{display:flex;gap:6px;align-items:center;padding:8px 10px 11px;border-top:1px solid #f1eef4;margin-top:4px}
 .g-more-sheet{display:flex;flex-direction:column;gap:8px;padding-top:8px}
@@ -497,6 +501,13 @@
 .g-profile-stats .g-stat b{font-size:16px}
 .g-followbtn{appearance:none;border:0;border-radius:14px;padding:11px 12px;font-size:13px;font-weight:900;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(214,41,118,.3)}
 .g-followbtn.on{background:#fff;color:#17171b;border:1px solid rgba(20,10,40,.12);box-shadow:none}
+.g-av-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.g-avbtn{appearance:none;border:1px solid rgba(20,10,40,.09);background:#fff;border-radius:12px;padding:9px 11px;font-size:12px;font-weight:800;color:#26262b;cursor:pointer;box-shadow:0 1px 2px rgba(20,10,40,.05);white-space:nowrap}
+.g-avbtn.primary{background:var(--grad);color:#fff;border:0;box-shadow:0 6px 16px rgba(214,41,118,.3)}
+.g-avbtn:active{transform:scale(.97)}
+.g-avbtn:disabled{opacity:.45;cursor:default}
+.g-avhint{font-size:10.5px;font-weight:700;color:#9a9aa5;line-height:1.45;flex:1 1 100%}
+.g-avstatus{font-size:11px;font-weight:700;color:#7d7d8a;min-height:14px;line-height:1.45;flex:1 1 100%}
 .g-verified-note{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#0f74b8;background:#eaf6ff;border:1px solid #cbe9ff;border-radius:12px;padding:8px 10px}
 .g-goal{text-align:center}
 .g-listhead{font-size:13.5px;font-weight:800;padding:0 28px 10px 2px;line-height:1.4}
@@ -765,6 +776,7 @@
 <canvas id="exportCanvas" class="hidden"></canvas>
 
   </section>
+<input type="file" id="gAvatarInput" accept="image/*" class="hidden">
 </div>
 <div id="gModal" class="g-modal" hidden></div>
 <div id="gToast" class="g-toast" role="status" aria-live="polite"></div>
@@ -891,11 +903,26 @@ function avatarHue(name){
   for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) % 360; }
   return h;
 }
-function avatarHtml(p, cls){
-  var name = p && p.name;
+function avatarFallbackHtml(name, cls){
   var h = avatarHue(name);
   var style = "background:linear-gradient(135deg,hsl(" + h + ",78%,84%),hsl(" + ((h + 38) % 360) + ",72%,74%))";
   return '<span class="g-av ' + (cls || "") + '" style="' + style + '" aria-hidden="true">' + gEsc(initialOf(name)) + '</span>';
+}
+function avatarHtml(p, cls){
+  var name = p && p.name;
+  var avatar = (p && typeof p.avatar === "string") ? p.avatar.trim() : "";
+  if (avatar) {
+    return '<img class="g-av g-av-img' + (cls ? " " + cls : "") + '" src="' + gEsc(avatar) +
+      '" alt="" data-avname="' + gEsc(name || "") + '" data-avcls="' + gEsc(cls || "") + '" decoding="async">';
+  }
+  return avatarFallbackHtml(name, cls);
+}
+/* 프로필 사진이 불러와지지 않으면(만료된 디코 URL 등) 초성 아바타로 되돌린다 */
+function avatarImgErrorFallback(img){
+  if (!img || !img.parentNode) return;
+  var nm = img.getAttribute("data-avname") || "";
+  var cl = img.getAttribute("data-avcls") || "";
+  img.outerHTML = avatarFallbackHtml(nm, cl);
 }
 function maskCode(code){
   var s = String(code || "");
@@ -1036,6 +1063,15 @@ function lookupStudent(query){
 }
 
 /* ---------- 렌더: 내 학생증 / 로그인 ---------- */
+function syncMeFromStudents(){
+  if (!GRAM.me) return;
+  var st = findStudentByCode(GRAM.me.code);
+  if (!st) return;
+  GRAM.me.avatar = st.avatar || "";
+  if (!GRAM.me.grade && st.grade) GRAM.me.grade = st.grade;
+  if (!GRAM.me.club && st.club) GRAM.me.club = st.club;
+}
+
 function renderMe(){
   var box = gEl("#gMeCard");
   var login = gEl("#gLoginCard");
@@ -1192,6 +1228,149 @@ function compressPhoto(file, cb){
   reader.readAsDataURL(file);
 }
 
+/* ---------- 프로필 사진(프사) 바꾸기 — 1:1 정사각형 400×400 JPEG · ≤250KB ---------- */
+var AVATAR_SIDE = 400;
+var AVATAR_MAX_BYTES = 250 * 1024;
+
+function compressAvatar(file, cb){
+  if (!file) { cb(new Error("사진 파일이 없어요.")); return; }
+  if (!/^image\//.test(file.type || "image/")) { cb(new Error("사진 파일만 올릴 수 있어요.")); return; }
+  var reader = new FileReader();
+  reader.onerror = function(){ cb(new Error("사진 파일을 읽지 못했어요.")); };
+  reader.onload = function(){
+    var img = new Image();
+    img.onerror = function(){ cb(new Error("이 사진 형식은 브라우저에서 열 수 없어요. 다른 사진을 골라 주세요.")); };
+    img.onload = function(){
+      try {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) { cb(new Error("사진 크기를 알 수 없어요.")); return; }
+        var side = Math.min(w, h);
+        var sx = Math.floor((w - side) / 2);
+        var sy = Math.floor((h - side) / 2);
+        var out = AVATAR_SIDE;
+        var cv = document.createElement("canvas");
+        cv.width = out; cv.height = out;
+        var ctx = cv.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, out, out);
+        if ("imageSmoothingQuality" in ctx) ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, out, out);
+        var qualities = [0.86, 0.78, 0.7, 0.62, 0.54, 0.46, 0.38, 0.3, 0.22];
+        var dataUrl = "", bytes = 0;
+        for (var i = 0; i < qualities.length; i++) {
+          dataUrl = cv.toDataURL("image/jpeg", qualities[i]);
+          var b64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+          bytes = Math.floor(b64.length * 3 / 4);
+          if (bytes <= AVATAR_MAX_BYTES) break;
+        }
+        if (bytes > AVATAR_MAX_BYTES) {
+          cb(new Error("프로필 사진을 250KB 이하로 줄이지 못했어요. 다른 사진을 골라 주세요."));
+          return;
+        }
+        cb(null, { dataUrl: dataUrl, width: out, height: out, side: side, sx: sx, sy: sy, bytes: bytes });
+      } catch (e) {
+        cb(new Error("프로필 사진을 자르지 못했어요: " + (e && e.message ? e.message : e)));
+      }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function setAvatarStatus(text, isError){
+  var el = gEl("#gAvatarStatus");
+  if (!el) return;
+  el.textContent = text || "";
+  el.style.color = isError ? "#c0396f" : "#7d7d8a";
+}
+
+/* 프사가 바뀌면 피드·댓글·좋아요·학생 목록·내 학생증에 즉시 반영 */
+function applyAvatarToLocalState(code, avatar){
+  var cc = String(code || "").toUpperCase();
+  var av = typeof avatar === "string" ? avatar : "";
+  if (!cc) return;
+  for (var i = 0; i < GRAM.students.length; i++) {
+    if (String(GRAM.students[i].code || "").toUpperCase() === cc) GRAM.students[i].avatar = av;
+  }
+  for (var j = 0; j < GRAM.posts.length; j++) {
+    var p = GRAM.posts[j];
+    if (String(p.code || "").toUpperCase() === cc) p.avatar = av;
+    if (Array.isArray(p.liked_by)) {
+      for (var k = 0; k < p.liked_by.length; k++) {
+        if (String(p.liked_by[k].code || "").toUpperCase() === cc) p.liked_by[k].avatar = av;
+      }
+    }
+    if (Array.isArray(p.comments)) {
+      for (var m = 0; m < p.comments.length; m++) {
+        if (String(p.comments[m].code || "").toUpperCase() === cc) p.comments[m].avatar = av;
+      }
+    }
+  }
+  if (GRAM.me && String(GRAM.me.code || "").toUpperCase() === cc) GRAM.me.avatar = av;
+}
+
+function submitAvatar(avatarData){
+  if (!ensureMe()) return;
+  if (GRAM.busy.avatar) return;
+  GRAM.busy.avatar = true;
+  var isDelete = avatarData === "";
+  setAvatarStatus(isDelete ? "↩️ 기본 프로필 사진으로 되돌리는 중…" : "📷 프로필 사진을 저장하는 중…");
+  var pickBtn = gEl("#gAvatarPickBtn"), resetBtn = gEl("#gAvatarResetBtn");
+  if (pickBtn) pickBtn.disabled = true;
+  if (resetBtn) resetBtn.disabled = true;
+  fetchWithTimeout(GRAM.api + "/api/gram/avatar", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: GRAM.me.name, code: GRAM.me.code, avatar_data: avatarData })
+  }, 45000).then(function(res){
+    return res.json().then(function(data){ return { res: res, data: data }; });
+  }).then(function(x){
+    if (!x.res.ok || !x.data || x.data.ok !== true) {
+      throw new Error((x.data && x.data.reason) || "프로필 사진을 저장하지 못했어요");
+    }
+    var avatar = typeof x.data.avatar === "string" ? x.data.avatar : "";
+    GRAM.busy.avatar = false;
+    applyAvatarToLocalState(GRAM.me.code, avatar);
+    renderAll();
+    if (GRAM.modal && GRAM.modal.type === "profile" &&
+        String(GRAM.modal.code || "").toUpperCase() === String(GRAM.me.code || "").toUpperCase()) {
+      openProfileModal(GRAM.me.code);
+    }
+    gToast(x.data.deleted ? "↩️ 기본 프로필 사진으로 되돌렸어요" : "📷 프로필 사진을 바꿨어요!");
+    /* 서버 최신값으로 피드·모달을 한 번 더 맞춘다 */
+    loadFeed({ silent: true }).then(function(){
+      if (GRAM.modal && GRAM.modal.type === "profile" &&
+          String(GRAM.modal.code || "").toUpperCase() === String(GRAM.me.code || "").toUpperCase()) {
+        openProfileModal(GRAM.me.code);
+      }
+    });
+  }).catch(function(e){
+    GRAM.busy.avatar = false;
+    var msg = (e && e.message) ? e.message : "프로필 사진을 저장하지 못했어요";
+    setAvatarStatus("⚠️ " + msg, true);
+    if (pickBtn) pickBtn.disabled = false;
+    if (resetBtn) resetBtn.disabled = false;
+    gToast("⚠️ " + msg);
+  });
+}
+
+function pickAvatar(){
+  if (!ensureMe()) return;
+  if (GRAM.busy.avatar) { gToast("프로필 사진을 저장하는 중이에요…"); return; }
+  var inp = gEl("#gAvatarInput");
+  if (!inp) return;
+  inp.value = "";
+  inp.click();
+}
+
+function resetAvatar(){
+  if (!ensureMe()) return;
+  if (GRAM.busy.avatar) return;
+  var st = findStudentByCode(GRAM.me.code);
+  var cur = (st && st.avatar) || GRAM.me.avatar || "";
+  if (String(cur).indexOf("data:image/") !== 0) { gToast("이미 기본 프로필 사진이에요"); return; }
+  submitAvatar("");
+}
+
 /* ---------- 렌더: 피드 ---------- */
 function renderFeed(){
   var stateBox = gEl("#gFeedState");
@@ -1250,9 +1429,10 @@ function postCardHtml(p){
   var comments = (p.comments || []).map(function(c){
     var cv = isVerifiedStudent(c.code);
     return '<div class="g-cmt">' +
-      '<button type="button" class="g-cmtname" data-code="' + gEsc(c.code) + '">' + gEsc(c.name) + '</button>' +
+      '<button type="button" class="g-userbtn g-cmtav" data-code="' + gEsc(c.code) + '" aria-label="' + gEsc(c.name) + ' 프로필">' + avatarHtml(c, "xs") + '</button>' +
+      '<div class="g-cmtbody"><button type="button" class="g-cmtname" data-code="' + gEsc(c.code) + '">' + gEsc(c.name) + '</button>' +
       (cv ? VERIFIED_SVG : '') +
-      '<span class="g-cmttext">' + gEsc(c.text) + '</span></div>';
+      '<span class="g-cmttext">' + gEsc(c.text) + '</span></div></div>';
   }).join("");
   var canWrite = !!GRAM.me;
   var cmtCount = Number(p.comment_count != null ? p.comment_count : (p.comments || []).length);
@@ -1304,6 +1484,7 @@ function loadFeed(opts){
       GRAM.feed = x.data;
       GRAM.posts = Array.isArray(x.data.posts) ? x.data.posts : [];
       GRAM.students = Array.isArray(x.data.students) ? x.data.students : [];
+      syncMeFromStudents();
       GRAM.error = "";
     })
     .catch(function(e){
@@ -1484,7 +1665,7 @@ function openProfileModal(code){
   if (!st) {
     if (GRAM.me && String(GRAM.me.code).toUpperCase() === String(code || "").toUpperCase()) {
       st = { name: GRAM.me.name, grade: GRAM.me.grade, club: GRAM.me.club, code: GRAM.me.code,
-             followers: 0, following: 0, verified: false };
+             avatar: GRAM.me.avatar || "", followers: 0, following: 0, verified: false };
     } else {
       gToast("학생 정보를 찾지 못했어요");
       return;
@@ -1500,6 +1681,14 @@ function openProfileModal(code){
     (iFollow ? "✅ 팔로잉 (누르면 언팔로우)" : "➕ 팔로우") + '</button>';
   var postCount = GRAM.posts.filter(function(p){ return String(p.code).toUpperCase() === String(st.code).toUpperCase(); }).length;
   var isVerified = !!st.verified;
+  var hasCustomAvatar = !!(st.avatar && String(st.avatar).indexOf("data:image/") === 0);
+  var avatarCtrlHtml = isSelf ? (
+    '<div class="g-av-controls">' +
+      '<button type="button" class="g-avbtn primary" data-act="avatar-pick" id="gAvatarPickBtn"' + (GRAM.busy.avatar ? ' disabled' : '') + '>📷 프사 바꾸기</button>' +
+      '<button type="button" class="g-avbtn" data-act="avatar-reset" id="gAvatarResetBtn"' + ((hasCustomAvatar && !GRAM.busy.avatar) ? '' : ' disabled') + '>↩️ 기본으로 되돌리기</button>' +
+      '<div class="g-avhint">사진을 고르면 1:1 정사각형(400×400 JPEG, 250KB 이하)으로 자동 크롭·압축해서 저장해요.</div>' +
+      '<div class="g-avstatus" id="gAvatarStatus" role="status" aria-live="polite">' + (GRAM.busy.avatar ? '📷 저장 중…' : '') + '</div>' +
+    '</div>') : '';
   var html = '<button type="button" class="g-modal-x" data-act="closemodal" aria-label="닫기">✕</button>' +
     '<div class="g-profile">' +
       '<div class="g-profile-top">' + avatarHtml(st, "xl") +
@@ -1511,7 +1700,7 @@ function openProfileModal(code){
         '<button type="button" class="g-stat" data-act="followers" data-code="' + gEsc(st.code) + '"><b>' + Number(st.followers || 0) + '</b><span>팔로워</span></button>' +
         '<button type="button" class="g-stat" data-act="following" data-code="' + gEsc(st.code) + '"><b>' + Number(st.following || 0) + '</b><span>팔로잉</span></button>' +
         '<div class="g-stat static"><b>' + postCount + '</b><span>게시물</span></div>' +
-      '</div>' + followHtml +
+      '</div>' + followHtml + avatarCtrlHtml +
       (isVerified
         ? '<div class="g-verified-note">' + VERIFIED_SVG + ' 팔로워 10,000명 달성 — 인증된 인싸!</div>'
         : '<div class="g-sub g-goal">팔로워 ' + Number(st.followers || 0) + '명 · 10,000명을 모으면 파란 톱니바퀴 인증 배지가 붙어요!</div>') +
@@ -1523,7 +1712,7 @@ function openPostMore(postId){
   var p = findPost(postId);
   if (!p) return;
   GRAM.modal = { type: "more", code: postId };
-  var st = findStudentByCode(p.code) || { name: p.name, grade: p.grade, club: p.club, code: p.code };
+  var st = findStudentByCode(p.code) || { name: p.name, grade: p.grade, club: p.club, code: p.code, avatar: p.avatar || "" };
   var html = '<button type="button" class="g-modal-x" data-act="closemodal" aria-label="닫기">✕</button>' +
     '<div class="g-more-sheet">' +
       '<div class="g-more-head">' + avatarHtml(st, "") +
@@ -1561,7 +1750,7 @@ function openListModal(code, type){
     var pgrade = p ? p.grade : "";
     var pclub = p ? p.club : "";
     rows.push('<button type="button" class="g-listrow" data-act="profile" data-code="' + gEsc(pcode) + '">' +
-      avatarHtml({ name: pname }, "") +
+      avatarHtml(p || { name: pname }, "") +
       '<span class="g-listname"><b>' + gEsc(pname) + '</b>' + (p && p.verified ? VERIFIED_SVG : '') +
         '<span class="g-sub">' + gEsc(pgrade ? pgrade + "학년 · " : "") + gEsc(pclub) + '</span></span></button>');
   }
@@ -1677,6 +1866,24 @@ function wireEvents(){
   if (lookupBtn) lookupBtn.addEventListener("click", doLookup);
   if (codeInput) codeInput.addEventListener("keydown", function(ev){ if (ev.key === "Enter") { ev.preventDefault(); doLookup(); } });
 
+  var avatarInput = gEl("#gAvatarInput");
+  if (avatarInput) avatarInput.addEventListener("change", function(){
+    var file = avatarInput.files && avatarInput.files[0];
+    if (!file) return;
+    setAvatarStatus("📷 사진을 1:1 정사각형으로 자르는 중…");
+    compressAvatar(file, function(err, av){
+      if (err) {
+        var em = (err && err.message) ? err.message : "사진을 읽지 못했어요";
+        setAvatarStatus("⚠️ " + em, true);
+        gToast("⚠️ " + em);
+        avatarInput.value = "";
+        return;
+      }
+      submitAvatar(av.dataUrl);
+      avatarInput.value = "";
+    });
+  });
+
   var photoInput = gEl("#gPhotoInput");
   if (photoInput) photoInput.addEventListener("change", function(){
     var file = photoInput.files && photoInput.files[0];
@@ -1711,6 +1918,8 @@ function wireEvents(){
       if (act === "followers") { openListModal(code, "followers"); return; }
       if (act === "following") { openListModal(code, "following"); return; }
       if (act === "profile") { openProfileModal(code); return; }
+      if (act === "avatar-pick") { pickAvatar(); return; }
+      if (act === "avatar-reset") { resetAvatar(); return; }
       if (act === "closemodal") { closeModal(); return; }
       if (act === "boardthumb") { switchTab("feed"); scrollToPost(pid); return; }
       if (act === "removephoto") { GRAM.photo = null; var pi = gEl("#gPhotoInput"); if (pi) pi.value = ""; renderPhotoPreview(); return; }
@@ -1732,6 +1941,13 @@ function wireEvents(){
   document.addEventListener("keydown", function(ev){
     if (ev.key === "Escape") { var m = gEl("#gModal"); if (m && !m.hidden) closeModal(); }
   });
+
+  /* 아바타 이미지 로드 실패 → 초성 아바타로 fallback (error 이벤트는 캡처 단계에서 받는다) */
+  document.addEventListener("error", function(ev){
+    var t = ev.target;
+    if (!t || t.tagName !== "IMG" || !t.classList || !t.classList.contains("g-av-img")) return;
+    avatarImgErrorFallback(t);
+  }, true);
 }
 
 /* ---------- 부트 ---------- */
