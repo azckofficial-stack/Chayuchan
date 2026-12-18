@@ -509,7 +509,7 @@ body{
 .ig-av.xl{width:84px;height:84px;font-size:32px;}
 .ig-av.xs{width:22px;height:22px;font-size:9.5px;}
 .ig-av.ig-av-img{display:inline-block;object-fit:cover;object-position:center;background:#f3d7ea;padding:0;overflow:hidden;}
-.ig-verified{width:15px;height:15px;display:inline-block;vertical-align:-2px;margin-left:3px;flex:0 0 auto;}
+.ig-verified{width:15px;height:15px;display:inline-block;vertical-align:-2px;margin-left:3px;flex:0 0 auto;object-fit:contain;background:transparent;}
 .ig-verified.big{width:20px;height:20px;}
 
 /* ---------- 홈: 스토리 바 ---------- */
@@ -1178,20 +1178,9 @@ var OFFICIAL_POST_CREATED_TS = 1797465600;
 var OFFICIAL_FOLLOWER_BASE = 10240;
 
 var CHOSEONG = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
-var VERIFIED_SVG = '<svg class="ig-verified" viewBox="0 0 24 24" role="img" aria-label="인증">' +
-  '<g fill="#1D9BF0">' +
-  '<circle cx="12" cy="12" r="8.2"/>' +
-  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9"/>' +
-  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(45 12 12)"/>' +
-  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(90 12 12)"/>' +
-  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(135 12 12)"/>' +
-  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(180 12 12)"/>' +
-  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(225 12 12)"/>' +
-  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(270 12 12)"/>' +
-  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(315 12 12)"/>' +
-  '</g>' +
-  '<path d="M7.9 12.4l2.7 2.7 5.4-5.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' +
-  '</svg>';
+/* 인스타 파란 인증 딱지 — 투명 PNG(verified-badge.png) 이미지로 표시 */
+var VERIFIED_BADGE_SRC = "verified-badge.png";
+var VERIFIED_SVG = '<img class="ig-verified" src="' + VERIFIED_BADGE_SRC + '" alt="인증" role="img" aria-label="인증" width="15" height="15" draggable="false">';
 
 var ICON = {
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.6 12 3.3l8.5 7.3V20.5h-17z"/></svg>',
