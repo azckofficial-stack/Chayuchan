@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>연희스타그램 · DIY 인스타 틀</title>
+<title>연화스타그램 · 연화고 실시간 피드 & DIY 틀</title>
 <meta name="theme-color" content="#fdf2f8">
-<meta name="description" content="연희고·연희대 서버 멤버를 위한 DIY 인스타그램 틀. 내 폰 브라우저에만 저장되고 PNG로 저장해 디코에 올릴 수 있어요.">
+<meta name="description" content="연화고 학생 전용 실시간 연화스타그램 — 학생증으로 로그인 없이 글·댓글·좋아요·팔로우. 인기 피드와 팔로워 순위, 10,000명 인증 배지, 그리고 DIY 인스타 틀까지.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23feda75'/%3E%3Cstop offset='.4' stop-color='%23fa7e1e'/%3E%3Cstop offset='.7' stop-color='%23d62976'/%3E%3Cstop offset='1' stop-color='%23962fbf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='14' y='14' width='36' height='36' rx='11' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Ccircle cx='44' cy='20' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   @font-face{
@@ -356,14 +356,215 @@
   .sheet .opt span{font-size:11px;color:#92929d;font-weight:600;display:block;margin-top:2px;line-height:1.45}
   .sheet .close{margin-top:2px;border:0;background:rgba(20,10,40,.055);border-radius:14px;padding:11px;font-size:12.5px;font-weight:800;color:#5a5a66;cursor:pointer}
 </style>
+<style id="gramCss">
+/* =========================================================
+   연화스타그램 실시간 피드 (g-*) — 메인 화면
+   ========================================================= */
+#gramApp{width:100%;max-width:620px;display:flex;flex-direction:column;gap:12px;min-width:0;color:#17171b}
+#gramApp[hidden]{display:none!important}
+.g-head{position:sticky;top:8px;z-index:40;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 11px;border-radius:18px;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(20,10,40,.07);box-shadow:0 8px 24px rgba(70,40,120,.10)}
+.g-logo{display:flex;align-items:center;gap:6px;font-size:15.5px;font-weight:900;letter-spacing:-.4px;white-space:nowrap}
+.g-logo .g-cam{width:26px;height:26px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:13px;flex:0 0 auto}
+.g-tabs{display:flex;gap:3px;background:rgba(20,10,40,.055);border-radius:12px;padding:3px;margin-left:auto}
+.g-tab{border:0;background:transparent;font-size:11.5px;font-weight:800;color:#7d7d8a;padding:7px 9px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.g-tab.on{background:#fff;color:#17171b;box-shadow:0 2px 8px rgba(20,10,40,.12)}
+.g-portal{font-size:10.5px;font-weight:800;color:#b0327a;text-decoration:none;background:#fff0f8;border:1px solid #ffd6ea;padding:7px 8px;border-radius:10px;white-space:nowrap}
+.g-pane{display:flex;flex-direction:column;gap:12px;min-width:0}
+.g-pane[hidden]{display:none!important}
+.g-card{background:rgba(255,255,255,.92);border:1px solid rgba(20,10,40,.07);border-radius:20px;padding:12px;box-shadow:0 10px 26px rgba(70,40,120,.08);min-width:0}
+.g-sub{font-size:11px;color:#8b8b97;font-weight:700;line-height:1.4}
+.g-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.2px}
+.g-note{font-size:11.5px;color:#8b8b97;font-weight:700;padding:6px 0}
+.g-empty{font-size:12px;color:#9a9aa5;font-weight:700;text-align:center;line-height:1.6;padding:14px 6px}
+
+/* avatar */
+.g-av{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;flex:0 0 auto;color:#fff;font-weight:900;font-size:15px;text-shadow:0 1px 2px rgba(60,20,80,.25);border:2px solid #fff;box-shadow:0 2px 8px rgba(70,40,120,.16);user-select:none;background:#f3d7ea}
+.g-av.sm{width:28px;height:28px;font-size:11.5px;border-width:1.5px}
+.g-av.lg{width:46px;height:46px;font-size:18px}
+.g-av.xl{width:64px;height:64px;font-size:25px;border-width:3px}
+.g-verified{width:15px;height:15px;display:inline-block;vertical-align:-2px;margin-left:3px;flex:0 0 auto}
+.g-verified.big{width:20px;height:20px}
+
+/* 내 학생증 bar */
+.g-me-row{display:flex;align-items:center;gap:10px;min-width:0}
+.g-me-info{flex:1 1 auto;min-width:0}
+.g-me-name{display:flex;align-items:center;gap:2px;font-size:14.5px;font-weight:800;letter-spacing:-.2px;flex-wrap:wrap}
+.g-me-stats{display:flex;gap:4px;flex:0 0 auto}
+.g-stat{appearance:none;border:0;background:rgba(20,10,40,.04);border-radius:12px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;min-width:50px}
+.g-stat b{font-size:13.5px;font-weight:900;line-height:1.1}
+.g-stat span{font-size:9.5px;font-weight:800;color:#8b8b97}
+.g-stat.static{cursor:default}
+.g-me-empty{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#6d6d7a;line-height:1.5}
+.g-me-empty b{font-size:13px;color:#3a2a4a}
+
+/* 학생증 학번 조회 */
+.g-login-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.g-input{flex:1 1 140px;min-width:0;font:inherit;font-size:12.5px;font-weight:700;padding:9px 10px;border-radius:12px;border:1px solid rgba(20,10,40,.12);background:#fff;color:#17171b}
+.g-input:focus{outline:2px solid #f3a6d2;outline-offset:1px}
+.g-btn{appearance:none;border:1px solid rgba(20,10,40,.09);background:#fff;font-size:12px;font-weight:800;padding:9px 11px;border-radius:12px;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(20,10,40,.05)}
+.g-btn.primary{background:var(--grad);color:#fff;border:0;box-shadow:0 6px 16px rgba(214,41,118,.3)}
+.g-btn:disabled{opacity:.5;cursor:default}
+.g-login-msg{font-size:11px;font-weight:700;color:#c0396f;margin-top:6px;min-height:14px}
+
+/* 보드 (인기 피드 / 팔로워 순위) */
+.g-board-head{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.g-board-tab{border:0;background:rgba(20,10,40,.05);border-radius:11px;padding:7px 10px;font-size:11.5px;font-weight:800;color:#777785;cursor:pointer;white-space:nowrap}
+.g-board-tab.on{background:#ffe3f1;color:#a52469}
+.g-boardrow{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;padding:6px 4px;border-radius:12px;cursor:pointer;text-align:left}
+.g-boardrow:active{background:rgba(20,10,40,.04)}
+.g-rank{width:18px;flex:0 0 auto;text-align:center;font-size:12px;font-weight:900;color:#c07aa5}
+.g-thumb{width:34px;height:34px;border-radius:9px;overflow:hidden;background:#f1f1f4;flex:0 0 auto;display:block}
+.g-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.g-boardinfo{display:flex;align-items:center;flex-wrap:wrap;gap:2px;min-width:0;flex:1 1 auto}
+.g-boardinfo b{font-size:12.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:150px}
+.g-boardinfo .g-sub{width:100%;display:block}
+
+/* 글쓰기 */
+.g-compose{display:flex;flex-direction:column;gap:8px}
+.g-compose.disabled{opacity:.75}
+.g-compose-who{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800}
+.g-compose-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.g-photolabel{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:8px 11px;border-radius:12px;border:1px dashed #e29bc3;background:#fff7fb;color:#a52469;cursor:pointer}
+.g-photolabel input{display:none}
+.g-textarea{width:100%;min-height:64px;resize:vertical;font:inherit;font-size:12.5px;font-weight:600;line-height:1.5;padding:10px;border-radius:14px;border:1px solid rgba(20,10,40,.10);background:#fff;color:#17171b}
+.g-textarea:focus{outline:2px solid #f3a6d2;outline-offset:1px}
+.g-preview{display:flex;flex-direction:column;gap:6px}
+.g-preview img{width:100%;max-height:260px;object-fit:cover;border-radius:14px;display:block;background:#f1f1f4}
+.g-preview-info{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:700;color:#7d7d8a}
+.g-minibtn{border:0;background:rgba(20,10,40,.06);border-radius:9px;padding:5px 8px;font-size:10.5px;font-weight:800;color:#5a5a66;cursor:pointer}
+.g-postbtn{align-self:flex-end}
+
+/* 피드 게시물 */
+.g-post{background:rgba(255,255,255,.95);border:1px solid rgba(20,10,40,.07);border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(70,40,120,.08);min-width:0}
+.g-post-head{display:flex;align-items:center;gap:9px;padding:10px 12px}
+.g-userbtn{appearance:none;border:0;background:transparent;padding:0;cursor:pointer;display:inline-flex;align-items:center;text-align:left;font:inherit;color:inherit;min-width:0}
+.g-post-meta{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+.g-uname{font-size:13.5px;font-weight:900;letter-spacing:-.2px;gap:2px;flex-wrap:wrap}
+.g-post-img{background:#f1f1f4;width:100%;position:relative}
+.g-post-img img{width:100%;height:auto;max-height:640px;object-fit:cover;display:block}
+.g-acts{display:flex;align-items:center;gap:10px;padding:9px 12px 2px;flex-wrap:wrap}
+.g-heart{appearance:none;border:0;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:#c9c9d2;padding:0 2px;transition:transform .12s ease}
+.g-heart:active{transform:scale(1.18)}
+.g-heart.on{color:#ed4956}
+.g-likecount{appearance:none;border:0;background:transparent;font-size:12px;font-weight:800;color:#33333b;cursor:pointer;padding:4px 6px;border-radius:9px}
+.g-likecount:hover{background:rgba(20,10,40,.04)}
+.g-commentcount{appearance:none;border:0;background:transparent;font-size:12px;font-weight:800;color:#777785;cursor:pointer;padding:4px 6px;border-radius:9px}
+.g-caption{padding:2px 13px 4px;font-size:12.5px;line-height:1.55;color:#26262b;word-break:break-word;white-space:pre-wrap}
+.g-caption b{font-weight:800;margin-right:5px}
+.g-comments{padding:2px 13px 4px;display:flex;flex-direction:column;gap:4px}
+.g-cmt{font-size:12px;line-height:1.5;color:#2f2f37;word-break:break-word}
+.g-cmt .g-cmtname{font-weight:800;margin-right:5px;border:0;background:transparent;padding:0;cursor:pointer;font-size:12px;color:#17171b}
+.g-cmt .g-cmtsub{font-size:10px;color:#9a9aa5;font-weight:700;margin-left:4px}
+.g-cmtform{display:flex;gap:6px;align-items:center;padding:8px 10px 11px;border-top:1px solid #f1eef4;margin-top:4px}
+.g-cmtinput{flex:1 1 auto;min-width:0;font:inherit;font-size:12px;font-weight:600;border:0;background:rgba(20,10,40,.04);padding:9px 11px;border-radius:999px;color:#17171b}
+.g-cmtinput:focus{outline:2px solid #f3a6d2;outline-offset:1px}
+.g-cmtsend{border:0;background:transparent;font-size:12px;font-weight:900;color:#0095f6;cursor:pointer;padding:6px 8px;border-radius:10px;white-space:nowrap}
+.g-cmtsend:disabled{opacity:.4;cursor:default}
+
+/* 모달 */
+.g-modal{position:fixed;inset:0;z-index:300;background:rgba(22,12,36,.5);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.g-modal[hidden]{display:none!important}
+.g-modal-box{position:relative;width:100%;max-width:520px;max-height:84vh;overflow-y:auto;background:#fff;border-radius:24px 24px 0 0;padding:16px 14px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(20,10,40,.25);-webkit-overflow-scrolling:touch}
+@media(min-width:560px){.g-modal{align-items:center;padding:22px}.g-modal-box{border-radius:24px}}
+.g-modal-x{position:absolute;top:10px;right:12px;appearance:none;border:0;background:rgba(20,10,40,.06);width:30px;height:30px;border-radius:50%;font-size:13px;font-weight:900;color:#5a5a66;cursor:pointer;z-index:2}
+.g-profile{display:flex;flex-direction:column;gap:12px}
+.g-profile-top{display:flex;align-items:center;gap:12px;padding-right:26px}
+.g-profile-name{display:flex;align-items:center;font-size:17px;font-weight:900;letter-spacing:-.3px;flex-wrap:wrap}
+.g-profile-stats{display:flex;gap:6px;flex-wrap:wrap}
+.g-profile-stats .g-stat{flex:1 1 80px;padding:9px 6px}
+.g-profile-stats .g-stat b{font-size:16px}
+.g-followbtn{appearance:none;border:0;border-radius:14px;padding:11px 12px;font-size:13px;font-weight:900;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(214,41,118,.3)}
+.g-followbtn.on{background:#fff;color:#17171b;border:1px solid rgba(20,10,40,.12);box-shadow:none}
+.g-verified-note{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#0f74b8;background:#eaf6ff;border:1px solid #cbe9ff;border-radius:12px;padding:8px 10px}
+.g-goal{text-align:center}
+.g-listhead{font-size:13.5px;font-weight:800;padding:0 28px 10px 2px;line-height:1.4}
+.g-list{display:flex;flex-direction:column;gap:2px}
+.g-listrow{display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;padding:8px 4px;border-radius:13px;cursor:pointer;text-align:left}
+.g-listrow:active{background:rgba(20,10,40,.04)}
+.g-listname{display:flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:13px;font-weight:800;min-width:0}
+.g-listname .g-sub{width:100%}
+
+/* 토스트 */
+.g-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);z-index:400;max-width:min(90vw,420px);background:rgba(24,15,34,.92);color:#fff;font-size:12px;font-weight:700;line-height:1.5;padding:10px 14px;border-radius:14px;box-shadow:0 10px 26px rgba(20,10,40,.3);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;text-align:center}
+.g-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* DIY 탭 안 래퍼 */
+#gDiyPane{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+#gDiyPane[hidden]{display:none!important}
+
+@media (max-width:400px){
+  .g-head{padding:8px 9px}
+  .g-logo{font-size:14px}
+  .g-tab{padding:6px 7px;font-size:11px}
+  .g-portal{padding:6px 7px;font-size:10px}
+  .g-stat{min-width:44px;padding:5px 6px}
+}
+
+</style>
 </head>
 <body class="editing">
+<div id="gramApp">
+  <header class="g-head">
+    <div class="g-logo"><span class="g-cam">📸</span><b>연화스타그램</b></div>
+    <nav class="g-tabs" aria-label="연화스타그램 메뉴">
+      <button type="button" class="g-tab on" id="gTabFeed">📸 실시간 피드</button>
+      <button type="button" class="g-tab" id="gTabDiy">🎨 DIY 틀 만들기</button>
+    </nav>
+    <a class="g-portal" href="https://azckofficial-stack.github.io/Chayuchan/yeonhwa-high/" target="_blank" rel="noopener">🏫 연화고 포털</a>
+  </header>
+
+  <section id="gFeedPane" class="g-pane" aria-label="연화스타그램 실시간 피드">
+    <!-- 내 학생증 -->
+    <div class="g-card" id="gMeCard"></div>
+
+    <!-- 학생증 미보유: 학번으로 시트 조회 -->
+    <div class="g-card" id="gLoginCard">
+      <div style="font-size:13px;font-weight:900">🪪 학생증을 연결해 주세요</div>
+      <div class="g-sub" style="margin-top:4px">연화고 포털에서 학생증을 발급하면 자동으로 연결돼요. 이미 학번이 있으면 아래에 입력해 불러오세요!</div>
+      <div class="g-login-row">
+        <input class="g-input" id="gCodeInput" placeholder="학번 입력 (예: YH-3001-JM1N)" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="g-btn primary" id="gLookupBtn" type="button">🔎 학번으로 불러오기</button>
+      </div>
+      <div class="g-login-msg" id="gLookupMsg"></div>
+    </div>
+
+    <!-- 인기 피드 / 팔로워 순위 -->
+    <div class="g-card" id="gBoard">
+      <div class="g-board-head">
+        <button type="button" class="g-board-tab on" id="gBoardPopular">🔥 인기 피드</button>
+        <button type="button" class="g-board-tab" id="gBoardRanking">👑 팔로워 순위</button>
+        <span class="g-sub" style="margin-left:auto">팔로워 10,000명 = 파란 톱니바퀴 인증</span>
+      </div>
+      <div id="gBoardBody"></div>
+    </div>
+
+    <!-- 글쓰기 -->
+    <div class="g-card g-compose" id="gCompose">
+      <div class="g-compose-who" id="gComposeWho"></div>
+      <div class="g-compose-row">
+        <label class="g-photolabel" id="gPhotoLabel">📷 사진 고르기<input type="file" id="gPhotoInput" accept="image/*"></label>
+        <span class="g-sub" id="gPhotoHint">900px 이하 JPEG로 자동 압축돼요</span>
+      </div>
+      <div id="gPhotoPreview"></div>
+      <textarea class="g-textarea" id="gCaption" maxlength="1000" placeholder="오늘의 연화고를 한 줄 남겨 보세요 🏫 (최대 1000자)"></textarea>
+      <button class="g-btn primary g-postbtn" id="gPostBtn" type="button">📸 게시물 올리기</button>
+    </div>
+
+    <!-- 피드 -->
+    <div id="gFeedWrap" style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="g-card" id="gFeedState"><div class="g-empty">📡 연화스타그램 피드를 불러오는 중이에요…</div></div>
+      <div id="gFeed" style="display:flex;flex-direction:column;gap:12px;min-width:0"></div>
+    </div>
+  </section>
+
+  <section id="gDiyPane" class="g-pane" hidden>
+
 
 <!-- ============ control panel ============ -->
 <div class="panel">
   <div class="brand">
     <div class="cam">📸</div>
-    <b>연희스타그램</b>
+    <b>연화스타그램</b>
     <small>DIY 인스타 틀</small>
     <span class="spacer"></span>
     <div class="seg" id="modeSeg">
@@ -395,7 +596,7 @@
 <!-- guest banner -->
 <div class="guest hidden" id="guestBanner">
   <div class="g1">👀 구경 모드로 열렸어요</div>
-  <div class="g2">이 링크는 남이 만든 연희스타그램이에요. 여기서 편집해도 <b>내 계정 데이터는 절대 덮어쓰지 않아요.</b></div>
+  <div class="g2">이 링크는 남이 만든 연화스타그램이에요. 여기서 편집해도 <b>내 계정 데이터는 절대 덮어쓰지 않아요.</b></div>
   <div class="row">
     <button class="btn sm" id="importBtn">내 계정으로 가져오기</button>
     <button class="btn sm ghost" id="mineBtn">내 계정 보기</button>
@@ -532,13 +733,880 @@
 </div>
 
 <p class="footnote">
-  <b>① 편집</b>에서 사진·아이디·글 고치기 → <b>② 미리보기</b>로 확인 → <b>③ PNG 저장</b> → 디코 <b>#📸｜연희스타그램</b>에 업로드!<br>
+  <b>① 편집</b>에서 사진·아이디·글 고치기 → <b>② 미리보기</b>로 확인 → <b>③ PNG 저장</b> → 디코 <b>#📸｜연화스타그램</b>에 업로드!<br>
   연희고·연희대 멤버 모두 각자 자기 인스타를 만들 수 있어요 · 내 데이터는 이 브라우저에만 저장돼요
 </p>
 
 <div id="toast"></div>
 <input type="file" id="fileInput" accept="image/*" class="hidden">
 <canvas id="exportCanvas" class="hidden"></canvas>
+
+  </section>
+</div>
+<div id="gModal" class="g-modal" hidden></div>
+<div id="gToast" class="g-toast" role="status" aria-live="polite"></div>
+
+<script id="gramScript">
+/* =========================================================
+   📸 연화스타그램 — 실시간 피드 (연화고 전용)
+   · 학생증(localStorage yh_card_v1 / yeonhwa.card.v1) 자동 연결
+   · 글 · 댓글 · ❤️ 좋아요 · 팔로우/언팔로우 · 인기 피드 / 팔로워 순위
+   · 팔로워 10,000명 = 파란 톱니바퀴 인증 배지
+   ========================================================= */
+(function(){
+"use strict";
+
+var GRAM_DEFAULT_API = "https://pickle-discord-bot.onrender.com";
+var SHEET_API = "https://script.google.com/macros/s/AKfycbzht05gHn9bH38eYWIpWMhOH06yRZRHHlCyCqpGHivbZg04RYr7e3BzUGxi6A60ppo2_A/exec";
+var CARD_KEYS = ["yh_card_v1", "yeonhwa.card.v1", "yh_gram_me_v1"];
+var VERIFY_THRESHOLD_DEFAULT = 10000;
+var MAX_IMAGE_SIDE = 900;
+var MAX_IMAGE_BYTES = 900 * 1024;
+
+var CHOSEONG = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+var VERIFIED_SVG = '<svg class="g-verified" viewBox="0 0 24 24" role="img" aria-label="인증">' +
+  '<g fill="#1D9BF0">' +
+  '<circle cx="12" cy="12" r="8.2"/>' +
+  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9"/>' +
+  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(45 12 12)"/>' +
+  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(90 12 12)"/>' +
+  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(135 12 12)"/>' +
+  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(180 12 12)"/>' +
+  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(225 12 12)"/>' +
+  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(270 12 12)"/>' +
+  '<rect x="10.75" y="0.7" width="2.5" height="4" rx="0.9" transform="rotate(315 12 12)"/>' +
+  '</g>' +
+  '<path d="M7.9 12.4l2.7 2.7 5.4-5.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '</svg>';
+
+var GRAM = {
+  api: GRAM_DEFAULT_API,
+  feed: null,
+  posts: [],
+  students: [],
+  me: null,
+  tab: "feed",
+  board: "popular",
+  photo: null,
+  busy: {},
+  loading: false,
+  error: "",
+  modal: null
+};
+
+function gEl(sel, root){ return (root || document).querySelector(sel); }
+function gAll(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+function gEsc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+}
+function gNormName(s){ return String(s == null ? "" : s).replace(/[\s·ㆍ_\-\|\/]/g, "").toLowerCase(); }
+
+/* ---------- toast ---------- */
+var gToastTimer = null;
+function gToast(msg){
+  var el = gEl("#gToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(gToastTimer);
+  gToastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+}
+
+/* ---------- fetch helper (timeout) ---------- */
+function fetchWithTimeout(url, opts, ms){
+  opts = opts || {};
+  return new Promise(function(resolve, reject){
+    var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+    var done = false;
+    var timer = setTimeout(function(){
+      if (done) return;
+      done = true;
+      if (ctrl) { try { ctrl.abort(); } catch(e){} }
+      reject(new Error("시간이 너무 오래 걸려요. 잠깐 뒤에 다시 시도해 주세요."));
+    }, ms || 40000);
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(url, opts).then(function(res){
+      if (done) return;
+      done = true; clearTimeout(timer); resolve(res);
+    }, function(err){
+      if (done) return;
+      done = true; clearTimeout(timer); reject(err);
+    });
+  });
+}
+
+/* ---------- avatar / helpers ---------- */
+function initialOf(name){
+  var s = String(name || "").trim();
+  if (!s) return "?";
+  var ch = s.charAt(0);
+  var code = ch.charCodeAt(0);
+  if (code >= 0xAC00 && code <= 0xD7A3) return CHOSEONG.charAt(Math.floor((code - 0xAC00) / 588));
+  return ch.toUpperCase();
+}
+function avatarHue(name){
+  var h = 0, s = String(name || "");
+  for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) % 360; }
+  return h;
+}
+function avatarHtml(p, cls){
+  var name = p && p.name;
+  var h = avatarHue(name);
+  var style = "background:linear-gradient(135deg,hsl(" + h + ",78%,84%),hsl(" + ((h + 38) % 360) + ",72%,74%))";
+  return '<span class="g-av ' + (cls || "") + '" style="' + style + '" aria-hidden="true">' + gEsc(initialOf(name)) + '</span>';
+}
+function maskCode(code){
+  var s = String(code || "");
+  if (s.length <= 8) return s;
+  var parts = s.split("-");
+  if (parts.length >= 3) { return parts[0] + "-" + parts[1] + "-••••"; }
+  return s.slice(0, 4) + "••••";
+}
+function timeAgo(iso, ts){
+  var t = ts ? Number(ts) * 1000 : Date.parse(iso || "");
+  if (!t || isNaN(t)) return "";
+  var diff = Math.max(0, Date.now() - t);
+  var m = Math.floor(diff / 60000);
+  if (m < 1) return "방금 전";
+  if (m < 60) return m + "분 전";
+  var h = Math.floor(m / 60);
+  if (h < 24) return h + "시간 전";
+  var d = Math.floor(h / 24);
+  if (d < 7) return d + "일 전";
+  var dt = new Date(t);
+  return (dt.getMonth() + 1) + "월 " + dt.getDate() + "일";
+}
+function findStudentByCode(code){
+  var c = String(code || "").toUpperCase();
+  for (var i = 0; i < GRAM.students.length; i++) {
+    if (String(GRAM.students[i].code || "").toUpperCase() === c) return GRAM.students[i];
+  }
+  return null;
+}
+function findStudentByName(name){
+  var n = gNormName(name);
+  if (!n) return null;
+  for (var i = 0; i < GRAM.students.length; i++) {
+    if (gNormName(GRAM.students[i].name) === n) return GRAM.students[i];
+  }
+  return null;
+}
+function findPost(postId){
+  for (var i = 0; i < GRAM.posts.length; i++) {
+    if (String(GRAM.posts[i].id) === String(postId)) return GRAM.posts[i];
+  }
+  return null;
+}
+function isVerifiedStudent(code){
+  var st = findStudentByCode(code);
+  if (st && typeof st.verified === "boolean") return st.verified;
+  return false;
+}
+function isLikedByMe(post){
+  if (!GRAM.me || !post) return false;
+  var myCode = String(GRAM.me.code || "").toUpperCase();
+  return (post.likes || []).some(function(c){ return String(c || "").toUpperCase() === myCode; });
+}
+function iAmFollowing(code){
+  if (!GRAM.me) return false;
+  var my = findStudentByCode(GRAM.me.code);
+  if (!my) return false;
+  var c = String(code || "").toUpperCase();
+  return (my.following_codes || []).some(function(x){ return String(x || "").toUpperCase() === c; });
+}
+
+/* ---------- 학생증 읽기 (yh_card_v1 · yeonhwa.card.v1 · yh_gram_me_v1) ---------- */
+function parseCard(raw){
+  if (!raw) return null;
+  try {
+    var c = JSON.parse(raw);
+    if (!c || typeof c !== "object") return null;
+    var name = String(c.name || "").trim();
+    var code = String(c.code || "").trim();
+    if (!name || !code) return null;
+    return {
+      name: name,
+      grade: String(c.grade || "").trim(),
+      club: String(c.club || "").trim(),
+      code: code.toUpperCase()
+    };
+  } catch (e) { return null; }
+}
+function readCardFromStorage(){
+  for (var i = 0; i < CARD_KEYS.length; i++) {
+    var raw = null;
+    try { raw = localStorage.getItem(CARD_KEYS[i]); } catch (e) {}
+    var me = parseCard(raw);
+    if (me) { me.src = CARD_KEYS[i]; return me; }
+  }
+  return null;
+}
+
+/* ---------- 학생증 미보유: 학번으로 시트 조회 ---------- */
+function lookupStudentByCode(code){
+  var want = String(code || "").trim().toUpperCase();
+  if (!want) return Promise.reject(new Error("학번을 입력해 주세요."));
+  return fetchWithTimeout(SHEET_API + "?t=" + Date.now(), { method: "GET", cache: "no-store", redirect: "follow" }, 15000)
+    .then(function(res){ return res.json(); })
+    .then(function(data){
+      var roster = data && data.roster;
+      if (!Array.isArray(roster)) throw new Error("임관표 응답 형식이 올바르지 않아요.");
+      for (var i = 0; i < roster.length; i++) {
+        var r = roster[i];
+        if (r && String(r.code || "").trim().toUpperCase() === want) {
+          return {
+            name: String(r.name || "").trim(),
+            grade: String(r.grade || "").trim(),
+            club: String(r.club || "").trim(),
+            code: want,
+            src: "lookup"
+          };
+        }
+      }
+      return null;
+    });
+}
+
+/* ---------- 렌더: 내 학생증 / 로그인 ---------- */
+function renderMe(){
+  var box = gEl("#gMeCard");
+  var login = gEl("#gLoginCard");
+  if (!box) return;
+  if (!GRAM.me) {
+    box.hidden = true;
+    box.innerHTML = "";
+    if (login) login.hidden = false;
+    return;
+  }
+  box.hidden = false;
+  if (login) login.hidden = true;
+  var st = findStudentByCode(GRAM.me.code);
+  var verified = st ? !!st.verified : false;
+  var followers = st ? Number(st.followers || 0) : 0;
+  var following = st ? Number(st.following || 0) : 0;
+  box.innerHTML =
+    '<div class="g-me-row">' +
+      '<button type="button" class="g-userbtn" data-code="' + gEsc(GRAM.me.code) + '" title="내 프로필">' + avatarHtml(GRAM.me, "lg") + '</button>' +
+      '<div class="g-me-info">' +
+        '<div class="g-me-name"><b>' + gEsc(GRAM.me.name) + '</b>' + (verified ? VERIFIED_SVG : '') + '</div>' +
+        '<div class="g-sub">' + gEsc(GRAM.me.grade ? GRAM.me.grade + "학년 · " : "") + gEsc(GRAM.me.club || "") +
+          ' · <span class="g-code">' + gEsc(maskCode(GRAM.me.code)) + '</span></div>' +
+      '</div>' +
+      '<div class="g-me-stats">' +
+        '<button type="button" class="g-stat" data-act="followers" data-code="' + gEsc(GRAM.me.code) + '"><b>' + followers + '</b><span>팔로워</span></button>' +
+        '<button type="button" class="g-stat" data-act="following" data-code="' + gEsc(GRAM.me.code) + '"><b>' + following + '</b><span>팔로잉</span></button>' +
+      '</div>' +
+    '</div>';
+}
+
+/* ---------- 렌더: 보드 (인기 피드 / 팔로워 순위) ---------- */
+function renderBoard(){
+  var popBtn = gEl("#gBoardPopular"), rankBtn = gEl("#gBoardRanking"), body = gEl("#gBoardBody");
+  if (!body) return;
+  if (popBtn) popBtn.classList.toggle("on", GRAM.board === "popular");
+  if (rankBtn) rankBtn.classList.toggle("on", GRAM.board === "ranking");
+  if (GRAM.board === "popular") {
+    var list = GRAM.posts.slice().sort(function(a, b){
+      return (Number(b.like_count || 0) - Number(a.like_count || 0)) ||
+             (Number(b.comment_count || 0) - Number(a.comment_count || 0)) ||
+             (Number(b.created_ts || 0) - Number(a.created_ts || 0));
+    }).slice(0, 5);
+    if (!list.length) {
+      body.innerHTML = '<div class="g-empty">아직 게시물이 없어요 — 첫 인기 피드의 주인공이 되어 보세요! 🌟</div>';
+      return;
+    }
+    body.innerHTML = list.map(function(p, i){
+      return '<button type="button" class="g-boardrow" data-act="boardthumb" data-post="' + gEsc(p.id) + '">' +
+        '<span class="g-rank">' + (i + 1) + '</span>' +
+        '<span class="g-thumb"><img src="' + gEsc(p.image_data) + '" alt=""></span>' +
+        '<span class="g-boardinfo"><b>' + gEsc(p.name) + '</b>' + (isVerifiedStudent(p.code) ? VERIFIED_SVG : '') +
+          '<span class="g-sub">❤️ ' + Number(p.like_count || 0) + ' · 💬 ' + Number(p.comment_count || 0) +
+          ' · ' + gEsc(timeAgo(p.created_at, p.created_ts)) + '</span></span></button>';
+    }).join("");
+  } else {
+    var students = GRAM.students.slice().sort(function(a, b){
+      return (Number(b.followers || 0) - Number(a.followers || 0)) || String(a.name).localeCompare(String(b.name));
+    }).slice(0, 10);
+    if (!students.length) {
+      body.innerHTML = '<div class="g-empty">아직 등록된 학생이 없어요.</div>';
+      return;
+    }
+    body.innerHTML = students.map(function(s, i){
+      var medal = i === 0 ? "🥇" : (i === 1 ? "🥈" : (i === 2 ? "🥉" : String(i + 1)));
+      return '<button type="button" class="g-boardrow" data-act="profile" data-code="' + gEsc(s.code) + '">' +
+        '<span class="g-rank">' + medal + '</span>' + avatarHtml(s, "sm") +
+        '<span class="g-boardinfo"><b>' + gEsc(s.name) + '</b>' + (s.verified ? VERIFIED_SVG : '') +
+          '<span class="g-sub">' + gEsc(s.grade ? s.grade + "학년 · " : "") + gEsc(s.club || "") +
+          ' · 👥 팔로워 ' + Number(s.followers || 0) + '명</span></span></button>';
+    }).join("");
+  }
+}
+
+/* ---------- 렌더: 글쓰기 ---------- */
+function renderComposer(){
+  var box = gEl("#gCompose");
+  var who = gEl("#gComposeWho");
+  var btn = gEl("#gPostBtn");
+  var input = gEl("#gPhotoInput");
+  var cap = gEl("#gCaption");
+  var label = gEl("#gPhotoLabel");
+  var hasMe = !!GRAM.me;
+  if (box) box.classList.toggle("disabled", !hasMe);
+  if (who) {
+    if (hasMe) {
+      who.innerHTML = avatarHtml(GRAM.me, "sm") + '<span><b>' + gEsc(GRAM.me.name) + '</b> <span class="g-sub">' +
+        gEsc(GRAM.me.grade ? GRAM.me.grade + "학년 · " : "") + gEsc(GRAM.me.club || "") + '</span></span>';
+    } else {
+      who.innerHTML = '<span class="g-sub">🪪 학생증을 연결하면 글을 올릴 수 있어요</span>';
+    }
+  }
+  if (btn) {
+    btn.disabled = !hasMe || !!GRAM.busy.posting;
+    btn.textContent = GRAM.busy.posting ? "올리는 중…" : "📸 게시물 올리기";
+  }
+  if (input) input.disabled = !hasMe;
+  if (cap) cap.disabled = !hasMe;
+  if (label) label.style.opacity = hasMe ? "1" : ".5";
+}
+
+function renderPhotoPreview(){
+  var box = gEl("#gPhotoPreview");
+  if (!box) return;
+  if (!GRAM.photo || !GRAM.photo.dataUrl) { box.innerHTML = ""; return; }
+  box.innerHTML = '<div class="g-preview">' +
+    '<img src="' + gEsc(GRAM.photo.dataUrl) + '" alt="올릴 사진 미리보기">' +
+    '<div class="g-preview-info"><span>✅ ' + GRAM.photo.width + '×' + GRAM.photo.height + ' · ' +
+      Math.max(1, Math.round(GRAM.photo.bytes / 1024)) + 'KB · JPEG</span>' +
+      '<button type="button" class="g-minibtn" data-act="removephoto">사진 빼기</button></div></div>';
+}
+
+/* ---------- 사진 압축 (900px 이하 · JPEG · ≤ 900KB) ---------- */
+function compressPhoto(file, cb){
+  if (!file) { cb(new Error("사진 파일이 없어요.")); return; }
+  if (!/^image\//.test(file.type || "image/")) { cb(new Error("사진 파일만 올릴 수 있어요.")); return; }
+  var reader = new FileReader();
+  reader.onerror = function(){ cb(new Error("사진 파일을 읽지 못했어요.")); };
+  reader.onload = function(){
+    var img = new Image();
+    img.onerror = function(){ cb(new Error("이 사진 형식은 브라우저에서 열 수 없어요. 다른 사진을 골라 주세요.")); };
+    img.onload = function(){
+      try {
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) { cb(new Error("사진 크기를 알 수 없어요.")); return; }
+        var scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+        var cv = document.createElement("canvas");
+        cv.width = cw; cv.height = ch;
+        var ctx = cv.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        var qualities = [0.82, 0.72, 0.62, 0.52, 0.42, 0.34, 0.26];
+        var dataUrl = "";
+        var bytes = 0;
+        for (var i = 0; i < qualities.length; i++) {
+          dataUrl = cv.toDataURL("image/jpeg", qualities[i]);
+          var b64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+          bytes = Math.floor(b64.length * 3 / 4);
+          if (bytes <= MAX_IMAGE_BYTES) break;
+        }
+        if (bytes > MAX_IMAGE_BYTES) {
+          cb(new Error("사진이 너무 커요 (900KB 이하로 줄여 주세요)."));
+          return;
+        }
+        cb(null, { dataUrl: dataUrl, width: cw, height: ch, bytes: bytes });
+      } catch (e) {
+        cb(new Error("사진을 압축하지 못했어요: " + (e && e.message ? e.message : e)));
+      }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ---------- 렌더: 피드 ---------- */
+function renderFeed(){
+  var stateBox = gEl("#gFeedState");
+  var feedBox = gEl("#gFeed");
+  if (!stateBox || !feedBox) return;
+  if (GRAM.loading && !GRAM.posts.length) {
+    stateBox.hidden = false;
+    stateBox.innerHTML = '<div class="g-empty">📡 연화스타그램 피드를 불러오는 중이에요…<br>피클 봇 서버가 자는 중이면 30초쯤 걸릴 수 있어요 🌙</div>';
+    feedBox.innerHTML = "";
+    return;
+  }
+  if (GRAM.error && !GRAM.posts.length) {
+    stateBox.hidden = false;
+    stateBox.innerHTML = '<div class="g-empty">⚠️ ' + gEsc(GRAM.error) +
+      '<br><button type="button" class="g-btn" id="gRetryFeed" style="margin-top:8px">🔄 다시 불러오기</button></div>';
+    feedBox.innerHTML = "";
+    var retry = gEl("#gRetryFeed");
+    if (retry) retry.addEventListener("click", function(){ loadFeed(); });
+    return;
+  }
+  if (!GRAM.posts.length) {
+    stateBox.hidden = false;
+    stateBox.innerHTML = '<div class="g-empty">🌸 아직 게시물이 없어요!<br>위에서 사진과 한 줄을 올려 첫 번째 연화스타그램을 남겨 보세요 📸</div>';
+    feedBox.innerHTML = "";
+    return;
+  }
+  stateBox.hidden = true;
+  feedBox.innerHTML = GRAM.posts.map(postCardHtml).join("");
+}
+
+function postCardHtml(p){
+  var liked = isLikedByMe(p);
+  var authorVerified = isVerifiedStudent(p.code);
+  var comments = (p.comments || []).map(function(c){
+    var cv = isVerifiedStudent(c.code);
+    return '<div class="g-cmt">' +
+      '<button type="button" class="g-cmtname" data-code="' + gEsc(c.code) + '">' + gEsc(c.name) + '</button>' +
+      (cv ? VERIFIED_SVG : '') +
+      '<span class="g-cmtsub">' + gEsc(c.grade ? c.grade + "학년 " : "") + gEsc(c.club || "") + '</span>' +
+      ' ' + gEsc(c.text) + '</div>';
+  }).join("");
+  var canWrite = !!GRAM.me;
+  return '<article class="g-post" data-post="' + gEsc(p.id) + '">' +
+    '<header class="g-post-head">' +
+      '<button type="button" class="g-userbtn" data-code="' + gEsc(p.code) + '" aria-label="' + gEsc(p.name) + ' 프로필">' + avatarHtml(p, "") + '</button>' +
+      '<div class="g-post-meta">' +
+        '<button type="button" class="g-userbtn g-uname" data-code="' + gEsc(p.code) + '"><b>' + gEsc(p.name) + '</b>' + (authorVerified ? VERIFIED_SVG : '') + '</button>' +
+        '<span class="g-sub">' + gEsc(p.grade ? p.grade + "학년 · " : "") + gEsc(p.club || "") + ' · ' + gEsc(timeAgo(p.created_at, p.created_ts)) + '</span>' +
+      '</div>' +
+    '</header>' +
+    '<div class="g-post-img"><img src="' + gEsc(p.image_data) + '" alt="' + gEsc(p.name) + '님의 사진" loading="lazy"></div>' +
+    '<div class="g-acts">' +
+      '<button type="button" class="g-heart' + (liked ? " on" : "") + '" data-act="like" data-post="' + gEsc(p.id) + '" aria-label="좋아요" aria-pressed="' + (liked ? "true" : "false") + '">♥</button>' +
+      '<button type="button" class="g-likecount" data-act="likes" data-post="' + gEsc(p.id) + '">좋아요 ' + Number(p.like_count || 0) + '명</button>' +
+      '<button type="button" class="g-commentcount" data-act="focuscmt" data-post="' + gEsc(p.id) + '">💬 댓글 ' + Number(p.comment_count || (p.comments || []).length) + '개</button>' +
+    '</div>' +
+    '<div class="g-caption"><b>' + gEsc(p.name) + '</b>' + (p.caption ? gEsc(p.caption) : '<span class="g-sub">(캡션 없음)</span>') + '</div>' +
+    '<div class="g-comments">' + comments + '</div>' +
+    '<form class="g-cmtform" data-post="' + gEsc(p.id) + '">' +
+      '<input class="g-cmtinput" placeholder="' + (canWrite ? "💬 댓글 달기..." : "학생증을 연결하면 댓글을 달 수 있어요") + '" maxlength="300" autocomplete="off"' + (canWrite ? '' : ' disabled') + '>' +
+      '<button type="submit" class="g-cmtsend"' + (canWrite ? '' : ' disabled') + '>게시</button>' +
+    '</form>' +
+  '</article>';
+}
+
+function renderAll(){
+  renderMe();
+  renderBoard();
+  renderComposer();
+  renderPhotoPreview();
+  renderFeed();
+}
+
+/* ---------- 피드 불러오기 ---------- */
+function loadFeed(opts){
+  opts = opts || {};
+  if (!opts.silent) { GRAM.loading = true; GRAM.error = ""; renderFeed(); }
+  return fetchWithTimeout(GRAM.api + "/api/gram/feed?t=" + Date.now(), { method: "GET", cache: "no-store" }, 45000)
+    .then(function(res){
+      return res.json().then(function(data){ return { res: res, data: data }; });
+    })
+    .then(function(x){
+      if (!x.res.ok || !x.data || x.data.ok !== true) {
+        throw new Error((x.data && x.data.reason) || ("피드를 불러오지 못했어요 (" + x.res.status + ")"));
+      }
+      GRAM.feed = x.data;
+      GRAM.posts = Array.isArray(x.data.posts) ? x.data.posts : [];
+      GRAM.students = Array.isArray(x.data.students) ? x.data.students : [];
+      GRAM.error = "";
+    })
+    .catch(function(e){
+      GRAM.error = (e && e.message) ? e.message : "피드를 불러오지 못했어요.";
+    })
+    .then(function(){
+      GRAM.loading = false;
+      renderAll();
+      if (GRAM.modal && GRAM.modal.type === "profile") { /* 모달은 사용자가 다시 열 때 최신값 */ }
+    });
+}
+
+/* ---------- 좋아요 토글 ---------- */
+function toggleLike(postId){
+  if (!ensureMe()) return;
+  var post = findPost(postId);
+  if (!post) return;
+  if (GRAM.busy["like:" + postId]) return;
+  GRAM.busy["like:" + postId] = true;
+  fetchWithTimeout(GRAM.api + "/api/gram/posts/" + encodeURIComponent(postId) + "/like", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: GRAM.me.name, code: GRAM.me.code })
+  }, 45000).then(function(res){
+    return res.json().then(function(data){ return { res: res, data: data }; });
+  }).then(function(x){
+    if (!x.res.ok || !x.data || x.data.ok !== true) throw new Error((x.data && x.data.reason) || "좋아요를 누르지 못했어요");
+    var d = x.data;
+    post.like_count = Number(d.like_count || 0);
+    post.liked_by = Array.isArray(d.liked_by) ? d.liked_by : [];
+    post.likes = post.liked_by.map(function(p){ return p.code; });
+    updatePostCard(post);
+    renderBoard();
+    gToast(d.liked ? "❤️ 좋아요!" : "좋아요를 취소했어요");
+  }).catch(function(e){
+    gToast("⚠️ " + ((e && e.message) || "좋아요를 누르지 못했어요"));
+  }).then(function(){
+    GRAM.busy["like:" + postId] = false;
+  });
+}
+
+function updatePostCard(post){
+  var card = null;
+  try { card = gEl('.g-post[data-post="' + String(post.id).replace(/"/g, '\\"') + '"]'); } catch (e) {}
+  if (!card) return;
+  var liked = isLikedByMe(post);
+  var heart = card.querySelector('[data-act="like"]');
+  if (heart) { heart.classList.toggle("on", liked); heart.setAttribute("aria-pressed", liked ? "true" : "false"); }
+  var cnt = card.querySelector('[data-act="likes"]');
+  if (cnt) cnt.textContent = "좋아요 " + Number(post.like_count || 0) + "명";
+}
+
+/* ---------- 댓글 ---------- */
+function submitComment(postId, text, input){
+  if (!ensureMe()) return;
+  text = String(text || "").trim();
+  if (!text) { gToast("댓글 내용을 입력해 주세요"); if (input) input.focus(); return; }
+  if (GRAM.busy["cmt:" + postId]) return;
+  var post = findPost(postId);
+  if (!post) return;
+  GRAM.busy["cmt:" + postId] = true;
+  fetchWithTimeout(GRAM.api + "/api/gram/posts/" + encodeURIComponent(postId) + "/comments", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: GRAM.me.name, code: GRAM.me.code, text: text })
+  }, 45000).then(function(res){
+    return res.json().then(function(data){ return { res: res, data: data }; });
+  }).then(function(x){
+    if (!x.res.ok || !x.data || x.data.ok !== true) throw new Error((x.data && x.data.reason) || "댓글을 달지 못했어요");
+    post.comments = post.comments || [];
+    post.comments.push(x.data.comment);
+    post.comment_count = (x.data.comment_count != null) ? Number(x.data.comment_count) : post.comments.length;
+    if (input) input.value = "";
+    renderFeed();
+    renderBoard();
+    gToast("💬 댓글을 달았어요!");
+  }).catch(function(e){
+    gToast("⚠️ " + ((e && e.message) || "댓글을 달지 못했어요"));
+  }).then(function(){
+    GRAM.busy["cmt:" + postId] = false;
+  });
+}
+
+/* ---------- 팔로우 토글 ---------- */
+function toggleFollow(targetCode){
+  if (!ensureMe()) return;
+  var target = findStudentByCode(targetCode);
+  if (!target) { gToast("학생 정보를 찾지 못했어요"); return; }
+  if (String(target.code).toUpperCase() === String(GRAM.me.code).toUpperCase()) {
+    gToast("자기 자신은 팔로우할 수 없어요!");
+    return;
+  }
+  if (GRAM.busy["follow:" + target.code]) return;
+  GRAM.busy["follow:" + target.code] = true;
+  fetchWithTimeout(GRAM.api + "/api/gram/follow", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: GRAM.me.name, code: GRAM.me.code, target_name: target.name, target_code: target.code })
+  }, 45000).then(function(res){
+    return res.json().then(function(data){ return { res: res, data: data }; });
+  }).then(function(x){
+    if (!x.res.ok || !x.data || x.data.ok !== true) throw new Error((x.data && x.data.reason) || "팔로우하지 못했어요");
+    var d = x.data;
+    gToast(d.following ? (target.name + "님을 팔로우했어요 💗") : (target.name + "님을 언팔로우했어요"));
+    return loadFeed({ silent: true }).then(function(){
+      if (GRAM.modal && GRAM.modal.type === "profile" && GRAM.modal.code === target.code) openProfileModal(target.code);
+    });
+  }).catch(function(e){
+    gToast("⚠️ " + ((e && e.message) || "팔로우하지 못했어요"));
+  }).then(function(){
+    GRAM.busy["follow:" + target.code] = false;
+  });
+}
+
+/* ---------- 게시물 올리기 ---------- */
+function submitPost(){
+  if (!ensureMe()) return;
+  if (GRAM.busy.posting) return;
+  if (!GRAM.photo || !GRAM.photo.dataUrl) { gToast("📷 사진을 먼저 골라 주세요!"); return; }
+  var capEl = gEl("#gCaption");
+  var caption = capEl ? capEl.value.trim() : "";
+  GRAM.busy.posting = true;
+  renderComposer();
+  fetchWithTimeout(GRAM.api + "/api/gram/posts", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: GRAM.me.name, code: GRAM.me.code, caption: caption, image_data: GRAM.photo.dataUrl })
+  }, 45000).then(function(res){
+    return res.json().then(function(data){ return { res: res, data: data }; });
+  }).then(function(x){
+    if (!x.res.ok || !x.data || x.data.ok !== true) throw new Error((x.data && x.data.reason) || "게시물을 올리지 못했어요");
+    var post = x.data.post;
+    GRAM.posts.unshift(post);
+    GRAM.photo = null;
+    if (capEl) capEl.value = "";
+    var fileEl = gEl("#gPhotoInput");
+    if (fileEl) fileEl.value = "";
+    renderAll();
+    gToast(x.data.discord_notified
+      ? "📸 올라갔어요! 디코 #📸｜연화스타그램에도 알림을 보냈어요"
+      : "📸 게시물을 올렸어요!");
+  }).catch(function(e){
+    gToast("⚠️ " + ((e && e.message) || "게시물을 올리지 못했어요"));
+  }).then(function(){
+    GRAM.busy.posting = false;
+    renderComposer();
+  });
+}
+
+/* ---------- 모달 ---------- */
+function openModal(html){
+  var m = gEl("#gModal");
+  if (!m) return;
+  m.innerHTML = '<div class="g-modal-box" role="dialog" aria-modal="true">' + html + '</div>';
+  m.hidden = false;
+  document.documentElement.style.overflow = "hidden";
+}
+function closeModal(){
+  var m = gEl("#gModal");
+  if (!m) return;
+  m.hidden = true;
+  m.innerHTML = "";
+  GRAM.modal = null;
+  document.documentElement.style.overflow = "";
+}
+
+function openProfileModal(code){
+  var st = findStudentByCode(code);
+  if (!st) {
+    if (GRAM.me && String(GRAM.me.code).toUpperCase() === String(code || "").toUpperCase()) {
+      st = { name: GRAM.me.name, grade: GRAM.me.grade, club: GRAM.me.club, code: GRAM.me.code,
+             followers: 0, following: 0, verified: false };
+    } else {
+      gToast("학생 정보를 찾지 못했어요");
+      return;
+    }
+  }
+  GRAM.modal = { type: "profile", code: st.code };
+  var isSelf = !!(GRAM.me && String(GRAM.me.code).toUpperCase() === String(st.code).toUpperCase());
+  var iFollow = !isSelf && iAmFollowing(st.code);
+  var followHtml;
+  if (!GRAM.me) followHtml = '<div class="g-note" style="text-align:center">🪪 학생증을 연결하면 팔로우·좋아요를 할 수 있어요</div>';
+  else if (isSelf) followHtml = '<div class="g-note" style="text-align:center">🪪 내 프로필이에요</div>';
+  else followHtml = '<button type="button" class="g-followbtn' + (iFollow ? " on" : "") + '" data-act="follow" data-code="' + gEsc(st.code) + '">' +
+    (iFollow ? "✅ 팔로잉 (누르면 언팔로우)" : "➕ 팔로우") + '</button>';
+  var postCount = GRAM.posts.filter(function(p){ return String(p.code).toUpperCase() === String(st.code).toUpperCase(); }).length;
+  var isVerified = !!st.verified;
+  var html = '<button type="button" class="g-modal-x" data-act="closemodal" aria-label="닫기">✕</button>' +
+    '<div class="g-profile">' +
+      '<div class="g-profile-top">' + avatarHtml(st, "xl") +
+        '<div style="min-width:0"><div class="g-profile-name"><b>' + gEsc(st.name) + '</b>' + (isVerified ? VERIFIED_SVG : '') + '</div>' +
+          '<div class="g-sub">' + gEsc(st.grade ? st.grade + "학년 · " : "") + gEsc(st.club || "") + '</div>' +
+          '<div class="g-sub g-code">' + gEsc(maskCode(st.code)) + '</div></div>' +
+      '</div>' +
+      '<div class="g-profile-stats">' +
+        '<button type="button" class="g-stat" data-act="followers" data-code="' + gEsc(st.code) + '"><b>' + Number(st.followers || 0) + '</b><span>팔로워</span></button>' +
+        '<button type="button" class="g-stat" data-act="following" data-code="' + gEsc(st.code) + '"><b>' + Number(st.following || 0) + '</b><span>팔로잉</span></button>' +
+        '<div class="g-stat static"><b>' + postCount + '</b><span>게시물</span></div>' +
+      '</div>' + followHtml +
+      (isVerified
+        ? '<div class="g-verified-note">' + VERIFIED_SVG + ' 팔로워 10,000명 달성 — 인증된 인싸!</div>'
+        : '<div class="g-sub g-goal">팔로워 ' + Number(st.followers || 0) + '명 · 10,000명을 모으면 파란 톱니바퀴 인증 배지가 붙어요!</div>') +
+    '</div>';
+  openModal(html);
+}
+
+function openListModal(code, type){
+  var st = findStudentByCode(code);
+  if (!st) return;
+  GRAM.modal = { type: type, code: st.code };
+  var names = type === "followers" ? (st.followers_list || []) : (st.following_list || []);
+  var codes = type === "followers" ? (st.followers_codes || []) : (st.following_codes || []);
+  var len = Math.max(names.length, codes.length);
+  var rows = [];
+  for (var i = 0; i < len; i++) {
+    var p = codes[i] ? findStudentByCode(codes[i]) : findStudentByName(names[i]);
+    var pname = p ? p.name : (names[i] || "학생");
+    var pcode = p ? p.code : (codes[i] || "");
+    var pgrade = p ? p.grade : "";
+    var pclub = p ? p.club : "";
+    rows.push('<button type="button" class="g-listrow" data-act="profile" data-code="' + gEsc(pcode) + '">' +
+      avatarHtml({ name: pname }, "") +
+      '<span class="g-listname"><b>' + gEsc(pname) + '</b>' + (p && p.verified ? VERIFIED_SVG : '') +
+        '<span class="g-sub">' + gEsc(pgrade ? pgrade + "학년 · " : "") + gEsc(pclub) + '</span></span></button>');
+  }
+  var title = (type === "followers" ? "👥 팔로워" : "➡️ 팔로잉") + " · " + len + "명";
+  var html = '<button type="button" class="g-modal-x" data-act="closemodal" aria-label="닫기">✕</button>' +
+    '<div class="g-listhead"><b>' + gEsc(st.name) + '</b>님의 ' + title + '</div>' +
+    (rows.length ? '<div class="g-list">' + rows.join("") + '</div>'
+      : '<div class="g-empty">' + (type === "followers" ? "아직 팔로워가 없어요 — 첫 팔로워를 모아 보세요! 🌱" : "아직 팔로우한 학생이 없어요.") + '</div>');
+  openModal(html);
+}
+
+function openLikesModal(postId){
+  var post = findPost(postId);
+  if (!post) return;
+  GRAM.modal = { type: "likes", code: postId };
+  var list = post.liked_by || [];
+  var rows = list.map(function(p){
+    var st = findStudentByCode(p.code);
+    return '<button type="button" class="g-listrow" data-act="profile" data-code="' + gEsc(p.code) + '">' +
+      avatarHtml(p, "") +
+      '<span class="g-listname"><b>' + gEsc(p.name) + '</b>' + (st && st.verified ? VERIFIED_SVG : '') +
+        '<span class="g-sub">' + gEsc(p.grade ? p.grade + "학년 · " : "") + gEsc(p.club || "") + '</span></span></button>';
+  });
+  var html = '<button type="button" class="g-modal-x" data-act="closemodal" aria-label="닫기">✕</button>' +
+    '<div class="g-listhead">❤️ 좋아요 <b>' + list.length + '</b>명</div>' +
+    (rows.length ? '<div class="g-list">' + rows.join("") + '</div>' : '<div class="g-empty">아직 좋아요한 친구가 없어요.</div>');
+  openModal(html);
+}
+
+/* ---------- 공통 동작 ---------- */
+function ensureMe(){
+  if (GRAM.me) return true;
+  gToast("🪪 학생증을 먼저 연결해 주세요!");
+  var login = gEl("#gLoginCard");
+  if (login) { login.hidden = false; try { login.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
+  return false;
+}
+function focusComment(postId){
+  var card = null;
+  try { card = gEl('.g-post[data-post="' + String(postId).replace(/"/g, '\\"') + '"]'); } catch (e) {}
+  if (!card) return;
+  var input = card.querySelector(".g-cmtinput");
+  if (input) { if (input.disabled) { ensureMe(); return; } input.focus(); }
+}
+function scrollToPost(postId){
+  var card = null;
+  try { card = gEl('.g-post[data-post="' + String(postId).replace(/"/g, '\\"') + '"]'); } catch (e) {}
+  if (card) { try { card.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
+}
+
+/* ---------- 탭 ---------- */
+function switchTab(tab){
+  GRAM.tab = tab;
+  var feed = gEl("#gFeedPane"), diy = gEl("#gDiyPane");
+  if (feed) feed.hidden = tab !== "feed";
+  if (diy) diy.hidden = tab !== "diy";
+  var tf = gEl("#gTabFeed"), td = gEl("#gTabDiy");
+  if (tf) tf.classList.toggle("on", tab === "feed");
+  if (td) td.classList.toggle("on", tab === "diy");
+  if (tab === "feed") { renderAll(); } else if (tab === "diy") { renderAll(); }
+}
+
+/* ---------- 이벤트 연결 ---------- */
+function wireEvents(){
+  try { GRAM.api = localStorage.getItem("yh_gram_api") || GRAM_DEFAULT_API; } catch (e) { GRAM.api = GRAM_DEFAULT_API; }
+
+  var tf = gEl("#gTabFeed"), td = gEl("#gTabDiy");
+  if (tf) tf.addEventListener("click", function(){ switchTab("feed"); });
+  if (td) td.addEventListener("click", function(){ switchTab("diy"); });
+
+  var pop = gEl("#gBoardPopular"), rank = gEl("#gBoardRanking");
+  if (pop) pop.addEventListener("click", function(){ GRAM.board = "popular"; renderBoard(); });
+  if (rank) rank.addEventListener("click", function(){ GRAM.board = "ranking"; renderBoard(); });
+
+  var lookupBtn = gEl("#gLookupBtn"), codeInput = gEl("#gCodeInput"), msg = gEl("#gLookupMsg");
+  function doLookup(){
+    var val = codeInput ? codeInput.value : "";
+    if (msg) { msg.textContent = "🔎 임관표에서 학번을 찾는 중…"; msg.style.color = "#8b8b97"; }
+    if (lookupBtn) lookupBtn.disabled = true;
+    lookupStudentByCode(val).then(function(found){
+      if (!found) throw new Error("연화고 임관표에서 그 학번을 찾지 못했어요. 학번을 다시 확인해 주세요.");
+      try { localStorage.setItem("yh_gram_me_v1", JSON.stringify(found)); } catch (e) {}
+      GRAM.me = found;
+      if (msg) { msg.textContent = ""; }
+      renderAll();
+      gToast("🪪 " + found.name + "님 학생증을 불러왔어요!");
+      loadFeed({ silent: true });
+    }).catch(function(e){
+      if (msg) { msg.textContent = "⚠️ " + ((e && e.message) || "학번을 불러오지 못했어요"); msg.style.color = "#c0396f"; }
+    }).then(function(){ if (lookupBtn) lookupBtn.disabled = false; });
+  }
+  if (lookupBtn) lookupBtn.addEventListener("click", doLookup);
+  if (codeInput) codeInput.addEventListener("keydown", function(ev){ if (ev.key === "Enter") { ev.preventDefault(); doLookup(); } });
+
+  var photoInput = gEl("#gPhotoInput");
+  if (photoInput) photoInput.addEventListener("change", function(){
+    var file = photoInput.files && photoInput.files[0];
+    if (!file) return;
+    var hint = gEl("#gPhotoHint");
+    if (hint) hint.textContent = "📷 사진을 900px 이하 JPEG로 줄이는 중…";
+    compressPhoto(file, function(err, photo){
+      if (hint) hint.textContent = "900px 이하 JPEG로 자동 압축돼요";
+      if (err) { gToast("⚠️ " + (err.message || "사진을 읽지 못했어요")); photoInput.value = ""; return; }
+      GRAM.photo = photo;
+      renderPhotoPreview();
+    });
+  });
+
+  var postBtn = gEl("#gPostBtn");
+  if (postBtn) postBtn.addEventListener("click", submitPost);
+
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var actEl = t.closest("[data-act]");
+    if (actEl) {
+      var act = actEl.getAttribute("data-act");
+      var pid = actEl.getAttribute("data-post");
+      var code = actEl.getAttribute("data-code");
+      if (act === "like") { toggleLike(pid); return; }
+      if (act === "likes") { openLikesModal(pid); return; }
+      if (act === "focuscmt") { focusComment(pid); return; }
+      if (act === "follow") { toggleFollow(code); return; }
+      if (act === "followers") { openListModal(code, "followers"); return; }
+      if (act === "following") { openListModal(code, "following"); return; }
+      if (act === "profile") { openProfileModal(code); return; }
+      if (act === "closemodal") { closeModal(); return; }
+      if (act === "boardthumb") { switchTab("feed"); scrollToPost(pid); return; }
+      if (act === "removephoto") { GRAM.photo = null; var pi = gEl("#gPhotoInput"); if (pi) pi.value = ""; renderPhotoPreview(); return; }
+    }
+    var userEl = t.closest(".g-userbtn[data-code], .g-cmtname[data-code]");
+    if (userEl) { openProfileModal(userEl.getAttribute("data-code")); return; }
+    if (t.id === "gModal") { closeModal(); return; }
+  });
+
+  document.addEventListener("submit", function(ev){
+    var f = ev.target;
+    if (f && f.classList && f.classList.contains("g-cmtform")) {
+      ev.preventDefault();
+      var inp = f.querySelector(".g-cmtinput");
+      submitComment(f.getAttribute("data-post"), inp ? inp.value : "", inp);
+    }
+  });
+
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape") { var m = gEl("#gModal"); if (m && !m.hidden) closeModal(); }
+  });
+}
+
+/* ---------- 부트 ---------- */
+function bootGram(){
+  try { GRAM.api = localStorage.getItem("yh_gram_api") || GRAM_DEFAULT_API; } catch (e) { GRAM.api = GRAM_DEFAULT_API; }
+  GRAM.me = readCardFromStorage();
+  wireEvents();
+  renderAll();
+  loadFeed();
+}
+
+window.YH_GRAM = {
+  get state(){ return GRAM; },
+  reload: function(){ return loadFeed(); },
+  openProfile: openProfileModal,
+  openList: openListModal,
+  openLikes: openLikesModal,
+  switchTab: switchTab,
+  toast: gToast
+};
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootGram);
+} else {
+  bootGram();
+}
+})();
+</script>
 
 <script>
 (function(){
