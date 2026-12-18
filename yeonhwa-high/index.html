@@ -6389,6 +6389,7 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     clearTimeout(pushTimer); pushTimer = null;
     pushQueued = false; sheetSyncFailed = false; lastSyncedSig = '';
     clearDeviceRecords();
+    try { window.sessionStorage.removeItem(INVITE_SESSION_KEY); } catch (e) {}
     card = { name: '', grade: '', club: '', code: '', role: '재학생', issuedAt: 0, photo: '' };
     try { window.sessionStorage.setItem(RESET_FLASH, '1'); } catch (e) {}
     try { window.location.reload(); } catch (e) { window.location.href = window.location.pathname + window.location.search; }
