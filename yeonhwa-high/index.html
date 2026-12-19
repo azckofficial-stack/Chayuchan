@@ -2370,9 +2370,9 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
 .cup-lid::before{content:""; position:absolute; inset:0; border-radius:999px;
   background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(226,238,246,.62)); border:1.5px solid rgba(150,178,198,.8);
   box-shadow:0 3px 5px -2px rgba(0,20,40,.28), inset 0 1px 0 rgba(255,255,255,.95)}
-.cup[data-stage="top"] .cup-lid,
-.cup[data-stage="done"] .cup-lid,
-.cup.is-preview .cup-lid{opacity:1; transform:none}
+.cup[data-temp="ICE"][data-stage="top"] .cup-lid,
+.cup[data-temp="ICE"][data-stage="done"] .cup-lid,
+.cup[data-temp="ICE"].is-preview .cup-lid{opacity:1; transform:none}
 .cup-lid.is-dome::after{content:""; position:absolute; left:50%; top:-17px; width:96px; height:20px; margin-left:-48px;
   border-radius:50% 50% 12% 12%/100% 100% 20% 20%; background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(222,236,246,.42));
   border:1.5px solid rgba(150,178,198,.78); border-bottom:0;
@@ -2380,9 +2380,9 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
 .cup-straw{right:22px; top:-22px; width:7px; height:48px; z-index:8; border-radius:4px; transform:rotate(12deg);
   transform-origin:bottom center; opacity:0; transition:opacity .2s;
   background:repeating-linear-gradient(45deg,#F7A8D0 0 4px,#FFFFFF 4px 8px); border:1px solid rgba(190,110,150,.35)}
-.cup[data-stage="top"] .cup-straw,
-.cup[data-stage="done"] .cup-straw,
-.cup.is-preview .cup-straw{opacity:1}
+.cup[data-temp="ICE"][data-stage="top"] .cup-straw,
+.cup[data-temp="ICE"][data-stage="done"] .cup-straw,
+.cup[data-temp="ICE"].is-preview .cup-straw{opacity:1}
 /* 컵홀더(슬리브) */
 .cup-sleeve{
   left:1px; right:1px; top:82px; height:44px; z-index:5; overflow:hidden;
