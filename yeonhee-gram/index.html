@@ -1292,6 +1292,8 @@ function handleOf(p){
   var c = up(p.code);
   return c ? "yh_" + c.replace(/^YH-/, "").replace(/-/g, "_").toLowerCase() : "";
 }
+/* 게시물 사진 — 서버가 압축해 저장한 image_data 우선, 없으면 채널 기록에서 복구한 image_url */
+function postImgSrc(p){ return String((p && (p.image_data || p.image_url)) || ""); }
 function initialOf(name){
   var s = String(name || "").trim();
   if (!s) return "?";
@@ -1675,7 +1677,7 @@ function postCardHtml(p, opts){
       '<button type="button" class="ig-morebtn" data-act="postmore" data-post="' + gEsc(p.id) + '" aria-label="더 보기">···</button>' +
     '</header>' +
     '<div class="ig-media" data-act="media" data-post="' + gEsc(p.id) + '">' +
-      '<img src="' + gEsc(p.image_data) + '" alt="' + gEsc(p.name) + '님의 사진" draggable="false" loading="lazy">' +
+      '<img src="' + gEsc(postImgSrc(p)) + '" alt="' + gEsc(p.name) + '님의 사진" draggable="false" loading="lazy">' +
       '<span class="ig-heartpop" aria-hidden="true">' + ICON.heartBig + '</span>' +
     '</div>' +
     '<div class="ig-actions">' +
@@ -1695,7 +1697,7 @@ function postCardHtml(p, opts){
 }
 function gridCellHtml(p, rank){
   return '<button type="button" class="ig-cell" data-act="opendetail" data-post="' + gEsc(p.id) + '" aria-label="' + gEsc(p.name) + ' 게시물 보기">' +
-    '<img src="' + gEsc(p.image_data) + '" alt="" loading="lazy">' +
+    '<img src="' + gEsc(postImgSrc(p)) + '" alt="" loading="lazy">' +
     (rank ? '<span class="ig-cell-rank">' + rank + '</span>' : '') +
     '<span class="ig-cell-ov" aria-hidden="true"><span>♥ ' + likeCountOf(p) + '</span><span>💬 ' + commentCountOf(p) + '</span></span>' +
   '</button>';
