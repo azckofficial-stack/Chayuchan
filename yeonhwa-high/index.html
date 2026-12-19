@@ -9854,7 +9854,9 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
         lcSetProgress(100);
         await lcSleep(500);
       }
-      lcShowTicket();
+      await lcShowTicket();
+      lcState.cart = [];
+      lcRenderCart();
     } finally {
       lcState.busy = false;
       lcRenderCart();
@@ -9899,8 +9901,6 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
       ticket.classList.add('is-fresh');
     }
 
-    lcState.cart = [];
-    lcRenderCart();
     if (!cust.student) {
       lcSetNotify('🍱 학생증 카드키를 태그하면 매점·급식실 채널에도 “' + names[0] + ' 나왔습니다~” 알림이 가요', '');
       return;
