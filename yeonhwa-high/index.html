@@ -2070,45 +2070,50 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
   .door[data-st="open"] .door-led, .door[data-st="deny"] .door-led{animation:none}
 }
 
-/* ---------- ☕ 연화고 커피숍 (LOTUS CAFE) ---------- */
+/* ---------- ☕ 연화고 커피숍 · LOTUS CAFE 키오스크 (메가커피/컴포즈 스타일) ---------- */
 .lotus-cafe{
-  --lc-low:#FFEAF2; --lc-main:#F58CAB; --lc-top:#FBC4D6;
-  position:relative; overflow:hidden; border-radius:28px; margin-bottom:clamp(16px,2.4vw,22px);
-  background:linear-gradient(158deg,#FFFDF9 0%,#FFF4F8 46%,#FDF0E7 100%);
-  border:1px solid rgba(201,161,92,.36); box-shadow:0 26px 54px -34px rgba(150,80,115,.6);
+  --lc-ink:#2E1F27; --lc-pink:#E0719F; --lc-pink-deep:#B4467A; --lc-cream:#FFF8F2;
+  position:relative; border-radius:28px; margin-bottom:clamp(16px,2.4vw,22px);
+  background:linear-gradient(165deg,#FFFDFA 0%,#FFF6FA 52%,#FDF1E8 100%);
+  border:1px solid rgba(201,161,92,.34); box-shadow:0 26px 54px -34px rgba(150,80,115,.6);
 }
 .lc-head{
   position:relative; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
-  padding:clamp(16px,2.6vw,24px) clamp(16px,2.8vw,26px);
-  background:linear-gradient(108deg,#5E3146 0%,#8E3E63 52%,#BC5E8E 100%);
-  color:#FFF6FA; overflow:hidden;
+  padding:clamp(15px,2.4vw,22px) clamp(16px,2.8vw,26px);
+  background:linear-gradient(108deg,#4B2233 0%,#7C3355 54%,#B0527F 100%);
+  color:#FFF6FA; border-radius:27px 27px 0 0; overflow:hidden;
 }
 .lc-head::after{
-  content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.32;
   background-image:radial-gradient(rgba(255,255,255,.35) .7px, transparent .8px);
   background-size:14px 14px;
 }
 .lc-mark{
-  position:relative; z-index:1; flex:0 0 auto; width:58px; height:58px; border-radius:50%;
-  display:grid; place-items:center; font-size:30px; line-height:1;
+  position:relative; z-index:1; flex:0 0 auto; width:56px; height:56px; border-radius:50%;
+  display:grid; place-items:center; font-size:29px; line-height:1;
   background:radial-gradient(circle at 50% 40%,#FFFDF8,#FCE3EF);
   border:1px solid rgba(255,224,190,.75);
   box-shadow:0 10px 22px -12px rgba(30,8,20,.7), inset 0 1px 0 #fff;
 }
-.lc-head-txt{position:relative; z-index:1; min-width:0; flex:1 1 200px}
-.lc-head-en{display:block; font-family:var(--serif); font-size:10px; letter-spacing:.32em; text-transform:uppercase; color:#F3D9A8}
-.lc-head h3{font-size:clamp(21px,3vw,27px); letter-spacing:.01em; color:#fff; margin-top:2px}
-.lc-head p{font-size:11.8px; color:rgba(255,240,247,.86); line-height:1.7; margin-top:3px}
+.lc-head-txt{position:relative; z-index:1; min-width:0; flex:1 1 220px}
+.lc-head-en{display:block; font-family:var(--serif); font-size:9.5px; letter-spacing:.32em; text-transform:uppercase; color:#F3D9A8}
+.lc-head h3{font-size:clamp(20px,2.9vw,26px); letter-spacing:.01em; color:#fff; margin-top:2px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.lc-kiosk-tag{
+  font-style:normal; font-family:var(--serif); font-size:9px; letter-spacing:.22em;
+  padding:3px 8px; border-radius:6px; color:#3B1A29; background:linear-gradient(135deg,#FFE6B8,#F7C978);
+  box-shadow:0 3px 8px -4px rgba(0,0,0,.5);
+}
+.lc-head p{font-size:11.5px; color:rgba(255,240,247,.85); line-height:1.65; margin-top:3px}
 .lc-open{
   position:relative; z-index:1; flex:0 0 auto; margin-left:auto; text-align:center;
-  border-radius:14px; padding:8px 14px; background:rgba(255,248,252,.14);
-  border:1px solid rgba(255,230,240,.35); color:#FFF3F9; font-size:10.5px; line-height:1.5; letter-spacing:.04em;
+  border-radius:14px; padding:7px 13px; background:rgba(255,248,252,.14);
+  border:1px solid rgba(255,230,240,.35); color:#FFF3F9; font-size:10px; line-height:1.5; letter-spacing:.04em;
 }
-.lc-open b{display:block; font-family:var(--serif); font-size:11.5px; letter-spacing:.18em; color:#FFE2B8}
+.lc-open b{display:block; font-family:var(--serif); font-size:11px; letter-spacing:.18em; color:#FFE2B8}
 .lc-keybar{
   display:flex; align-items:center; gap:8px 12px; flex-wrap:wrap;
-  padding:10px clamp(14px,2.6vw,24px); background:#FFF8FB;
-  border-bottom:1px dashed rgba(214,150,182,.45); font-size:11.6px; color:#7A5267; line-height:1.65;
+  padding:9px clamp(14px,2.6vw,24px); background:#FFF8FB;
+  border-bottom:1px dashed rgba(214,150,182,.45); font-size:11.4px; color:#7A5267; line-height:1.6;
 }
 .lc-keydot{width:9px; height:9px; border-radius:50%; flex:0 0 auto; background:#E0B36A; box-shadow:0 0 0 3px rgba(224,179,106,.2)}
 .lc-keybar.is-on .lc-keydot{background:#3E9E74; box-shadow:0 0 0 3px rgba(62,158,116,.2)}
@@ -2121,443 +2126,470 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
 }
 .lc-tagbtn:hover{background:var(--pink-mist); border-color:var(--pink)}
 .lc-tagbtn.is-open{background:#EAF7F0; border-color:rgba(62,158,116,.55); color:#2E7A58}
+
 .lc-body{
-  display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
-  gap:clamp(14px,2.2vw,22px); padding:clamp(14px,2.4vw,22px) clamp(14px,2.6vw,24px) clamp(16px,2.6vw,24px);
+  display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:clamp(12px,2vw,20px); padding:clamp(12px,2.2vw,20px) clamp(12px,2.4vw,22px) 78px;
   align-items:start;
 }
+/* ───── 메뉴(키오스크) ───── */
 .lc-menu{
-  min-width:0; border-radius:20px; padding:clamp(13px,2vw,18px);
-  background:linear-gradient(170deg,#FFFDFB 0%,#FFF7FB 100%);
-  border:1px solid rgba(214,150,182,.36); box-shadow:var(--shadow-soft);
+  min-width:0; border-radius:20px; padding:clamp(11px,1.8vw,16px);
+  background:#fff; border:1px solid rgba(214,150,182,.34); box-shadow:var(--shadow-soft);
 }
-.lc-menu-head{display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 10px; margin-bottom:11px}
-.lc-menu-en{flex:1 1 100%; font-family:var(--serif); font-size:9.5px; letter-spacing:.28em; text-transform:uppercase; color:#B08B62}
-.lc-menu-head h4{font-size:18px; font-family:var(--serif); color:#3E2A35}
-.lc-menu-sub{font-size:11px; color:#9A7F8D}
-.lc-menu-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
-.lc-drink{
+.lc-tabs{
+  display:flex; gap:5px; overflow-x:auto; padding:4px; border-radius:999px;
+  background:#FBEFF5; border:1px solid rgba(214,150,182,.3); scrollbar-width:none;
+}
+.lc-tabs::-webkit-scrollbar{display:none}
+.lc-tab{
+  flex:1 0 auto; border:0; background:transparent; color:#8A6E7C; cursor:pointer; font-family:inherit;
+  font-size:11.8px; font-weight:700; letter-spacing:-.01em; padding:8px 13px; border-radius:999px; white-space:nowrap;
+  transition:background .16s, color .16s, box-shadow .16s;
+}
+.lc-tab:hover{color:var(--pink-ink)}
+.lc-tab.is-on{background:linear-gradient(135deg,#7C3355,#C05C8C); color:#fff; box-shadow:0 8px 16px -10px rgba(160,50,100,.95)}
+.lc-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.lc-card{
   position:relative; display:flex; align-items:center; gap:9px; width:100%; min-width:0; text-align:left;
-  padding:9px 10px; border-radius:14px; background:#fff; border:1.5px solid rgba(214,150,182,.26);
-  cursor:pointer; font-family:inherit; color:inherit; -webkit-appearance:none; appearance:none;
+  padding:8px; border-radius:15px; background:linear-gradient(180deg,#FFFFFF,#FFFBFD);
+  border:1.5px solid rgba(214,150,182,.24); cursor:pointer; font-family:inherit; color:inherit;
+  -webkit-appearance:none; appearance:none;
   transition:transform .16s, border-color .16s, box-shadow .16s, background .16s;
 }
-.lc-drink:hover{transform:translateY(-1px); border-color:rgba(247,168,208,.8); box-shadow:var(--shadow-soft)}
-.lc-drink[aria-disabled="true"]{opacity:.62; cursor:progress}
-.lc-drink[aria-pressed="true"]{border-color:#E07FAE; background:#FFF6FA; box-shadow:0 0 0 3px rgba(247,168,208,.22), var(--shadow-soft)}
-.lc-drink[aria-pressed="true"]::after{
-  content:"✓"; position:absolute; top:-7px; right:-5px; width:20px; height:20px; border-radius:50%;
-  background:linear-gradient(135deg,#F49AC6,#C05C8C); color:#fff; font-size:11px; font-weight:700;
-  display:grid; place-items:center; box-shadow:0 4px 8px -4px rgba(150,50,100,.8);
+.lc-card:hover{transform:translateY(-1px); border-color:rgba(224,113,159,.75); box-shadow:0 12px 22px -18px rgba(150,60,105,.85)}
+.lc-card:active{transform:scale(.99)}
+.lc-card.is-soldout{opacity:.55; cursor:not-allowed}
+.lc-thumb{
+  position:relative; flex:0 0 auto; width:42px; height:50px; border-radius:9px 9px 13px 13px; overflow:hidden;
+  background:linear-gradient(180deg,#F7FAFD,#EFF4F9); border:1px solid rgba(190,205,220,.75);
+  box-shadow:inset 0 1px 0 #fff;
 }
-.lc-dico{
-  flex:0 0 auto; width:36px; height:36px; border-radius:12px; display:grid; place-items:center; font-size:18px;
-  background:radial-gradient(circle at 32% 28%,#fff 0%,var(--d-soft,#FDEDF5) 72%);
-  border:1px solid rgba(214,150,182,.25);
+.lc-thumb i{position:absolute; left:6px; right:6px; bottom:4px; height:calc(100% - 18px); border-radius:5px 5px 9px 9px;
+  background:linear-gradient(180deg,var(--t2,#F9B6CC),var(--t1,#F06C8E)); box-shadow:inset 0 6px 8px -6px rgba(255,255,255,.9)}
+.lc-thumb::after{content:""; position:absolute; left:3px; top:3px; width:7px; height:36px; border-radius:9px;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.05)); transform:rotate(6deg)}
+.lc-thumb.is-hot{background:linear-gradient(180deg,#FFF9F1,#F6EADC); border-color:rgba(201,161,92,.6)}
+.lc-thumb.is-dessert{display:grid; place-items:center; font-size:22px; background:radial-gradient(circle at 35% 28%,#fff,#FDEDF5 78%); border-color:rgba(214,150,182,.3)}
+.lc-thumb.is-dessert::after{display:none}
+.lc-thumb .lc-thumb-lid{position:absolute; left:1px; right:1px; top:1px; height:7px; border-radius:4px;
+  background:linear-gradient(180deg,#fff,#E7EDF3); border-bottom:1px solid rgba(170,190,210,.6)}
+.lc-thumb .lc-thumb-straw{position:absolute; right:5px; top:-3px; width:4px; height:14px; border-radius:2px;
+  background:repeating-linear-gradient(45deg,#F7A8D0 0 3px,#fff 3px 6px); transform:rotate(14deg)}
+.lc-ctxt{min-width:0; flex:1 1 auto}
+.lc-cname{display:block; font-size:12.2px; font-weight:800; color:#3E2A35; line-height:1.32; letter-spacing:-.02em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lc-csub{display:block; font-size:9.2px; color:#A08D98; line-height:1.45; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lc-cprice{display:block; font-family:var(--serif); font-size:12.4px; font-weight:700; color:#B4467A; line-height:1.4}
+.lc-cbadge{
+  position:absolute; top:-6px; right:-4px; font-size:8.4px; font-weight:800; letter-spacing:.02em; padding:2px 6px;
+  border-radius:999px; color:#fff; background:linear-gradient(135deg,#F0857F,#D8556A); box-shadow:0 4px 8px -5px rgba(160,40,60,.9);
 }
-.lc-dtxt{min-width:0; flex:1 1 auto}
-.lc-dtxt b{display:block; font-size:12.6px; color:#4B3742; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.4}
-.lc-dtxt span{display:block; font-size:9.8px; color:#9A7F8D; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.5}
-.lc-dtxt .lc-dprice{font-family:var(--serif); font-size:12px; font-weight:600; color:var(--pink-ink)}
-.lc-pick{
-  display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:11px; padding:10px 12px;
-  border-radius:15px; background:linear-gradient(120deg,#FFF6FA,#FFF9F1); border:1px dashed rgba(214,150,182,.6);
-}
-.lc-pick-txt{flex:1 1 150px; min-width:0}
-.lc-pick-label{display:block; font-size:9.5px; letter-spacing:.14em; color:#B08B62; text-transform:uppercase}
-.lc-pick-txt b{display:block; font-size:14.5px; color:#3E2A35; font-family:var(--serif); line-height:1.35}
-.lc-pick-txt span{display:block; font-size:10.8px; color:#8A7180; line-height:1.55}
-.lc-temp{display:inline-flex; flex:0 0 auto; gap:4px; padding:3px; border-radius:999px; background:#fff; border:1px solid rgba(214,150,182,.45)}
-.lc-temp-btn{
-  border:0; background:transparent; color:#A08394; border-radius:999px; padding:6px 12px;
-  font-family:var(--serif); font-size:11.5px; font-weight:600; letter-spacing:.06em; cursor:pointer;
-  display:inline-flex; align-items:center; gap:4px; transition:background .15s, color .15s, box-shadow .15s;
-}
-.lc-temp-btn[aria-pressed="true"]{color:#fff; background:linear-gradient(135deg,#E890B9,#C05C8C); box-shadow:0 6px 12px -8px rgba(190,80,130,.9)}
-.lc-temp-btn[data-temp="HOT"][aria-pressed="true"]{background:linear-gradient(135deg,#E59A6E,#C26A4C)}
-.lc-temp-btn:disabled{opacity:.35; cursor:not-allowed; text-decoration:line-through}
-.lc-temp-btn span{font-size:10px}
-.lc-order{
-  display:flex; align-items:center; justify-content:center; gap:8px; width:100%; margin-top:11px;
-  border:0; border-radius:16px; padding:14px 16px; cursor:pointer; font-family:inherit;
-  font-size:14.5px; font-weight:700; letter-spacing:.01em; color:#fff;
-  background:linear-gradient(135deg,#7A3B56,#C05C8C 55%,#E890B9);
-  box-shadow:0 18px 30px -18px rgba(170,60,115,.95);
-  transition:transform .16s, box-shadow .16s, filter .16s;
-}
-.lc-order:hover{transform:translateY(-1px); box-shadow:0 22px 34px -18px rgba(170,60,115,1); filter:saturate(1.05)}
-.lc-order:active{transform:scale(.99)}
-.lc-order:disabled{opacity:.62; cursor:progress; pointer-events:none}
-.lc-hint{margin-top:9px; font-size:10.8px; color:#9A7F8D; line-height:1.7; text-align:center}
+.lc-cbadge.is-new{background:linear-gradient(135deg,#7CBFE8,#3E7FA8)}
+.lc-hint{margin-top:10px; font-size:10.4px; color:#9A7F8D; line-height:1.65; text-align:center}
 .lc-hint b{color:var(--pink-ink)}
-.lc-stage-wrap{min-width:0; display:flex; flex-direction:column; align-items:center; gap:10px}
+
+/* ───── 제조 스테이지 ───── */
+.lc-stage-wrap{min-width:0; display:flex; flex-direction:column; gap:10px}
 .lc-stage{
-  position:relative; width:100%; display:flex; justify-content:center; padding:clamp(8px,1.6vw,14px) 0 4px; border-radius:20px;
-  background:radial-gradient(ellipse at 50% 88%, rgba(247,168,208,.28), rgba(247,168,208,0) 62%);
+  position:relative; width:100%; border-radius:22px; overflow:hidden;
+  padding:clamp(11px,1.8vw,16px) clamp(11px,1.8vw,16px) 0;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
+    linear-gradient(170deg,#3A2430 0%,#2B1922 58%,#1E1118 100%);
+  border:1px solid rgba(40,20,30,.7);
+  box-shadow:0 24px 40px -30px rgba(60,20,40,.9), inset 0 1px 0 rgba(255,255,255,.12);
 }
-.lc-machine{
-  position:relative; width:min(340px,100%); padding:11px 14px 0; border-radius:26px 26px 20px 20px;
-  background:linear-gradient(168deg,#FFFBF6 0%,#FBE2EC 44%,#EFC1D4 100%);
-  border:1px solid rgba(184,128,156,.55);
-  box-shadow:0 26px 46px -30px rgba(110,42,76,.7), inset 0 1px 0 #fff, inset 0 -8px 14px rgba(170,100,140,.16);
+.lc-stage-top{display:flex; align-items:center; gap:8px; color:#FFE6D2}
+.lc-stage-step{font-family:var(--serif); font-size:9px; letter-spacing:.2em; color:#F3C98E; padding:3px 8px;
+  border-radius:999px; background:rgba(255,240,220,.1); border:1px solid rgba(243,201,142,.32)}
+.lc-stage-title{margin-left:auto; font-family:var(--serif); font-size:12px; letter-spacing:.22em; color:#FFF1DE}
+.lc-stage-sub{margin-top:6px; font-size:11.4px; color:#F0D9E4; line-height:1.6; min-height:19px}
+.lc-progress{height:5px; margin-top:7px; border-radius:999px; background:rgba(255,255,255,.14); overflow:hidden}
+.lc-progress i{display:block; height:100%; width:0%; border-radius:999px;
+  background:linear-gradient(90deg,#F7A8D0,#F5C978); transition:width .28s linear}
+.lc-brew{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; min-height:320px; margin-top:4px; padding-bottom:2px}
+
+/* 에스프레소 머신 */
+.lc-machine{position:relative; z-index:2; width:min(206px,66%); pointer-events:none}
+.lc-m-body{
+  position:relative; border-radius:16px 16px 8px 8px; padding:9px 10px 0;
+  background:linear-gradient(168deg,#FBEFF2 0%,#E7CAD6 42%,#B98CA2 100%);
+  border:1px solid rgba(120,70,90,.6);
+  box-shadow:0 18px 26px -20px rgba(0,0,0,.9), inset 0 1px 0 #fff, inset 0 -6px 12px rgba(120,60,90,.2);
 }
-.lc-m-top{display:flex; align-items:center; gap:6px; padding:0 2px; min-height:16px}
-.lc-m-brand{font-family:var(--serif); font-size:10.5px; letter-spacing:.2em; color:#8E3E63; font-weight:600}
-.lc-m-brand i{font-style:normal; margin-right:3px}
-.lc-m-lamps{margin-left:auto; display:flex; align-items:center; gap:5px; padding:3px 7px; border-radius:999px; background:rgba(255,253,249,.8); border:1px solid rgba(184,128,156,.35); box-shadow:inset 0 1px 0 #fff}
-.lc-lamp{display:block; width:7px; height:7px; border-radius:50%; background:#D8C2CC; box-shadow:inset 0 1px 1px rgba(0,0,0,.18); transition:background .2s, box-shadow .2s}
-.lc-lamp-pwr{background:#7FD8A8; box-shadow:0 0 6px 1px rgba(120,220,165,.8)}
-.lotus-cafe[data-stage="cup"] .lc-lamp-brew,
-.lotus-cafe[data-stage="pour"] .lc-lamp-brew{background:#7FD8FF; box-shadow:0 0 7px 2px rgba(110,210,255,.9); animation:lcBlink .5s steps(1,end) infinite}
-.lotus-cafe[data-stage="done"] .lc-lamp-brew{background:#6BE3A4; box-shadow:0 0 7px 2px rgba(100,230,160,.9)}
-.lotus-cafe[data-temp="HOT"][data-stage="pour"] .lc-lamp-steam,
-.lotus-cafe[data-temp="HOT"][data-stage="done"] .lc-lamp-steam,
-.lotus-cafe[data-foam="true"][data-stage="pour"] .lc-lamp-steam,
-.lotus-cafe[data-foam="true"][data-stage="done"] .lc-lamp-steam{background:#FFB36B; box-shadow:0 0 7px 2px rgba(255,170,100,.95)}
-.lc-m-deck{display:flex; align-items:stretch; gap:8px; margin-top:7px}
-.lc-hopper{position:relative; flex:0 0 64px; display:flex; flex-direction:column; align-items:center; min-width:0}
-.lc-hop-lid{width:56px; height:6px; border-radius:6px 6px 3px 3px; background:linear-gradient(180deg,#FFF1F6,#E7B8CC); border:1px solid rgba(150,90,120,.5); box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
-.lc-hop-glass{
-  position:relative; width:52px; height:44px; margin-top:1px; overflow:hidden;
-  clip-path:polygon(14% 0, 86% 0, 100% 100%, 0 100%);
-  background:linear-gradient(100deg, rgba(255,250,243,.65) 0%, rgba(236,208,180,.45) 48%, rgba(255,255,255,.7) 100%);
-  border:1px solid rgba(160,110,85,.45); border-top:0;
-  box-shadow:inset 0 0 9px rgba(120,70,40,.25);
+.lc-m-brand{display:flex; align-items:center; gap:4px; font-family:var(--serif); font-size:8.4px; letter-spacing:.18em; color:#6E2F4B}
+.lc-m-leds{margin-left:auto; display:flex; gap:4px}
+.lc-m-leds i{width:5px; height:5px; border-radius:50%; background:#D8C2CC; box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
+.lc-m-leds i:first-child{background:#7FD8A8; box-shadow:0 0 5px 1px rgba(120,220,165,.85)}
+.lotus-cafe[data-stage="base"] .lc-m-leds i:nth-child(2),
+.lotus-cafe[data-stage="shot"] .lc-m-leds i:nth-child(2){background:#7FD8FF; box-shadow:0 0 6px 2px rgba(110,210,255,.9); animation:lcBlink .5s steps(1,end) infinite}
+.lotus-cafe[data-stage="done"] .lc-m-leds i:nth-child(2){background:#6BE3A4; box-shadow:0 0 6px 2px rgba(100,230,160,.9)}
+.lc-m-face{
+  display:flex; align-items:center; gap:7px; margin-top:5px; padding:5px 7px; border-radius:8px;
+  background:linear-gradient(160deg,#37222C,#1F1218); border:1px solid rgba(20,10,15,.9);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.6);
 }
-.lc-hop-glass::after{content:""; position:absolute; left:9%; top:4%; width:5px; height:86%; border-radius:4px; background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.08)); transform:rotate(9deg); pointer-events:none}
-.lc-bean{position:absolute; left:var(--x); top:var(--y); width:11px; height:8px; border-radius:50%; transform:rotate(var(--r,-20deg));
-  background:radial-gradient(ellipse at 35% 30%, #A56A44 0%, #6B3F25 56%, #3F2313 100%);
-  box-shadow:inset 0 -1px 1px rgba(0,0,0,.4), 0 1px 1px rgba(0,0,0,.25);
+.lc-m-gauge{position:relative; width:26px; height:26px; border-radius:50%; flex:0 0 auto;
+  background:radial-gradient(circle at 50% 36%,#FFFEFB,#EAD9C6); border:1px solid #8E6E7C;
+  box-shadow:inset 0 1px 3px rgba(70,30,50,.35)}
+.lc-m-needle{position:absolute; left:50%; bottom:50%; width:1.6px; height:10px; margin-left:-.8px; border-radius:1px;
+  background:#C0392B; transform-origin:50% 100%; transform:rotate(-55deg); transition:transform .18s linear}
+.lc-m-mini{min-width:0; flex:1 1 auto}
+.lc-m-mini b{display:block; font-family:var(--serif); font-size:8px; letter-spacing:.16em; color:#F3C98E; line-height:1.3}
+.lc-m-mini span{display:block; font-size:7.6px; color:#E7C9D6; letter-spacing:.04em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lc-m-hopper{
+  position:relative; height:34px; margin:5px 14px 0; border-radius:4px 4px 2px 2px; overflow:hidden;
+  clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);
+  background:linear-gradient(100deg,rgba(255,250,243,.7),rgba(232,200,172,.55) 50%,rgba(255,255,255,.75));
+  border:1px solid rgba(150,105,80,.45); border-top:0; box-shadow:inset 0 0 8px rgba(110,65,35,.3);
 }
-.lc-bean::after{content:""; position:absolute; left:16%; right:16%; top:50%; height:1px; margin-top:-.5px; border-radius:1px; background:rgba(30,14,6,.55)}
-.lc-hop-mill{position:relative; width:58px; height:20px; margin-top:-1px; border-radius:5px 5px 11px 11px;
-  display:flex; align-items:center; justify-content:center; gap:5px;
-  background:linear-gradient(180deg,#FFF4F8 0%,#F4C9DA 55%,#DFA6BF 100%); border:1px solid rgba(150,90,120,.5);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 4px 8px -4px rgba(80,30,55,.5);
+.lc-m-hopper .lc-bean{position:absolute; width:8px; height:6px; border-radius:50%;
+  background:radial-gradient(ellipse at 35% 30%,#A56A44,#5C351F 60%,#3A2011); box-shadow:inset 0 -1px 1px rgba(0,0,0,.4)}
+.lc-m-hopper .lc-bean::after{content:""; position:absolute; left:18%; right:18%; top:50%; height:1px; background:rgba(25,12,5,.55)}
+.lotus-cafe[data-stage="base"] .lc-m-hopper .lc-bean,
+.lotus-cafe[data-stage="shot"] .lc-m-hopper .lc-bean{animation:lcBeans .28s ease-in-out infinite alternate}
+@keyframes lcBeans{from{translate:0 0}to{translate:0 -1.4px}}
+.lc-m-group{
+  position:relative; width:64px; height:13px; margin:4px auto 0; border-radius:0 0 6px 6px;
+  background:linear-gradient(180deg,#F2E6EB,#A88A98 60%,#6E5360); border:1px solid rgba(45,24,36,.6); border-top:0;
+  box-shadow:0 3px 6px -2px rgba(0,0,0,.6);
 }
-.lc-mill-dial{display:block; width:12px; height:12px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#EBD3DF 60%,#C99DB3); border:1px solid rgba(120,70,95,.55); box-shadow:inset 0 1px 1px #fff}
-.lc-mill-dial::before{content:""; display:block; width:2px; height:6px; margin:1px auto 0; border-radius:1px; background:#8E3E63}
-.lc-mill-led{display:block; width:6px; height:6px; border-radius:50%; background:#E2B25C; box-shadow:0 0 5px 1px rgba(226,178,92,.7)}
-.lotus-cafe[data-stage="cup"] .lc-mill-led,
-.lotus-cafe[data-stage="pour"] .lc-mill-led{background:#FF9EC6; box-shadow:0 0 7px 2px rgba(255,150,200,.9); animation:lcBlink .45s steps(1,end) infinite}
-.lotus-cafe[data-stage="cup"] .lc-bean,
-.lotus-cafe[data-stage="pour"] .lc-bean{animation:lcBeans .3s ease-in-out infinite alternate}
-.lotus-cafe[data-stage="cup"] .lc-bean:nth-child(2n),
-.lotus-cafe[data-stage="pour"] .lc-bean:nth-child(2n){animation-delay:.15s}
-@keyframes lcBeans{from{translate:0 0}to{translate:0 -1.5px}}
-.lc-m-mid{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:6px}
-.lc-m-screen{
-  position:relative; display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:12px; overflow:hidden;
-  background:linear-gradient(160deg,#3B2430,#22151D 72%); border:1px solid rgba(30,14,22,.85);
-  box-shadow:inset 0 2px 6px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.7); color:#FFEAF2;
-}
-.lc-m-led{flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:#E2B25C; box-shadow:0 0 8px 1px rgba(226,178,92,.85)}
-.lotus-cafe[data-stage="cup"] .lc-m-led{background:#7FD8FF; box-shadow:0 0 9px 2px rgba(110,210,255,.9); animation:lcBlink .5s steps(1,end) infinite}
-.lotus-cafe[data-stage="pour"] .lc-m-led{background:#FFC2DC; box-shadow:0 0 9px 2px rgba(255,170,210,.9); animation:lcBlink .42s steps(1,end) infinite}
-.lotus-cafe[data-stage="done"] .lc-m-led{background:#6BE3A4; box-shadow:0 0 10px 2px rgba(100,230,160,.95)}
-@keyframes lcBlink{50%{opacity:.35}}
-.lc-m-screen-txt{min-width:0; flex:1 1 auto}
-.lc-m-title{display:block; font-family:var(--serif); font-size:9px; letter-spacing:.24em; color:#F0C98E; text-transform:uppercase; line-height:1.3}
-.lc-m-sub{display:block; font-size:11px; color:#FFEAF2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.5}
-.lc-m-bar{height:4px; margin-top:4px; border-radius:999px; background:rgba(255,255,255,.14); overflow:hidden}
-.lc-m-bar i{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#F7A8D0,#F3D08D)}
-.lc-m-ctrl{display:flex; align-items:center; gap:8px; padding:4px 8px 4px 6px; border-radius:11px;
-  background:linear-gradient(180deg,#FFFDFB,#FBE8F0); border:1px solid rgba(184,128,156,.42);
-  box-shadow:inset 0 1px 0 #fff, 0 3px 6px -4px rgba(120,50,85,.5);
-}
-.lc-gauge{flex:0 0 auto; display:flex; align-items:center; gap:6px}
-.lc-gauge-face{position:relative; width:42px; height:42px; border-radius:50%; flex:0 0 auto;
-  background:radial-gradient(circle at 50% 36%, #FFFEFB 0%, #FBF0E2 66%, #EAD3BF 100%);
-  border:2px solid #B98DA2; box-shadow:inset 0 2px 4px rgba(90,40,70,.25), 0 2px 4px -2px rgba(70,20,45,.5);
-  transition:box-shadow .2s;
-}
-.lotus-cafe[data-stage="pour"] .lc-gauge-face{box-shadow:inset 0 2px 4px rgba(90,40,70,.25), 0 0 0 3px rgba(247,168,208,.35), 0 2px 4px -2px rgba(70,20,45,.5)}
-.lc-gauge-ticks{position:absolute; inset:0}
-.lc-gauge-ticks i{position:absolute; left:50%; bottom:50%; width:2px; height:19px; margin-left:-1px; border-radius:1px;
-  background:linear-gradient(to bottom, #9A7386 0 5px, transparent 5px); transform-origin:50% 100%; transform:rotate(-55deg)}
-.lc-gauge-ticks i:nth-child(1){transform:rotate(-55deg)}
-.lc-gauge-ticks i:nth-child(2){transform:rotate(-27.5deg)}
-.lc-gauge-ticks i:nth-child(3){transform:rotate(0deg)}
-.lc-gauge-ticks i:nth-child(4){transform:rotate(27.5deg); background:linear-gradient(to bottom, #C05C8C 0 5px, transparent 5px)}
-.lc-gauge-ticks i:nth-child(5){transform:rotate(55deg); background:linear-gradient(to bottom, #C05C8C 0 5px, transparent 5px)}
-.lc-gauge-needle{position:absolute; left:50%; bottom:50%; width:2.5px; height:17px; margin-left:-1.25px; border-radius:2px;
-  background:linear-gradient(to top,#8E3E63 0 58%, #E24C7E 58% 100%);
-  transform-origin:50% 100%; transform:rotate(-55deg); transition:transform .16s linear;
-  box-shadow:0 0 2px rgba(90,20,50,.4);
-}
-.lc-gauge-hub{position:absolute; left:50%; top:50%; width:7px; height:7px; border-radius:50%; transform:translate(-50%,-50%); background:radial-gradient(circle at 35% 30%,#fff,#C99DB3 70%); border:1px solid rgba(120,70,95,.6)}
-.lc-gauge-val{font-family:var(--serif); font-size:9px; color:#8E3E63; letter-spacing:.02em; white-space:nowrap}
-.lc-gauge-val b{font-size:11px; font-weight:700}
-.lc-m-knobs{margin-left:auto; display:flex; gap:6px; padding-right:2px}
-.lc-knob{position:relative; display:block; width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#F7C6DA 55%,#E29DBB); border:1px solid rgba(150,90,120,.5); box-shadow:inset 0 1px 0 #fff, 0 2px 4px -2px rgba(90,30,60,.6)}
-.lc-knob i{position:absolute; left:50%; bottom:50%; width:2px; height:8px; margin-left:-1px; border-radius:1px; background:#8E3E63; transform-origin:50% 100%; transform:rotate(-40deg)}
-.lc-knob:nth-child(2) i{transform:rotate(35deg)}
-.lotus-cafe[data-stage="pour"] .lc-knob:first-child i{animation:lcKnob .5s ease-in-out infinite alternate}
-@keyframes lcKnob{from{transform:rotate(-48deg)}to{transform:rotate(-32deg)}}
-.lc-bay{
-  position:relative; height:186px; margin:8px -5px 0; border-radius:16px 16px 12px 12px;
-  background:radial-gradient(ellipse at 50% 22%, #6E4859 0%, #452C39 52%, #2B1A23 100%);
-  border:1px solid rgba(38,18,28,.55);
-  box-shadow:inset 0 10px 20px rgba(0,0,0,.55), inset 0 -3px 0 rgba(255,255,255,.06);
-}
-.lc-group{position:absolute; top:0; left:50%; width:100px; height:30px; margin-left:-50px; z-index:4; pointer-events:none}
-.lc-group-head{
-  position:absolute; top:0; left:50%; width:78px; height:14px; margin-left:-39px; border-radius:0 0 9px 9px;
-  background:linear-gradient(180deg,#F6EAEF 0%,#D3BCC7 45%,#9B808D 100%); border:1px solid rgba(60,36,48,.55); border-top:0;
-  box-shadow:0 4px 8px -2px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.85);
-}
-.lc-group-head::after{content:""; position:absolute; left:7px; right:7px; bottom:0; height:4px; border-radius:2px; background:linear-gradient(90deg,#E890B9,#F8BDD7,#E890B9); opacity:.92}
-.lc-porta{position:absolute; top:11px; left:50%; width:66px; height:10px; margin-left:-33px; z-index:2; transform-origin:50% 0}
-.lc-porta-basket{position:absolute; inset:0; border-radius:3px 3px 9px 9px; background:linear-gradient(180deg,#F4E7ED 0%,#C9B0BC 48%,#8B6E7C 100%); border:1px solid rgba(50,28,40,.55); border-top:0; box-shadow:0 3px 6px -2px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.7)}
-.lc-porta-handle{position:absolute; left:56px; top:0; width:52px; height:9px; border-radius:5px; background:linear-gradient(180deg,#7A3B56 0%,#4E2338 60%,#331523 100%); border:1px solid rgba(30,12,22,.7); box-shadow:0 3px 5px -2px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.25); transform-origin:0 50%; transform:rotate(17deg)}
-.lotus-cafe[data-stage="cup"] .lc-porta{animation:lcLock .55s cubic-bezier(.3,1.4,.5,1) both}
-@keyframes lcLock{0%{transform:rotate(-8deg) translateY(-1px)}55%{transform:rotate(3deg)}100%{transform:rotate(0)}}
-.lc-spout{position:absolute; top:20px; left:50%; width:26px; height:8px; margin-left:-13px; z-index:3}
-.lc-spout i{position:absolute; top:0; width:6px; height:8px; border-radius:0 0 4px 4px; background:linear-gradient(180deg,#D9C4CE,#7E6370); border:1px solid rgba(45,24,36,.55); border-top:0}
-.lc-spout i:first-child{left:3px}
-.lc-spout i:last-child{right:3px}
-.lc-wand{position:absolute; right:4px; top:0; width:28px; height:74px; z-index:4; pointer-events:none}
-.lc-wand-arm{position:absolute; right:9px; top:0; width:6px; height:44px; border-radius:3px; background:linear-gradient(90deg,#F8EEF2 0%,#D6C0CA 45%,#9C8290 100%); border:1px solid rgba(55,32,44,.55); box-shadow:0 3px 5px -2px rgba(0,0,0,.5); transform-origin:50% 0; transform:rotate(7deg)}
-.lc-wand-tip{position:absolute; right:11px; top:41px; width:12px; height:14px; border-radius:4px 4px 7px 7px; background:linear-gradient(180deg,#E9D7DF,#A98D9B 55%,#6E5462); border:1px solid rgba(45,24,36,.6); box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 3px 6px -2px rgba(0,0,0,.5); transform:rotate(7deg)}
-.lc-wand-steam, .lc-wand-foam{position:absolute; right:10px; top:52px; width:18px; height:22px; opacity:0; transition:opacity .25s; pointer-events:none}
-.lotus-cafe[data-temp="HOT"][data-stage="pour"] .lc-wand-steam,
-.lotus-cafe[data-temp="HOT"][data-stage="done"] .lc-wand-steam{opacity:1}
-.lotus-cafe[data-foam="true"][data-stage="pour"] .lc-wand-foam,
-.lotus-cafe[data-foam="true"][data-stage="done"] .lc-wand-foam{opacity:1}
-.lc-wand-steam i{position:absolute; bottom:0; left:2px; width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.9); filter:blur(2px); animation:lcWandPuff 1.5s ease-out infinite}
-.lc-wand-steam i:nth-child(2){left:7px; animation-delay:.5s; width:7px; height:7px}
-.lc-wand-steam i:nth-child(3){left:4px; animation-delay:1s; width:11px; height:11px}
-@keyframes lcWandPuff{0%{opacity:0; transform:translate(0,4px) scale(.5)}30%{opacity:.95}100%{opacity:0; transform:translate(-5px,-18px) scale(1.25)}}
-.lc-wand-foam i{position:absolute; bottom:0; left:2px; width:7px; height:7px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#FDE7F0 70%); border:1px solid rgba(255,255,255,.9); box-shadow:0 0 4px rgba(255,255,255,.6); animation:lcFoamPop 1.3s ease-out infinite}
-.lc-wand-foam i:nth-child(2){left:8px; animation-delay:.45s}
-.lc-wand-foam i:nth-child(3){left:5px; animation-delay:.9s}
-@keyframes lcFoamPop{0%{opacity:0; transform:translateY(4px) scale(.4)}35%{opacity:1; transform:translateY(-2px) scale(1)}100%{opacity:0; transform:translateY(-14px) scale(.8)}}
+.lc-m-group::after{content:""; position:absolute; left:7px; right:7px; bottom:0; height:3px; border-radius:2px;
+  background:linear-gradient(90deg,#E890B9,#FBD3E4,#E890B9); opacity:.9}
+.lc-m-spout{position:relative; width:20px; height:8px; margin:0 auto; z-index:3}
+.lc-m-spout i{position:absolute; top:0; width:5px; height:8px; border-radius:0 0 3px 3px;
+  background:linear-gradient(180deg,#D9C4CE,#6E5360); border:1px solid rgba(40,20,30,.6); border-top:0}
+.lc-m-spout i:first-child{left:2px}
+.lc-m-spout i:last-child{right:2px}
+.lc-m-base{height:11px; margin:0 12px; border-radius:0 0 10px 10px;
+  background:linear-gradient(180deg,#D9B7C7,#A5788F); border:1px solid rgba(120,70,95,.45); border-top:0}
+
+/* 흘러내리는 샷 줄기 */
 .lc-stream{
-  position:absolute; left:50%; top:27px; width:9px; height:48px; z-index:5; margin-left:-4.5px; border-radius:999px;
-  transform-origin:top center; transform:scaleY(0); opacity:0; pointer-events:none;
-  background:repeating-linear-gradient(to bottom, var(--lc-top) 0 9px, var(--lc-main) 9px 18px); background-size:100% 18px;
-  box-shadow:0 0 8px 1px rgba(255,255,255,.18); transition:opacity .14s ease, transform .16s ease;
+  position:absolute; left:50%; width:6px; z-index:4; margin-left:-3px; border-radius:999px;
+  top:104px; height:0; opacity:0; transform-origin:top center;
+  background:linear-gradient(180deg,var(--stream-top,#C08A5E),var(--stream-bottom,#5A2E14));
+  box-shadow:0 0 7px 1px rgba(255,255,255,.15);
 }
-.lotus-cafe[data-stage="pour"] .lc-stream{opacity:1; transform:scaleY(1); animation:lcFlow .42s linear infinite}
-@keyframes lcFlow{from{background-position:0 0}to{background-position:0 18px}}
-.lc-cup{
-  position:absolute; left:50%; bottom:20px; width:94px; height:136px; z-index:3;
-  transform:translate(-50%,-98px) scale(.82); opacity:0; pointer-events:none;
-  transition:transform .58s cubic-bezier(.18,1.28,.32,1), opacity .22s ease;
-}
-.lotus-cafe[data-stage="cup"] .lc-cup,
-.lotus-cafe[data-stage="pour"] .lc-cup,
-.lotus-cafe[data-stage="done"] .lc-cup{opacity:1; transform:translate(-50%,0) scale(1)}
-.lc-cup-rim{
-  position:absolute; top:0; left:-3px; right:-3px; height:13px; border-radius:999px; z-index:4;
-  background:linear-gradient(180deg,#FFFFFF,#F0DFE7); border:2px solid rgba(186,156,170,.8); box-shadow:0 2px 4px rgba(0,0,0,.25);
-}
-.lc-cup-body{
-  position:absolute; top:7px; left:0; right:0; bottom:0; overflow:hidden; border-radius:8px 8px 20px 20px;
-  background:linear-gradient(90deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.36) 48%,rgba(255,255,255,.62) 100%);
-  border:2px solid rgba(180,148,164,.78); border-top:0;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.65), 0 10px 16px -10px rgba(30,10,22,.6);
-}
-.lc-liquid{
-  position:absolute; left:0; right:0; bottom:0; height:calc(var(--fill,0) * 1%); z-index:1;
-  background:linear-gradient(to top, var(--lc-low) 0%, var(--lc-main) 45%, var(--lc-top) 100%);
-}
-.lc-liquid::before{
-  content:""; position:absolute; left:-12%; right:-12%; top:-5px; height:10px; border-radius:50%;
-  background:var(--lc-top); opacity:.96; animation:lcSlosh 1.1s ease-in-out infinite;
-}
-@keyframes lcSlosh{0%,100%{transform:translateX(-3%) rotate(-1.5deg)}50%{transform:translateX(3%) rotate(1.5deg)}}
-.lc-foam{
-  position:absolute; left:-2px; right:-2px; top:0; height:9px; border-radius:50%;
-  background:rgba(255,252,244,.95); opacity:0; transition:opacity .25s ease;
-}
-.lotus-cafe[data-foam="true"] .lc-foam{opacity:.92}
-.lc-ice{position:absolute; inset:0; z-index:2; opacity:0; transition:opacity .25s ease}
-.lotus-cafe[data-temp="ICE"] .lc-ice{opacity:1}
-.lc-ice i{
-  position:absolute; display:block; width:19px; height:19px; border-radius:5px;
-  background:linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.32));
-  border:1px solid rgba(255,255,255,.9); box-shadow:inset 2px 2px 3px rgba(255,255,255,.7), 0 2px 4px rgba(0,0,0,.18);
-}
-.lc-ice i:nth-child(1){left:12px; bottom:14px; transform:rotate(-14deg)}
-.lc-ice i:nth-child(2){right:13px; bottom:26px; transform:rotate(12deg)}
-.lc-ice i:nth-child(3){left:36px; bottom:54px; transform:rotate(24deg); width:17px; height:17px}
-.lotus-cafe[data-stage="pour"] .lc-ice i{animation:lcBob 1.4s ease-in-out infinite}
-.lc-ice i:nth-child(2){animation-delay:.25s}
-.lc-ice i:nth-child(3){animation-delay:.5s}
-@keyframes lcBob{0%,100%{translate:0 0}50%{translate:0 -4px}}
-.lc-cup-shine{
-  position:absolute; top:12px; bottom:12px; left:12px; width:9px; border-radius:999px; z-index:3; pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.08));
-}
-.lc-sleeve{
-  position:absolute; left:-2px; right:-2px; top:58px; height:36px; z-index:6; overflow:hidden;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  border-radius:4px; background:linear-gradient(160deg,#F8E7D2,#EAD0B2 60%,#E0C09C);
-  border:1px solid rgba(160,118,78,.5);
-  box-shadow:0 3px 6px -2px rgba(30,10,20,.35), inset 0 1px 0 rgba(255,255,255,.7);
-}
-.lc-sleeve-t{font-family:var(--serif); font-size:7.5px; letter-spacing:.16em; color:#8A5B3A; line-height:1.1}
-.lc-sleeve-n{font-family:var(--hand); font-size:15px; color:#5E3826; line-height:1.05; max-width:94%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.lc-straw{
-  position:absolute; top:-26px; right:18px; width:8px; height:44px; z-index:2; border-radius:4px;
-  transform:rotate(14deg); transform-origin:bottom center; opacity:0; transition:opacity .2s;
-  background:repeating-linear-gradient(45deg,#F7A8D0 0 4px,#FFFFFF 4px 8px); border:1px solid rgba(190,110,150,.4);
-}
-.lotus-cafe[data-temp="ICE"] .lc-straw{opacity:1}
-.lc-steam{
-  position:absolute; left:50%; bottom:148px; transform:translateX(-50%); display:flex; gap:11px; z-index:4;
-  pointer-events:none; opacity:0; transition:opacity .3s;
-}
-.lotus-cafe[data-temp="HOT"][data-stage="pour"] .lc-steam,
-.lotus-cafe[data-temp="HOT"][data-stage="done"] .lc-steam{opacity:1}
-.lc-steam i{display:block; width:8px; height:28px; border-radius:50%; background:rgba(255,255,255,.88); filter:blur(2px); animation:lcSteam 1.9s ease-in-out infinite}
-.lc-steam i:nth-child(2){animation-delay:.45s; height:34px}
-.lc-steam i:nth-child(3){animation-delay:.9s}
-@keyframes lcSteam{0%{opacity:0; transform:translateY(10px) scale(.8)}35%{opacity:.9}100%{opacity:0; transform:translateY(-26px) scale(1.15)}}
-.lc-tok{
-  position:absolute; right:calc(50% - 80px); bottom:116px; z-index:7; pointer-events:none;
-  font-family:var(--hand); font-size:24px; color:#FFE8A8; text-shadow:0 2px 0 rgba(60,20,40,.6);
-  transform:rotate(-8deg) scale(.4); opacity:0;
-}
-.lotus-cafe[data-stage="cup"] .lc-tok{animation:lcTok .62s cubic-bezier(.2,1.5,.4,1) .3s 1 both}
-@keyframes lcTok{
-  0%{opacity:0; transform:rotate(-8deg) scale(.4) translateY(8px)}
-  40%{opacity:1; transform:rotate(-8deg) scale(1.15) translateY(0)}
-  70%{opacity:1; transform:rotate(-8deg) scale(1) translateY(0)}
-  100%{opacity:0; transform:rotate(-8deg) scale(1) translateY(-8px)}
-}
+.lotus-cafe[data-stage="base"] .lc-stream,
+.lotus-cafe[data-stage="shot"] .lc-stream{opacity:1; height:var(--stream-h,32px); animation:lcFlow .5s linear infinite}
+@keyframes lcFlow{0%{opacity:.75}50%{opacity:1}100%{opacity:.75}}
+
+/* ───── 진짜 카페 컵 ───── */
+.lc-cupzone{position:relative; margin-top:-34px; padding:0 0 8px; display:flex; flex-direction:column; align-items:center; z-index:3}
 .lc-tray{
-  position:absolute; left:12px; right:12px; bottom:5px; height:15px; border-radius:8px; z-index:4;
-  background:linear-gradient(180deg,#E3D0D8,#B396A4 60%,#8F7382);
-  box-shadow:0 4px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.65);
+  width:150px; height:12px; margin-top:-6px; border-radius:8px;
+  background:linear-gradient(180deg,#E9DCE2,#B7A0AC 55%,#8E7684);
+  box-shadow:0 8px 14px -6px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.7);
 }
-.lc-tray::after{
-  content:""; position:absolute; left:14px; right:14px; top:5px; height:4px; border-radius:2px;
-  background:repeating-linear-gradient(90deg,rgba(60,35,50,.5) 0 6px,transparent 6px 11px);
+.cup{position:relative; width:118px; height:176px; --fill:0; --low:#F9B6CC; --main:#F06C8E; --top:#FBC4D6}
+.cup.is-mini{transform:scale(.72); transform-origin:50% 100%; height:176px; width:118px}
+.cup > *{position:absolute}
+.cup-body > *{position:absolute}
+/* 컵 몸통 (투명 플라스틱 / 유리) */
+.cup-body{
+  left:6px; right:6px; top:16px; bottom:0; border-radius:7px 7px 20px 20px; overflow:hidden; z-index:2;
+  background:linear-gradient(100deg,rgba(255,255,255,.22) 0%,rgba(226,244,252,.1) 42%,rgba(255,255,255,.2) 100%);
+  border:2px solid rgba(160,186,204,.75); border-top:0;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55), inset 0 -14px 22px -14px rgba(30,60,90,.22), 0 14px 22px -14px rgba(0,10,20,.55);
+  clip-path:polygon(0 0, 100% 0, 93% 100%, 7% 100%); border-radius:4px 4px 14px 14px;
 }
-.lc-m-base{
-  height:14px; margin:0 18px; border-radius:0 0 14px 14px;
-  background:linear-gradient(180deg,#D9B7C7,#B98DA2); border:1px solid rgba(140,90,115,.45); border-top:0;
+.cup[data-temp="HOT"] .cup-body{
+  background:linear-gradient(100deg,rgba(255,253,248,.8) 0%,rgba(252,244,232,.4) 40%,rgba(255,253,248,.7) 100%);
+  border-color:rgba(198,170,140,.9);
 }
+/* 액체 · 층 */
+.cup-fill{
+  left:0; right:0; bottom:0; height:100%; z-index:1; display:flex; flex-direction:column-reverse;
+}
+.cup-layer{flex:0 0 auto; height:0; width:100%; background:var(--c,#F06C8E); position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32), inset 0 -2px 3px -2px rgba(0,0,0,.28)}
+.cup-layer::before{content:""; position:absolute; left:0; right:0; top:-2px; height:5px; border-radius:50%;
+  background:rgba(255,255,255,.3)}
+/* 얼음 */
+.cup-ice{inset:0; z-index:3; opacity:0; transition:opacity .2s}
+.cup-ice i{position:absolute; display:block; width:22px; height:22px; border-radius:6px;
+  background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(226,244,255,.5));
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 2px 2px 4px rgba(255,255,255,.9), 0 2px 4px rgba(20,50,80,.14)}
+.cup[data-ice="normal"] .cup-ice,
+.cup[data-ice="many"] .cup-ice,
+.cup[data-ice="less"] .cup-ice{opacity:1}
+.cup[data-stage="fill"] .cup-ice{opacity:1}
+.cup[data-stage="fill"] .cup-ice i{animation:iceDrop .5s cubic-bezier(.3,1.4,.5,1) both}
+.cup-ice i:nth-child(1){left:12px; bottom:14px; transform:rotate(-14deg)}
+.cup-ice i:nth-child(2){right:12px; bottom:30px; transform:rotate(11deg); width:20px; height:20px}
+.cup-ice i:nth-child(3){left:34px; bottom:52px; transform:rotate(22deg); width:19px; height:19px}
+.cup-ice i:nth-child(4){right:20px; bottom:64px; transform:rotate(-8deg); width:18px; height:18px}
+.cup-ice i:nth-child(5){left:16px; bottom:86px; transform:rotate(16deg); width:17px; height:17px}
+.cup-ice i:nth-child(6){right:30px; bottom:96px; transform:rotate(-20deg); width:16px; height:16px}
+.cup-ice i:nth-child(n+5){display:none}
+.cup[data-ice="many"] .cup-ice i:nth-child(n+5){display:block}
+.cup[data-ice="less"] .cup-ice i:nth-child(n+3){display:none}
+.lotus-cafe[data-stage="base"] .cup-ice i,
+.lotus-cafe[data-stage="shot"] .cup-ice i{animation:lcBob 1.6s ease-in-out infinite}
+@keyframes iceDrop{0%{opacity:0; translate:0 -26px}70%{opacity:1}100%{opacity:1; translate:0 0}}
+@keyframes lcBob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+/* 거품 */
+.cup-foam{left:0; right:0; top:0; height:10px; border-radius:50%; z-index:4; opacity:0;
+  background:rgba(255,252,244,.96); box-shadow:0 1px 2px rgba(120,80,60,.18)}
+.cup[data-foam="on"] .cup-foam{opacity:.94}
+/* 휘핑크림 (뚜껑 위로 봉긋) */
+.cup-whip{
+  left:50%; bottom:calc(100% - 34px); width:88px; height:64px; margin-left:-44px; z-index:9;
+  opacity:0; transform:scale(.25); transform-origin:50% 100%; transition:opacity .2s;
+}
+.cup[data-whip="on"] .cup-whip.is-up{opacity:1; transform:scale(1); animation:whipRise .62s cubic-bezier(.2,1.5,.4,1) both}
+.cup-whip i{position:absolute; display:block; border-radius:50%;
+  background:radial-gradient(circle at 38% 30%,#FFFFFF 0%,#FFF9F0 55%,#F3E2CC 100%);
+  box-shadow:inset -2px -3px 5px rgba(200,170,140,.35), 0 3px 6px rgba(90,50,30,.22)}
+.cup-whip i:nth-child(1){left:4px; bottom:0; width:80px; height:34px; border-radius:50% 50% 46% 46%}
+.cup-whip i:nth-child(2){left:14px; bottom:20px; width:58px; height:32px; border-radius:50%}
+.cup-whip i:nth-child(3){left:26px; bottom:40px; width:34px; height:24px; border-radius:50%}
+.cup-whip i:nth-child(4){left:36px; bottom:55px; width:15px; height:15px; border-radius:50% 50% 40% 40%}
+.cup-whip .cup-drizzle{position:absolute; left:10px; right:10px; bottom:14px; height:22px; border-radius:50%;
+  background:
+    linear-gradient(105deg,transparent 0 22%,#5A3A22 22% 29%,transparent 29% 44%,#5A3A22 44% 51%,transparent 51% 68%,#5A3A22 68% 75%,transparent 75%);
+  opacity:0; transition:opacity .3s}
+.cup[data-drizzle="on"] .cup-whip .cup-drizzle{opacity:.9}
+@keyframes whipRise{0%{opacity:0; transform:scale(.3) translateY(8px)}60%{opacity:1; transform:scale(1.06) translateY(-2px)}100%{opacity:1; transform:scale(1) translateY(0)}}
+/* 타피오카 펄 */
+.cup-pearls{inset:auto 0 0; height:22px; z-index:5; opacity:0; transition:opacity .3s}
+.cup[data-pearls="on"] .cup-pearls{opacity:1}
+.cup-pearls i{position:absolute; width:7px; height:7px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#5A3A28,#241209 75%); box-shadow:0 1px 1px rgba(0,0,0,.4)}
+.cup-pearls i:nth-child(1){left:14px; bottom:4px}
+.cup-pearls i:nth-child(2){left:26px; bottom:9px}
+.cup-pearls i:nth-child(3){left:38px; bottom:4px}
+.cup-pearls i:nth-child(4){left:50px; bottom:10px}
+.cup-pearls i:nth-child(5){left:62px; bottom:4px}
+.cup-pearls i:nth-child(6){left:74px; bottom:8px}
+/* 뚜껑 · 빨대 */
+.cup-lid{left:-4px; right:-4px; top:4px; height:14px; z-index:7; opacity:0; transform:translateY(-8px); transition:opacity .2s, transform .25s}
+.cup-lid::before{content:""; position:absolute; inset:0; border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(226,238,246,.62)); border:1.5px solid rgba(150,178,198,.8);
+  box-shadow:0 3px 5px -2px rgba(0,20,40,.28), inset 0 1px 0 rgba(255,255,255,.95)}
+.cup[data-stage="top"] .cup-lid,
+.cup[data-stage="done"] .cup-lid,
+.cup.is-preview .cup-lid{opacity:1; transform:none}
+.cup-lid.is-dome::after{content:""; position:absolute; left:50%; top:-17px; width:96px; height:20px; margin-left:-48px;
+  border-radius:50% 50% 12% 12%/100% 100% 20% 20%; background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(222,236,246,.42));
+  border:1.5px solid rgba(150,178,198,.78); border-bottom:0;
+  box-shadow:inset 0 4px 6px -4px rgba(255,255,255,1), inset 0 -6px 8px -6px rgba(255,255,255,.85)}
+.cup-straw{right:22px; top:-22px; width:7px; height:48px; z-index:8; border-radius:4px; transform:rotate(12deg);
+  transform-origin:bottom center; opacity:0; transition:opacity .2s;
+  background:repeating-linear-gradient(45deg,#F7A8D0 0 4px,#FFFFFF 4px 8px); border:1px solid rgba(190,110,150,.35)}
+.cup[data-stage="top"] .cup-straw,
+.cup[data-stage="done"] .cup-straw,
+.cup.is-preview .cup-straw{opacity:1}
+/* 컵홀더(슬리브) */
+.cup-sleeve{
+  left:1px; right:1px; top:82px; height:44px; z-index:5; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  border-radius:3px; background:linear-gradient(160deg,#F7E6CE,#E8CBA8 58%,#D9B58C);
+  border:1px solid rgba(160,118,78,.55);
+  box-shadow:0 3px 7px -3px rgba(20,10,20,.45), inset 0 1px 0 rgba(255,255,255,.75);
+}
+.cup-sleeve i{font-style:normal; font-family:var(--serif); font-size:7px; letter-spacing:.16em; color:#8A5B3A; line-height:1.1}
+.cup-sleeve b{font-family:var(--hand); font-size:14px; color:#5E3826; line-height:1.05; max-width:90%;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cup[data-temp="HOT"] .cup-sleeve{background:linear-gradient(160deg,#EADBC4,#D6BE9C 58%,#BFA37C); top:90px; height:40px}
+/* 김 · 반짝임 */
+.cup-steam{left:50%; bottom:100%; width:60px; height:56px; margin-left:-30px; z-index:6; opacity:0; transition:opacity .3s}
+.cup[data-temp="HOT"][data-stage="top"] .cup-steam,
+.cup[data-temp="HOT"][data-stage="done"] .cup-steam{opacity:1}
+.cup-steam i{position:absolute; bottom:0; width:9px; height:30px; border-radius:50%; background:rgba(255,255,255,.85);
+  filter:blur(2.5px); animation:cupSteam 2s ease-in-out infinite}
+.cup-steam i:nth-child(1){left:10px}
+.cup-steam i:nth-child(2){left:25px; height:38px; animation-delay:.5s}
+.cup-steam i:nth-child(3){left:40px; animation-delay:1s}
+@keyframes cupSteam{0%{opacity:0; transform:translateY(8px) scale(.8)}35%{opacity:.9}100%{opacity:0; transform:translateY(-20px) scale(1.2)}}
+.cup-drops{inset:0; z-index:5; opacity:0; transition:opacity .3s}
+.cup[data-temp="ICE"][data-stage="shot"] .cup-drops,
+.cup[data-temp="ICE"][data-stage="top"] .cup-drops,
+.cup[data-temp="ICE"][data-stage="done"] .cup-drops{opacity:1}
+.cup-drops i{position:absolute; width:4px; height:6px; border-radius:50%; background:rgba(255,255,255,.85); box-shadow:0 1px 2px rgba(90,140,180,.35)}
+.cup-drops i:nth-child(1){left:11px; top:42px}
+.cup-drops i:nth-child(2){left:17px; top:64px; width:3px; height:5px}
+.cup-drops i:nth-child(3){right:13px; top:52px; width:3px; height:5px}
+.cup-drops i:nth-child(4){right:20px; top:78px}
+.cup-drops i:nth-child(5){left:26px; top:96px; width:3px; height:4px}
+.cup-shine{left:12px; top:26px; width:8px; bottom:12px; border-radius:999px; z-index:4;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.05))}
+.cup-glow{left:-18px; right:-18px; bottom:-12px; height:22px; border-radius:50%; z-index:0;
+  background:radial-gradient(ellipse at 50% 50%, rgba(247,168,208,.5), rgba(247,168,208,0) 70%); opacity:0; transition:opacity .4s}
+.cup[data-stage="done"] .cup-glow{opacity:1}
+
+/* 완료 · 진동벨 */
 .lc-done{
   width:100%; text-align:center; padding:10px 14px; border-radius:15px;
   background:linear-gradient(120deg,#FFF3F9,#FFF8EE); border:1px solid rgba(224,179,106,.55); box-shadow:var(--shadow-soft);
   animation:lcPopIn .35s cubic-bezier(.2,1.3,.4,1) both;
 }
-.lc-done b{display:block; font-family:var(--serif); font-size:15px; color:#8E3E63; line-height:1.5}
+.lc-done b{display:block; font-family:var(--serif); font-size:14.5px; color:#8E3E63; line-height:1.5}
 .lc-done span{display:block; font-size:11px; color:#8A7180; margin-top:2px; line-height:1.6}
+.lc-done .lc-done-bell{display:inline-flex; align-items:center; gap:5px; margin-top:6px; padding:4px 11px; border-radius:999px;
+  background:#FFF0F6; border:1px solid rgba(224,179,106,.5); font-size:10.5px; font-weight:700; color:#9E3D6B; line-height:1.5; white-space:nowrap}
+.lc-done .lc-done-bell b{font-family:var(--serif); font-size:12.5px; color:#C05C8C; display:inline; line-height:1}
+.lc-done .lc-done-bell i{display:inline-block; font-style:normal; animation:lcBellWig 1.2s ease-in-out infinite}
+@keyframes lcBellWig{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-14deg)}66%{transform:rotate(12deg)}72%{transform:rotate(-8deg)}78%{transform:rotate(6deg)}84%{transform:rotate(0)}}
 @keyframes lcPopIn{from{opacity:0; transform:translateY(8px) scale(.98)}to{opacity:1; transform:none}}
+.lc-notify{display:block; margin-top:6px; font-size:10.4px; color:#8A6E4A; line-height:1.6}
+.lc-notify.ok{color:#2E7A58}
+.lc-notify.err{color:#B0453C}
+
+/* 픽업 티켓 */
 .lc-ticket{
-  position:relative; width:100%; max-width:360px; margin:2px auto 0; padding:14px 16px 12px; border-radius:16px;
+  position:relative; width:100%; max-width:380px; margin:2px auto 0; padding:12px 14px 11px; border-radius:16px;
   background:#FFFDFB; border:1px solid rgba(201,161,92,.5);
   box-shadow:0 18px 34px -24px rgba(120,50,85,.7), inset 0 0 0 3px #fff;
   animation:lcTicketIn .4s cubic-bezier(.2,1.2,.35,1) both;
 }
 @keyframes lcTicketIn{from{opacity:0; transform:translateY(14px) scale(.97)}to{opacity:1; transform:none}}
 .lc-tk-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
-.lc-tk-brand{font-family:var(--serif); font-size:11px; letter-spacing:.18em; color:#9A6E4E}
-.lc-tk-no{font-family:var(--serif); font-size:11.5px; letter-spacing:.08em; color:#8E3E63; font-weight:600}
-.lc-tk-drink{display:flex; align-items:center; gap:10px; margin-top:9px}
-.lc-tk-ico{
-  flex:0 0 auto; width:42px; height:42px; border-radius:13px; display:grid; place-items:center; font-size:20px;
-  background:radial-gradient(circle at 32% 28%,#fff,#FDEDF5 75%); border:1px solid rgba(214,150,182,.35);
-}
-.lc-tk-info{min-width:0; flex:1 1 auto}
-.lc-tk-info b{display:block; font-family:var(--serif); font-size:17px; color:#3E2A35; line-height:1.35}
-.lc-tk-info span{display:block; font-size:10.5px; color:#9A7F8D; letter-spacing:.03em; line-height:1.5}
-.lc-tk-price{font-style:normal; font-family:var(--serif); font-size:14px; font-weight:600; color:var(--pink-ink); white-space:nowrap}
-.lc-tk-cut{position:relative; margin:10px 0; border-top:2px dashed rgba(201,161,92,.5); text-align:right}
+.lc-tk-brand{font-family:var(--serif); font-size:10.5px; letter-spacing:.18em; color:#9A6E4E}
+.lc-tk-no{font-family:var(--serif); font-size:11px; letter-spacing:.08em; color:#8E3E63; font-weight:600}
+.lc-tk-items{margin-top:8px; display:flex; flex-direction:column; gap:4px}
+.lc-tk-row{display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:12px; color:#3E2A35}
+.lc-tk-row span{min-width:0; overflow-wrap:anywhere; line-height:1.45}
+.lc-tk-row em{font-style:normal; font-family:var(--serif); font-size:11.5px; color:#B4467A; white-space:nowrap}
+.lc-tk-total-row{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:8px; padding-top:7px;
+  border-top:1px solid rgba(214,150,182,.35); font-size:11px; color:#8A7180}
+.lc-tk-total-row b{font-family:var(--serif); font-size:16px; color:var(--pink-ink)}
+.lc-tk-cut{position:relative; margin:9px 0; border-top:2px dashed rgba(201,161,92,.5)}
 .lc-tk-cut::after{content:"✂"; position:absolute; right:0; top:-10px; font-size:11px; color:#C9A15C; background:#FFFDFB; padding-left:4px}
-.lc-tk-rows{display:grid; gap:5px; margin:0}
-.lc-tk-rows div{display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:11.5px}
+.lc-tk-rows{display:grid; gap:4px; margin:0}
+.lc-tk-rows div{display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:11.2px}
 .lc-tk-rows dt{color:#A08394; flex:0 0 auto}
 .lc-tk-rows dd{margin:0; color:#4B3742; font-weight:700; text-align:right; min-width:0; overflow-wrap:anywhere}
-.lc-tk-rows dd.lc-name{font-family:var(--hand); font-size:19px; color:#8E3E63; line-height:1.1; font-weight:400}
-.lc-tk-note{margin-top:8px; text-align:center; font-size:9.5px; color:#A8885A; line-height:1.6}
-.lc-tk-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; flex-wrap:wrap}
-.lc-tk-stamp{
-  font-family:var(--serif); font-size:10px; letter-spacing:.16em; color:#C05C8C;
-  border:1.5px solid rgba(192,92,140,.55); border-radius:999px; padding:4px 10px; transform:rotate(-3deg);
-}
-.lc-again{
-  border:0; border-radius:999px; padding:9px 15px; background:linear-gradient(135deg,#F49AC6,#C05C8C); color:#fff;
-  font-family:inherit; font-size:12px; font-weight:700; cursor:pointer;
-  box-shadow:0 10px 18px -12px rgba(190,80,130,.95); transition:transform .15s;
-}
-.lc-again:hover{transform:translateY(-1px)}
-/* 디저트 쇼케이스 */
-.lc-case{margin-top:11px; border-radius:18px; padding:11px 12px 11px; background:linear-gradient(170deg,#FFF7FA 0%,#FDF0F2 60%,#FFF9F3 100%); border:1px solid rgba(214,150,182,.45); box-shadow:var(--shadow-soft)}
-.lc-case-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:9px}
-.lc-case-t{min-width:0; flex:1 1 auto}
-.lc-case-en{display:block; font-family:var(--serif); font-size:9px; letter-spacing:.26em; text-transform:uppercase; color:#B08B62; line-height:1.4}
-.lc-case-t h5{margin:0; font-family:var(--serif); font-size:15.5px; color:#3E2A35; line-height:1.35; letter-spacing:.01em}
-.lc-case-none{flex:0 0 auto; border:1px solid rgba(214,150,182,.55); background:#fff; color:#8A7180; border-radius:999px; padding:5px 11px; font-size:10.5px; font-weight:700; cursor:pointer; font-family:inherit; transition:.15s}
-.lc-case-none:hover{border-color:var(--pink); color:var(--pink-ink)}
-.lc-case-none[aria-pressed="true"]{border-color:#E07FAE; background:#FFF3F9; color:var(--pink-ink); box-shadow:0 0 0 2px rgba(247,168,208,.22)}
-.lc-case-glass{position:relative; border-radius:13px; padding:9px; overflow:hidden;
-  background:linear-gradient(155deg, rgba(255,255,255,.88) 0%, rgba(228,242,250,.58) 46%, rgba(255,255,255,.8) 100%);
-  border:1px solid rgba(160,190,210,.6);
-  box-shadow:inset 0 1px 0 #fff, inset 0 -12px 18px -10px rgba(150,180,205,.25), 0 10px 20px -16px rgba(110,60,90,.45);
-}
-.lc-case-glass::before{content:""; position:absolute; top:-12%; left:-22%; width:44%; height:130%; pointer-events:none; transform:rotate(18deg); background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55) 45%, rgba(255,255,255,0)); opacity:.85}
-.lc-case-grid{position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:9px 8px}
-.lc-dess{position:relative; display:flex; align-items:center; gap:7px; min-width:0; width:100%; text-align:left; padding:7px 8px 8px; border-radius:11px;
-  background:linear-gradient(180deg,#FFFFFF 0%,#FFF9FC 100%); border:1.5px solid rgba(214,150,182,.3);
-  cursor:pointer; font-family:inherit; color:inherit; -webkit-appearance:none; appearance:none;
-  box-shadow:0 3px 0 -1px rgba(190,212,226,.55), 0 6px 10px -8px rgba(90,50,75,.35);
-  transition:transform .16s, border-color .16s, box-shadow .16s, background .16s;
-}
-.lc-dess:hover{transform:translateY(-1px); border-color:rgba(247,168,208,.8)}
-.lc-dess[aria-pressed="true"]{border-color:#E07FAE; background:#FFF4FA; box-shadow:0 0 0 3px rgba(247,168,208,.22), 0 3px 0 -1px rgba(224,127,174,.4), var(--shadow-soft)}
-.lc-dess[aria-pressed="true"]::after{content:"✓"; position:absolute; top:-7px; right:-5px; width:18px; height:18px; border-radius:50%; background:linear-gradient(135deg,#F49AC6,#C05C8C); color:#fff; font-size:10px; font-weight:700; display:grid; place-items:center; box-shadow:0 4px 8px -4px rgba(150,50,100,.8)}
-.lc-dess[aria-disabled="true"]{opacity:.62; cursor:progress}
-.lc-des-ico{flex:0 0 auto; width:30px; height:30px; border-radius:9px; display:grid; place-items:center; font-size:16px; background:radial-gradient(circle at 32% 28%,#fff,var(--d-soft,#FDEDF5) 75%); border:1px solid rgba(214,150,182,.25)}
-.lc-des-txt{min-width:0; flex:1 1 auto}
-.lc-des-txt b{display:block; font-size:11.6px; color:#4B3742; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.35}
-.lc-des-txt span{display:block; font-size:9.2px; color:#9A7F8D; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.45}
-.lc-des-price{flex:0 0 auto; font-family:var(--serif); font-size:11px; font-weight:600; color:var(--pink-ink); white-space:nowrap}
-.lc-case-hint{margin:8px 2px 0; font-size:10px; color:#9A7F8D; line-height:1.6; text-align:center}
-/* 주문 합계 요약 */
-.lc-sum{display:flex; align-items:center; gap:5px 7px; flex-wrap:wrap; margin-top:11px; padding:9px 12px; border-radius:14px; background:linear-gradient(120deg,#FFF8FB,#FFF9EF); border:1px dashed rgba(201,161,92,.55); font-size:11.5px; color:#5A4350; line-height:1.5}
-.lc-sum-item{min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
-.lc-sum-item em{font-style:normal; font-size:9.2px; font-weight:700; color:#C26A4C; background:#FFF1E6; border:1px solid rgba(214,150,120,.4); border-radius:999px; padding:1px 6px; margin-left:2px}
-.lc-sum-item em.lc-sum-ice{color:#3E7FA8; background:#EAF6FD; border-color:rgba(130,180,215,.45)}
-.lc-sum-plus{color:#B08B62; font-weight:700}
-.lc-sum-total{margin-left:auto; font-family:var(--serif); font-size:12.5px; color:#8A7180; font-weight:600; white-space:nowrap}
-.lc-sum-total span{font-size:15px; color:var(--pink-ink); font-weight:700; margin-left:2px}
-/* 완료 메시지 · 진동벨 */
-.lc-done .lc-done-bell{display:inline-flex; align-items:center; gap:5px; margin-top:6px; padding:4px 11px; border-radius:999px; background:#FFF0F6; border:1px solid rgba(224,179,106,.5); font-size:10.5px; font-weight:700; color:#9E3D6B; line-height:1.5; white-space:nowrap}
-.lc-done .lc-done-bell b{font-family:var(--serif); font-size:12.5px; color:#C05C8C; display:inline; line-height:1}
-.lc-done .lc-done-bell i{display:inline-block; font-style:normal; animation:lcBellWig 1.2s ease-in-out infinite}
-@keyframes lcBellWig{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-14deg)}66%{transform:rotate(12deg)}72%{transform:rotate(-8deg)}78%{transform:rotate(6deg)}84%{transform:rotate(0)}}
-/* 픽업 티켓 · 디저트 줄 · 합계 · 진동벨 */
-.lc-tk-dess{display:flex; align-items:center; gap:10px; margin-top:7px}
-.lc-tk-ico-sm{width:34px; height:34px; border-radius:11px; font-size:17px}
-.lc-tk-dess .lc-tk-info b{font-size:14.5px}
-.lc-tk-total-row{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-top:9px; padding-top:8px; border-top:1px solid rgba(214,150,182,.35); font-size:11.5px; color:#8A7180}
-.lc-tk-total-row b{font-family:var(--serif); font-size:17px; color:var(--pink-ink); letter-spacing:.01em}
+.lc-tk-rows dd.lc-name{font-family:var(--hand); font-size:18px; color:#8E3E63; line-height:1.1; font-weight:400}
 .lc-tk-rows dd.lc-tk-bell{color:#C05C8C}
-.lc-tk-rows dd.lc-tk-bell b{font-family:var(--serif); font-size:12.5px}
-@media (max-width:880px){
+.lc-tk-rows dd.lc-tk-bell b{font-family:var(--serif); font-size:12px}
+.lc-tk-note{margin-top:7px; text-align:center; font-size:9.2px; color:#A8885A; line-height:1.6}
+.lc-tk-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:9px; flex-wrap:wrap}
+.lc-tk-stamp{font-family:var(--serif); font-size:9.5px; letter-spacing:.16em; color:#C05C8C;
+  border:1.5px solid rgba(192,92,140,.55); border-radius:999px; padding:3px 9px; transform:rotate(-3deg)}
+.lc-again{border:0; border-radius:999px; padding:8px 14px; background:linear-gradient(135deg,#F49AC6,#C05C8C); color:#fff;
+  font-family:inherit; font-size:11.5px; font-weight:700; cursor:pointer; box-shadow:0 10px 18px -12px rgba(190,80,130,.95); transition:transform .15s}
+.lc-again:hover{transform:translateY(-1px)}
+
+/* ───── 하단 주문 바(장바구니) ───── */
+.lc-cartbar{
+  position:sticky; bottom:0; z-index:30; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  margin-top:clamp(10px,1.8vw,16px); padding:11px clamp(12px,2.4vw,22px);
+  background:linear-gradient(180deg,rgba(255,252,254,.96),#FFF3F9);
+  border-top:1px solid rgba(214,150,182,.4); border-radius:0 0 27px 27px;
+  box-shadow:0 -14px 26px -22px rgba(120,40,80,.75);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.lc-cart-info{display:flex; align-items:center; gap:8px; min-width:0; flex:1 1 190px}
+.lc-cart-ico{flex:0 0 auto; width:34px; height:34px; border-radius:11px; display:grid; place-items:center; font-size:16px;
+  background:linear-gradient(135deg,#FFE7F4,#FFF7EC); border:1px solid rgba(214,150,182,.5)}
+.lc-cart-txt{min-width:0}
+.lc-cart-txt b{display:block; font-size:11.4px; color:#7A5267; line-height:1.4; white-space:nowrap}
+.lc-cart-txt b em{font-style:normal; font-family:var(--serif); font-size:14px; color:#B4467A; margin-left:3px}
+.lc-cart-txt > span{display:block; font-size:10px; color:#A08D98; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.45}
+.lc-cart-list{display:flex; gap:6px; overflow-x:auto; flex:1 12 260px; padding:2px 0; scrollbar-width:thin}
+.lc-cart-list:empty{display:none}
+.lc-chip{display:inline-flex; align-items:center; gap:6px; flex:0 0 auto; max-width:210px; padding:5px 6px 5px 10px;
+  border-radius:999px; background:#fff; border:1px solid rgba(214,150,182,.55); font-size:10.6px; color:#5A4350}
+.lc-chip span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lc-chip em{font-style:normal; color:#B08B62; font-size:9.6px}
+.lc-chip button{flex:0 0 auto; width:17px; height:17px; border-radius:50%; border:0; cursor:pointer;
+  background:#FBE3EF; color:#B4467A; font-size:10px; line-height:1; display:grid; place-items:center; font-family:inherit}
+.lc-chip button:hover{background:#F7C6DE}
+.lc-cart-actions{display:flex; align-items:center; gap:7px; flex:0 0 auto; margin-left:auto}
+.lc-clear{border:1px solid rgba(214,150,182,.6); background:#fff; color:#8A6E7C; border-radius:999px;
+  padding:8px 12px; font-size:11px; font-weight:700; font-family:inherit; cursor:pointer}
+.lc-clear:hover{border-color:var(--pink); color:var(--pink-ink)}
+.lc-order{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; min-width:132px;
+  border:0; border-radius:999px; padding:12px 20px; cursor:pointer; font-family:inherit;
+  font-size:14px; font-weight:800; letter-spacing:-.01em; color:#fff;
+  background:linear-gradient(135deg,#7C3355,#C05C8C 58%,#E890B9);
+  box-shadow:0 16px 26px -16px rgba(170,60,115,.95);
+  transition:transform .16s, box-shadow .16s, filter .16s;
+}
+.lc-order:hover{transform:translateY(-1px); box-shadow:0 20px 30px -16px rgba(170,60,115,1); filter:saturate(1.05)}
+.lc-order:active{transform:scale(.99)}
+.lc-order:disabled{opacity:.55; cursor:not-allowed; box-shadow:none; filter:grayscale(.15)}
+
+/* ───── 옵션 선택 시트(모달) ───── */
+.lc-opt{position:fixed; inset:0; z-index:168; display:grid; place-items:center; padding:clamp(10px,3vw,28px)}
+.lc-opt[hidden]{display:none !important}
+.lc-opt-back{position:absolute; inset:0; background:rgba(44,18,32,.52); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  animation:lcFadeIn .2s ease both}
+@keyframes lcFadeIn{from{opacity:0}to{opacity:1}}
+.lc-opt-card{
+  position:relative; display:flex; flex-direction:column; width:min(468px,100%); max-height:88vh; overflow:hidden;
+  border-radius:22px; border:1px solid rgba(214,150,182,.6);
+  background:linear-gradient(180deg,#FFFDFC,#FFF6FB);
+  box-shadow:0 46px 80px -40px rgba(50,14,32,.85);
+  animation:lcSheetIn .28s cubic-bezier(.2,.9,.25,1) both;
+}
+@keyframes lcSheetIn{from{opacity:0; transform:translateY(16px) scale(.97)}to{opacity:1; transform:none}}
+.lc-opt-head{display:flex; align-items:center; gap:10px; padding:13px 15px 11px;
+  background:linear-gradient(120deg,#4B2233,#8E3E63 62%,#C05C8C); color:#fff}
+.lc-opt-head-txt{min-width:0; flex:1 1 auto}
+.lc-opt-head-txt b{display:block; font-family:var(--serif); font-size:16px; line-height:1.35}
+.lc-opt-head-txt span{display:block; font-size:10.6px; color:rgba(255,240,247,.82); line-height:1.5; margin-top:1px}
+.lc-opt-x{flex:0 0 auto; width:30px; height:30px; border-radius:50%; border:1px solid rgba(255,255,255,.4);
+  background:rgba(255,255,255,.14); color:#fff; font-size:13px; cursor:pointer; line-height:1; font-family:inherit}
+.lc-opt-x:hover{background:rgba(255,255,255,.26)}
+.lc-opt-body{display:flex; gap:12px; padding:13px 15px 4px; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch}
+.lc-opt-preview{flex:0 0 auto; width:104px; padding-top:34px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+  padding:6px 0 2px; border-radius:14px; background:radial-gradient(ellipse at 50% 82%, rgba(247,168,208,.34), rgba(247,168,208,0) 70%)}
+.lc-opt-fields{min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:11px}
+.lc-grp{min-width:0}
+.lc-grp-t{display:block; font-size:10px; font-weight:800; letter-spacing:.1em; color:#A08D98; text-transform:uppercase; margin-bottom:5px}
+.lc-opts{display:flex; gap:5px; flex-wrap:wrap}
+.lc-optbtn{
+  border:1.5px solid rgba(214,150,182,.5); background:#fff; color:#6A5260; border-radius:11px; cursor:pointer;
+  padding:7px 11px; font-size:11.6px; font-weight:700; font-family:inherit; line-height:1.3;
+  transition:border-color .15s, background .15s, color .15s, box-shadow .15s;
+}
+.lc-optbtn:hover{border-color:rgba(224,113,159,.8)}
+.lc-optbtn[aria-pressed="true"]{border-color:#E0719F; background:#FFF2F8; color:#9E3D6B; box-shadow:0 0 0 2px rgba(247,168,208,.25)}
+.lc-optbtn:disabled{opacity:.34; cursor:not-allowed; text-decoration:line-through}
+.lc-optbtn small{display:block; font-size:9px; font-weight:600; color:#B08B62}
+.lc-optbtn[aria-pressed="true"] small{color:#C05C8C}
+.lc-grp.is-off{opacity:.45; pointer-events:none}
+.lc-opt-foot{display:flex; align-items:center; gap:10px; padding:11px 15px 14px; margin-top:10px;
+  border-top:1px dashed rgba(214,150,182,.45); background:#FFFBFD}
+.lc-opt-sum{min-width:0; flex:1 1 auto}
+.lc-opt-sum b{display:block; font-family:var(--serif); font-size:18px; color:#B4467A; line-height:1.3}
+.lc-opt-sum span{display:block; font-size:9.8px; color:#A08D98; line-height:1.5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lc-add{flex:0 0 auto; border:0; border-radius:999px; padding:12px 20px; font-family:inherit; font-size:13.5px; font-weight:800; color:#fff;
+  background:linear-gradient(135deg,#7C3355,#C05C8C 55%,#E890B9); cursor:pointer;
+  box-shadow:0 16px 26px -18px rgba(170,60,115,.95); transition:transform .15s}
+.lc-add:hover{transform:translateY(-1px)}
+
+@media (max-width:900px){
   .lc-body{grid-template-columns:1fr}
+  .lc-stage-wrap{order:2}
 }
 @media (max-width:560px){
-  .lc-menu-grid{grid-template-columns:1fr}
-  .lc-case-grid{grid-template-columns:1fr}
   .lc-head{gap:10px}
-  .lc-mark{width:48px; height:48px; font-size:25px}
+  .lc-mark{width:46px; height:46px; font-size:24px}
   .lc-open{margin-left:0; width:100%; text-align:left; padding:6px 12px}
-  .lc-machine{width:min(312px,100%)}
-  .lc-ticket{max-width:100%}
+  .lc-grid{grid-template-columns:1fr 1fr; gap:7px}
+  .lc-card{padding:7px; gap:7px}
+  .lc-thumb{width:34px; height:42px}
+  .lc-cname{font-size:11.4px}
+  .lc-cartbar{padding:9px 12px}
+  .lc-cart-actions{width:100%}
+  .lc-order{flex:1 1 auto; min-width:0}
+  .lc-opt{place-items:end center; padding:0}
+  .lc-opt-card{width:100%; max-height:92vh; border-radius:22px 22px 0 0}
+  .lc-opt-preview{width:82px}
+  .cup.is-mini{width:96px; height:132px}
 }
 @media (prefers-reduced-motion:reduce){
-  .lc-cup{transition-duration:.15s}
-  .lc-liquid::before, .lc-steam i, .lc-ice i, .lc-m-led, .lc-lamp-brew, .lc-mill-led, .lc-bean, .lc-wand-steam i, .lc-wand-foam i, .lc-done .lc-done-bell i, .lc-knob i{animation:none !important}
-  .lotus-cafe[data-stage="pour"] .lc-stream{animation:none}
-  .lotus-cafe[data-stage="cup"] .lc-porta{animation:none}
-  .lc-gauge-needle{transition:none}
-  .lc-done, .lc-ticket{animation:none}
+  .cup-fill, .cup-lid, .cup-straw, .cup-whip{transition:none}
+  .cup-steam i, .cup-ice i, .lc-m-leds i, .lc-m-hopper .lc-bean, .lc-done .lc-done-bell i{animation:none !important}
+  .lotus-cafe[data-stage="base"] .lc-stream, .lotus-cafe[data-stage="shot"] .lc-stream{animation:none}
+  .lc-done, .lc-ticket, .lc-opt-card, .lc-opt-back{animation:none}
 }
 
 /* ---------- 사이트 버전 배지 · 업데이트 내역 ---------- */
@@ -4088,14 +4120,14 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
           </div>
         </div>
 
-        <!-- ☕ 연화고 커피숍 · LOTUS CAFE -->
-        <div class="lotus-cafe" id="lotusCafe" data-reveal data-stage="idle" data-temp="ICE" data-foam="true">
+        <!-- ☕ 연화고 커피숍 · LOTUS CAFE (메가커피/컴포즈 스타일 키오스크) -->
+        <div class="lotus-cafe" id="lotusCafe" data-reveal data-stage="idle" data-temp="ICE">
           <div class="lc-head">
             <div class="lc-mark" aria-hidden="true">🪷</div>
             <div class="lc-head-txt">
               <span class="lc-head-en">Lotus Cafe · Yeonhwa High School</span>
-              <h3>☕ 연화고 커피숍</h3>
-              <p>점심시간, 연습 쉬는 시간에 한 잔. 에스프레소 머신이 원두를 갈아 내고 컵이 톡 내려오면 고른 음료가 쪼르르 채워져요. 진동벨로 픽업하고, 디저트 쇼케이스에서 오늘의 디저트도 함께 담아요.</p>
+              <h3>☕ 연화고 커피숍 <em class="lc-kiosk-tag">KIOSK</em></h3>
+              <p>키오스크에서 메뉴를 담고 옵션을 골라 주문해요. 컵에 얼음이 채워지고 베이스와 에스프레소 샷이 층층이 쌓인 뒤 뚜껑·빨대까지 — 완성되면 진동벨이 울리고 픽업 티켓과 디코 알림이 함께 와요.</p>
             </div>
             <div class="lc-open" aria-hidden="true"><b>OPEN</b>12:20 – 17:00<br>연화관 1층 라운지</div>
           </div>
@@ -4108,124 +4140,61 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
 
           <div class="lc-body">
             <div class="lc-menu">
-              <div class="lc-menu-head">
-                <span class="lc-menu-en">Lotus Cafe Menu</span>
-                <h4>오늘의 음료</h4>
-                <span class="lc-menu-sub">HOT · ICE 골라서 주문해요</span>
+              <div class="lc-tabs" id="lcTabs" role="tablist" aria-label="연화고 커피숍 카테고리">
+                <button class="lc-tab is-on" type="button" role="tab" aria-selected="true" data-cat="all">전체</button>
+                <button class="lc-tab" type="button" role="tab" aria-selected="false" data-cat="coffee">커피</button>
+                <button class="lc-tab" type="button" role="tab" aria-selected="false" data-cat="latte">라떼·논커피</button>
+                <button class="lc-tab" type="button" role="tab" aria-selected="false" data-cat="ade">스무디·에이드</button>
+                <button class="lc-tab" type="button" role="tab" aria-selected="false" data-cat="dessert">디저트</button>
               </div>
-              <div class="lc-menu-grid" id="lcMenuGrid" role="group" aria-label="연화고 커피숍 음료 메뉴"></div>
-              <div class="lc-pick">
-                <div class="lc-pick-txt">
-                  <span class="lc-pick-label">Selected · 선택한 음료</span>
-                  <b id="lcPickName">딸기 라떼</b>
-                  <span id="lcPickSub">Strawberry Latte · ICE · 3,800원</span>
-                </div>
-                <div class="lc-temp" role="group" aria-label="HOT 또는 ICE 선택">
-                  <button class="lc-temp-btn" type="button" data-temp="HOT" aria-pressed="false">HOT <span aria-hidden="true">♨</span></button>
-                  <button class="lc-temp-btn" type="button" data-temp="ICE" aria-pressed="true">ICE <span aria-hidden="true">❄</span></button>
-                </div>
-              </div>
-              <div class="lc-case" role="group" aria-label="연화고 커피숍 디저트 쇼케이스">
-                <div class="lc-case-head">
-                  <div class="lc-case-t">
-                    <span class="lc-case-en">Dessert Showcase</span>
-                    <h5>오늘의 디저트 쇼케이스</h5>
-                  </div>
-                  <button class="lc-case-none" id="lcDessertNone" type="button" aria-pressed="true">선택 안 함</button>
-                </div>
-                <div class="lc-case-glass">
-                  <div class="lc-case-grid" id="lcDessertGrid" role="group" aria-label="디저트 선택"></div>
-                </div>
-                <p class="lc-case-hint">음료와 함께 담아요 · 고른 디저트를 한 번 더 누르면 선택 해제</p>
-              </div>
-              <div class="lc-sum" id="lcSum" aria-live="polite">
-                <span class="lc-sum-item" id="lcSumDrink">☕ 딸기 라떼 <em class="lc-sum-ice">ICE</em></span>
-                <span class="lc-sum-plus" id="lcSumPlus" hidden>+</span>
-                <span class="lc-sum-item" id="lcSumDess" hidden>🍰 디저트</span>
-                <b class="lc-sum-total">합계 <span id="lcSumTotal">3,800원</span></b>
-              </div>
-              <button class="lc-order" id="lcOrder" type="button">☕ 주문하기</button>
-              <p class="lc-hint">주문하면 원두 호퍼 그라인더가 돌아가고 <b>압력 게이지</b>가 9 bar까지 올라가요. 컵이 <b>톡!</b> 내려오면 고른 음료가 <b>0% → 100%</b>까지 쪼르르 채워져요.</p>
+              <div class="lc-grid" id="lcMenuGrid" role="group" aria-label="연화고 커피숍 메뉴"></div>
+              <p class="lc-hint">메뉴를 누르면 <b>ICE·HOT · 얼음량 · 샷·당도 · 토핑(휘핑크림)</b>을 고를 수 있어요 · 담은 메뉴는 아래 주문 바에서 한 번에 주문해요</p>
             </div>
 
             <div class="lc-stage-wrap">
               <div class="lc-stage" id="lcStage">
-                <div class="lc-machine" role="group" aria-label="연화고 커피숍 에스프레소 머신">
-                  <div class="lc-m-top">
-                    <span class="lc-m-brand"><i aria-hidden="true">🪷</i>LOTUS · YH-01</span>
-                    <span class="lc-m-lamps" aria-hidden="true"><i class="lc-lamp lc-lamp-pwr"></i><i class="lc-lamp lc-lamp-brew"></i><i class="lc-lamp lc-lamp-steam"></i></span>
+                <div class="lc-stage-top">
+                  <span class="lc-stage-step" id="lcStepNo">STEP 0 / 4</span>
+                  <span class="lc-stage-title" id="lcScreenTitle">READY</span>
+                </div>
+                <p class="lc-stage-sub" id="lcScreenSub" role="status" aria-live="polite">메뉴를 골라 장바구니에 담아 주세요</p>
+                <div class="lc-progress" aria-hidden="true"><i id="lcBar"></i></div>
+
+                <div class="lc-brew">
+                  <div class="lc-machine" role="img" aria-label="LOTUS 에스프레소 머신">
+                    <div class="lc-m-body">
+                      <div class="lc-m-brand"><span aria-hidden="true">🪷</span>LOTUS · YH-01<span class="lc-m-leds" aria-hidden="true"><i></i><i></i><i></i></span></div>
+                      <div class="lc-m-face">
+                        <div class="lc-m-gauge" aria-hidden="true"><span class="lc-m-needle" id="lcGaugeNeedle"></span></div>
+                        <div class="lc-m-mini"><b id="lcGaugeVal">0.0 bar</b><span id="lcMState">READY · 샷 대기</span></div>
+                      </div>
+                      <div class="lc-m-hopper" aria-hidden="true">
+                        <i class="lc-bean" style="left:8%;top:14%"></i>
+                        <i class="lc-bean" style="left:30%;top:6%"></i>
+                        <i class="lc-bean" style="left:54%;top:20%"></i>
+                        <i class="lc-bean" style="left:72%;top:8%"></i>
+                        <i class="lc-bean" style="left:18%;top:52%"></i>
+                        <i class="lc-bean" style="left:44%;top:46%"></i>
+                        <i class="lc-bean" style="left:66%;top:56%"></i>
+                      </div>
+                      <div class="lc-m-group" aria-hidden="true"></div>
+                      <div class="lc-m-base" aria-hidden="true"></div>
+                    </div>
+                    <div class="lc-m-spout" aria-hidden="true"><i></i><i></i></div>
                   </div>
-                  <div class="lc-m-deck">
-                    <div class="lc-hopper" aria-hidden="true">
-                      <span class="lc-hop-lid"></span>
-                      <span class="lc-hop-glass">
-                        <i class="lc-bean" style="--x:12%;--y:56%;--r:-28deg"></i>
-                        <i class="lc-bean" style="--x:28%;--y:34%;--r:18deg"></i>
-                        <i class="lc-bean" style="--x:48%;--y:54%;--r:-12deg"></i>
-                        <i class="lc-bean" style="--x:64%;--y:28%;--r:32deg"></i>
-                        <i class="lc-bean" style="--x:30%;--y:66%;--r:8deg"></i>
-                        <i class="lc-bean" style="--x:68%;--y:60%;--r:-30deg"></i>
-                        <i class="lc-bean" style="--x:52%;--y:18%;--r:12deg"></i>
-                      </span>
-                      <span class="lc-hop-mill"><i class="lc-mill-dial"></i><i class="lc-mill-led"></i></span>
-                    </div>
-                    <div class="lc-m-mid">
-                      <div class="lc-m-screen">
-                        <span class="lc-m-led" aria-hidden="true"></span>
-                        <div class="lc-m-screen-txt">
-                          <span class="lc-m-title" id="lcScreenTitle">READY</span>
-                          <span class="lc-m-sub" id="lcScreenSub" role="status" aria-live="polite">메뉴를 고르고 주문해 주세요</span>
-                          <div class="lc-m-bar" aria-hidden="true"><i id="lcBar"></i></div>
-                        </div>
-                      </div>
-                      <div class="lc-m-ctrl" aria-hidden="true">
-                        <div class="lc-gauge">
-                          <span class="lc-gauge-face">
-                            <span class="lc-gauge-ticks"><i></i><i></i><i></i><i></i><i></i></span>
-                            <span class="lc-gauge-needle" id="lcGaugeNeedle"></span>
-                            <span class="lc-gauge-hub"></span>
-                          </span>
-                          <span class="lc-gauge-val"><b id="lcGaugeVal">0.0</b> bar</span>
-                        </div>
-                        <span class="lc-m-knobs"><span class="lc-knob"><i></i></span><span class="lc-knob"><i></i></span></span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="lc-bay">
-                    <div class="lc-group" aria-hidden="true">
-                      <span class="lc-group-head"></span>
-                      <span class="lc-porta" id="lcPorta"><span class="lc-porta-basket"></span><span class="lc-porta-handle"></span></span>
-                      <span class="lc-spout"><i></i><i></i></span>
-                    </div>
-                    <div class="lc-stream" aria-hidden="true"></div>
-                    <div class="lc-steam" aria-hidden="true"><i></i><i></i><i></i></div>
-                    <div class="lc-cup" id="lcCup">
-                      <span class="lc-straw" aria-hidden="true"></span>
-                      <span class="lc-cup-rim" aria-hidden="true"></span>
-                      <div class="lc-cup-body">
-                        <div class="lc-liquid" id="lcLiquid"><span class="lc-foam"></span></div>
-                        <span class="lc-ice" aria-hidden="true"><i></i><i></i><i></i></span>
-                        <span class="lc-cup-shine" aria-hidden="true"></span>
-                      </div>
-                      <span class="lc-sleeve"><span class="lc-sleeve-t">🪷 LOTUS</span><span class="lc-sleeve-n" id="lcSleeveName">손님</span></span>
-                    </div>
-                    <div class="lc-tok" aria-hidden="true">톡!</div>
+                  <div class="lc-stream" aria-hidden="true"></div>
+                  <div class="lc-cupzone">
+                    <div class="cup" id="lcCup" data-temp="ICE" data-stage="idle" data-ice="normal" aria-hidden="true"></div>
                     <div class="lc-tray" aria-hidden="true"></div>
-                    <div class="lc-wand" aria-hidden="true">
-                      <span class="lc-wand-arm"></span>
-                      <span class="lc-wand-tip"></span>
-                      <span class="lc-wand-steam"><i></i><i></i><i></i></span>
-                      <span class="lc-wand-foam"><i></i><i></i><i></i></span>
-                    </div>
                   </div>
-                  <div class="lc-m-base" aria-hidden="true"></div>
                 </div>
               </div>
 
               <div class="lc-done" id="lcDone" hidden>
-                <b id="lcDoneMsg">☕ 주문하신 딸기 라떼 나왔습니다!</b>
+                <b id="lcDoneMsg">☕ 주문하신 음료 나왔습니다!</b>
                 <span id="lcDoneSub">컵홀더의 이름을 확인하고 픽업해 주세요.</span>
                 <span class="lc-done-bell"><i aria-hidden="true">🔔</i> 진동벨 <b id="lcDoneBell">07</b>번 울림!</span>
+                <span class="lc-notify" id="lcNotify">🍱 매점·급식실 채널 알림</span>
               </div>
 
               <div class="lc-ticket" id="lcTicket" hidden>
@@ -4233,23 +4202,8 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
                   <span class="lc-tk-brand">🪷 LOTUS CAFE · PICK UP</span>
                   <span class="lc-tk-no" id="lcTkNo">NO. 001</span>
                 </div>
-                <div class="lc-tk-drink">
-                  <span class="lc-tk-ico" id="lcTkIco" aria-hidden="true">🍓</span>
-                  <div class="lc-tk-info">
-                    <b id="lcTkName">딸기 라떼</b>
-                    <span id="lcTkEn">Strawberry Latte · ICE</span>
-                  </div>
-                  <em class="lc-tk-price" id="lcTkPrice">3,800원</em>
-                </div>
-                <div class="lc-tk-dess" id="lcTkDessRow" hidden>
-                  <span class="lc-tk-ico lc-tk-ico-sm" id="lcTkDessIco" aria-hidden="true">🧇</span>
-                  <div class="lc-tk-info">
-                    <b id="lcTkDessName">크로플</b>
-                    <span id="lcTkDessEn">Croffle · 디저트 쇼케이스</span>
-                  </div>
-                  <em class="lc-tk-price" id="lcTkDessPrice">4,000원</em>
-                </div>
-                <div class="lc-tk-total-row"><span>합계</span><b id="lcTkTotal">3,800원</b></div>
+                <div class="lc-tk-items" id="lcTkItems"></div>
+                <div class="lc-tk-total-row"><span>합계</span><b id="lcTkTotal">0원</b></div>
                 <div class="lc-tk-cut" aria-hidden="true"></div>
                 <dl class="lc-tk-rows">
                   <div><dt>이름</dt><dd class="lc-name" id="lcTkWho">체험 손님</dd></div>
@@ -4264,6 +4218,78 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
                   <button class="lc-again" id="lcAgain" type="button">☕ 다시 주문하기</button>
                 </div>
               </div>
+            </div>
+          </div>
+
+          <div class="lc-cartbar" id="lcCartBar">
+            <div class="lc-cart-info">
+              <span class="lc-cart-ico" aria-hidden="true">🛒</span>
+              <div class="lc-cart-txt">
+                <b>담은 메뉴 <span id="lcCartCount">0</span>개<em id="lcCartTotal">0원</em></b>
+                <span id="lcCartHint">메뉴를 골라 담아 주세요</span>
+              </div>
+            </div>
+            <div class="lc-cart-list" id="lcCartList" role="list" aria-label="담은 메뉴"></div>
+            <div class="lc-cart-actions">
+              <button class="lc-clear" id="lcCartClear" type="button">비우기</button>
+              <button class="lc-order" id="lcOrder" type="button" disabled>☕ 주문하기</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 옵션 선택 시트 -->
+        <div class="lc-opt" id="lcOpt" hidden>
+          <div class="lc-opt-back" data-opt-close></div>
+          <div class="lc-opt-card" role="dialog" aria-modal="true" aria-labelledby="lcOptTitle">
+            <div class="lc-opt-head">
+              <div class="lc-opt-head-txt">
+                <b id="lcOptTitle">딸기 라떼</b>
+                <span id="lcOptSub">Strawberry Latte · 3,800원</span>
+              </div>
+              <button class="lc-opt-x" type="button" data-opt-close aria-label="옵션 닫기">✕</button>
+            </div>
+            <div class="lc-opt-body">
+              <div class="lc-opt-preview" aria-hidden="true"><div class="cup is-mini" id="lcOptCup"></div></div>
+              <div class="lc-opt-fields">
+                <div class="lc-grp" data-grp="temp">
+                  <span class="lc-grp-t">온도 · TEMP</span>
+                  <div class="lc-opts" id="lcOptTemp">
+                    <button class="lc-optbtn" type="button" data-temp="ICE" aria-pressed="true">ICE ❄</button>
+                    <button class="lc-optbtn" type="button" data-temp="HOT" aria-pressed="false">HOT ♨</button>
+                  </div>
+                </div>
+                <div class="lc-grp" data-grp="ice">
+                  <span class="lc-grp-t">얼음량 · ICE</span>
+                  <div class="lc-opts" id="lcOptIce">
+                    <button class="lc-optbtn" type="button" data-ice="less" aria-pressed="false">적게</button>
+                    <button class="lc-optbtn" type="button" data-ice="normal" aria-pressed="true">보통</button>
+                    <button class="lc-optbtn" type="button" data-ice="many" aria-pressed="false">많이</button>
+                  </div>
+                </div>
+                <div class="lc-grp" data-grp="shot">
+                  <span class="lc-grp-t">샷 · 당도 · SHOT</span>
+                  <div class="lc-opts" id="lcOptShot">
+                    <button class="lc-optbtn" type="button" data-shot="normal" aria-pressed="true">기본</button>
+                    <button class="lc-optbtn" type="button" data-shot="extra" aria-pressed="false">샷 추가<small>+500원</small></button>
+                    <button class="lc-optbtn" type="button" data-shot="light" aria-pressed="false">연하게</button>
+                  </div>
+                </div>
+                <div class="lc-grp" data-grp="top">
+                  <span class="lc-grp-t">토핑 · TOPPING <em style="font-style:normal;color:#B08B62">(여러 개 가능)</em></span>
+                  <div class="lc-opts" id="lcOptTop">
+                    <button class="lc-optbtn" type="button" data-top="whip" aria-pressed="false">휘핑크림<small>+700원</small></button>
+                    <button class="lc-optbtn" type="button" data-top="drizzle" aria-pressed="false">초코드리즐<small>+300원</small></button>
+                    <button class="lc-optbtn" type="button" data-top="pearl" aria-pressed="false">타피오카 펄<small>+700원</small></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lc-opt-foot">
+              <div class="lc-opt-sum">
+                <b id="lcOptTotal">3,800원</b>
+                <span id="lcOptDesc">아이스 딸기 라떼</span>
+              </div>
+              <button class="lc-add" id="lcOptAdd" type="button">장바구니 담기</button>
             </div>
           </div>
         </div>
@@ -9291,397 +9317,717 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
     initLotusCafe();
   }
 
-  /* ========== ☕ 연화고 커피숍 (LOTUS CAFE) ========== */
-  var LOTUS_DRINKS = [
-    { id: 'americano', name: '아이스 아메리카노', en: 'Iced Americano', ico: '☕', price: 2500, temp: ['ICE'], desc: '진하고 깔끔한 에스프레소', soft: '#F3E6DA',
-      c: ['#3B2012', '#5C351F', '#7E5032'], foam: false },
-    { id: 'strawberry', name: '딸기 라떼', en: 'Strawberry Latte', ico: '🍓', price: 3800, temp: ['ICE', 'HOT'], desc: '달콤한 딸기와 부드러운 우유', soft: '#FDE3EC',
-      c: ['#F9B6CC', '#F58CAB', '#FBC4D6'], foam: true },
-    { id: 'vanilla', name: '바닐라 라떼', en: 'Vanilla Latte', ico: '🌼', price: 3500, temp: ['HOT', 'ICE'], desc: '향긋한 바닐라와 고소한 우유', soft: '#FBF0DC',
-      c: ['#F3DFBE', '#E3B77F', '#F5E1BD'], foam: true },
-    { id: 'choco', name: '초코 라떼', en: 'Choco Latte', ico: '🍫', price: 3500, temp: ['HOT', 'ICE'], desc: '진한 코코아가 듬뿍', soft: '#F6E6DC',
-      c: ['#DDB28E', '#7B462A', '#A96B46'], foam: true },
-    { id: 'matcha', name: '말차 라떼', en: 'Matcha Latte', ico: '🍵', price: 3800, temp: ['HOT', 'ICE'], desc: '쌉싸름한 말차와 우유', soft: '#EAF2E0',
-      c: ['#CFE3B0', '#8AB55E', '#B8D891'], foam: true },
-    { id: 'peach', name: '복숭아 아이스티', en: 'Peach Iced Tea', ico: '🍑', price: 3000, temp: ['ICE'], desc: '상큼 달콤한 복숭아 향', soft: '#FDEBDA',
-      c: ['#FFD49C', '#F5A65E', '#FFCB93'], foam: false }
+  /* ========== ☕ 연화고 커피숍 (LOTUS CAFE) · 메가커피/컴포즈 스타일 키오스크 ========== */
+  var LOTUS_MENU = [
+    /* ── 커피 ── */
+    { id: 'americano', name: '아메리카노', en: 'Americano', cat: 'coffee', price: 2500, temps: ['ICE', 'HOT'], ico: '☕',
+      t1: '#6B3A1E', t2: '#B5804F', coffee: true, label: '아메리카노', desc: '진하고 깔끔한 에스프레소',
+      layers: [{ c: '#5A2E14', pct: 90 }] },
+    { id: 'cafemocha', name: '카페모카', en: 'Cafe Mocha', cat: 'coffee', price: 4000, temps: ['ICE', 'HOT'], ico: '🍫',
+      t1: '#6B3A1E', t2: '#C89A6B', coffee: true, badge: 'BEST', desc: '초코와 에스프레소의 달콤함',
+      layers: [{ c: '#8A5A34', pct: 34 }, { c: '#6B3A1E', pct: 26 }, { c: '#C89A6B', pct: 26 }] },
+    { id: 'caramel', name: '카라멜 마키아토', en: 'Caramel Macchiato', cat: 'coffee', price: 4200, temps: ['ICE', 'HOT'], ico: '🍮',
+      t1: '#C99A5B', t2: '#F3E2CC', coffee: true, desc: '카라멜 향 가득한 라떼',
+      layers: [{ c: '#F5E6D0', pct: 54 }, { c: '#B97A3C', pct: 22 }, { c: '#7A4A26', pct: 14 }] },
+    { id: 'coldbrew', name: '콜드브루', en: 'Cold Brew', cat: 'coffee', price: 3800, temps: ['ICE'], ico: '🧊',
+      t1: '#3F210F', t2: '#8A5A34', coffee: true, desc: '18시간 저온 추출',
+      layers: [{ c: '#3F210F', pct: 90 }] },
+    { id: 'espresso', name: '에스프레소', en: 'Espresso', cat: 'coffee', price: 2000, temps: ['HOT'], ico: '⚫',
+      t1: '#3A1C0C', t2: '#8A5A34', coffee: true, desc: '한 잔의 진한 샷',
+      layers: [{ c: '#4A2410', pct: 74 }] },
+    /* ── 라떼·논커피 ── */
+    { id: 'strawberry', name: '딸기 라떼', en: 'Strawberry Latte', cat: 'latte', price: 3800, temps: ['ICE', 'HOT'], ico: '🍓',
+      t1: '#F06C8E', t2: '#FBE3EC', coffee: false, badge: 'BEST', desc: '달콤한 딸기와 부드러운 우유',
+      layers: [{ c: '#F06C8E', pct: 26 }, { c: '#FBE3EC', pct: 62 }] },
+    { id: 'vanilla', name: '바닐라 라떼', en: 'Vanilla Latte', cat: 'latte', price: 3500, temps: ['ICE', 'HOT'], ico: '🌼',
+      t1: '#C99A5B', t2: '#F7EEDC', coffee: true, desc: '향긋한 바닐라와 고소한 우유',
+      layers: [{ c: '#F8F0DE', pct: 58 }, { c: '#C99A5B', pct: 24 }] },
+    { id: 'matcha', name: '말차 라떼', en: 'Matcha Latte', cat: 'latte', price: 3800, temps: ['ICE', 'HOT'], ico: '🍵',
+      t1: '#8AB55E', t2: '#EAF2E0', coffee: false, desc: '쌉싸름한 말차와 우유',
+      layers: [{ c: '#F6FAEF', pct: 50 }, { c: '#8AB55E', pct: 36 }] },
+    { id: 'choco', name: '초코 라떼', en: 'Choco Latte', cat: 'latte', price: 3500, temps: ['ICE', 'HOT'], ico: '🍫',
+      t1: '#6B3A1E', t2: '#C89A6B', coffee: false, desc: '진한 코코아가 듬뿍',
+      layers: [{ c: '#A96B46', pct: 40 }, { c: '#6B3A1E', pct: 38 }] },
+    { id: 'peach', name: '복숭아 아이스티', en: 'Peach Iced Tea', cat: 'latte', price: 3000, temps: ['ICE'], ico: '🍑',
+      t1: '#F5A65E', t2: '#FCD9A8', coffee: false, desc: '상큼 달콤한 복숭아 향',
+      layers: [{ c: '#F5A65E', pct: 86 }] },
+    { id: 'grapefruit', name: '자몽 허니블렌드', en: 'Grapefruit Honey', cat: 'latte', price: 3800, temps: ['ICE', 'HOT'], ico: '🍊',
+      t1: '#E8704E', t2: '#F3B07A', coffee: false, desc: '쌉싸름한 자몽과 꿀',
+      layers: [{ c: '#E8704E', pct: 44 }, { c: '#F5BE86', pct: 42 }] },
+    { id: 'milkTea', name: '밀크티', en: 'Milk Tea', cat: 'latte', price: 3800, temps: ['ICE', 'HOT'], ico: '🫖',
+      t1: '#C08A5A', t2: '#E8CBAA', coffee: false, desc: '홍차 향 가득한 밀크티',
+      layers: [{ c: '#C08A5A', pct: 88 }] },
+    /* ── 스무디·에이드 ── */
+    { id: 'strawberrySmoothie', name: '딸기 스무디', en: 'Strawberry Smoothie', cat: 'ade', price: 4200, temps: ['ICE'], ico: '🍓',
+      t1: '#F386A8', t2: '#FBD3E0', coffee: false, badge: 'NEW', blend: true, desc: '딸기 과육을 갈아 시원하게',
+      layers: [{ c: '#F386A8', pct: 84 }, { c: '#FBD3E0', pct: 8 }] },
+    { id: 'mangoSmoothie', name: '망고 스무디', en: 'Mango Smoothie', cat: 'ade', price: 4200, temps: ['ICE'], ico: '🥭',
+      t1: '#F5B24E', t2: '#FCE1B0', coffee: false, blend: true, desc: '달콤한 망고 한가득',
+      layers: [{ c: '#F5B24E', pct: 84 }, { c: '#FCE1B0', pct: 8 }] },
+    { id: 'blueberrySmoothie', name: '블루베리 요거트 스무디', en: 'Blueberry Yogurt', cat: 'ade', price: 4500, temps: ['ICE'], ico: '🫐',
+      t1: '#7C64B0', t2: '#F3EFFA', coffee: false, blend: true, desc: '요거트와 블루베리의 상큼함',
+      layers: [{ c: '#7C64B0', pct: 52 }, { c: '#F5F1FB', pct: 36 }] },
+    { id: 'grapeAde', name: '청포도 에이드', en: 'Green Grape Ade', cat: 'ade', price: 3800, temps: ['ICE'], ico: '🍇',
+      t1: '#CFE39A', t2: '#F0F7D8', coffee: false, desc: '톡 쏘는 청포도 탄산',
+      layers: [{ c: '#CFE39A', pct: 84 }] },
+    { id: 'grapefruitAde', name: '자몽 에이드', en: 'Grapefruit Ade', cat: 'ade', price: 3800, temps: ['ICE'], ico: '🍊',
+      t1: '#F58A6E', t2: '#FBCDBD', coffee: false, desc: '상큼한 자몽 탄산',
+      layers: [{ c: '#F58A6E', pct: 84 }] },
+    { id: 'lemonAde', name: '레몬 에이드', en: 'Lemon Ade', cat: 'ade', price: 3800, temps: ['ICE'], ico: '🍋',
+      t1: '#F6E08A', t2: '#FCF3C8', coffee: false, desc: '레몬 한 조각 톡',
+      layers: [{ c: '#F6E08A', pct: 84 }] },
+    /* ── 디저트 ── */
+    { id: 'croffle', name: '크로플', en: 'Croffle', cat: 'dessert', price: 4000, temps: [], ico: '🧇', kind: 'dessert',
+      t1: '#F3C98E', t2: '#FDEBD3', desc: '겉바속촉 버터 크로플' },
+    { id: 'cake', name: '딸기 생크림 케이크', en: 'Strawberry Cream Cake', cat: 'dessert', price: 5500, temps: [], ico: '🍰', kind: 'dessert',
+      t1: '#F58CAB', t2: '#FDE3EC', desc: '딸기 가득 생크림' },
+    { id: 'macaron', name: '마카롱 세트', en: 'Macaron Set', cat: 'dessert', price: 4800, temps: [], ico: '🍬', kind: 'dessert',
+      t1: '#C79BE8', t2: '#F3E8FB', desc: '알록달록 마카롱 5구' },
+    { id: 'saltbread', name: '소금빵', en: 'Salt Bread', cat: 'dessert', price: 3000, temps: [], ico: '🥐', kind: 'dessert',
+      t1: '#E8C08A', t2: '#FBF0DC', desc: '겉바속촉 소금빵' },
+    { id: 'basque', name: '바스크 치즈케이크', en: 'Basque Cheesecake', cat: 'dessert', price: 5000, temps: [], ico: '🧀', kind: 'dessert',
+      t1: '#E3B75E', t2: '#FBF1D6', desc: '진하고 꾸덕한 치즈케이크' },
+    { id: 'cookie', name: '더블 초코 쿠키', en: 'Double Choco Cookie', cat: 'dessert', price: 2500, temps: [], ico: '🍪', kind: 'dessert',
+      t1: '#8A5A34', t2: '#F3E4D8', desc: '초코칩 가득 쿠키' }
   ];
-  var LOTUS_DESSERTS = [
-    { id: 'croffle', name: '크로플', en: 'Croffle', ico: '🧇', price: 4000, soft: '#FDEBD3', desc: '겉바속촉 버터 크로플' },
-    { id: 'cake', name: '딸기 생크림 케이크', en: 'Strawberry Cream Cake', ico: '🍰', price: 5500, soft: '#FDE3EC', desc: '딸기 가득 생크림' },
-    { id: 'macaron', name: '마카롱 세트', en: 'Macaron Set', ico: '🍬', price: 4800, soft: '#F3E8FB', desc: '알록달록 마카롱 5구' },
-    { id: 'saltbread', name: '소금빵', en: 'Salt Bread', ico: '🥐', price: 3000, soft: '#FBF0DC', desc: '겉바속촉 소금빵' },
-    { id: 'basque', name: '바스크 치즈케이크', en: 'Basque Cheesecake', ico: '🧀', price: 5000, soft: '#FBF1D6', desc: '진하고 꾸덕한 치즈케이크' },
-    { id: 'cookie', name: '더블 초코 쿠키', en: 'Double Choco Cookie', ico: '🍪', price: 2500, soft: '#F3E4D8', desc: '초코칩 가득 쿠키' }
-  ];
-  var lcState = { drink: null, dessert: null, temp: 'ICE', stage: 'idle', seq: Math.floor(Math.random() * 30) + 10, bell: Math.floor(Math.random() * 20) + 1, raf: 0, timers: [] };
+  var LOTUS_TOPPINGS = {
+    whip: { key: 'whip', label: '휘핑크림', price: 700 },
+    drizzle: { key: 'drizzle', label: '초코드리즐', price: 300 },
+    pearl: { key: 'pearl', label: '타피오카 펄', price: 700 }
+  };
+  var LOTUS_SHOT_EXTRA = 500;
+  var LOTUS_CAT_LABEL = { all: '전체', coffee: '커피', latte: '라떼·논커피', ade: '스무디·에이드', dessert: '디저트' };
+  var DISCORD_CAFE_API = 'https://pickle-discord-bot.onrender.com/api/cafe-order-ready';
+  var DISCORD_CAFE_TIMEOUT = 25000;
+  var lcState = {
+    cat: 'all', cart: [], busy: false, order: null, seq: Math.floor(Math.random() * 40) + 10,
+    bell: Math.floor(Math.random() * 20) + 1, step: 0, timers: [], raf: 0
+  };
+  var lcOptState = { id: '', temp: 'ICE', ice: 'normal', shot: 'normal', tops: [] };
 
-  function lcRoot() { return $('#lotusCafe'); }
-  function lcBusy() { return lcState.stage === 'cup' || lcState.stage === 'pour'; }
+  function lcMenuById(id) {
+    for (var i = 0; i < LOTUS_MENU.length; i++) { if (LOTUS_MENU[i].id === id) { return LOTUS_MENU[i]; } }
+    return null;
+  }
+  function lcIsDessert(item) { return !!item && item.cat === 'dessert'; }
+  function lcSleep(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, prefersReduced() ? Math.min(ms, 220) : ms); });
+  }
+  function lcWon(n) { return commaNum(String(Math.max(0, Math.round(Number(n) || 0)))) + '원'; }
 
-  function lcCancelAnim() {
-    if (lcState.raf) { cancelAnimationFrame(lcState.raf); lcState.raf = 0; }
-    lcState.timers.forEach(function (t) { clearTimeout(t); });
-    lcState.timers = [];
+  /* ── 옵션 → 표시 이름/가격 ── */
+  function lcOptionLabels(opts) {
+    var out = [];
+    (opts.tops || []).forEach(function (k) {
+      var t = LOTUS_TOPPINGS[k];
+      if (t) { out.push(t.label); }
+    });
+    return out;
+  }
+  function lcItemLabel(item, opts) {
+    if (!item) { return ''; }
+    if (lcIsDessert(item)) { return item.name; }
+    var prefix = (opts && opts.temp === 'ICE') ? '아이스 ' : '';
+    var tops = lcOptionLabels(opts || {});
+    var shotTag = '';
+    if (opts && opts.shot === 'extra') { shotTag = '샷추가'; }
+    if (opts && opts.shot === 'light') { shotTag = '연하게'; }
+    var extra = tops.concat(shotTag ? [shotTag] : []);
+    return prefix + item.name + (extra.length ? '(' + extra.join(', ') + ')' : '');
+  }
+  function lcItemPrice(item, opts) {
+    if (!item) { return 0; }
+    var price = item.price || 0;
+    if (!lcIsDessert(item) && opts) {
+      if (opts.shot === 'extra') { price += LOTUS_SHOT_EXTRA; }
+      (opts.tops || []).forEach(function (k) { if (LOTUS_TOPPINGS[k]) { price += LOTUS_TOPPINGS[k].price; } });
+    }
+    return price;
+  }
+  function lcOptsSummary(opts) {
+    if (!opts) { return ''; }
+    var bits = [];
+    if (opts.temp) { bits.push(opts.temp); }
+    if (opts.temp === 'ICE' && opts.ice) { bits.push('얼음 ' + ({ less: '적게', normal: '보통', many: '많이' }[opts.ice] || '보통')); }
+    if (opts.shot === 'extra') { bits.push('샷 추가'); }
+    if (opts.shot === 'light') { bits.push('연하게'); }
+    var tops = lcOptionLabels(opts);
+    if (tops.length) { bits.push(tops.join('+')); }
+    return bits.join(' · ');
   }
 
+  /* ── 컵 그리기 ── */
+  function lcCupHtml(item, opts, name) {
+    var opts2 = opts || {};
+    var layers = (item && item.layers) ? item.layers : [{ c: '#F06C8E', pct: 80 }];
+    var fillHtml = layers.map(function (l) {
+      return '<span class="cup-layer" style="--c:' + l.c + ';background:' + l.c + '"></span>';
+    }).join('');
+    var cupName = esc(String(name || '손님').slice(0, 10));
+    var temp = opts2.temp || 'ICE';
+    var hasWhip = (opts2.tops || []).indexOf('whip') >= 0;
+    var hasDrizzle = (opts2.tops || []).indexOf('drizzle') >= 0;
+    var hasPearl = (opts2.tops || []).indexOf('pearl') >= 0;
+    var foamOn = item && (item.layers || []).length > 1 && temp === 'ICE';
+    return '' +
+      '<div class="cup-glow" data-cup-part></div>' +
+      '<div class="cup-body" data-cup-part>' +
+        '<span class="cup-pearls">' + '<i></i><i></i><i></i><i></i><i></i><i></i>' + '</span>' +
+        '<span class="cup-fill">' + fillHtml + '</span>' +
+        '<span class="cup-ice">' + '<i></i><i></i><i></i><i></i><i></i><i></i>' + '</span>' +
+        '<span class="cup-foam"></span>' +
+        '<span class="cup-drops">' + '<i></i><i></i><i></i><i></i><i></i>' + '</span>' +
+        '<span class="cup-shine"></span>' +
+      '</div>' +
+      '<div class="cup-lid' + (temp === 'ICE' ? ' is-dome' : '') + '"></div>' +
+      '<div class="cup-straw"></div>' +
+      '<div class="cup-sleeve"><i>🪷 LOTUS CAFE</i><b>' + cupName + '</b></div>' +
+      '<div class="cup-whip"><i></i><i></i><i></i><i></i><span class="cup-drizzle"></span></div>' +
+      '<div class="cup-steam"><i></i><i></i><i></i></div>';
+  }
+
+  function lcPaintCup(el, item, opts, stage, name) {
+    if (!el) { return; }
+    var opts2 = opts || {};
+    var temp = opts2.temp || 'ICE';
+    el.innerHTML = lcCupHtml(item, opts2, name === undefined ? lcCupOwnerName() : name);
+    el.setAttribute('data-temp', temp);
+    el.setAttribute('data-stage', stage || 'idle');
+    el.setAttribute('data-ice', temp === 'ICE' ? (opts2.ice || 'normal') : 'off');
+    el.setAttribute('data-whip', (opts2.tops || []).indexOf('whip') >= 0 ? 'on' : 'off');
+    el.setAttribute('data-drizzle', (opts2.tops || []).indexOf('drizzle') >= 0 ? 'on' : 'off');
+    el.setAttribute('data-pearls', (opts2.tops || []).indexOf('pearl') >= 0 ? 'on' : 'off');
+    el.setAttribute('data-foam', (item && (item.layers || []).length > 1 && temp === 'ICE') ? 'on' : 'off');
+    lcLayersReset(el);
+    if (stage === 'done') {
+      var poured = lcLayers(el);
+      (item.layers || []).forEach(function (l, i) {
+        if (poured[i]) { poured[i].style.height = l.pct + '%'; }
+      });
+    }
+  }
+  function lcCupOwnerName() {
+    return (cafeOpen && cardReady() && card && card.name) ? card.name : '손님';
+  }
+  function lcLayers(el) {
+    return el ? Array.prototype.slice.call(el.querySelectorAll('.cup-layer')) : [];
+  }
+  function lcLayersReset(el) {
+    lcLayers(el).forEach(function (l) { l.style.height = '0%'; });
+  }
+  function lcPourLayer(layer, targetPct, dur) {
+    return new Promise(function (resolve) {
+      if (!layer) { resolve(); return; }
+      var from = parseFloat(layer.style.height || '0') || 0;
+      var to = Number(targetPct) || 0;
+      if (prefersReduced()) { layer.style.height = to + '%'; resolve(); return; }
+      var started = 0;
+      function frame(ts) {
+        if (!started) { started = ts; }
+        var p = Math.min(1, (ts - started) / Math.max(120, dur));
+        var e = -(Math.cos(Math.PI * p) - 1) / 2;
+        layer.style.height = (from + (to - from) * e).toFixed(2) + '%';
+        if (p < 1) { requestAnimationFrame(frame); } else { resolve(); }
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  /* ── 메뉴판 ── */
+  function lcThumbHtml(item, temp) {
+    if (lcIsDessert(item)) {
+      return '<span class="lc-thumb is-dessert" aria-hidden="true">' + item.ico + '</span>';
+    }
+    var isHot = temp === 'HOT';
+    return '<span class="lc-thumb' + (isHot ? ' is-hot' : '') + '" aria-hidden="true">' +
+      '<i style="--t1:' + item.t1 + ';--t2:' + item.t2 + '"></i>' +
+      (isHot ? '' : '<span class="lc-thumb-lid"></span><span class="lc-thumb-straw"></span>') +
+      '</span>';
+  }
+  function lcRenderMenu() {
+    var grid = $('#lcMenuGrid');
+    if (!grid) { return; }
+    var cat = lcState.cat;
+    var rows = LOTUS_MENU.filter(function (m) { return cat === 'all' || m.cat === cat; });
+    grid.innerHTML = rows.map(function (m) {
+      var temp = (m.temps && m.temps.length === 1) ? m.temps[0] : 'ICE';
+      var badge = m.badge ? '<span class="lc-cbadge' + (m.badge === 'NEW' ? ' is-new' : '') + '">' + esc(m.badge) + '</span>' : '';
+      var sub = lcIsDessert(m) ? 'DESSERT' : ((m.temps || []).join(' · '));
+      return '<button class="lc-card" type="button" data-item="' + m.id + '" aria-label="' + esc(m.name + ' ' + lcWon(m.price) + ' · 옵션 고르기') + '">' +
+        badge + lcThumbHtml(m, temp) +
+        '<span class="lc-ctxt"><b class="lc-cname">' + esc(m.name) + '</b>' +
+        '<span class="lc-csub">' + esc(sub) + '</span>' +
+        '<span class="lc-cprice">' + lcWon(m.price) + '</span></span>' +
+        '</button>';
+    }).join('');
+    $$('#lcTabs .lc-tab').forEach(function (b) {
+      var on = b.getAttribute('data-cat') === cat;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  /* ── 스테이지 표시 ── */
   function lcSetStage(st) {
-    var r = lcRoot();
-    if (!r) { return; }
-    lcState.stage = st;
-    r.setAttribute('data-stage', st);
+    var root = $('#lotusCafe');
+    if (root) { root.setAttribute('data-stage', st); }
+    var cup = $('#lcCup');
+    if (cup) { cup.setAttribute('data-stage', st); }
   }
-
   function lcSetScreen(title, sub) {
-    var t = $('#lcScreenTitle'), s = $('#lcScreenSub');
-    if (t) { t.textContent = title; }
-    if (s) { s.textContent = sub; }
+    setText('#lcScreenTitle', title);
+    if (sub !== undefined) { setText('#lcScreenSub', sub); }
   }
-
-  function lcSetFill(pct) {
-    var cup = $('#lcCup'), bar = $('#lcBar');
-    var v = Math.max(0, Math.min(100, pct));
-    if (cup) { cup.style.setProperty('--fill', v.toFixed(2)); }
-    if (bar) { bar.style.width = v.toFixed(1) + '%'; }
+  function lcSetProgress(pct) {
+    var bar = $('#lcBar');
+    if (bar) { bar.style.width = Math.max(0, Math.min(100, pct)).toFixed(1) + '%'; }
+    var no = $('#lcStepNo');
+    if (no) { no.textContent = 'STEP ' + Math.min(4, lcState.step) + ' / 4'; }
   }
-
-  function lcPaintDrink() {
-    var r = lcRoot(), d = lcState.drink;
-    if (!r || !d) { return; }
-    r.style.setProperty('--lc-low', d.c[0]);
-    r.style.setProperty('--lc-main', d.c[1]);
-    r.style.setProperty('--lc-top', d.c[2]);
-  }
-
   function lcSetGauge(bar) {
     var needle = $('#lcGaugeNeedle'), val = $('#lcGaugeVal');
     var b = Math.max(0, Math.min(15, Number(bar) || 0));
     var ang = -55 + (b / 15) * 110;
     if (needle) { needle.style.transform = 'rotate(' + ang.toFixed(1) + 'deg)'; }
-    if (val) { val.textContent = b.toFixed(1); }
+    if (val) { val.textContent = b.toFixed(1) + ' bar'; }
   }
+  function lcSetMachineState(txt) { setText('#lcMState', txt); }
 
-  function lcDessert(id) {
-    if (!id) { return null; }
-    for (var i = 0; i < LOTUS_DESSERTS.length; i++) {
-      if (LOTUS_DESSERTS[i].id === id) { return LOTUS_DESSERTS[i]; }
-    }
-    return null;
-  }
-
-  function lcTotal() {
-    var d = lcState.drink, x = lcDessert(lcState.dessert);
-    return (d ? d.price : 0) + (x ? x.price : 0);
-  }
-
-  function lcCustomer() {
-    if (cafeOpen && cardReady()) {
-      return { name: card.name, code: card.code, meta: card.grade + '학년 · ' + card.club, student: true };
-    }
-    return { name: '체험 손님', code: 'GUEST-0000', meta: '학생증 미인증 · 체험 주문', student: false };
-  }
-
-  function syncLotusKey() {
-    var bar = $('#lcKeyBar'), txt = $('#lcKeyState'), btn = $('#lcTagBtn');
-    if (!bar || !txt) { return; }
-    var on = !!(cafeOpen && cardReady());
-    bar.classList.toggle('is-on', on);
-    if (on) {
-      txt.innerHTML = '✅ <b>' + esc(card.name) + '</b> 학생 인증됨 · 내 이름·학번으로 컵홀더와 픽업 티켓이 나와요.';
-    } else if (cardReady()) {
-      txt.innerHTML = '🪪 카드키를 태그하면 <b>' + esc(card.name) + '</b> 학생 이름·학번으로 티켓이 나와요. 지금은 <b>체험 주문</b>으로도 이용할 수 있어요.';
-    } else {
-      txt.innerHTML = '🪪 학생증을 발급하면 내 이름·학번으로 티켓이 나와요. 지금은 <b>체험 주문</b>으로 이용할 수 있어요.';
-    }
-    if (btn) {
-      btn.textContent = on ? '💳 카드키 다시 태그 (띡!)' : '💳 카드키 태그 (띡!)';
-      btn.classList.toggle('is-open', on);
-    }
-    if (!lcBusy()) {
-      var sleeve = $('#lcSleeveName');
-      if (sleeve) { sleeve.textContent = on ? card.name : '손님'; }
-    }
-  }
-
-  function lcSyncControls() {
-    var d = lcState.drink, r = lcRoot();
-    if (!d || !r) { return; }
-    r.setAttribute('data-temp', lcState.temp);
-    r.setAttribute('data-foam', d.foam ? 'true' : 'false');
-    var nameEl = $('#lcPickName'), subEl = $('#lcPickSub');
-    if (nameEl) { nameEl.textContent = d.name; }
-    if (subEl) { subEl.textContent = d.en + ' · ' + lcState.temp + ' · ' + commaNum(String(d.price)) + '원'; }
-    $$('.lc-temp-btn').forEach(function (b) {
+  /* ── 옵션 시트 ── */
+  function lcOpenOptions(id) {
+    var item = lcMenuById(id);
+    if (!item) { return; }
+    lcOptState = {
+      id: id,
+      temp: (item.temps && item.temps.length) ? item.temps[0] : '',
+      ice: 'normal', shot: 'normal', tops: []
+    };
+    setText('#lcOptTitle', item.name);
+    setText('#lcOptSub', item.en + ' · ' + lcWon(item.price));
+    var tempBox = $('#lcOptTemp');
+    $$('#lcOptTemp .lc-optbtn').forEach(function (b) {
       var t = b.getAttribute('data-temp');
-      var ok = d.temp.indexOf(t) >= 0;
+      var ok = (item.temps || []).indexOf(t) >= 0;
       b.disabled = !ok;
-      b.setAttribute('aria-pressed', (ok && t === lcState.temp) ? 'true' : 'false');
-      b.setAttribute('aria-label', t + (ok ? ' 선택' : ' (이 음료는 선택할 수 없어요)'));
+      b.setAttribute('aria-pressed', ok && t === lcOptState.temp ? 'true' : 'false');
     });
-    $$('#lcMenuGrid .lc-drink').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-drink') === d.id ? 'true' : 'false');
-      if (lcBusy()) { b.setAttribute('aria-disabled', 'true'); } else { b.removeAttribute('aria-disabled'); }
+    $$('#lcOptShot .lc-optbtn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-shot') === 'normal' ? 'true' : 'false');
     });
-    $$('#lcDessertGrid .lc-dess').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-dessert') === lcState.dessert ? 'true' : 'false');
-      if (lcBusy()) { b.setAttribute('aria-disabled', 'true'); } else { b.removeAttribute('aria-disabled'); }
+    $$('#lcOptTop .lc-optbtn').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    $$('#lcOptIce .lc-optbtn').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-ice') === 'normal' ? 'true' : 'false');
     });
-    var noneBtn = $('#lcDessertNone');
-    if (noneBtn) { noneBtn.setAttribute('aria-pressed', lcState.dessert ? 'false' : 'true'); }
-    var x = lcDessert(lcState.dessert);
-    var sumD = $('#lcSumDrink'), sumPlus = $('#lcSumPlus'), sumX = $('#lcSumDess'), sumT = $('#lcSumTotal');
-    if (sumD) {
-      sumD.innerHTML = esc(d.name) + ' <em class="' + (lcState.temp === 'ICE' ? 'lc-sum-ice' : 'lc-sum-hot') + '">' + lcState.temp + '</em>';
-    }
-    if (sumPlus) { sumPlus.hidden = !x; }
-    if (sumX) {
-      sumX.hidden = !x;
-      if (x) { sumX.textContent = x.ico + ' ' + x.name; }
-    }
-    if (sumT) { sumT.textContent = commaNum(String(lcTotal())) + '원'; }
-  }
-
-  function lcReset() {
-    lcCancelAnim();
-    lcSetStage('idle');
-    lcSetFill(0);
-    lcSetGauge(0);
-    var done = $('#lcDone'); if (done) { done.hidden = true; }
-    var tk = $('#lcTicket'); if (tk) { tk.hidden = true; }
-    var orderBtn = $('#lcOrder');
-    if (orderBtn) { orderBtn.disabled = false; orderBtn.textContent = '☕ 주문하기'; }
-    lcSyncControls();
-    if (lcState.drink) {
-      lcSetScreen('READY', lcState.drink.name + ' (' + lcState.temp + ') — 주문 버튼을 눌러 주세요');
-    }
-    syncLotusKey();
-  }
-
-  function lcSelectDrink(id) {
-    if (lcBusy()) { return; }
-    var d = null, i;
-    for (i = 0; i < LOTUS_DRINKS.length; i++) { if (LOTUS_DRINKS[i].id === id) { d = LOTUS_DRINKS[i]; } }
-    if (!d) { return; }
-    if (d === lcState.drink && lcState.stage !== 'done') { return; }
-    var wasDone = (lcState.stage === 'done');
-    lcState.drink = d;
-    if (d.temp.indexOf(lcState.temp) < 0) { lcState.temp = d.temp[0]; }
-    lcPaintDrink();
-    if (wasDone) {
-      lcReset();
-    } else {
-      lcSyncControls();
-      lcSetScreen('READY', d.name + ' (' + lcState.temp + ') — 주문 버튼을 눌러 주세요');
-    }
+    lcSyncOptSheet();
+    var modal = $('#lcOpt');
+    if (modal) { modal.hidden = false; }
+    var card = $('#lcOptAdd');
+    if (card) { try { card.focus({ preventScroll: true }); } catch (e) {} }
     beep('tick');
   }
-
-  function lcSelectTemp(t) {
-    if (lcBusy()) { return; }
-    if (!lcState.drink || lcState.drink.temp.indexOf(t) < 0) { return; }
-    if (lcState.temp === t && lcState.stage !== 'done') { return; }
-    lcState.temp = t;
-    if (lcState.stage === 'done') {
-      lcReset();
-    } else {
-      lcSyncControls();
-      lcSetScreen('READY', lcState.drink.name + ' (' + lcState.temp + ') — 주문 버튼을 눌러 주세요');
+  function lcCloseOptions() {
+    var modal = $('#lcOpt');
+    if (modal) { modal.hidden = true; }
+  }
+  function lcSyncOptSheet() {
+    var item = lcMenuById(lcOptState.id);
+    if (!item) { return; }
+    var isDessert = lcIsDessert(item);
+    var temp = lcOptState.temp;
+    var iceOn = temp === 'ICE';
+    var iceGrp = document.querySelector('#lcOpt .lc-grp[data-grp="ice"]');
+    var shotGrp = document.querySelector('#lcOpt .lc-grp[data-grp="shot"]');
+    var topGrp = document.querySelector('#lcOpt .lc-grp[data-grp="top"]');
+    var tempGrp = document.querySelector('#lcOpt .lc-grp[data-grp="temp"]');
+    if (tempGrp) { tempGrp.hidden = isDessert || !(item.temps && item.temps.length); }
+    if (iceGrp) { iceGrp.classList.toggle('is-off', !iceOn); }
+    if (shotGrp) { shotGrp.hidden = isDessert; }
+    if (topGrp) { topGrp.hidden = isDessert; }
+    var preview = $('#lcOptCup');
+    if (preview) {
+      preview.style.display = isDessert ? 'none' : '';
+      if (!isDessert) { lcPaintCup(preview, item, lcOptState, 'done', 'LOTUS'); }
     }
-    beep('tick');
+    setText('#lcOptTotal', lcWon(lcItemPrice(item, lcOptState)));
+    setText('#lcOptDesc', isDessert ? '디저트 쇼케이스에서 바로 픽업' : lcItemLabel(item, lcOptState));
   }
-
-  function lcSelectDessert(id) {
-    if (lcBusy()) { return; }
-    var x = lcDessert(id);
-    if (!x) { return; }
-    lcState.dessert = (lcState.dessert === x.id) ? null : x.id;
-    if (lcState.stage === 'done') { lcReset(); } else { lcSyncControls(); }
-    beep('tick');
-  }
-
-  function lcClearDessert() {
-    if (lcBusy()) { return; }
-    if (!lcState.dessert && lcState.stage !== 'done') { return; }
-    lcState.dessert = null;
-    if (lcState.stage === 'done') { lcReset(); } else { lcSyncControls(); }
-    beep('tick');
-  }
-
-  function lcFinishOrder(d) {
-    lcSetFill(100);
-    lcSetStage('done');
-    lcSetGauge(0);
+  function lcAddToCart() {
+    var item = lcMenuById(lcOptState.id);
+    if (!item) { return; }
+    var opts = lcIsDessert(item)
+      ? { temp: '', ice: '', shot: 'normal', tops: [] }
+      : { temp: lcOptState.temp, ice: lcOptState.ice, shot: lcOptState.shot, tops: lcOptState.tops.slice() };
+    var sig = lcItemLabel(item, opts);
+    var hit = null;
+    for (var i = 0; i < lcState.cart.length; i++) {
+      if (lcState.cart[i].sig === sig) { hit = lcState.cart[i]; break; }
+    }
+    if (hit) { hit.qty += 1; } else {
+      lcState.cart.push({ sig: sig, id: item.id, item: item, opts: opts, qty: 1, price: lcItemPrice(item, opts) });
+    }
+    lcRenderCart();
+    lcCloseOptions();
     beep('ok');
-    var x = lcDessert(lcState.dessert);
-    var total = (d.price || 0) + (x ? x.price : 0);
-    var totalTxt = commaNum(String(total)) + '원';
-    var msg = '☕ 주문하신 ' + d.name + (x ? ' + ' + x.ico + ' ' + x.name : '') + ' 나왔습니다!';
-    lcSetScreen('DONE!', msg);
-    var doneBox = $('#lcDone'), doneMsg = $('#lcDoneMsg'), doneSub = $('#lcDoneSub');
-    if (doneMsg) { doneMsg.textContent = msg; }
-    if (doneBox) { doneBox.hidden = false; }
+    toast('🛒 ' + sig + ' 담았어요!', 2200);
+  }
+  function lcRenderCart() {
+    var list = $('#lcCartList'), countEl = $('#lcCartCount'), totalEl = $('#lcCartTotal'), hint = $('#lcCartHint');
+    var count = 0, total = 0;
+    lcState.cart.forEach(function (line) { count += line.qty; total += line.price * line.qty; });
+    if (countEl) { countEl.textContent = String(count); }
+    if (totalEl) { totalEl.textContent = lcWon(total); }
+    if (hint) {
+      hint.textContent = count
+        ? lcState.cart.map(function (l) { return l.sig + (l.qty > 1 ? ' ×' + l.qty : ''); }).join(' / ').slice(0, 90)
+        : '메뉴를 골라 담아 주세요';
+    }
+    if (list) {
+      list.innerHTML = lcState.cart.map(function (line, idx) {
+        return '<span class="lc-chip" role="listitem">' +
+          '<span>' + esc(line.sig) + (line.qty > 1 ? ' ×' + line.qty : '') + '</span>' +
+          '<em>' + lcWon(line.price * line.qty) + '</em>' +
+          '<button type="button" data-cart-del="' + idx + '" aria-label="' + esc(line.sig) + ' 빼기">✕</button>' +
+          '</span>';
+      }).join('');
+    }
+    var orderBtn = $('#lcOrder');
+    if (orderBtn) {
+      orderBtn.disabled = lcState.busy || count === 0;
+      orderBtn.textContent = lcState.busy ? '☕ 만드는 중…' : (count ? '☕ ' + count + '개 주문하기' : '☕ 주문하기');
+    }
+  }
+  function lcRemoveCartLine(idx) {
+    if (lcState.busy) { return; }
+    lcState.cart.splice(idx, 1);
+    lcRenderCart();
+  }
+  function lcClearCart() {
+    if (lcState.busy) { return; }
+    lcState.cart = [];
+    lcRenderCart();
+  }
 
+  /* ── 제조 애니메이션 ── */
+  function lcStageBaseLabel(item) {
+    if (item.blend) { return '과육·얼음을 갈아 붓는 중…'; }
+    if (item.coffee) { return '정수 물과 우유를 붓는 중…'; }
+    return '베이스 시럽과 우유를 붓는 중…';
+  }
+  function lcStageShotLabel(item) {
+    if (item.blend) { return '부드럽게 휘저어 마무리 중…'; }
+    if (item.coffee) { return '에스프레소 샷 추출 중…'; }
+    return '토핑 층을 천천히 올리는 중…';
+  }
+  async function lcBrew(item, opts) {
+    var cup = $('#lcCup');
+    if (!cup) { return; }
+    lcPaintCup(cup, item, opts, 'fill');
+    lcState.step = 1;
+    lcSetStage('fill');
+    lcSetScreen('01 ICE', (opts.temp === 'ICE' ? '얼음 채우는 중… ' : '컵 예열 중… ') + '얼음을 투명 컵에 톡톡');
+    lcSetMachineState('READY · 얼음/컵 준비');
+    lcSetProgress(6);
+    lcSetGauge(0);
+    beep('tick');
+    await lcSleep(780);
+
+    var layers = lcLayers(cup);
+    var targets = (item.layers || []).map(function (l) { return l.pct; });
+    lcState.step = 2;
+    lcSetStage('base');
+    lcSetScreen('02 POUR', lcStageBaseLabel(item));
+    lcSetMachineState('POUR · 베이스');
+    lcSetProgress(24);
+    lcStreamColors(item.layers && item.layers[0] ? item.layers[0].c : '#F06C8E');
+    beep('tick');
+    var baseTarget = targets[0];
+    if (layers.length === 1) { baseTarget = Math.min(46, Math.round(targets[0] * 0.52)); }
+    await lcPourLayer(layers[0], baseTarget, 1150);
+    lcSetProgress(48);
+    await lcSleep(220);
+
+    lcState.step = 3;
+    lcSetStage('shot');
+    lcSetScreen('03 SHOT', lcStageShotLabel(item));
+    lcSetMachineState('EXTRACT · 9 bar');
+    lcStreamColors((item.coffee || item.blend) ? '#5A2E14' : (item.layers[item.layers.length - 1] || {}).c);
+    var gaugeStep = 0;
+    while (gaugeStep < 14) {
+      gaugeStep += 2;
+      lcSetGauge(Math.min(9.2, gaugeStep * 0.72));
+      await lcSleep(70);
+    }
+    if (layers.length === 1) {
+      await lcPourLayer(layers[0], targets[0], 1350);
+    } else {
+      for (var i = 1; i < layers.length; i++) {
+        await lcPourLayer(layers[i], targets[i], 950);
+      }
+    }
+    lcSetProgress(84);
+    lcSetGauge(0);
+    lcSetMachineState('READY · 샷 완료');
+
+    lcState.step = 4;
+    lcSetStage('top');
+    lcSetScreen('04 TOP', opts.tops.indexOf('whip') >= 0 ? '휘핑크림을 봉긋하게 올리는 중…' :
+      (opts.temp === 'ICE' ? '뚜껑을 닫고 빨대를 꽂는 중…' : '컵홀더를 씌우고 마무리하는 중…'));
+    lcSetMachineState('DONE · 마무리');
+    lcSetProgress(94);
+    beep('tick');
+    var whip = cup.querySelector('.cup-whip');
+    if (whip && opts.tops.indexOf('whip') >= 0) { whip.classList.add('is-up'); }
+    await lcSleep(920);
+    lcSetProgress(100);
+    lcSetStage('done');
+    lcSetScreen('DONE!', '완성! 진동벨이 울려요 🔔');
+    beep('ok');
+  }
+  function lcStreamColors(c) {
+    var root = $('#lotusCafe');
+    if (!root) { return; }
+    var color = c || '#5A2E14';
+    root.style.setProperty('--stream-bottom', color);
+    root.style.setProperty('--stream-top', color);
+  }
+
+  /* ── 픽업 티켓 · 디코 알림 ── */
+  function lcTicketRows() {
+    return lcState.cart.map(function (line) {
+      return '<div class="lc-tk-row"><span>' + esc(line.sig) + (line.qty > 1 ? ' ×' + line.qty : '') +
+        '</span><em>' + lcWon(line.price * line.qty) + '</em></div>';
+    }).join('');
+  }
+  function lcOrderTotal() {
+    return lcState.cart.reduce(function (sum, l) { return sum + l.price * l.qty; }, 0);
+  }
+  function lcDiscordItems() {
+    return lcState.cart.map(function (l) {
+      return l.qty > 1 ? l.sig + ' ' + l.qty + '잔' : l.sig;
+    });
+  }
+  function postCafeOrderReady(payload) {
+    if (typeof fetch !== 'function') { return Promise.resolve(null); }
+    var opts = {
+      method: 'POST', mode: 'cors', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    };
+    var ctrl = null;
+    if (typeof AbortController === 'function') { ctrl = new AbortController(); opts.signal = ctrl.signal; }
+    var req = fetch(DISCORD_CAFE_API, opts).then(function (r) { return r.json(); });
+    var timeout = new Promise(function (resolve) {
+      var timer = setTimeout(function () {
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        resolve(null);
+      }, DISCORD_CAFE_TIMEOUT);
+      req.then(function () { clearTimeout(timer); }, function () { clearTimeout(timer); });
+    });
+    return Promise.race([req, timeout]).then(function (d) { return d; }).catch(function () { return null; });
+  }
+  function lcSetNotify(text, cls) {
+    var el = $('#lcNotify');
+    if (!el) { return; }
+    el.textContent = text;
+    el.className = 'lc-notify' + (cls ? ' ' + cls : '');
+  }
+  async function lcRunOrder() {
+    if (lcState.busy || !lcState.cart.length) { return; }
+    lcState.busy = true;
+    lcRenderCart();
+    var ticket = $('#lcTicket'), done = $('#lcDone');
+    if (ticket) { ticket.hidden = true; }
+    if (done) { done.hidden = true; }
+    var drinkLine = null;
+    for (var i = 0; i < lcState.cart.length; i++) {
+      if (!lcIsDessert(lcState.cart[i].item)) { drinkLine = lcState.cart[i]; break; }
+    }
+    try {
+      if (drinkLine) {
+        await lcBrew(drinkLine.item, drinkLine.opts);
+      } else {
+        lcState.step = 4;
+        lcPaintCup($('#lcCup'), { layers: [{ c: '#F3C98E', pct: 0 }], temps: ['HOT'] }, { temp: 'HOT', tops: [] }, 'done', 'LOTUS');
+        lcSetStage('done');
+        lcSetScreen('DONE!', '디저트 쇼케이스에서 바로 픽업해요 🍰');
+        lcSetProgress(100);
+        await lcSleep(500);
+      }
+      lcShowTicket();
+    } finally {
+      lcState.busy = false;
+      lcRenderCart();
+    }
+  }
+  async function lcShowTicket() {
     var cust = lcCustomer();
     var seq = (lcState.seq % 99) + 1;
     lcState.seq = seq;
     var bell = (lcState.bell % 30) + 1;
     lcState.bell = bell;
     var bellTxt = bell < 10 ? '0' + bell : String(bell);
-    setText('#lcTkNo', 'NO. ' + (seq < 10 ? '0' + seq : String(seq)));
+    var total = lcOrderTotal();
+    var items = lcState.cart.slice();
+    var names = items.map(function (l) { return l.sig + (l.qty > 1 ? ' ×' + l.qty : ''); });
+    var mainMsg = cust.name + '님 주문하신 ' + (names.length > 1 ? names[0] + ' 외 ' + (names.length - 1) + '개' : names[0]) + ' 나왔습니다!';
+
+    setText('#lcDoneMsg', '☕ ' + mainMsg);
+    setText('#lcDoneSub', cust.student
+      ? cust.name + ' 학생 이름·학번으로 픽업 티켓이 발급됐어요 · 합계 ' + lcWon(total)
+      : '학생증 카드키를 태그하고 주문하면 내 이름·학번·디코 알림까지 함께 나와요 · 합계 ' + lcWon(total));
     setText('#lcDoneBell', bellTxt);
-    setText('#lcTkBell', bellTxt + '번');
-    setText('#lcTkIco', d.ico);
-    setText('#lcTkName', d.name);
-    setText('#lcTkEn', d.en + ' · ' + lcState.temp + (d.foam ? ' · 부드러운 거품' : ''));
-    setText('#lcTkPrice', commaNum(String(d.price)) + '원');
-    var dessRow = $('#lcTkDessRow');
-    if (dessRow) { dessRow.hidden = !x; }
-    if (x) {
-      setText('#lcTkDessIco', x.ico);
-      setText('#lcTkDessName', x.name);
-      setText('#lcTkDessEn', x.en + ' · ' + x.desc);
-      setText('#lcTkDessPrice', commaNum(String(x.price)) + '원');
-    }
-    setText('#lcTkTotal', totalTxt);
+    var done = $('#lcDone');
+    if (done) { done.hidden = false; }
+
+    setText('#lcTkNo', 'NO. ' + (seq < 10 ? '0' + seq : String(seq)));
+    var rows = $('#lcTkItems');
+    if (rows) { rows.innerHTML = lcTicketRows(); }
+    setText('#lcTkTotal', lcWon(total));
     setText('#lcTkWho', cust.name);
     setText('#lcTkCode', cust.code);
     setText('#lcTkMeta', cust.meta);
+    setText('#lcTkBell', bellTxt + '번');
     var parts = kstParts();
     setText('#lcTkAt', parts.y + '. ' + pad2(parts.mo) + '. ' + pad2(parts.d) + ' ' + pad2(parts.h) + ':' + pad2(parts.mi));
     setText('#lcTkStamp', cust.student ? 'PICK UP!' : 'GUEST · 체험');
-    if (doneSub) {
-      doneSub.textContent = cust.student
-        ? cust.name + ' 학생 이름·학번으로 픽업 티켓이 발급됐어요 · 합계 ' + totalTxt
-        : '학생증 카드키를 태그하고 주문하면 내 이름·학번이 찍힌 티켓이 나와요 · 합계 ' + totalTxt;
+    var ticket = $('#lcTicket');
+    if (ticket) {
+      ticket.hidden = false;
+      ticket.classList.remove('is-fresh');
+      void ticket.offsetWidth;
+      ticket.classList.add('is-fresh');
     }
-    var tk = $('#lcTicket');
-    if (tk) {
-      tk.hidden = false;
-      tk.classList.remove('is-fresh');
-      void tk.offsetWidth;
-      tk.classList.add('is-fresh');
+
+    lcState.cart = [];
+    lcRenderCart();
+    if (!cust.student) {
+      lcSetNotify('🍱 학생증 카드키를 태그하면 매점·급식실 채널에도 “' + names[0] + ' 나왔습니다~” 알림이 가요', '');
+      return;
     }
-    var orderBtn = $('#lcOrder');
-    if (orderBtn) { orderBtn.disabled = false; orderBtn.textContent = '🔄 다시 주문하기'; }
-    lcSyncControls();
-  }
-
-  function lcOrder() {
-    if (lcBusy()) { return; }
-    var d = lcState.drink, r = lcRoot();
-    if (!d || !r) { return; }
-    lcCancelAnim();
-    var tk = $('#lcTicket'); if (tk) { tk.hidden = true; }
-    var done = $('#lcDone'); if (done) { done.hidden = true; }
-    var orderBtn = $('#lcOrder');
-    if (orderBtn) { orderBtn.disabled = true; orderBtn.textContent = '☕ 만드는 중…'; }
-    lcSetFill(0);
-    lcSyncControls();
-    lcSetStage('cup');
-    lcSetGauge(1.6);
-    var cust = lcCustomer();
-    var sleeve = $('#lcSleeveName'); if (sleeve) { sleeve.textContent = cust.student ? card.name : '손님'; }
-    lcSetScreen('CUP!', '컵이 톡! 내려와 자리를 잡는 중…');
-    var reduced = prefersReduced();
-    var cupMs = reduced ? 120 : 660;
-    lcState.timers.push(setTimeout(function () {
-      lcSetStage('pour');
-      beep('tick');
-      var dur = reduced ? 380 : 2600;
-      var start = 0;
-      lcSetScreen('POURING', d.name + ' 추출 중… 0%');
-      function frame(ts) {
-        if (!start) { start = ts; }
-        var p = Math.min(1, (ts - start) / dur);
-        var e = -(Math.cos(Math.PI * p) - 1) / 2;
-        lcSetFill(e * 100);
-        var g;
-        if (p < 0.12) { g = (p / 0.12) * 6.5; }
-        else if (p < 0.2) { g = 6.5 + ((p - 0.12) / 0.08) * 2.3; }
-        else { g = 8.8 + Math.sin(p * Math.PI * 9) * 0.35 + Math.sin(p * Math.PI * 23) * 0.12; }
-        lcSetGauge(g);
-        lcSetScreen('POURING', d.name + ' 추출 중… ' + Math.round(e * 100) + '%');
-        if (p < 1) {
-          lcState.raf = requestAnimationFrame(frame);
-        } else {
-          lcState.raf = 0;
-          lcFinishOrder(d);
-        }
-      }
-      lcState.raf = requestAnimationFrame(frame);
-    }, cupMs));
-  }
-
-  function lcBuildMenu() {
-    var grid = $('#lcMenuGrid');
-    if (!grid) { return; }
-    grid.innerHTML = '';
-    LOTUS_DRINKS.forEach(function (d) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'lc-drink';
-      b.setAttribute('data-drink', d.id);
-      b.setAttribute('aria-pressed', 'false');
-      b.innerHTML = '<span class="lc-dico" aria-hidden="true" style="--d-soft:' + d.soft + '">' + d.ico + '</span>' +
-        '<span class="lc-dtxt"><b>' + esc(d.name) + '</b><span>' + esc(d.en) + '</span>' +
-        '<span class="lc-dprice">' + commaNum(String(d.price)) + '원</span></span>';
-      grid.appendChild(b);
+    lcSetNotify('🍱 매점·급식실 채널에 알림을 보내는 중…', '');
+    var res = await postCafeOrderReady({
+      name: card.name, code: card.code, items: lcDiscordItems(), bell: bellTxt,
+      ticket: 'NO. ' + (seq < 10 ? '0' + seq : String(seq)), total: total
     });
+    if (res && res.ok) {
+      lcSetNotify('🍱 매점·급식실 채널에 알림을 보냈어요! “' + (res.message || (cust.name + '님 주문하신 ' + names[0] + ' 나왔습니다~')).replace(/\*\*/g, '') + '”', 'ok');
+    } else if (res && res.reason) {
+      lcSetNotify('디코 알림을 보내지 못했어요 — ' + res.reason, 'err');
+    } else {
+      lcSetNotify('디코 알림 연결이 늦어지고 있어요… 잠시 뒤 다시 주문해 보면 알림이 가요', 'err');
+    }
   }
-
-  function lcBuildDesserts() {
-    var grid = $('#lcDessertGrid');
-    if (!grid) { return; }
-    grid.innerHTML = '';
-    LOTUS_DESSERTS.forEach(function (x) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'lc-dess';
-      b.setAttribute('data-dessert', x.id);
-      b.setAttribute('aria-pressed', 'false');
-      b.setAttribute('aria-label', x.name + ' ' + commaNum(String(x.price)) + '원');
-      b.innerHTML = '<span class="lc-des-ico" aria-hidden="true" style="--d-soft:' + x.soft + '">' + x.ico + '</span>' +
-        '<span class="lc-des-txt"><b>' + esc(x.name) + '</b><span>' + esc(x.en) + '</span></span>' +
-        '<span class="lc-des-price">' + commaNum(String(x.price)) + '원</span>';
-      grid.appendChild(b);
-    });
+  function lcCustomer() {
+    if (cafeOpen && cardReady()) {
+      return { name: card.name, code: card.code, meta: card.grade + '학년 · ' + card.club, student: true };
+    }
+    return { name: '체험 손님', code: 'GUEST-0000', meta: '학생증 미인증 · 체험 주문', student: false };
+  }
+  function syncLotusKey() {
+    var bar = $('#lcKeyBar'), txt = $('#lcKeyState'), btn = $('#lcTagBtn');
+    if (!bar || !txt) { return; }
+    var on = !!(cafeOpen && cardReady());
+    bar.classList.toggle('is-on', on);
+    if (on) {
+      txt.innerHTML = '✅ <b>' + esc(card.name) + '</b> 학생 인증됨 · 컵홀더·픽업 티켓에 내 이름이 찍히고, 주문 완료 알림이 디코 매점·급식실 채널로 가요.';
+    } else if (cardReady()) {
+      txt.innerHTML = '🪪 카드키를 태그하면 <b>' + esc(card.name) + '</b> 학생 이름으로 티켓·디코 알림이 나와요. 지금은 <b>체험 주문</b>으로도 이용할 수 있어요.';
+    } else {
+      txt.innerHTML = '🪪 학생증을 발급하면 내 이름으로 티켓·디코 알림이 나와요. 지금은 <b>체험 주문</b>으로 이용할 수 있어요.';
+    }
+    if (btn) {
+      btn.textContent = on ? '💳 카드키 다시 태그 (띡!)' : '💳 카드키 태그 (띡!)';
+      btn.classList.toggle('is-open', on);
+    }
+    var cup = $('#lcCup');
+    var sleeve = cup ? cup.querySelector('.cup-sleeve b') : null;
+    if (sleeve && !lcState.busy) { sleeve.textContent = on ? String(card.name).slice(0, 10) : '손님'; }
   }
 
   function initLotusCafe() {
     var root = $('#lotusCafe');
     if (!root || !$('#lcMenuGrid')) { return; }
-    lcBuildMenu();
-    lcBuildDesserts();
-    if (!lcState.drink) {
-      lcState.drink = LOTUS_DRINKS[1];
-      lcState.temp = 'ICE';
-    }
-    lcPaintDrink();
-    lcSyncControls();
-    lcSetFill(0);
-    lcSetGauge(0);
-    lcSetScreen('READY', lcState.drink.name + ' (' + lcState.temp + ') — 주문 버튼을 눌러 주세요');
+    lcRenderMenu();
+    lcRenderCart();
+    lcPaintCup($('#lcCup'), lcMenuById('strawberry'), { temp: 'ICE', ice: 'normal', shot: 'normal', tops: [] }, 'done');
+    lcSetScreen('READY', '메뉴를 골라 장바구니에 담아 주세요');
+    lcSetMachineState('READY · 샷 대기');
+    lcSetProgress(0);
     syncLotusKey();
 
-    on($('#lcMenuGrid'), 'click', function (e) {
-      var b = e.target && e.target.closest ? e.target.closest('.lc-drink') : null;
+    on($('#lcTabs'), 'click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('.lc-tab') : null;
       if (!b) { return; }
-      lcSelectDrink(b.getAttribute('data-drink'));
+      lcState.cat = b.getAttribute('data-cat') || 'all';
+      lcRenderMenu();
+      beep('tick');
     });
-    var dgrid = $('#lcDessertGrid');
-    if (dgrid) {
-      on(dgrid, 'click', function (e) {
-        var b = e.target && e.target.closest ? e.target.closest('.lc-dess') : null;
+    on($('#lcMenuGrid'), 'click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('.lc-card') : null;
+      if (!b) { return; }
+      lcOpenOptions(b.getAttribute('data-item'));
+    });
+    var opt = $('#lcOpt');
+    if (opt) {
+      $$('[data-opt-close]', opt).forEach(function (b) { on(b, 'click', lcCloseOptions); });
+      on(opt, 'click', function (e) { if (e.target === opt) { lcCloseOptions(); } });
+      on($('#lcOptTemp'), 'click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('[data-temp]') : null;
+        if (!b || b.disabled) { return; }
+        lcOptState.temp = b.getAttribute('data-temp');
+        $$('#lcOptTemp .lc-optbtn').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        lcSyncOptSheet(); beep('tick');
+      });
+      on($('#lcOptIce'), 'click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('[data-ice]') : null;
         if (!b) { return; }
-        lcSelectDessert(b.getAttribute('data-dessert'));
+        lcOptState.ice = b.getAttribute('data-ice');
+        $$('#lcOptIce .lc-optbtn').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        lcSyncOptSheet(); beep('tick');
+      });
+      on($('#lcOptShot'), 'click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('[data-shot]') : null;
+        if (!b) { return; }
+        lcOptState.shot = b.getAttribute('data-shot');
+        $$('#lcOptShot .lc-optbtn').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        lcSyncOptSheet(); beep('tick');
+      });
+      on($('#lcOptTop'), 'click', function (e) {
+        var b = e.target && e.target.closest ? e.target.closest('[data-top]') : null;
+        if (!b) { return; }
+        var key = b.getAttribute('data-top');
+        var idx = lcOptState.tops.indexOf(key);
+        if (idx >= 0) { lcOptState.tops.splice(idx, 1); } else { lcOptState.tops.push(key); }
+        b.setAttribute('aria-pressed', idx >= 0 ? 'false' : 'true');
+        lcSyncOptSheet(); beep('tick');
+      });
+      on($('#lcOptAdd'), 'click', lcAddToCart);
+      on(document, 'keydown', function (e) {
+        if (e.key === 'Escape' && opt && !opt.hidden) { e.preventDefault(); lcCloseOptions(); }
       });
     }
-    if ($('#lcDessertNone')) { on($('#lcDessertNone'), 'click', lcClearDessert); }
-    $$('.lc-temp-btn').forEach(function (b) {
-      on(b, 'click', function () { lcSelectTemp(b.getAttribute('data-temp')); });
+    on($('#lcCartList'), 'click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-cart-del]') : null;
+      if (!b) { return; }
+      lcRemoveCartLine(parseInt(b.getAttribute('data-cart-del'), 10) || 0);
+      beep('tick');
     });
-    if ($('#lcOrder')) { on($('#lcOrder'), 'click', lcOrder); }
-    if ($('#lcAgain')) { on($('#lcAgain'), 'click', lcOrder); }
+    if ($('#lcCartClear')) { on($('#lcCartClear'), 'click', lcClearCart); }
+    if ($('#lcOrder')) { on($('#lcOrder'), 'click', lcRunOrder); }
+    if ($('#lcAgain')) {
+      on($('#lcAgain'), 'click', function () {
+        var ticket = $('#lcTicket'), done = $('#lcDone');
+        if (ticket) { ticket.hidden = true; }
+        if (done) { done.hidden = true; }
+        lcState.cart = [];
+        lcRenderCart();
+        lcPaintCup($('#lcCup'), lcMenuById('strawberry'), { temp: 'ICE', ice: 'normal', shot: 'normal', tops: [] }, 'done');
+        lcSetStage('idle');
+        lcSetScreen('READY', '메뉴를 골라 장바구니에 담아 주세요');
+        lcSetProgress(0);
+        lcSetGauge(0);
+      });
+    }
   }
 
   /* ========== 🏠 내 홈피 (멤버 개인 미니홈피) ========== */
@@ -10212,10 +10558,23 @@ table.roster tbody tr[data-hompy]{cursor:pointer}
 
   /* ========== 사이트 버전 · 업데이트 내역 ========== */
   /* 업데이트 규칙: 기능이 추가·변경되면 YEONHWA_VERSION을 올리고 YEONHWA_CHANGELOG 맨 위에 내역을 추가합니다. */
-  var YEONHWA_VERSION = '2.4.5';
+  var YEONHWA_VERSION = '2.4.6';
   var YEONHWA_CHANGELOG = [
     {
-      ver: '2.4.5', date: '2026.12.18', tag: 'LATEST',
+      ver: '2.4.6', date: '2026.12.19', tag: 'LATEST',
+      title: '☕ LOTUS CAFE 키오스크 — 메가커피·컴포즈처럼 카테고리·장바구니·옵션·진짜 컵 제조 연출 · 💳🛎 디코 실시간 알림',
+      items: [
+        '🥤 메가커피·컴포즈 스타일 키오스크로 바뀌었어요 — 상단 카테고리 탭(전체 · 커피 · 라떼·논커피 · 스무디·에이드 · 디저트) + 메뉴 카드 그리드, 하단 고정 주문 바(담은 메뉴 수 · 총 금액 · 주문하기)',
+        '🛒 메뉴를 여러 개 담아 한 번에 주문할 수 있어요 — 같은 옵션이면 수량으로 합쳐지고, 주문 바에서 하나씩 빼거나 비울 수 있어요',
+        '🧊 옵션 선택 시트 — 온도(ICE/HOT) · 얼음량(적게/보통/많이) · 샷·당도(기본/샷 추가 +500원/연하게) · 토핑(휘핑크림 +700 · 초코드리즐 +300 · 타피오카 펄 +700, 여러 개 선택)을 고르면 금액과 컵 미리보기가 바로 바뀌어요',
+        '☕ 진짜 카페 컵 — 아이스는 투명 플라스틱 컵 + 얼음 조각 + 돔 뚜껑 + 줄무늬 빨대 + 컵홀더(내 이름) + 물방울, 따뜻한 음료는 크림색 컵 + 크라프트 슬리브 + 김까지 표현했어요',
+        '🎬 진짜 만드는 과정 4단계 — ①얼음 채우기(뜨거운 음료는 컵 예열) → ②베이스·우유 붓기(층층이 쌓임) → ③에스프레소 샷 추출(압력 게이지 9 bar · 머신에서 샷이 흘러내림) → ④휘핑크림 얹고 뚜껑·빨대 닫아 완성 → 진동벨 울리며 픽업 티켓',
+        '🔔 주문 완료 → 디코 `🍱｜매점·급식실` 채널에 “**ㅇㅇ님 주문하신 아이스 카페모카(휘핑크림)와 크로플 나왔습니다~** 🍓☕” 알림(음료·디저트·토핑까지, 조사 과/와 자연스럽게) · 관제 타임라인에도 커피숍 주문으로 기록',
+        '💳 카드키를 띡 찍고 문이 열리면 그 채널에 “💳 삑— **ㅇㅇ** 님이 입장했습니다!” 알림 — 이미 열린 문을 다시 찍을 때는 울리지 않아요'
+      ]
+    },
+    {
+      ver: '2.4.5', date: '2026.12.18', tag: '',
       title: '📸 연화스타그램 — 진짜 인스타그램 UI 리뉴얼 · 🏫 연화고 공식 계정(@yeonhwa_official) 개설',
       items: [
         '📱 인스타그램처럼 바뀌었어요 — 상단 앱 바(연화스타그램 타이틀 · ➕ 새 글 · 알림 · 메뉴), 스토리 바(그라데이션 링 원형 프사), 홈 · 검색 · 만들기 · 인기 · 프로필 하단 5개 탭 바',
