@@ -2208,7 +2208,7 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
 .lc-progress{height:5px; margin-top:7px; border-radius:999px; background:rgba(255,255,255,.14); overflow:hidden}
 .lc-progress i{display:block; height:100%; width:0%; border-radius:999px;
   background:linear-gradient(90deg,#F7A8D0,#F5C978); transition:width .28s linear}
-.lc-brew{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; min-height:320px; margin-top:4px; padding-bottom:2px}
+.lc-brew{position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; min-height:352px; margin-top:4px; padding-bottom:2px}
 
 /* 에스프레소 머신 */
 .lc-machine{position:relative; z-index:2; width:min(206px,66%); pointer-events:none}
@@ -2268,16 +2268,16 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
 /* 흘러내리는 샷 줄기 */
 .lc-stream{
   position:absolute; left:50%; width:6px; z-index:4; margin-left:-3px; border-radius:999px;
-  top:104px; height:0; opacity:0; transform-origin:top center;
+  top:126px; height:0; opacity:0; transform-origin:top center;
   background:linear-gradient(180deg,var(--stream-top,#C08A5E),var(--stream-bottom,#5A2E14));
   box-shadow:0 0 7px 1px rgba(255,255,255,.15);
 }
 .lotus-cafe[data-stage="base"] .lc-stream,
-.lotus-cafe[data-stage="shot"] .lc-stream{opacity:1; height:var(--stream-h,32px); animation:lcFlow .5s linear infinite}
+.lotus-cafe[data-stage="shot"] .lc-stream{opacity:1; height:var(--stream-h,34px); animation:lcFlow .5s linear infinite}
 @keyframes lcFlow{0%{opacity:.75}50%{opacity:1}100%{opacity:.75}}
 
 /* ───── 진짜 카페 컵 ───── */
-.lc-cupzone{position:relative; margin-top:-34px; padding:0 0 8px; display:flex; flex-direction:column; align-items:center; z-index:3}
+.lc-cupzone{position:relative; margin-top:16px; padding:0 0 8px; display:flex; flex-direction:column; align-items:center; z-index:3}
 .lc-tray{
   width:150px; height:12px; margin-top:-6px; border-radius:8px;
   background:linear-gradient(180deg,#E9DCE2,#B7A0AC 55%,#8E7684);
@@ -2335,19 +2335,20 @@ html, body { overflow-x: clip; }  /* 모바일에서 1px 미만 가로 밀림 �
 .cup-foam{left:0; right:0; top:0; height:10px; border-radius:50%; z-index:4; opacity:0;
   background:rgba(255,252,244,.96); box-shadow:0 1px 2px rgba(120,80,60,.18)}
 .cup[data-foam="on"] .cup-foam{opacity:.94}
-/* 휘핑크림 (뚜껑 위로 봉긋) */
+/* 휘핑크림 (컵 위로 봉긋) — 휘핑이 있으면 돔 뚜껑은 걷고 크림이 솟아오른다 */
+.cup[data-whip="on"] .cup-lid.is-dome::after{display:none}
 .cup-whip{
-  left:50%; bottom:calc(100% - 34px); width:88px; height:64px; margin-left:-44px; z-index:9;
+  left:50%; bottom:calc(100% - 26px); width:86px; height:56px; margin-left:-43px; z-index:9;
   opacity:0; transform:scale(.25); transform-origin:50% 100%; transition:opacity .2s;
 }
 .cup[data-whip="on"] .cup-whip.is-up{opacity:1; transform:scale(1); animation:whipRise .62s cubic-bezier(.2,1.5,.4,1) both}
 .cup-whip i{position:absolute; display:block; border-radius:50%;
   background:radial-gradient(circle at 38% 30%,#FFFFFF 0%,#FFF9F0 55%,#F3E2CC 100%);
   box-shadow:inset -2px -3px 5px rgba(200,170,140,.35), 0 3px 6px rgba(90,50,30,.22)}
-.cup-whip i:nth-child(1){left:4px; bottom:0; width:80px; height:34px; border-radius:50% 50% 46% 46%}
-.cup-whip i:nth-child(2){left:14px; bottom:20px; width:58px; height:32px; border-radius:50%}
-.cup-whip i:nth-child(3){left:26px; bottom:40px; width:34px; height:24px; border-radius:50%}
-.cup-whip i:nth-child(4){left:36px; bottom:55px; width:15px; height:15px; border-radius:50% 50% 40% 40%}
+.cup-whip i:nth-child(1){left:3px; bottom:0; width:80px; height:30px; border-radius:50% 50% 46% 46%}
+.cup-whip i:nth-child(2){left:13px; bottom:17px; width:60px; height:28px; border-radius:50%}
+.cup-whip i:nth-child(3){left:25px; bottom:34px; width:36px; height:22px; border-radius:50%}
+.cup-whip i:nth-child(4){left:35px; bottom:47px; width:16px; height:14px; border-radius:50% 50% 40% 40%}
 .cup-whip .cup-drizzle{position:absolute; left:10px; right:10px; bottom:14px; height:22px; border-radius:50%;
   background:
     linear-gradient(105deg,transparent 0 22%,#5A3A22 22% 29%,transparent 29% 44%,#5A3A22 44% 51%,transparent 51% 68%,#5A3A22 68% 75%,transparent 75%);
